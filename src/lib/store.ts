@@ -14,9 +14,11 @@ export interface Plan {
   meet: string | null;
   second: string | null;
   office: string;
+  /** who picks the child up at school when the streets are flooded */
+  pickup: string;
   contacts: Contact[];
 }
-export const EMPTY: Plan = { start: null, meet: null, second: null, office: "", contacts: [{ who: "", phone: "" }, { who: "", phone: "" }, { who: "", phone: "" }] };
+export const EMPTY: Plan = { start: null, meet: null, second: null, office: "", pickup: "", contacts: [{ who: "", phone: "" }, { who: "", phone: "" }, { who: "", phone: "" }] };
 
 const PLAN = "dwh:plan:";
 const listeners = new Set<() => void>();

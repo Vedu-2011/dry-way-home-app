@@ -4,6 +4,7 @@ import type { Lang } from "@/lib/format";
 import { distance } from "@/lib/format";
 import { COPY } from "@/lib/copy";
 import { dist, lerp, pathLength } from "@/lib/engine/geometry";
+import { placeSigns } from "@/lib/labels";
 import { BRIDGE, UNMAPPED, WET, type Answer, type Area, type Pt, type Ring, type Route } from "@/lib/types";
 
 const X = (p: Pt) => p[0].toFixed(1);
@@ -94,8 +95,10 @@ export function WalkMap(props: {
   /** ms since the drawing began. Infinity = finished. */
   clock: number;
   lang: Lang;
-  /** no walk and no street names yet (behind the headline) */
+  /** the walk is only hinted at, with no signs or street names on it (behind the headline) */
   quiet?: boolean;
+  /** height in pixels at the top that the menu covers */
+  under?: number;
   className?: string;
 }) {
   const { area, start, answer, view, onView, onStart, clock, lang, quiet } = props;
@@ -170,6 +173,38 @@ export function WalkMap(props: {
   const cutAt = answer?.usual?.cut?.at ?? null;
   const doubt = answer?.usual?.pieces.filter((p) => p.cls === BRIDGE || p.cls === UNMAPPED) ?? [];
 
+  const words = {
+    zone: cutAt && answer ? (wet >= 1 ? t.inZone(distance(answer.usual!.wetLength, lang)) : t.zoneStarts) : "",
+    other: other ? (answer!.dry ? `${t.dryWay}: ${distance(other.length, lang)}` : t.maybeWay) : "",
+    doubt: !cutAt && doubt.length ? t.cls[doubt[0].cls] : "",
+  };
+  const { under = 0 } = props;
+  const signs = useMemo(() => {
+    const s = u * big;
+    const at = (p: Pt): Pt => [p[0] / s, -p[1] / s];
+    const along = (pts: Pt[], parts: number[]) => parts.map((f) => at(upTo(pts, pathLength(pts) * f).at(-1)!));
+    const walk = [usual, otherPts].flatMap((pts) => (pts ? along(pts, Array.from({ length: 80 }, (_, i) => i / 79)) : []));
+    const [w, h] = [(size.w * u) / s / 2, (size.h * u) / s / 2];
+    const [cx, cy] = at([view.x, view.y]);
+    const wetPiece = answer?.usual?.pieces.filter((p) => p.cls === WET).sort((a, b) => b.length - a.length)[0];
+    // The long sign and the short one take turns in the same place, so leave room for the long one.
+    const zoneWidth = cutAt ? Math.max(wide(t.zoneStarts), wide(t.inZone(distance(answer!.usual!.wetLength, lang)))) : 0;
+    const placed = placeSigns(
+      [
+        { at: [[0, 0]], width: wide(t.school) },
+        start ? { at: [at(start)], width: wide(t.start) } : null,
+        cutAt && !quiet ? { at: [...(wetPiece ? along(wetPiece.pts, [0.5, 0.3, 0.7]) : []), at(cutAt)], width: zoneWidth } : null,
+        otherPts && !quiet ? { at: along(otherPts, [0.5, 0.4, 0.6, 0.3, 0.7]), width: wide(words.other) } : null,
+        words.doubt && !quiet ? { at: along(doubt[0].pts, [0.5, 0, 1]), width: wide(words.doubt) } : null,
+      ],
+      walk,
+      [[-4, -36, 22, 6], ...(start ? [[at(start)[0] - 12, at(start)[1] - 12, at(start)[0] + 12, at(start)[1] + 12] as [number, number, number, number]] : [])],
+      [cx - w + 4, cy - h + 4 + under / big, cx + w - 4, cy + h - 4],
+    );
+    return placed.map((p): Pt | null => p && [p[0] * s, -p[1] * s]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [usual, otherPts, answer, start, view, size, u, big, lang, quiet, under, words.other, words.doubt]);
+
   // --- tap, drag, keys ---
   const drag = useRef<{ id: number; x: number; y: number; view: View; moved: boolean } | null>(null);
   const toMap = (cx: number, cy: number): Pt => {
@@ -243,6 +278,10 @@ export function WalkMap(props: {
         </g>
       )}
 
+      {quiet && answer?.usual?.pieces.map((p, i) => (
+        <path key={i} d={line(p.pts)} fill="none" strokeLinecap="round" stroke={p.cls === WET ? "var(--wet)" : "var(--ink)"} strokeWidth={p.cls === WET ? w * 1.7 : w * 0.8} strokeDasharray={p.cls === WET ? `${w * 1.1} ${w * 2.4}` : `0 ${w * 2}`} />
+      ))}
+
       {usual && !quiet && (
         <g fill="none" strokeLinecap="round" strokeLinejoin="round">
           {wet > 0 && (
@@ -271,12 +310,10 @@ export function WalkMap(props: {
           <g transform={pin([0, 0])}>
             <path d="M-1.5 0V-34H20L15-27L20-20H1.5V0Z" fill="var(--ink)" stroke="#fff" strokeWidth={2} paintOrder="stroke" />
             <circle r={5} fill="var(--ink)" stroke="#fff" strokeWidth={2} />
-            <Tag x={0} y={18} text={t.school} />
           </g>
           {start && (
             <g transform={pin(start)}>
               <circle r={9} fill="#fff" stroke="var(--ink)" strokeWidth={5} />
-              <Tag x={0} y={start[1] > 0 ? -26 : 26} text={t.start} />
             </g>
           )}
           {tip && <circle transform={pin(tip)} r={8} fill={detour > 0 && answer?.dry ? "var(--dry)" : "var(--ink)"} stroke="#fff" strokeWidth={3.5} />}
@@ -284,19 +321,13 @@ export function WalkMap(props: {
             <g transform={pin(cutAt)}>
               <path d="M-7-7L7 7M7-7L-7 7" stroke="#fff" strokeWidth={9} strokeLinecap="round" />
               <path d="M-7-7L7 7M7-7L-7 7" stroke="var(--wet)" strokeWidth={5} strokeLinecap="round" />
-              <Tag x={0} y={start && start[1] > cutAt[1] ? 26 : -26} text={wet >= 1 ? t.inZone(distance(answer!.usual!.wetLength, lang)) : t.zoneStarts} tone="var(--wet)" />
             </g>
           )}
-          {stopped && !cutAt && doubt.length > 0 && (
-            <g transform={pin(doubt[0].pts[0])}>
-              <Tag x={0} y={start && start[1] > 0 ? 26 : -26} text={t.cls[doubt[0].cls]} />
-            </g>
-          )}
-          {other && otherPts && detour >= 1 && (
-            <g transform={pin(upTo(otherPts, other.length * 0.5).at(-1)!)}>
-              <Tag x={other.pieces.length && upTo(otherPts, other.length * 0.5).at(-1)![0] < upTo(usual!, total * 0.5).at(-1)![0] ? -58 : 58} y={-20} text={answer!.dry ? `${t.dryWay}: ${distance(other.length, lang)}` : t.maybeWay} tone={answer!.dry ? "var(--dry)" : "var(--ink)"} />
-            </g>
-          )}
+          {signs[0] && <g transform={pin(signs[0])}><Tag text={t.school} /></g>}
+          {signs[1] && <g transform={pin(signs[1])}><Tag text={t.start} /></g>}
+          {stopped && signs[2] && <g transform={pin(signs[2])}><Tag text={words.zone} tone="var(--wet)" /></g>}
+          {detour >= 1 && signs[3] && <g transform={pin(signs[3])}><Tag text={words.other} tone={answer!.dry ? "var(--dry)" : "var(--ink)"} /></g>}
+          {stopped && signs[4] && <g transform={pin(signs[4])}><Tag text={words.doubt} /></g>}
         </g>
     </svg>
   );
@@ -317,12 +348,27 @@ export function keep(v: View, area: Area): View {
   return { span, x: c(v.x), y: c(v.y) };
 }
 
-function Tag({ x, y, text, tone = "var(--ink)" }: { x: number; y: number; text: string; tone?: string }) {
-  const width = text.length * 6.7 + 14;
+const wide = (text: string) => text.length * 6.7 + 14;
+function Tag({ text, tone = "var(--ink)" }: { text: string; tone?: string }) {
+  const width = wide(text);
   return (
-    <g transform={`translate(${x} ${y})`}>
+    <>
       <rect x={-width / 2} y={-12} width={width} height={24} rx={4} fill={tone} />
       <text textAnchor="middle" dy="0.36em" fill="#fff">{text}</text>
-    </g>
+    </>
+  );
+}
+
+/** What the blue on the map is. Without this it reads as a river. */
+export function ZoneKey({ area, lang, className }: { area: Area; lang: Lang; className?: string }) {
+  if (!area.zones.length) return null;
+  return (
+    <p className={`flex items-center gap-2 ${className ?? ""}`}>
+      <svg width="26" height="16" aria-hidden className="shrink-0 rounded-[3px]">
+        <rect width="26" height="16" fill="var(--zone)" />
+        <path d="M0 8q3.25-4 6.5 0t6.5 0t6.5 0t6.5 0" fill="none" stroke="var(--zone-line)" strokeWidth="1.8" />
+      </svg>
+      {COPY[lang].highZone}
+    </p>
   );
 }

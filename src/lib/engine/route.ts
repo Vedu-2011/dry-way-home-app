@@ -321,23 +321,26 @@ export function walkCorners(net: Net) {
 
 /** Of the street corners within a half-mile walk, how many shortest walks cross a zone? */
 export function cornersNearby(net: Net) {
-  const { length, crosses } = crossers(net);
+  const { length, dry, crosses } = crossers(net);
   let total = 0;
   let crossing = 0;
+  let around = 0; // of the crossing ones, how many have a way that stays out
   for (const n of streetCorners(net)) {
     const d = length.get(n);
     if (d === undefined || d > HALF_MILE) continue;
     total++;
-    if (crosses(n)) crossing++;
+    if (!crosses(n)) continue;
+    crossing++;
+    if (dry.has(n)) around++;
   }
-  return { total, crossing };
+  return { total, crossing, around };
 }
 
 /**
  * A corner to show before the family picks their own. It looks for one whose usual walk crosses a zone,
- * so the page must say that it was picked for that.
+ * and first for one that also has a way around, so the page must say what it was picked for.
  */
-export function exampleStart(net: Net): { at: Pt; picked: "crossing" | "plain" } | null {
+export function exampleStart(net: Net): { at: Pt; picked: "around" | "crossing" | "plain" } | null {
   const { length, dry, crosses } = crossers(net);
   const inRange = corners(net).filter((n) => {
     const d = length.get(n);
@@ -350,7 +353,7 @@ export function exampleStart(net: Net): { at: Pt; picked: "crossing" | "plain" }
   const crossing = near.filter(crosses);
   if (!crossing.length) return { at: net.area.nodes[near[0]], picked: "plain" };
   const withWay = crossing.find((n) => (dry.get(n) ?? Infinity) < 2200);
-  return { at: net.area.nodes[withWay ?? crossing[0]], picked: "crossing" };
+  return { at: net.area.nodes[withWay ?? crossing[0]], picked: withWay === undefined ? "crossing" : "around" };
 }
 
 export interface Spot extends Place {

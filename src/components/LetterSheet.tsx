@@ -38,7 +38,7 @@ export function LetterSheet({ area }: { area: Area }) {
       </div>
       <label className="grid gap-2">
         <span className="font-semibold">{t.letterLabel}</span>
-        <textarea className="field min-h-[34rem] leading-relaxed" value={text} onChange={(e) => setEdit({ lang, text: e.target.value })} />
+        <textarea className="field field-sizing-content min-h-[34rem] leading-relaxed" value={text} onChange={(e) => setEdit({ lang, text: e.target.value })} />
       </label>
       <p className="text-[15px]">{t.letterNote}</p>
       <div className="flex flex-wrap gap-x-6 gap-y-2">

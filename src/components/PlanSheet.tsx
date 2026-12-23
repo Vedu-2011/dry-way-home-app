@@ -7,7 +7,7 @@ import { cityName, day, distance, schoolName } from "@/lib/format";
 import { forgetOffline, keepOffline } from "@/lib/offline";
 import { forgetPlan, rememberPlan, useLang, usePlan } from "@/lib/store";
 import type { Area } from "@/lib/types";
-import { frame, keep, WalkMap } from "./WalkMap";
+import { frame, keep, WalkMap, ZoneKey } from "./WalkMap";
 
 /** A chosen place is stored by name. A written-in place starts with this mark. */
 const OWN = "other:";
@@ -42,10 +42,11 @@ export function PlanSheet({ area }: { area: Area }) {
   const indoor = spots.filter((s) => s.walk !== null && s.kind !== "park").sort((a, b) => +open(b) - +open(a));
   const meet = plan.meet ?? indoor[0]?.name ?? "";
   const second = plan.second ?? indoor.find((s) => s.name !== meet)?.name ?? "";
-  const suggested = !!((plan.meet === null && meet) || (plan.second === null && second));
+  const suggested = +(plan.meet === null && !!meet) + +(plan.second === null && !!second);
   const wetStreets = useMemo(() => streetsToAvoid(net, result?.usual ?? null), [net, result]);
   const gaps = useMemo(() => gapsNearby(net), [net]);
   const avoid = wetStreets.slice(0, SHOWN);
+  const shared = avoid.filter((s) => result?.dry?.pieces.some((p) => p.name === s));
   const more = wetStreets.length - avoid.length;
   const view = useMemo(() => {
     const routes = [result?.usual, result?.dry, result?.maybe];
@@ -58,6 +59,7 @@ export function PlanSheet({ area }: { area: Area }) {
     const contacts = plan.contacts.filter((c) => c.who || c.phone).map((c) => `${c.who} ${c.phone}`.trim());
     const text = [
       t.shareFor(school),
+      `${t.stay}: ${plan.pickup || "____"}`,
       `${t.meet}: ${said(meet) || "____"}`,
       `${t.second}: ${said(second) || "____"}`,
       ...(wetStreets.length ? [`${t.avoid}: ${wetStreets.join(", ")}`] : gaps ? [] : [t.avoidNone]),
@@ -94,18 +96,30 @@ export function PlanSheet({ area }: { area: Area }) {
         <p role="status" className="w-full font-semibold empty:hidden" data-testid="offline">{kept && t.offlineReady}</p>
       </div>
 
+      <section>
+        <label className="grid gap-2 print:gap-0">
+          <span className="heading">{t.stay}</span>
+          <input className="field" autoComplete="off" placeholder={t.who} value={plan.pickup} onChange={(e) => save({ pickup: e.target.value })} />
+        </label>
+        <p className="mt-2 text-[15px] print:mt-0 print:text-[9.5pt]">{t.stayWhy}</p>
+      </section>
+
       <section className="grid gap-5 sm:grid-cols-2 print:grid-cols-2 print:gap-4">
         <Place label={t.meet} value={meet} spots={spots} onChange={(meet) => save({ meet })} />
         <Place label={t.second} value={second} spots={spots} onChange={(second) => save({ second })} />
-        <p className="text-[15px] sm:col-span-2 print:col-span-2 print:text-[9.5pt]">{suggested && `${t.suggested} `}{spots.length ? t.askFirst : t.spotsNone}</p>
+        <p className="text-[15px] sm:col-span-2 print:col-span-2 print:text-[9.5pt]">{suggested > 0 && `${t.suggested(suggested)} `}{spots.length ? t.askFirst : t.spotsNone}</p>
       </section>
 
       <section className="grid gap-5 sm:grid-cols-[3fr_2fr] print:grid-cols-[3fr_2fr] print:gap-4">
-        <WalkMap className="aspect-[5/4] w-full rounded-xl bg-land print:h-[88mm]" area={area} start={start} answer={result} view={view} clock={Infinity} lang={lang} />
+        <div className="grid content-start gap-2 print:gap-1">
+          <WalkMap className="aspect-[5/4] w-full rounded-xl bg-land print:h-[80mm]" area={area} start={start} answer={result} view={view} clock={Infinity} lang={lang} />
+          <ZoneKey area={area} lang={lang} className="text-[15px] print:text-[9.5pt]" />
+        </div>
         <div className="grid content-start gap-4 print:gap-2">
           <div>
             <h2 className="heading">{t.planWalk}</h2>
             {words && <p><strong>{words.title}.</strong> {words.body}</p>}
+            {result?.kind === "none" && <p className="font-semibold">{t.noWay}</p>}
             {!plan.start && (
               <p className="mt-2 rounded-lg bg-peach px-3 py-2 print:p-0">
                 {t.planExample} <Link href={`/school/${area.school.id}`} className="link no-print">{t.planSetStart}</Link>
@@ -114,8 +128,9 @@ export function PlanSheet({ area }: { area: Area }) {
           </div>
           <div>
             <h2 className="heading">{t.avoid}</h2>
-            {avoid.length ? <ul className="font-semibold">{avoid.map((s) => <li key={s}>{s}</li>)}</ul> : !gaps && <p>{t.avoidNone}</p>}
+            {avoid.length ? <p className="font-semibold">{avoid.join(", ")}</p> : !gaps && <p>{t.avoidNone}</p>}
             {more > 0 && <p>{t.avoidMore(more)}</p>}
+            {shared.length > 0 && <p>{t.avoidShared(shared.join(", "))}</p>}
             {gaps && <p>{t.avoidGaps}</p>}
           </div>
         </div>
@@ -130,7 +145,7 @@ export function PlanSheet({ area }: { area: Area }) {
           </label>
           {plan.contacts.map((c, i) => (
             <div key={i} className="grid grid-cols-2 gap-3">
-              <input className="field" autoComplete="off" aria-label={`${t.who} ${i + 1}`} placeholder={t.who} value={c.who} onChange={(e) => contact(i, { who: e.target.value })} />
+              <input className={i === 2 ? "field role" : "field"} autoComplete="off" aria-label={i === 2 ? t.farWho : `${t.who} ${i + 1}`} placeholder={i === 2 ? t.farWho : t.who} value={c.who} onChange={(e) => contact(i, { who: e.target.value })} />
               <input className="field" type="tel" autoComplete="off" aria-label={`${t.phone} ${i + 1}`} placeholder={t.phone} value={c.phone} onChange={(e) => contact(i, { phone: e.target.value })} />
             </div>
           ))}

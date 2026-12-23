@@ -3,7 +3,7 @@
  "seed": 20261223,
  "frame": 98024,
  "asked": 300,
- "read": 37,
+ "read": 217,
  "missing": [
   "080735006783",
   "173438003525",
@@ -11,297 +11,117 @@
   "180192000251",
   "530423000657",
   "484071011496",
-  "360008602276",
-  "320000100908",
-  "130261003404",
-  "160051000609",
   "466627001434",
   "160036000591",
-  "481623001375",
-  "362928003943",
-  "250279000297",
-  "390448001655",
   "350006000918",
-  "481623001311",
-  "360010905641",
   "231077000607",
-  "172820002975",
   "341269004888",
-  "348036006116",
   "500039500121",
-  "450390801725",
-  "063594006152",
   "362667003639",
-  "482406002662",
-  "390451402047",
   "482364002611",
-  "120177001081",
-  "361413001155",
-  "120048000705",
-  "410386001835",
-  "422439005251",
-  "172400002625",
-  "192559001461",
   "210507001249",
-  "120015003680",
-  "390438300761",
-  "483510006956",
-  "360015405313",
-  "481965007285",
-  "063618006177",
-  "063486005888",
-  "382013000705",
   "063375005202",
-  "421701000269",
   "069102311877",
-  "130222003355",
-  "300492000122",
-  "262028005702",
-  "201299000271",
   "482523006727",
-  "368097106759",
-  "560583000340",
-  "160258000455",
-  "481806008651",
   "317101001007",
-  "010042000210",
-  "060363007992",
-  "080345006400",
-  "180072000149",
-  "450390001564",
   "361530004774",
   "482526007072",
-  "110003000042",
-  "482115002123",
   "530540002585",
-  "551458002939",
-  "470455001824",
-  "080306000268",
-  "340312001020",
-  "381647000570",
-  "010237001438",
   "250960002614",
-  "420504000079",
-  "010081001494",
-  "402691002223",
-  "160324001093",
-  "484533005160",
-  "300201000011",
   "063432005537",
-  "173277003395",
-  "171773002068",
   "250271500185",
-  "341359000738",
-  "250279000692",
-  "481970001862",
   "411104000717",
-  "480001005244",
-  "291484000686",
-  "482166021500",
   "481965005468",
-  "040096603572",
   "363016004573",
-  "361347001104",
-  "292061003007",
   "250222002567",
-  "370039103375",
-  "480894000345",
   "250249002959",
-  "391004710864",
-  "220129001083",
   "470342001438",
-  "480003022963",
-  "040438001420",
-  "240048000913",
-  "440054000125",
   "090153000261",
-  "292676001599",
   "340933000594",
-  "010114000415",
   "020039000155",
-  "120087000930",
-  "530042000112",
   "300198000007",
-  "440054000132",
-  "462294000805",
-  "010270002414",
-  "500044000127",
-  "320000100941",
-  "418018000230",
-  "341770000191",
-  "174333004333",
-  "062977004635",
   "480783000108",
-  "050547000259",
   "270046412839",
-  "411197000706",
-  "292175001201",
   "411052000997",
-  "080669001154",
-  "401089002718",
   "173948000171",
-  "340882002126",
-  "280270000524",
   "470378001550",
-  "120159006951",
   "360012302398",
   "483957004497",
-  "080504000826",
-  "330588000521",
-  "421590007601",
   "130255001127",
-  "551266001665",
-  "240048000787",
   "270002505526",
-  "190486000150",
   "370357001463",
-  "484347013613",
-  "422184004009",
-  "340924004304",
   "330330200721",
   "120144001406",
-  "480140013844",
-  "063441005604",
   "210489001217",
-  "231125000043",
-  "090126000194",
-  "261764005429",
-  "481533011315",
-  "410192000210",
-  "062691007480",
-  "200000400597",
   "273379003673",
   "291846001989",
-  "190654000234",
-  "170993000591",
-  "251266002078",
-  "060248413145",
   "250052502708",
-  "421899003616",
-  "060201312901",
-  "470014801627",
-  "120150001526",
-  "360012201996",
-  "481653001417",
-  "480855000220",
   "240051001085",
   "262814006382",
-  "170600000283",
-  "510084000337",
   "220054000360",
-  "483819004265",
-  "010132001867",
-  "040060002002",
-  "280171001349",
-  "360366000119",
   "061233001398",
   "100001100091",
   "060208213750",
   "483822009370",
   "231479000403",
-  "120147008947",
-  "510303002789",
-  "160267000705",
-  "170011205382",
-  "192976001693",
-  "060363000295",
-  "201026000771",
-  "510225002413",
-  "360015302752",
   "481830001715",
-  "361668001481",
   "240012000466",
   "483432003838",
   "050951000694",
-  "411129001245",
   "403024029800",
-  "130102004135",
-  "470051000166",
-  "341098004410",
-  "390047005029",
-  "180876000526",
-  "390444106219",
-  "171997002261",
-  "120168001857",
   "368028004630",
-  "420885003478",
-  "172235002503",
-  "040320003460",
   "481970001885",
   "120018003302",
   "210171000332",
-  "330476000285",
   "262640006289",
-  "201203000808",
-  "390163006179",
-  "090352000727",
   "261818001908",
   "402763002689",
   "530591000875",
   "551272001674",
-  "320000100934",
   "510252000916",
-  "390491203499",
-  "292853003384",
   "010318001805",
-  "051311001075",
-  "530897001531",
   "360009801959",
   "080234002009",
   "560451000420",
   "170002901323",
   "460004101140",
-  "422421001442",
-  "060192404738",
   "480141013818",
-  "317309001194",
-  "510408001794",
-  "172925003068",
-  "271188000574",
   "440024000051",
-  "192247001351",
-  "090075000127",
-  "130093002496",
-  "220021102307",
-  "530927001579",
-  "170381000069",
-  "480007513173",
-  "170417004679",
-  "350162000426"
+  "170417004679"
  ],
  "readFrom": "2026-12-23T08:31:34.948Z",
- "readTo": "2026-12-23T08:35:12.394Z",
- "states": 22,
- "noCorner": 3,
- "cannotTell": 5,
- "ties": 0,
+ "readTo": "2026-12-23T09:04:26.753Z",
+ "states": 48,
+ "noCorner": 9,
+ "cannotTell": 26,
+ "ties": 1,
  "crosses": {
-  "k": 2,
-  "n": 29,
-  "pct": 6.9,
-  "low": 1.9,
-  "high": 22
+  "k": 15,
+  "n": 182,
+  "pct": 8.2,
+  "low": 5.1,
+  "high": 13.2
  },
  "dryFound": {
-  "k": 0,
-  "n": 2,
-  "pct": 0,
-  "low": 0,
-  "high": 65.8
- },
- "noneFound": 2,
- "crossCannotTell": 0,
- "schoolOutside": {
   "k": 2,
-  "n": 2,
-  "pct": 100,
-  "low": 34.2,
-  "high": 100
+  "n": 15,
+  "pct": 13.3,
+  "low": 3.7,
+  "high": 37.9
+ },
+ "noneFound": 12,
+ "crossCannotTell": 1,
+ "schoolOutside": {
+  "k": 12,
+  "n": 15,
+  "pct": 80,
+  "low": 54.8,
+  "high": 93
  },
  "allCorners": {
-  "schools": 34,
-  "corners": 1126,
-  "meanPct": 5.2
+  "schools": 208,
+  "corners": 7468,
+  "meanPct": 6.4
  },
  "rows": [
   {
@@ -1018,6 +838,3558 @@
     "usual": 317.5186337639856,
     "wet": 0,
     "dry": 317.5186337639856
+   }
+  },
+  {
+   "id": "360008602276",
+   "state": "NY",
+   "schoolClass": 0,
+   "corners": {
+    "total": 132,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:32:35Z",
+   "readAt": "2026-12-23T08:35:27.371Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 595.733910596051,
+    "wet": 0,
+    "dry": 595.733910596051
+   }
+  },
+  {
+   "id": "320000100908",
+   "state": "NV",
+   "schoolClass": 0,
+   "corners": {
+    "total": 35,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:34:35Z",
+   "readAt": "2026-12-23T08:35:42.645Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 205.37852958031988,
+    "wet": 0,
+    "dry": 205.37852958031988
+   }
+  },
+  {
+   "id": "130261003404",
+   "state": "GA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 0,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:34:35Z",
+   "readAt": "2026-12-23T08:35:42.758Z",
+   "usual": "no-corner"
+  },
+  {
+   "id": "160051000609",
+   "state": "ID",
+   "schoolClass": 0,
+   "corners": {
+    "total": 61,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:34:35Z",
+   "readAt": "2026-12-23T08:35:55.832Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 704.4389103060366,
+    "wet": 0,
+    "dry": 704.4389103060366
+   }
+  },
+  {
+   "id": "481623001375",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 65,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:35:36Z",
+   "readAt": "2026-12-23T08:36:22.999Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 688.1808955079764,
+    "wet": 0,
+    "dry": 688.1808955079764
+   }
+  },
+  {
+   "id": "362928003943",
+   "state": "NY",
+   "schoolClass": 0,
+   "corners": {
+    "total": 36,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:35:36Z",
+   "readAt": "2026-12-23T08:36:30.725Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 659.6780705553966,
+    "wet": 0,
+    "dry": 659.6780705553966
+   }
+  },
+  {
+   "id": "250279000297",
+   "state": "MA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 98,
+    "crossing": 35
+   },
+   "osmDate": "2026-12-23T08:35:36Z",
+   "readAt": "2026-12-23T08:36:31.593Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 536.5547083944731,
+    "wet": 0,
+    "dry": 536.5547083944731
+   }
+  },
+  {
+   "id": "390448001655",
+   "state": "OH",
+   "schoolClass": 0,
+   "corners": {
+    "total": 14,
+    "crossing": 3
+   },
+   "osmDate": "2026-12-23T08:35:36Z",
+   "readAt": "2026-12-23T08:36:41.028Z",
+   "usual": "crosses",
+   "tie": false,
+   "kind": "none",
+   "reason": "start-in-zone",
+   "meters": {
+    "usual": 537.1865624311795,
+    "wet": 6.512296062065975,
+    "dry": null
+   }
+  },
+  {
+   "id": "481623001311",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 84,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:35:36Z",
+   "readAt": "2026-12-23T08:36:50.559Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 760.7304150435398,
+    "wet": 0,
+    "dry": 760.7304150435398
+   }
+  },
+  {
+   "id": "360010905641",
+   "state": "NY",
+   "schoolClass": 0,
+   "corners": {
+    "total": 101,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:35:36Z",
+   "readAt": "2026-12-23T08:37:03.274Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 776.4178312865837,
+    "wet": 0,
+    "dry": 776.4178312865837
+   }
+  },
+  {
+   "id": "172820002975",
+   "state": "IL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 54,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:35:36Z",
+   "readAt": "2026-12-23T08:37:20.222Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 554.0812101261015,
+    "wet": 0,
+    "dry": 554.0812101261015
+   }
+  },
+  {
+   "id": "348036006116",
+   "state": "NJ",
+   "schoolClass": 0,
+   "corners": {
+    "total": 1,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:36:35Z",
+   "readAt": "2026-12-23T08:37:43.091Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 244.60011704617102,
+    "wet": 0,
+    "dry": 244.60011704617102
+   }
+  },
+  {
+   "id": "450390801725",
+   "state": "SC",
+   "schoolClass": 0,
+   "corners": {
+    "total": 1,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:36:35Z",
+   "readAt": "2026-12-23T08:37:58.720Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 536.3969297573393,
+    "wet": 0,
+    "dry": 536.3969297573393
+   }
+  },
+  {
+   "id": "063594006152",
+   "state": "CA",
+   "schoolClass": 1,
+   "corners": {
+    "total": 1,
+    "crossing": 1
+   },
+   "osmDate": "2026-12-23T08:36:35Z",
+   "readAt": "2026-12-23T08:38:07.601Z",
+   "usual": "crosses",
+   "tie": false,
+   "kind": "none",
+   "reason": "school-in-zone",
+   "meters": {
+    "usual": 76.84922941466218,
+    "wet": 76.84922941466218,
+    "dry": null
+   }
+  },
+  {
+   "id": "482406002662",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 45,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:36:35Z",
+   "readAt": "2026-12-23T08:38:23.682Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 759.3144758697797,
+    "wet": 0,
+    "dry": 759.3144758697797
+   }
+  },
+  {
+   "id": "390451402047",
+   "state": "OH",
+   "schoolClass": 0,
+   "corners": {
+    "total": 31,
+    "crossing": 0
+   },
+   "osmDate": "2026-06-01T08:52:28Z",
+   "readAt": "2026-12-23T08:38:11.921Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 607.1390004561495,
+    "wet": 0,
+    "dry": 607.1390004561495
+   }
+  },
+  {
+   "id": "120177001081",
+   "state": "FL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 35,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:37:36Z",
+   "readAt": "2026-12-23T08:38:32.033Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 704.9916945003259,
+    "wet": 0,
+    "dry": 704.9916945003259
+   }
+  },
+  {
+   "id": "361413001155",
+   "state": "NY",
+   "schoolClass": 0,
+   "corners": {
+    "total": 108,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:37:36Z",
+   "readAt": "2026-12-23T08:38:38.986Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 410.43032485999254,
+    "wet": 0,
+    "dry": 410.43032485999254
+   }
+  },
+  {
+   "id": "120048000705",
+   "state": "FL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 23,
+    "crossing": 2
+   },
+   "osmDate": "2026-12-23T08:37:36Z",
+   "readAt": "2026-12-23T08:38:42.619Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 802.5373591554335,
+    "wet": 0,
+    "dry": 802.5373591554335
+   }
+  },
+  {
+   "id": "410386001835",
+   "state": "OR",
+   "schoolClass": 0,
+   "corners": {
+    "total": 67,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:37:36Z",
+   "readAt": "2026-12-23T08:38:50.896Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 701.0368139491634,
+    "wet": 0,
+    "dry": 701.0368139491634
+   }
+  },
+  {
+   "id": "422439005251",
+   "state": "PA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 25,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:37:36Z",
+   "readAt": "2026-12-23T08:39:00.010Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 576.1870490076221,
+    "wet": 0,
+    "dry": 576.1870490076221
+   }
+  },
+  {
+   "id": "172400002625",
+   "state": "IL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 31,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:37:36Z",
+   "readAt": "2026-12-23T08:39:01.655Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 279.11763392067877,
+    "wet": 0,
+    "dry": 279.11763392067877
+   }
+  },
+  {
+   "id": "192559001461",
+   "state": "IA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 58,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:37:36Z",
+   "readAt": "2026-12-23T08:39:29.562Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 801.6485404877674,
+    "wet": 0,
+    "dry": 801.6485404877674
+   }
+  },
+  {
+   "id": "120015003680",
+   "state": "FL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 19,
+    "crossing": 4
+   },
+   "osmDate": "2026-07-24T11:04:51Z",
+   "readAt": "2026-12-23T08:39:15.020Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 639.851706395741,
+    "wet": 0,
+    "dry": 639.851706395741
+   }
+  },
+  {
+   "id": "390438300761",
+   "state": "OH",
+   "schoolClass": 0,
+   "corners": {
+    "total": 67,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:38:36Z",
+   "readAt": "2026-12-23T08:39:34.134Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 662.3028833742355,
+    "wet": 0,
+    "dry": 662.3028833742355
+   }
+  },
+  {
+   "id": "483510006956",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 54,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:38:36Z",
+   "readAt": "2026-12-23T08:39:41.148Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 686.207592249868,
+    "wet": 0,
+    "dry": 686.207592249868
+   }
+  },
+  {
+   "id": "360015405313",
+   "state": "NY",
+   "schoolClass": 0,
+   "corners": {
+    "total": 65,
+    "crossing": 1
+   },
+   "osmDate": "2026-12-23T08:38:36Z",
+   "readAt": "2026-12-23T08:39:43.576Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 735.3630451178817,
+    "wet": 0,
+    "dry": 735.3630451178817
+   }
+  },
+  {
+   "id": "481965007285",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 15,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:38:36Z",
+   "readAt": "2026-12-23T08:40:01.339Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 516.3663977695381,
+    "wet": 0,
+    "dry": 516.3663977695381
+   }
+  },
+  {
+   "id": "063618006177",
+   "state": "CA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 49,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:38:36Z",
+   "readAt": "2026-12-23T08:40:01.166Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 651.1575641827772,
+    "wet": 0,
+    "dry": 651.1575641827772
+   }
+  },
+  {
+   "id": "063486005888",
+   "state": "CA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 55,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:38:36Z",
+   "readAt": "2026-12-23T08:40:21.512Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 504.87921496891335,
+    "wet": 0,
+    "dry": 504.87921496891335
+   }
+  },
+  {
+   "id": "382013000705",
+   "state": "ND",
+   "schoolClass": 0,
+   "corners": {
+    "total": 25,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:38:36Z",
+   "readAt": "2026-12-23T08:40:14.557Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 580.0747474068509,
+    "wet": 0,
+    "dry": 580.0747474068509
+   }
+  },
+  {
+   "id": "421701000269",
+   "state": "PA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 8,
+    "crossing": 1
+   },
+   "osmDate": "2026-12-23T08:39:35Z",
+   "readAt": "2026-12-23T08:40:35.370Z",
+   "usual": "crosses",
+   "tie": false,
+   "kind": "dry-found",
+   "reason": null,
+   "meters": {
+    "usual": 802.7871532377411,
+    "wet": 3.061112696328978,
+    "dry": 5183.86732290983
+   }
+  },
+  {
+   "id": "130222003355",
+   "state": "GA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 8,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:39:35Z",
+   "readAt": "2026-12-23T08:40:50.614Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 700.570048859436,
+    "wet": 0,
+    "dry": 700.570048859436
+   }
+  },
+  {
+   "id": "300492000122",
+   "state": "MT",
+   "schoolClass": 3,
+   "corners": {
+    "total": 12,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:39:35Z",
+   "readAt": "2026-12-23T08:41:05.167Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 114.58893022375153,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "262028005702",
+   "state": "MI",
+   "schoolClass": 0,
+   "corners": {
+    "total": 1,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:40:36Z",
+   "readAt": "2026-12-23T08:41:24.423Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 624.8019676699319,
+    "wet": 0,
+    "dry": 624.8019676699319
+   }
+  },
+  {
+   "id": "201299000271",
+   "state": "KS",
+   "schoolClass": 0,
+   "corners": {
+    "total": 15,
+    "crossing": 15
+   },
+   "osmDate": "2026-12-23T08:39:35Z",
+   "readAt": "2026-12-23T08:41:23.780Z",
+   "usual": "crosses",
+   "tie": false,
+   "kind": "none",
+   "reason": null,
+   "meters": {
+    "usual": 726.4160571020442,
+    "wet": 452.35299494507075,
+    "dry": null
+   }
+  },
+  {
+   "id": "368097106759",
+   "state": "NY",
+   "schoolClass": 1,
+   "corners": {
+    "total": 57,
+    "crossing": 57
+   },
+   "osmDate": "2026-12-23T08:40:36Z",
+   "readAt": "2026-12-23T08:41:36.445Z",
+   "usual": "crosses",
+   "tie": false,
+   "kind": "none",
+   "reason": "school-in-zone",
+   "meters": {
+    "usual": 642.23648103007,
+    "wet": 262.10767726623584,
+    "dry": null
+   }
+  },
+  {
+   "id": "560583000340",
+   "state": "WY",
+   "schoolClass": 0,
+   "corners": {
+    "total": 0,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:40:36Z",
+   "readAt": "2026-12-23T08:41:50.018Z",
+   "usual": "no-corner"
+  },
+  {
+   "id": "160258000455",
+   "state": "ID",
+   "schoolClass": 3,
+   "corners": {
+    "total": 5,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:40:36Z",
+   "readAt": "2026-12-23T08:42:14.733Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 762.6396694087855,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "481806008651",
+   "state": "TX",
+   "schoolClass": 3,
+   "corners": {
+    "total": 7,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:40:36Z",
+   "readAt": "2026-12-23T08:42:05.706Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 567.71295247137,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "010042000210",
+   "state": "AL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 4,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:40:36Z",
+   "readAt": "2026-12-23T08:42:20.337Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 387.5950539913065,
+    "wet": 0,
+    "dry": 387.5950539913065
+   }
+  },
+  {
+   "id": "060363007992",
+   "state": "CA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 93,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:40:36Z",
+   "readAt": "2026-12-23T08:42:26.823Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 583.2955736006943,
+    "wet": 0,
+    "dry": 583.2955736006943
+   }
+  },
+  {
+   "id": "080345006400",
+   "state": "CO",
+   "schoolClass": 0,
+   "corners": {
+    "total": 3,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:40:36Z",
+   "readAt": "2026-12-23T08:42:33.465Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 386.92154502413507,
+    "wet": 0,
+    "dry": 386.92154502413507
+   }
+  },
+  {
+   "id": "180072000149",
+   "state": "IN",
+   "schoolClass": 0,
+   "corners": {
+    "total": 31,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:40:36Z",
+   "readAt": "2026-12-23T08:42:40.296Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 292.0325855391372,
+    "wet": 0,
+    "dry": 292.0325855391372
+   }
+  },
+  {
+   "id": "450390001564",
+   "state": "SC",
+   "schoolClass": 0,
+   "corners": {
+    "total": 4,
+    "crossing": 2
+   },
+   "osmDate": "2026-12-23T08:40:36Z",
+   "readAt": "2026-12-23T08:42:50.879Z",
+   "usual": "crosses",
+   "tie": false,
+   "kind": "none",
+   "reason": null,
+   "meters": {
+    "usual": 629.8715518873995,
+    "wet": 82.2770047323477,
+    "dry": null
+   }
+  },
+  {
+   "id": "110003000042",
+   "state": "DC",
+   "schoolClass": 0,
+   "corners": {
+    "total": 80,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:40:36Z",
+   "readAt": "2026-12-23T08:43:24.386Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 656.1671779466919,
+    "wet": 0,
+    "dry": 656.1671779466919
+   }
+  },
+  {
+   "id": "482115002123",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 22,
+    "crossing": 1
+   },
+   "osmDate": "2026-12-23T08:41:36Z",
+   "readAt": "2026-12-23T08:43:27.462Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 657.2038748047262,
+    "wet": 0,
+    "dry": 657.2038748047262
+   }
+  },
+  {
+   "id": "551458002939",
+   "state": "WI",
+   "schoolClass": 0,
+   "corners": {
+    "total": 35,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:41:36Z",
+   "readAt": "2026-12-23T08:43:35.356Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 538.7245337527293,
+    "wet": 0,
+    "dry": 538.7245337527293
+   }
+  },
+  {
+   "id": "470455001824",
+   "state": "TN",
+   "schoolClass": 0,
+   "corners": {
+    "total": 1,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:41:36Z",
+   "readAt": "2026-12-23T08:43:44.624Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 167.92859031154757,
+    "wet": 0,
+    "dry": 167.92859031154757
+   }
+  },
+  {
+   "id": "080306000268",
+   "state": "CO",
+   "schoolClass": 0,
+   "corners": {
+    "total": 39,
+    "crossing": 8
+   },
+   "osmDate": "2026-12-23T08:41:36Z",
+   "readAt": "2026-12-23T08:43:56.151Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 523.4056003087428,
+    "wet": 0,
+    "dry": 523.4056003087428
+   }
+  },
+  {
+   "id": "340312001020",
+   "state": "NJ",
+   "schoolClass": 0,
+   "corners": {
+    "total": 5,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:41:36Z",
+   "readAt": "2026-12-23T08:44:09.094Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 773.8044644689855,
+    "wet": 0,
+    "dry": 773.8044644689855
+   }
+  },
+  {
+   "id": "381647000570",
+   "state": "ND",
+   "schoolClass": 3,
+   "corners": {
+    "total": 33,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:41:36Z",
+   "readAt": "2026-12-23T08:44:09.683Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 203.06625369335453,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "010237001438",
+   "state": "AL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 1,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:41:36Z",
+   "readAt": "2026-12-23T08:44:24.999Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 632.8990323021043,
+    "wet": 0,
+    "dry": 632.8990323021043
+   }
+  },
+  {
+   "id": "420504000079",
+   "state": "PA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 15,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:42:37Z",
+   "readAt": "2026-12-23T08:44:44.287Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 773.0563749502568,
+    "wet": 0,
+    "dry": 773.0563749502568
+   }
+  },
+  {
+   "id": "010081001494",
+   "state": "AL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 21,
+    "crossing": 0
+   },
+   "osmDate": "2026-05-31T22:37:44Z",
+   "readAt": "2026-12-23T08:44:47.474Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 486.77830070820215,
+    "wet": 0,
+    "dry": 486.77830070820215
+   }
+  },
+  {
+   "id": "402691002223",
+   "state": "OK",
+   "schoolClass": 0,
+   "corners": {
+    "total": 69,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:42:37Z",
+   "readAt": "2026-12-23T08:44:54.419Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 403.98233979143146,
+    "wet": 0,
+    "dry": 403.98233979143146
+   }
+  },
+  {
+   "id": "160324001093",
+   "state": "ID",
+   "schoolClass": 0,
+   "corners": {
+    "total": 33,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:42:37Z",
+   "readAt": "2026-12-23T08:44:56.129Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 776.8340901426589,
+    "wet": 0,
+    "dry": 776.8340901426589
+   }
+  },
+  {
+   "id": "484533005160",
+   "state": "TX",
+   "schoolClass": 3,
+   "corners": {
+    "total": 5,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:42:37Z",
+   "readAt": "2026-12-23T08:45:04.503Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 351.824536863691,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "300201000011",
+   "state": "MT",
+   "schoolClass": 3,
+   "corners": {
+    "total": 84,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:42:37Z",
+   "readAt": "2026-12-23T08:45:08.190Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 768.5098177411729,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "173277003395",
+   "state": "IL",
+   "schoolClass": 3,
+   "corners": {
+    "total": 33,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:42:37Z",
+   "readAt": "2026-12-23T08:45:26.442Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 538.0402296320897,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "171773002068",
+   "state": "IL",
+   "schoolClass": 3,
+   "corners": {
+    "total": 29,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:43:38Z",
+   "readAt": "2026-12-23T08:45:40.237Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 610.3636354351246,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "341359000738",
+   "state": "NJ",
+   "schoolClass": 0,
+   "corners": {
+    "total": 30,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:43:38Z",
+   "readAt": "2026-12-23T08:45:46.623Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 495.9845946112421,
+    "wet": 0,
+    "dry": 495.9845946112421
+   }
+  },
+  {
+   "id": "250279000692",
+   "state": "MA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 90,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:43:38Z",
+   "readAt": "2026-12-23T08:45:57.399Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 224.5721004889927,
+    "wet": 0,
+    "dry": 224.5721004889927
+   }
+  },
+  {
+   "id": "481970001862",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 39,
+    "crossing": 2
+   },
+   "osmDate": "2026-12-23T08:43:38Z",
+   "readAt": "2026-12-23T08:46:05.342Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 653.5290399154637,
+    "wet": 0,
+    "dry": 653.5290399154637
+   }
+  },
+  {
+   "id": "480001005244",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 27,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:43:38Z",
+   "readAt": "2026-12-23T08:46:13.655Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 796.3624575687738,
+    "wet": 0,
+    "dry": 796.3624575687738
+   }
+  },
+  {
+   "id": "291484000686",
+   "state": "MO",
+   "schoolClass": 3,
+   "corners": {
+    "total": 32,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:43:38Z",
+   "readAt": "2026-12-23T08:46:18.120Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 304.5893295472191,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "482166021500",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 23,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:44:40Z",
+   "readAt": "2026-12-23T08:46:26.862Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 723.0056851906687,
+    "wet": 0,
+    "dry": 723.0056851906687
+   }
+  },
+  {
+   "id": "040096603572",
+   "state": "AZ",
+   "schoolClass": 0,
+   "corners": {
+    "total": 74,
+    "crossing": 8
+   },
+   "osmDate": "2026-12-23T08:44:40Z",
+   "readAt": "2026-12-23T08:46:40.417Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 625.5386040877677,
+    "wet": 0,
+    "dry": 625.5386040877677
+   }
+  },
+  {
+   "id": "361347001104",
+   "state": "NY",
+   "schoolClass": 3,
+   "corners": {
+    "total": 16,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:44:40Z",
+   "readAt": "2026-12-23T08:47:00.892Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 707.1046041366958,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "292061003007",
+   "state": "MO",
+   "schoolClass": 0,
+   "corners": {
+    "total": 5,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:44:40Z",
+   "readAt": "2026-12-23T08:46:54.958Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 587.2621084305542,
+    "wet": 0,
+    "dry": 587.2621084305542
+   }
+  },
+  {
+   "id": "370039103375",
+   "state": "NC",
+   "schoolClass": 0,
+   "corners": {
+    "total": 15,
+    "crossing": 4
+   },
+   "osmDate": "2026-12-23T08:44:40Z",
+   "readAt": "2026-12-23T08:47:19.483Z",
+   "usual": "crosses",
+   "tie": false,
+   "kind": "none",
+   "reason": null,
+   "meters": {
+    "usual": 649.4735714613844,
+    "wet": 278.99546378416784,
+    "dry": null
+   }
+  },
+  {
+   "id": "480894000345",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 50,
+    "crossing": 5
+   },
+   "osmDate": "2026-12-23T08:45:44Z",
+   "readAt": "2026-12-23T08:47:41.008Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 751.7355158423073,
+    "wet": 0,
+    "dry": 751.7355158423073
+   }
+  },
+  {
+   "id": "391004710864",
+   "state": "OH",
+   "schoolClass": 0,
+   "corners": {
+    "total": 2,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:45:44Z",
+   "readAt": "2026-12-23T08:47:33.954Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 285.27239408531887,
+    "wet": 0,
+    "dry": 285.27239408531887
+   }
+  },
+  {
+   "id": "220129001083",
+   "state": "LA",
+   "schoolClass": 3,
+   "corners": {
+    "total": 69,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:45:44Z",
+   "readAt": "2026-12-23T08:47:44.297Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 763.8146848059624,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "480003022963",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 0,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:45:44Z",
+   "readAt": "2026-12-23T08:47:53.173Z",
+   "usual": "no-corner"
+  },
+  {
+   "id": "040438001420",
+   "state": "AZ",
+   "schoolClass": 0,
+   "corners": {
+    "total": 41,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:45:44Z",
+   "readAt": "2026-12-23T08:47:54.605Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 437.2078973326619,
+    "wet": 0,
+    "dry": 437.2078973326619
+   }
+  },
+  {
+   "id": "240048000913",
+   "state": "MD",
+   "schoolClass": 0,
+   "corners": {
+    "total": 62,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:45:44Z",
+   "readAt": "2026-12-23T08:48:04.244Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 503.2132287384112,
+    "wet": 0,
+    "dry": 503.2132287384112
+   }
+  },
+  {
+   "id": "440054000125",
+   "state": "RI",
+   "schoolClass": 0,
+   "corners": {
+    "total": 7,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:45:44Z",
+   "readAt": "2026-12-23T08:48:04.871Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 217.08805801426757,
+    "wet": 0,
+    "dry": 217.08805801426757
+   }
+  },
+  {
+   "id": "292676001599",
+   "state": "MO",
+   "schoolClass": 0,
+   "corners": {
+    "total": 13,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:45:44Z",
+   "readAt": "2026-12-23T08:48:20.787Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 202.64111092025686,
+    "wet": 0,
+    "dry": 202.64111092025686
+   }
+  },
+  {
+   "id": "010114000415",
+   "state": "AL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 24,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:45:44Z",
+   "readAt": "2026-12-23T08:48:28.193Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 761.8819950595553,
+    "wet": 0,
+    "dry": 761.8819950595553
+   }
+  },
+  {
+   "id": "120087000930",
+   "state": "FL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 47,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:46:43Z",
+   "readAt": "2026-12-23T08:48:46.963Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 526.6881542650646,
+    "wet": 0,
+    "dry": 526.6881542650646
+   }
+  },
+  {
+   "id": "530042000112",
+   "state": "WA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 62,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:46:43Z",
+   "readAt": "2026-12-23T08:48:57.870Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 519.5544103749689,
+    "wet": 0,
+    "dry": 519.5544103749689
+   }
+  },
+  {
+   "id": "440054000132",
+   "state": "RI",
+   "schoolClass": 0,
+   "corners": {
+    "total": 55,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:46:43Z",
+   "readAt": "2026-12-23T08:49:09.078Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 637.413608097244,
+    "wet": 0,
+    "dry": 637.413608097244
+   }
+  },
+  {
+   "id": "462294000805",
+   "state": "SD",
+   "schoolClass": 3,
+   "corners": {
+    "total": 50,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:46:43Z",
+   "readAt": "2026-12-23T08:49:23.749Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 122.33239432682197,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "010270002414",
+   "state": "AL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 60,
+    "crossing": 6
+   },
+   "osmDate": "2026-12-23T08:47:45Z",
+   "readAt": "2026-12-23T08:49:28.091Z",
+   "usual": "crosses",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "bridge",
+   "meters": {
+    "usual": 745.3390603188028,
+    "wet": 19.98427492225069,
+    "dry": null
+   }
+  },
+  {
+   "id": "500044000127",
+   "state": "VT",
+   "schoolClass": 0,
+   "corners": {
+    "total": 19,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:47:45Z",
+   "readAt": "2026-12-23T08:49:28.843Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 783.096798787142,
+    "wet": 0,
+    "dry": 783.096798787142
+   }
+  },
+  {
+   "id": "320000100941",
+   "state": "NV",
+   "schoolClass": 0,
+   "corners": {
+    "total": 41,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:47:45Z",
+   "readAt": "2026-12-23T08:49:30.391Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 656.7724892208626,
+    "wet": 0,
+    "dry": 656.7724892208626
+   }
+  },
+  {
+   "id": "418018000230",
+   "state": "OR",
+   "schoolClass": 0,
+   "corners": {
+    "total": 61,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:47:45Z",
+   "readAt": "2026-12-23T08:49:32.298Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 693.4919242708878,
+    "wet": 0,
+    "dry": 693.4919242708878
+   }
+  },
+  {
+   "id": "341770000191",
+   "state": "NJ",
+   "schoolClass": 0,
+   "corners": {
+    "total": 5,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:47:45Z",
+   "readAt": "2026-12-23T08:49:32.889Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 706.6576108371996,
+    "wet": 0,
+    "dry": 706.6576108371996
+   }
+  },
+  {
+   "id": "174333004333",
+   "state": "IL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 14,
+    "crossing": 2
+   },
+   "osmDate": "2026-12-23T08:47:45Z",
+   "readAt": "2026-12-23T08:49:34.127Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 550.2402279291414,
+    "wet": 0,
+    "dry": 550.2402279291414
+   }
+  },
+  {
+   "id": "062977004635",
+   "state": "CA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 0,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:47:45Z",
+   "readAt": "2026-12-23T08:49:34.592Z",
+   "usual": "no-corner"
+  },
+  {
+   "id": "050547000259",
+   "state": "AR",
+   "schoolClass": 0,
+   "corners": {
+    "total": 5,
+    "crossing": 0
+   },
+   "osmDate": "2026-07-24T11:04:51Z",
+   "readAt": "2026-12-23T08:49:49.141Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 761.1889437046071,
+    "wet": 0,
+    "dry": 761.1889437046071
+   }
+  },
+  {
+   "id": "411197000706",
+   "state": "OR",
+   "schoolClass": 0,
+   "corners": {
+    "total": 61,
+    "crossing": 0
+   },
+   "osmDate": "2026-06-01T08:52:28Z",
+   "readAt": "2026-12-23T08:50:03.800Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 774.082204024716,
+    "wet": 0,
+    "dry": 774.082204024716
+   }
+  },
+  {
+   "id": "292175001201",
+   "state": "MO",
+   "schoolClass": 0,
+   "corners": {
+    "total": 5,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:48:48Z",
+   "readAt": "2026-12-23T08:50:20.562Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 526.4426060966366,
+    "wet": 0,
+    "dry": 526.4426060966366
+   }
+  },
+  {
+   "id": "080669001154",
+   "state": "CO",
+   "schoolClass": 1,
+   "corners": {
+    "total": 8,
+    "crossing": 8
+   },
+   "osmDate": "2026-12-23T08:48:48Z",
+   "readAt": "2026-12-23T08:50:30.975Z",
+   "usual": "crosses",
+   "tie": false,
+   "kind": "none",
+   "reason": "school-in-zone",
+   "meters": {
+    "usual": 704.2493391632603,
+    "wet": 704.2493391632603,
+    "dry": null
+   }
+  },
+  {
+   "id": "401089002718",
+   "state": "OK",
+   "schoolClass": 0,
+   "corners": {
+    "total": 4,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:48:48Z",
+   "readAt": "2026-12-23T08:50:45.689Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 661.1573504286114,
+    "wet": 0,
+    "dry": 661.1573504286114
+   }
+  },
+  {
+   "id": "340882002126",
+   "state": "NJ",
+   "schoolClass": 0,
+   "corners": {
+    "total": 32,
+    "crossing": 18
+   },
+   "osmDate": "2026-12-23T08:48:48Z",
+   "readAt": "2026-12-23T08:50:56.360Z",
+   "usual": "crosses",
+   "tie": false,
+   "kind": "none",
+   "reason": "start-in-zone",
+   "meters": {
+    "usual": 262.16781852767247,
+    "wet": 5.323532661682477,
+    "dry": null
+   }
+  },
+  {
+   "id": "280270000524",
+   "state": "MS",
+   "schoolClass": 0,
+   "corners": {
+    "total": 34,
+    "crossing": 17
+   },
+   "osmDate": "2026-12-23T08:48:48Z",
+   "readAt": "2026-12-23T08:51:07.308Z",
+   "usual": "crosses",
+   "tie": false,
+   "kind": "none",
+   "reason": null,
+   "meters": {
+    "usual": 750.5733025031155,
+    "wet": 78.33949641478809,
+    "dry": null
+   }
+  },
+  {
+   "id": "120159006951",
+   "state": "FL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 2,
+    "crossing": 0
+   },
+   "osmDate": "2026-07-24T11:04:51Z",
+   "readAt": "2026-12-23T08:51:11.118Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 450.79738448936644,
+    "wet": 0,
+    "dry": 450.79738448936644
+   }
+  },
+  {
+   "id": "080504000826",
+   "state": "CO",
+   "schoolClass": 3,
+   "corners": {
+    "total": 31,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:49:48Z",
+   "readAt": "2026-12-23T08:51:56.369Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 333.6112805691364,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "330588000521",
+   "state": "NH",
+   "schoolClass": 0,
+   "corners": {
+    "total": 16,
+    "crossing": 1
+   },
+   "osmDate": "2026-12-23T08:49:48Z",
+   "readAt": "2026-12-23T08:51:59.660Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 370.80531011051573,
+    "wet": 0,
+    "dry": 370.80531011051573
+   }
+  },
+  {
+   "id": "421590007601",
+   "state": "PA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 58,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:49:48Z",
+   "readAt": "2026-12-23T08:52:11.632Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 134.86443168065364,
+    "wet": 0,
+    "dry": 134.86443168065364
+   }
+  },
+  {
+   "id": "551266001665",
+   "state": "WI",
+   "schoolClass": 0,
+   "corners": {
+    "total": 27,
+    "crossing": 2
+   },
+   "osmDate": "2026-12-23T08:49:48Z",
+   "readAt": "2026-12-23T08:52:15.549Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 720.7075846043842,
+    "wet": 0,
+    "dry": 720.7075846043842
+   }
+  },
+  {
+   "id": "240048000787",
+   "state": "MD",
+   "schoolClass": 0,
+   "corners": {
+    "total": 68,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:49:48Z",
+   "readAt": "2026-12-23T08:52:30.880Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 646.6765776574247,
+    "wet": 0,
+    "dry": 646.6765776574247
+   }
+  },
+  {
+   "id": "190486000150",
+   "state": "IA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 30,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:50:50Z",
+   "readAt": "2026-12-23T08:52:38.682Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 691.4824446045513,
+    "wet": 0,
+    "dry": 691.4824446045513
+   }
+  },
+  {
+   "id": "484347013613",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 3,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:50:50Z",
+   "readAt": "2026-12-23T08:52:46.905Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 795.4367921147106,
+    "wet": 0,
+    "dry": 795.4367921147106
+   }
+  },
+  {
+   "id": "422184004009",
+   "state": "PA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 11,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:50:50Z",
+   "readAt": "2026-12-23T08:52:47.201Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 766.0549398814638,
+    "wet": 0,
+    "dry": 766.0549398814638
+   }
+  },
+  {
+   "id": "340924004304",
+   "state": "NJ",
+   "schoolClass": 0,
+   "corners": {
+    "total": 32,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:50:50Z",
+   "readAt": "2026-12-23T08:53:00.983Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 385.39915136860407,
+    "wet": 0,
+    "dry": 385.39915136860407
+   }
+  },
+  {
+   "id": "480140013844",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 2,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:50:50Z",
+   "readAt": "2026-12-23T08:53:05.692Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 685.6048111835222,
+    "wet": 0,
+    "dry": 685.6048111835222
+   }
+  },
+  {
+   "id": "063441005604",
+   "state": "CA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 90,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:50:50Z",
+   "readAt": "2026-12-23T08:53:11.894Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 676.2001697646143,
+    "wet": 0,
+    "dry": 676.2001697646143
+   }
+  },
+  {
+   "id": "231125000043",
+   "state": "ME",
+   "schoolClass": 3,
+   "corners": {
+    "total": 2,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:50:50Z",
+   "readAt": "2026-12-23T08:53:24.373Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 518.664186333786,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "090126000194",
+   "state": "CT",
+   "schoolClass": 0,
+   "corners": {
+    "total": 31,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:51:51Z",
+   "readAt": "2026-12-23T08:53:37.486Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 478.95124874701173,
+    "wet": 0,
+    "dry": 478.95124874701173
+   }
+  },
+  {
+   "id": "261764005429",
+   "state": "MI",
+   "schoolClass": 0,
+   "corners": {
+    "total": 1,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:51:51Z",
+   "readAt": "2026-12-23T08:53:43.689Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 364.14523924200086,
+    "wet": 0,
+    "dry": 364.14523924200086
+   }
+  },
+  {
+   "id": "481533011315",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 80,
+    "crossing": 20
+   },
+   "osmDate": "2026-12-23T08:51:51Z",
+   "readAt": "2026-12-23T08:53:47.303Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 483.5667246063873,
+    "wet": 0,
+    "dry": 483.5667246063873
+   }
+  },
+  {
+   "id": "410192000210",
+   "state": "OR",
+   "schoolClass": 0,
+   "corners": {
+    "total": 28,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:51:51Z",
+   "readAt": "2026-12-23T08:53:54.162Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 611.4983294046339,
+    "wet": 0,
+    "dry": 611.4983294046339
+   }
+  },
+  {
+   "id": "062691007480",
+   "state": "CA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 54,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:51:51Z",
+   "readAt": "2026-12-23T08:53:58.327Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 644.6819669449397,
+    "wet": 0,
+    "dry": 644.6819669449397
+   }
+  },
+  {
+   "id": "200000400597",
+   "state": "KS",
+   "schoolClass": 0,
+   "corners": {
+    "total": 11,
+    "crossing": 1
+   },
+   "osmDate": "2026-12-23T08:51:51Z",
+   "readAt": "2026-12-23T08:54:06.650Z",
+   "usual": "clear",
+   "tie": true,
+   "kind": "dry-found",
+   "reason": null,
+   "meters": {
+    "usual": 477.0987148822339,
+    "wet": 112.05591565365687,
+    "dry": 480.9885240223287
+   }
+  },
+  {
+   "id": "190654000234",
+   "state": "IA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 53,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:51:51Z",
+   "readAt": "2026-12-23T08:54:19.487Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 117.49627055277276,
+    "wet": 0,
+    "dry": 117.49627055277276
+   }
+  },
+  {
+   "id": "170993000591",
+   "state": "IL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 63,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:52:50Z",
+   "readAt": "2026-12-23T08:54:38.317Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 529.0447220392156,
+    "wet": 0,
+    "dry": 529.0447220392156
+   }
+  },
+  {
+   "id": "251266002078",
+   "state": "MA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 50,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:52:50Z",
+   "readAt": "2026-12-23T08:54:34.827Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 524.9007946295046,
+    "wet": 0,
+    "dry": 524.9007946295046
+   }
+  },
+  {
+   "id": "060248413145",
+   "state": "CA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 75,
+    "crossing": 2
+   },
+   "osmDate": "2026-12-23T08:52:50Z",
+   "readAt": "2026-12-23T08:54:56.528Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 766.1234569073814,
+    "wet": 0,
+    "dry": 766.1234569073814
+   }
+  },
+  {
+   "id": "421899003616",
+   "state": "PA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 78,
+    "crossing": 28
+   },
+   "osmDate": "2026-07-24T11:04:51Z",
+   "readAt": "2026-12-23T08:54:53.645Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 737.4005103356644,
+    "wet": 0,
+    "dry": 737.4005103356644
+   }
+  },
+  {
+   "id": "060201312901",
+   "state": "CA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 100,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:52:50Z",
+   "readAt": "2026-12-23T08:55:09.622Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 627.3138726196439,
+    "wet": 0,
+    "dry": 627.3138726196439
+   }
+  },
+  {
+   "id": "470014801627",
+   "state": "TN",
+   "schoolClass": 0,
+   "corners": {
+    "total": 19,
+    "crossing": 0
+   },
+   "osmDate": "2026-06-01T08:52:28Z",
+   "readAt": "2026-12-23T08:55:08.510Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 789.8457276574409,
+    "wet": 0,
+    "dry": 789.8457276574409
+   }
+  },
+  {
+   "id": "120150001526",
+   "state": "FL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 43,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:52:50Z",
+   "readAt": "2026-12-23T08:55:19.383Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 768.9891515066695,
+    "wet": 0,
+    "dry": 768.9891515066695
+   }
+  },
+  {
+   "id": "360012201996",
+   "state": "NY",
+   "schoolClass": 0,
+   "corners": {
+    "total": 79,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:52:50Z",
+   "readAt": "2026-12-23T08:55:28.696Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 571.3256739852011,
+    "wet": 0,
+    "dry": 571.3256739852011
+   }
+  },
+  {
+   "id": "481653001417",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 40,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:53:51Z",
+   "readAt": "2026-12-23T08:55:31.425Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 804.2190916218066,
+    "wet": 0,
+    "dry": 804.2190916218066
+   }
+  },
+  {
+   "id": "480855000220",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 23,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:53:51Z",
+   "readAt": "2026-12-23T08:55:47.482Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 623.0141952564343,
+    "wet": 0,
+    "dry": 623.0141952564343
+   }
+  },
+  {
+   "id": "170600000283",
+   "state": "IL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 64,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:53:51Z",
+   "readAt": "2026-12-23T08:55:58.517Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 427.35099634338644,
+    "wet": 0,
+    "dry": 427.35099634338644
+   }
+  },
+  {
+   "id": "510084000337",
+   "state": "VA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 2,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:53:51Z",
+   "readAt": "2026-12-23T08:56:11.485Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 363.21671321885685,
+    "wet": 0,
+    "dry": 363.21671321885685
+   }
+  },
+  {
+   "id": "483819004265",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 3,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:53:51Z",
+   "readAt": "2026-12-23T08:56:15.568Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 240.06884685088463,
+    "wet": 0,
+    "dry": 240.06884685088463
+   }
+  },
+  {
+   "id": "010132001867",
+   "state": "AL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 5,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:54:51Z",
+   "readAt": "2026-12-23T08:56:19.750Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 775.6911327611979,
+    "wet": 0,
+    "dry": 775.6911327611979
+   }
+  },
+  {
+   "id": "040060002002",
+   "state": "AZ",
+   "schoolClass": 0,
+   "corners": {
+    "total": 58,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:54:51Z",
+   "readAt": "2026-12-23T08:56:26.874Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 708.5769659457314,
+    "wet": 0,
+    "dry": 708.5769659457314
+   }
+  },
+  {
+   "id": "280171001349",
+   "state": "MS",
+   "schoolClass": 0,
+   "corners": {
+    "total": 9,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:54:51Z",
+   "readAt": "2026-12-23T08:56:32.968Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 787.1431041957967,
+    "wet": 0,
+    "dry": 787.1431041957967
+   }
+  },
+  {
+   "id": "360366000119",
+   "state": "NY",
+   "schoolClass": 3,
+   "corners": {
+    "total": 2,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:54:51Z",
+   "readAt": "2026-12-23T08:56:40.107Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 683.2546290587985,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "120147008947",
+   "state": "FL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 1,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:54:51Z",
+   "readAt": "2026-12-23T08:57:21.859Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 703.768242744728,
+    "wet": 0,
+    "dry": 703.768242744728
+   }
+  },
+  {
+   "id": "510303002789",
+   "state": "VA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 0,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:55:50Z",
+   "readAt": "2026-12-23T08:57:28.064Z",
+   "usual": "no-corner"
+  },
+  {
+   "id": "160267000705",
+   "state": "ID",
+   "schoolClass": 0,
+   "corners": {
+    "total": 64,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:55:50Z",
+   "readAt": "2026-12-23T08:57:32.118Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 294.3335861419637,
+    "wet": 0,
+    "dry": 294.3335861419637
+   }
+  },
+  {
+   "id": "170011205382",
+   "state": "IL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 21,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:55:50Z",
+   "readAt": "2026-12-23T08:57:40.392Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 397.01202620314984,
+    "wet": 0,
+    "dry": 397.01202620314984
+   }
+  },
+  {
+   "id": "192976001693",
+   "state": "IA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 45,
+    "crossing": 1
+   },
+   "osmDate": "2026-12-23T08:55:50Z",
+   "readAt": "2026-12-23T08:57:45.440Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 507.1221967925378,
+    "wet": 0,
+    "dry": 507.1221967925378
+   }
+  },
+  {
+   "id": "060363000295",
+   "state": "CA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 29,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:55:50Z",
+   "readAt": "2026-12-23T08:57:52.481Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 175.85136186612075,
+    "wet": 0,
+    "dry": 175.85136186612075
+   }
+  },
+  {
+   "id": "201026000771",
+   "state": "KS",
+   "schoolClass": 0,
+   "corners": {
+    "total": 9,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:55:50Z",
+   "readAt": "2026-12-23T08:57:57.238Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 424.2934617505407,
+    "wet": 0,
+    "dry": 424.2934617505407
+   }
+  },
+  {
+   "id": "510225002413",
+   "state": "VA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 45,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:55:50Z",
+   "readAt": "2026-12-23T08:58:02.447Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 312.98028364504864,
+    "wet": 0,
+    "dry": 312.98028364504864
+   }
+  },
+  {
+   "id": "360015302752",
+   "state": "NY",
+   "schoolClass": 0,
+   "corners": {
+    "total": 88,
+    "crossing": 34
+   },
+   "osmDate": "2026-12-23T08:55:50Z",
+   "readAt": "2026-12-23T08:58:12.780Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 402.55405038212217,
+    "wet": 0,
+    "dry": 402.55405038212217
+   }
+  },
+  {
+   "id": "361668001481",
+   "state": "NY",
+   "schoolClass": 0,
+   "corners": {
+    "total": 29,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:55:50Z",
+   "readAt": "2026-12-23T08:58:15.813Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 611.5699389932296,
+    "wet": 0,
+    "dry": 611.5699389932296
+   }
+  },
+  {
+   "id": "411129001245",
+   "state": "OR",
+   "schoolClass": 0,
+   "corners": {
+    "total": 53,
+    "crossing": 4
+   },
+   "osmDate": "2026-07-24T11:04:51Z",
+   "readAt": "2026-12-23T08:58:23.550Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 390.8257096238198,
+    "wet": 0,
+    "dry": 390.8257096238198
+   }
+  },
+  {
+   "id": "130102004135",
+   "state": "GA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 121,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:55:50Z",
+   "readAt": "2026-12-23T08:58:31.525Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 414.83176112292136,
+    "wet": 0,
+    "dry": 414.83176112292136
+   }
+  },
+  {
+   "id": "470051000166",
+   "state": "TN",
+   "schoolClass": 0,
+   "corners": {
+    "total": 10,
+    "crossing": 2
+   },
+   "osmDate": "2026-12-23T08:56:50Z",
+   "readAt": "2026-12-23T08:58:41.881Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 756.3728121784319,
+    "wet": 0,
+    "dry": 756.3728121784319
+   }
+  },
+  {
+   "id": "341098004410",
+   "state": "NJ",
+   "schoolClass": 3,
+   "corners": {
+    "total": 8,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:56:50Z",
+   "readAt": "2026-12-23T08:58:42.985Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 727.7350291102305,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "390047005029",
+   "state": "OH",
+   "schoolClass": 0,
+   "corners": {
+    "total": 4,
+    "crossing": 0
+   },
+   "osmDate": "2026-07-28T02:16:18Z",
+   "readAt": "2026-12-23T08:58:55.303Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 731.6793390213539,
+    "wet": 0,
+    "dry": 731.6793390213539
+   }
+  },
+  {
+   "id": "180876000526",
+   "state": "IN",
+   "schoolClass": 0,
+   "corners": {
+    "total": 10,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:56:50Z",
+   "readAt": "2026-12-23T08:58:57.404Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 292.90462096986624,
+    "wet": 0,
+    "dry": 292.90462096986624
+   }
+  },
+  {
+   "id": "390444106219",
+   "state": "OH",
+   "schoolClass": 0,
+   "corners": {
+    "total": 13,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:56:50Z",
+   "readAt": "2026-12-23T08:59:11.879Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 745.0362863820224,
+    "wet": 0,
+    "dry": 745.0362863820224
+   }
+  },
+  {
+   "id": "171997002261",
+   "state": "IL",
+   "schoolClass": 3,
+   "corners": {
+    "total": 45,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:56:50Z",
+   "readAt": "2026-12-23T08:59:13.359Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 611.3051544558313,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "120168001857",
+   "state": "FL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 4,
+    "crossing": 2
+   },
+   "osmDate": "2026-12-23T08:57:51Z",
+   "readAt": "2026-12-23T08:59:22.745Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 594.1820460375533,
+    "wet": 0,
+    "dry": 594.1820460375533
+   }
+  },
+  {
+   "id": "420885003478",
+   "state": "PA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 82,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:56:50Z",
+   "readAt": "2026-12-23T08:59:38.357Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 406.14999258658827,
+    "wet": 0,
+    "dry": 406.14999258658827
+   }
+  },
+  {
+   "id": "172235002503",
+   "state": "IL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 19,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:57:51Z",
+   "readAt": "2026-12-23T08:59:47.894Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 125.98205141963555,
+    "wet": 0,
+    "dry": 125.98205141963555
+   }
+  },
+  {
+   "id": "040320003460",
+   "state": "AZ",
+   "schoolClass": 3,
+   "corners": {
+    "total": 0,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:57:51Z",
+   "readAt": "2026-12-23T08:59:56.074Z",
+   "usual": "no-corner"
+  },
+  {
+   "id": "330476000285",
+   "state": "NH",
+   "schoolClass": 0,
+   "corners": {
+    "total": 4,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:57:51Z",
+   "readAt": "2026-12-23T09:00:26.870Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 533.0198460492375,
+    "wet": 0,
+    "dry": 533.0198460492375
+   }
+  },
+  {
+   "id": "201203000808",
+   "state": "KS",
+   "schoolClass": 0,
+   "corners": {
+    "total": 50,
+    "crossing": 9
+   },
+   "osmDate": "2026-12-23T08:58:53Z",
+   "readAt": "2026-12-23T09:00:34.601Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 496.7670883335954,
+    "wet": 0,
+    "dry": 496.7670883335954
+   }
+  },
+  {
+   "id": "390163006179",
+   "state": "OH",
+   "schoolClass": 0,
+   "corners": {
+    "total": 101,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:58:53Z",
+   "readAt": "2026-12-23T09:00:43.795Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 660.8772594622642,
+    "wet": 0,
+    "dry": 660.8772594622642
+   }
+  },
+  {
+   "id": "090352000727",
+   "state": "CT",
+   "schoolClass": 0,
+   "corners": {
+    "total": 2,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:58:53Z",
+   "readAt": "2026-12-23T09:01:00.108Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 400.81715783735575,
+    "wet": 0,
+    "dry": 400.81715783735575
+   }
+  },
+  {
+   "id": "320000100934",
+   "state": "NV",
+   "schoolClass": 0,
+   "corners": {
+    "total": 50,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:59:53Z",
+   "readAt": "2026-12-23T09:01:29.535Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 712.2532062880512,
+    "wet": 0,
+    "dry": 712.2532062880512
+   }
+  },
+  {
+   "id": "390491203499",
+   "state": "OH",
+   "schoolClass": 0,
+   "corners": {
+    "total": 3,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:59:53Z",
+   "readAt": "2026-12-23T09:01:39.322Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 476.3949173173512,
+    "wet": 0,
+    "dry": 476.3949173173512
+   }
+  },
+  {
+   "id": "292853003384",
+   "state": "MO",
+   "schoolClass": 3,
+   "corners": {
+    "total": 12,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T08:59:53Z",
+   "readAt": "2026-12-23T09:01:53.561Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 780.7833941752419,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "051311001075",
+   "state": "AR",
+   "schoolClass": 0,
+   "corners": {
+    "total": 89,
+    "crossing": 39
+   },
+   "osmDate": "2026-12-23T08:59:53Z",
+   "readAt": "2026-12-23T09:01:56.280Z",
+   "usual": "crosses",
+   "tie": false,
+   "kind": "dry-found",
+   "reason": null,
+   "meters": {
+    "usual": 332.1075015885461,
+    "wet": 68.74736961316341,
+    "dry": 859.9037541241127
+   }
+  },
+  {
+   "id": "530897001531",
+   "state": "WA",
+   "schoolClass": 3,
+   "corners": {
+    "total": 74,
+    "crossing": 6
+   },
+   "osmDate": "2026-12-23T08:59:53Z",
+   "readAt": "2026-12-23T09:02:13.678Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 317.70999444223423,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "422421001442",
+   "state": "PA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 15,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T09:00:53Z",
+   "readAt": "2026-12-23T09:02:53.527Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 579.7543742610184,
+    "wet": 0,
+    "dry": 579.7543742610184
+   }
+  },
+  {
+   "id": "060192404738",
+   "state": "CA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 3,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T09:00:53Z",
+   "readAt": "2026-12-23T09:03:11.154Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 661.8503131105581,
+    "wet": 0,
+    "dry": 661.8503131105581
+   }
+  },
+  {
+   "id": "317309001194",
+   "state": "NE",
+   "schoolClass": 0,
+   "corners": {
+    "total": 60,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T09:00:53Z",
+   "readAt": "2026-12-23T09:03:21.499Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 679.7802176544756,
+    "wet": 0,
+    "dry": 679.7802176544756
+   }
+  },
+  {
+   "id": "510408001794",
+   "state": "VA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 16,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T09:00:53Z",
+   "readAt": "2026-12-23T09:03:30.647Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 653.9547542322489,
+    "wet": 0,
+    "dry": 653.9547542322489
+   }
+  },
+  {
+   "id": "172925003068",
+   "state": "IL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 56,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T09:00:53Z",
+   "readAt": "2026-12-23T09:03:36.134Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 713.9947584343336,
+    "wet": 0,
+    "dry": 713.9947584343336
+   }
+  },
+  {
+   "id": "271188000574",
+   "state": "MN",
+   "schoolClass": 3,
+   "corners": {
+    "total": 63,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T09:01:58Z",
+   "readAt": "2026-12-23T09:03:43.761Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 570.6722321342006,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
+   "id": "192247001351",
+   "state": "IA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 14,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T09:01:58Z",
+   "readAt": "2026-12-23T09:03:50.246Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 280.8980067533274,
+    "wet": 0,
+    "dry": 280.8980067533274
+   }
+  },
+  {
+   "id": "090075000127",
+   "state": "CT",
+   "schoolClass": 0,
+   "corners": {
+    "total": 13,
+    "crossing": 3
+   },
+   "osmDate": "2026-12-23T09:01:58Z",
+   "readAt": "2026-12-23T09:03:54.684Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 182.48853256977122,
+    "wet": 0,
+    "dry": 182.48853256977122
+   }
+  },
+  {
+   "id": "130093002496",
+   "state": "GA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 1,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T09:01:58Z",
+   "readAt": "2026-12-23T09:04:01.374Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 480.7598953068439,
+    "wet": 0,
+    "dry": 480.7598953068439
+   }
+  },
+  {
+   "id": "220021102307",
+   "state": "LA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 158,
+    "crossing": 158
+   },
+   "osmDate": "2026-12-23T09:01:58Z",
+   "readAt": "2026-12-23T09:04:08.815Z",
+   "usual": "crosses",
+   "tie": false,
+   "kind": "none",
+   "reason": null,
+   "meters": {
+    "usual": 435.11719517969004,
+    "wet": 80.395592930466,
+    "dry": null
+   }
+  },
+  {
+   "id": "530927001579",
+   "state": "WA",
+   "schoolClass": 0,
+   "corners": {
+    "total": 22,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T09:01:58Z",
+   "readAt": "2026-12-23T09:04:12.465Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 784.5281889766802,
+    "wet": 0,
+    "dry": 784.5281889766802
+   }
+  },
+  {
+   "id": "170381000069",
+   "state": "IL",
+   "schoolClass": 0,
+   "corners": {
+    "total": 44,
+    "crossing": 0
+   },
+   "osmDate": "2026-05-31T22:37:44Z",
+   "readAt": "2026-12-23T09:04:14.770Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 336.489606509443,
+    "wet": 0,
+    "dry": 336.489606509443
+   }
+  },
+  {
+   "id": "480007513173",
+   "state": "TX",
+   "schoolClass": 0,
+   "corners": {
+    "total": 17,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T09:02:55Z",
+   "readAt": "2026-12-23T09:04:23.630Z",
+   "usual": "clear",
+   "tie": false,
+   "kind": "usual-dry",
+   "reason": null,
+   "meters": {
+    "usual": 358.2770073314413,
+    "wet": 0,
+    "dry": 358.2770073314413
+   }
+  },
+  {
+   "id": "350162000426",
+   "state": "NM",
+   "schoolClass": 3,
+   "corners": {
+    "total": 42,
+    "crossing": 0
+   },
+   "osmDate": "2026-12-23T09:02:55Z",
+   "readAt": "2026-12-23T09:04:26.753Z",
+   "usual": "cannot-tell",
+   "tie": false,
+   "kind": "unknown",
+   "reason": "unmapped",
+   "meters": {
+    "usual": 340.66991316534245,
+    "wet": 0,
+    "dry": null
    }
   }
  ]

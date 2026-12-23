@@ -62,7 +62,7 @@ test("a start tapped on the front page opens the full map with that start", asyn
   await page.getByRole("application").click({ position: { x: 120, y: 260 } });
   await page.waitForURL(`**/school/${SAMPLE}`);
   await expect(result(page)).toBeVisible();
-  await expect(page.getByText("Tap the map where your walk starts.")).toBeVisible();
+  await expect(page.getByText("This is the start you picked.")).toBeVisible();
 });
 
 test("a rough location is not used as a start", async ({ page, context }) => {
@@ -75,7 +75,7 @@ test("a rough location is not used as a start", async ({ page, context }) => {
   await expect(page.getByText("Your device only knows roughly where you are.")).toBeVisible();
   await context.setGeolocation({ latitude: lat + 0.004, longitude: lon, accuracy: 10 });
   await page.getByRole("button", { name: "Start from where I am" }).click();
-  await expect(page.getByText("Tap the map where your walk starts.")).toBeVisible();
+  await expect(page.getByText("This is the start you picked.")).toBeVisible();
 });
 
 for (const path of ["/", `/plan/${SAMPLE}`, `/letter/${SAMPLE}`, "/method"])
@@ -110,7 +110,7 @@ test("the start point and contacts never leave the browser", async ({ page }) =>
   await page.goto(`/school/${SAMPLE}`);
   await expect(result(page)).toBeVisible();
   await page.getByRole("application").click({ position: { x: 120, y: 260 } });
-  await expect(page.getByText("Tap the map where your walk starts.")).toBeVisible();
+  await expect(page.getByText("This is the start you picked.")).toBeVisible();
   const [x, y] = await page.evaluate((id) => JSON.parse(localStorage.getItem(`dwh:plan:${id}`)!).start as number[], SAMPLE);
   await page.getByRole("link", { name: "Make my family plan" }).click();
   await page.getByLabel("Name 1").fill("Aunt Example");
@@ -134,7 +134,7 @@ test("the map answers to the keyboard", async ({ page }) => {
   await expect(result(page)).toBeVisible();
   await page.getByRole("application").focus();
   await page.keyboard.press("ArrowLeft");
-  await expect(page.getByText("Tap the map where your walk starts.")).toBeVisible();
+  await expect(page.getByText("This is the start you picked.")).toBeVisible();
 });
 
 test("a stranger gets from a school name to a one-page plan", async ({ page }) => {
@@ -172,11 +172,20 @@ test("says what went wrong when a map server is down, and tries again", async ({
   let down = true;
   await page.route("**/api/area/999999999999", (r) => r.fulfill(down ? { status: 503, json: { error: "flood" } } : { status: 404, json: { error: "not-found" } }));
   await page.goto("/school/999999999999");
-  await expect(page.getByText(/FEMA’s flood map server isn’t answering/)).toBeVisible();
+  await expect(page.getByText(/Trying again now/)).toBeVisible();
+  await expect(page.getByText(/FEMA’s flood map server isn’t answering/)).toBeVisible({ timeout: 10000 });
   await axe(page);
   down = false;
   await page.getByRole("button", { name: "Try again" }).click();
   await expect(page.getByText(/couldn’t find that school/)).toBeVisible();
+});
+
+test("one dropped request is tried again without asking", async ({ page }) => {
+  let asked = 0;
+  await page.route("**/api/area/999999999998", (r) => r.fulfill(++asked < 2 ? { status: 502, json: { error: "streets" } } : { json: SAMPLE_AREA }));
+  await page.goto("/school/999999999998");
+  await expect(result(page)).toBeVisible({ timeout: 15000 });
+  expect(asked).toBe(2);
 });
 
 test("the letter keeps the start point out and opens in a mail app with no address", async ({ page }) => {
@@ -189,7 +198,7 @@ test("the plan opens with places filled in, and a family's own choice wins", asy
   await page.goto(`/plan/${SAMPLE}`);
   const meet = page.getByLabel("If the school closes early, we meet at");
   await expect(meet).not.toHaveValue("");
-  await expect(page.getByText("I filled in indoor places outside the zone")).toBeVisible();
+  await expect(page.getByText("I filled in two indoor places outside the zone")).toBeVisible();
   await meet.selectOption("");
   await page.reload();
   await expect(meet).toHaveValue("");

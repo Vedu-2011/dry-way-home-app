@@ -6,7 +6,10 @@ import { cityName, schoolName } from "@/lib/format";
 import { useLang } from "@/lib/store";
 import type { School } from "@/lib/types";
 
-type State = { q: string; list: School[]; error?: boolean } | null;
+/** Names from the last search, so the next page can say which school it is getting. */
+export const seen = new Map<string, string>();
+
+type State = { q: string; list: School[]; loose?: boolean; error?: boolean } | null;
 
 export function SchoolSearch({ autoFocus }: { autoFocus?: boolean }) {
   const [lang] = useLang();
@@ -29,7 +32,8 @@ export function SchoolSearch({ autoFocus }: { autoFocus?: boolean }) {
       try {
         const res = await fetch(`/api/schools?q=${encodeURIComponent(q)}`, { signal: stop.signal });
         const data = await res.json();
-        setFound({ q, list: data.schools ?? [], error: !res.ok });
+        for (const s of (data.schools ?? []) as School[]) seen.set(s.id, `${schoolName(s.name)}, ${cityName(s)}`);
+        setFound({ q, list: data.schools ?? [], loose: data.loose, error: !res.ok });
       } catch {
         if (!stop.signal.aborted) setFound({ q, list: [], error: true });
       }
@@ -62,6 +66,7 @@ export function SchoolSearch({ autoFocus }: { autoFocus?: boolean }) {
             <button type="button" className="link" onClick={() => (setFound(null), setAgain(again + 1))}>{t.tryAgain}</button>
           </p>
         )}
+        {fresh?.loose && <p className="py-2">{t.searchLoose}</p>}
         {fresh && !fresh.error && !fresh.list.length && <p className="py-2">{t.searchNone}</p>}
       </div>
       {!!fresh?.list.length && (

@@ -261,7 +261,7 @@ describe("the plan helpers", () => {
     const side = [100, 500, 700].map((x) => street("Side " + x, [x, 0], [x, 80]));
     const town = world([street("Main St", [0, 0], [100, 0], [500, 0], [700, 0], [800, 0]), ...side], { zones: [creek] });
     const net = prepare(town);
-    expect(cornersNearby(net)).toEqual({ total: 3, crossing: 2 });
+    expect(cornersNearby(net)).toEqual({ total: 3, crossing: 2, around: 0 });
     const ex = exampleStart(net)!;
     expect(ex.picked).toBe("crossing");
     near(ex.at[0], 700);

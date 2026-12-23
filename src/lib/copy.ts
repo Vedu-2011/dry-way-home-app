@@ -20,20 +20,23 @@ const en = {
   notMapped: "Not mapped by FEMA",
   drawing: "Drawing the walk…",
   step: { walk: "walked so far", wet: "in the flood zone", detour: "along another way" },
-  found: (schools: number, k: number, of: number) => `It isn’t only this school. I checked one random corner near each of ${schools} random US schools. Where I could tell, ${k} of ${of} walks cross a zone.`,
+  found: (schools: number, k: number, of: number, dry: number) => `It isn’t only this school. I checked one random corner near each of ${schools} random US schools. Where I could tell, ${k} of ${of} walks cross a zone, and ${dry} of those ${k} ${dry === 1 ? "has" : "have"} a dry way.`,
   foundLink: "See the count",
   trySchool: "Try your school",
   makePlan: "Make my family plan",
   writeSchool: "Write to the school",
-  tapHint: "Tap the map where your walk starts.",
+  tapAgain: "This is the start you picked. Tap the map to move it.",
   tapPrivate: "Your start point stays on this device.",
   useLocation: "Start from where I am",
   locating: "Finding you…",
   locationNo: "I couldn’t get your location. Tap the map instead.",
   locationFar: "You are off this map, which covers about a mile each way from the school. Tap the map where the walk starts.",
   locationRough: "Your device only knows roughly where you are. Tap the map instead.",
-  exampleCrossing: "This is an example corner. I picked it because its walk crosses the zone. Tap the map to use yours.",
-  examplePlain: "This is an example corner about a half mile away. Tap the map to use yours.",
+  example: {
+    around: "This is an example corner. I picked it because its walk crosses the zone and another way doesn’t. Tap the map to use yours.",
+    crossing: "This is an example corner. I picked it because its walk crosses the zone. Tap the map to use yours.",
+    plain: "This is an example corner about a half mile away. Tap the map to use yours.",
+  },
   mapLabel: "Map of the walk to school. Tap to set the start. With a keyboard, use the arrow keys to move the start.",
   zoomIn: "Zoom in",
   zoomOut: "Zoom out",
@@ -42,6 +45,8 @@ const en = {
   searching: "Looking…",
   searchNone: "No public school matched. Try fewer words, or the city by itself.",
   searchError: "The federal school list isn’t answering right now. Wait a minute and try again.",
+  searchLoose: "No school matched every word. These are close. The federal list may use a different town.",
+  retrying: "The map server dropped that request. Trying again now.",
   loadingArea: "Getting the streets and flood map around this school. This can take up to 30 seconds.",
   areaError: {
     streets: "The street map server is busy. Your school is fine to try again in a minute.",
@@ -55,13 +60,18 @@ const en = {
   safety: "For planning before a flood, not directions during one. Never walk or drive through flood water. Follow officials. FEMA maps miss flash floods and street flooding.",
   streetByStreet: "Street by street",
   unnamed: "path with no name",
-  offPath: "straight line to the nearest street, no mapped path",
+  offPath: "straight across to the nearest street, with no path on the map",
   cls: ["outside the zone", "in the flood zone", "bridge over the zone", "not mapped by FEMA"],
   corners: (x: number, n: number) => `From ${x} of the ${n} street corners within a half-mile walk, the shortest way to school crosses the zone.`,
+  around: (k: number, of: number): string => (k ? `From ${k} of those ${of}, another way stays out of it.` : "I found no way around it from any of them."),
+  noWay: "Don’t plan on walking when it floods. Plan a pickup, or waiting at school until officials say the streets are open.",
+  notAll: "That is not a promise. FEMA maps miss flash floods and street flooding.",
   planExample: "This map uses an example corner, not yours.",
   planSetStart: "Set your start",
   planWalk: "The walk",
   planTitle: "Our flood plan",
+  stay: "If streets are flooded, stay at school until this person comes",
+  stayWhy: "Tell the school office this name too. Ask who is allowed to pick up your child.",
   meet: "If the school closes early, we meet at",
   second: "If we can’t get there, go to",
   pick: "Choose a place",
@@ -70,21 +80,24 @@ const en = {
   spotWalk: (d: string) => `${d} walk from school, outside the zone`,
   spotFar: "outside the zone, but I found no dry walk there",
   spotsNone: "I found no named public place outside the zone on this map. Write one in.",
-  suggested: "I filled in indoor places outside the zone. Change them to yours.",
+  suggested: (n: number): string => (n > 1 ? "I filled in two indoor places outside the zone. Change them to yours." : "I filled in one indoor place outside the zone. Change it to yours."),
   askFirst: "Ask the place first if families can wait there.",
   avoid: "Streets with a part in the zone",
   avoidNone: "No named street near the school is in a high-risk zone on this map. Water can still cover other streets.",
   avoidMore: (n: number) => `and ${n} more. Look for blue on the map.`,
   avoidGaps: "FEMA hasn’t mapped some or all of the streets here, so nobody can say from this map which ones are high-risk.",
+  avoidShared: (names: string) => `The other way uses a part of ${names} that is outside the zone.`,
   call: "Who to call",
   who: "Name",
+  farWho: "Out of town",
   phone: "Phone",
   office: "School office",
   rules: "The rules",
   rule: [
     "Never walk or drive through flood water, even if it looks shallow.",
-    "If water is on the street, turn around and call.",
-    "Do what officials, teachers and crossing guards say.",
+    "If water is on the street, turn around, go back to school or our meeting place, and call.",
+    "If anyone is in danger, call 911.",
+    "Do what officials, teachers and crossing guards say. Turn on emergency alerts on your phone.",
   ],
   print: "Print this plan",
   share: "Share as text",
@@ -129,20 +142,23 @@ const es: Copy = {
   notMapped: "Sin mapa de FEMA",
   drawing: "Dibujando el camino…",
   step: { walk: "caminados hasta aquí", wet: "en zona de inundación", detour: "por otro camino" },
-  found: (schools, k, of) => `No es solo esta escuela. Revisé una esquina al azar cerca de cada una de ${schools} escuelas al azar en Estados Unidos. Donde se puede saber, ${k} de ${of} caminos cruzan una zona.`,
+  found: (schools, k, of, dry) => `No es solo esta escuela. Revisé una esquina al azar cerca de cada una de ${schools} escuelas al azar en Estados Unidos. Donde se puede saber, ${k} de ${of} caminos cruzan una zona, y ${dry} de esos ${k} ${dry === 1 ? "tiene" : "tienen"} un camino seco.`,
   foundLink: "Ver el conteo",
   trySchool: "Busque su escuela",
   makePlan: "Hacer mi plan familiar",
   writeSchool: "Escribir a la escuela",
-  tapHint: "Toque el mapa donde empieza su camino.",
+  tapAgain: "Este es el inicio que eligió. Toque el mapa para moverlo.",
   tapPrivate: "Su punto de inicio se queda en este dispositivo.",
   useLocation: "Empezar desde donde estoy",
   locating: "Buscando su ubicación…",
   locationNo: "No pude obtener su ubicación. Toque el mapa.",
   locationFar: "Está fuera de este mapa, que cubre más o menos una milla a cada lado de la escuela. Toque el mapa donde empieza el camino.",
   locationRough: "Su dispositivo solo sabe más o menos dónde está. Toque el mapa.",
-  exampleCrossing: "Esta es una esquina de ejemplo. La elegí porque su camino cruza la zona. Toque el mapa para usar la suya.",
-  examplePlain: "Esta es una esquina de ejemplo a media milla, más o menos. Toque el mapa para usar la suya.",
+  example: {
+    around: "Esta es una esquina de ejemplo. La elegí porque su camino cruza la zona y hay otro que no la cruza. Toque el mapa para usar la suya.",
+    crossing: "Esta es una esquina de ejemplo. La elegí porque su camino cruza la zona. Toque el mapa para usar la suya.",
+    plain: "Esta es una esquina de ejemplo a media milla, más o menos. Toque el mapa para usar la suya.",
+  },
   mapLabel: "Mapa del camino a la escuela. Toque para marcar el inicio. Con teclado, use las flechas para mover el inicio.",
   zoomIn: "Acercar",
   zoomOut: "Alejar",
@@ -151,6 +167,8 @@ const es: Copy = {
   searching: "Buscando…",
   searchNone: "Ninguna escuela pública coincide. Use menos palabras o solo la ciudad.",
   searchError: "La lista federal de escuelas no responde. Espere un minuto e intente de nuevo.",
+  searchLoose: "Ninguna escuela coincide con todas las palabras. Estas se parecen. La lista federal puede usar otra ciudad.",
+  retrying: "El servidor de mapas no contestó. Intentando de nuevo.",
   loadingArea: "Buscando las calles y el mapa de inundación de esta escuela. Puede tardar hasta 30 segundos.",
   areaError: {
     streets: "El servidor del mapa de calles está ocupado. Intente de nuevo en un minuto.",
@@ -167,10 +185,15 @@ const es: Copy = {
   offPath: "línea recta hasta la calle más cercana, sin camino en el mapa",
   cls: ["fuera de la zona", "en zona de inundación", "puente sobre la zona", "sin mapa de FEMA"],
   corners: (x, n) => `Desde ${x} de las ${n} esquinas de calles a media milla o menos a pie, el camino más corto a la escuela cruza la zona.`,
+  around: (k, of) => (k ? `Desde ${k} de esas ${of}, otro camino queda fuera.` : "No encontré cómo rodearla desde ninguna de ellas."),
+  noWay: "No cuente con ir a pie cuando se inunde. Planee que alguien los recoja, o esperar en la escuela hasta que las autoridades digan que las calles están abiertas.",
+  notAll: "Eso no es una promesa. Los mapas de FEMA no muestran las inundaciones repentinas ni las de calles.",
   planExample: "Este mapa usa una esquina de ejemplo, no la suya.",
   planSetStart: "Marcar su inicio",
   planWalk: "El camino",
   planTitle: "Nuestro plan para inundaciones",
+  stay: "Si las calles están inundadas, espera en la escuela hasta que llegue",
+  stayWhy: "Dé este nombre también a la oficina de la escuela. Pregunte quién puede recoger a su hijo.",
   meet: "Si la escuela cierra temprano, nos vemos en",
   second: "Si no podemos llegar, vamos a",
   pick: "Elija un lugar",
@@ -179,21 +202,24 @@ const es: Copy = {
   spotWalk: (d) => `a ${d} a pie de la escuela, fuera de la zona`,
   spotFar: "fuera de la zona, pero no encontré un camino seco hasta allí",
   spotsNone: "No encontré un lugar público con nombre fuera de la zona en este mapa. Escriba uno.",
-  suggested: "Puse lugares techados fuera de la zona. Cámbielos por los suyos.",
+  suggested: (n) => (n > 1 ? "Puse dos lugares techados fuera de la zona. Cámbielos por los suyos." : "Puse un lugar techado fuera de la zona. Cámbielo por el suyo."),
   askFirst: "Pregunte antes si las familias pueden esperar allí.",
   avoid: "Calles con un tramo en la zona",
   avoidNone: "Ninguna calle con nombre cerca de la escuela está en zona de alto riesgo en este mapa. El agua puede cubrir otras calles.",
   avoidMore: (n) => `y ${n} más. Busque el azul en el mapa.`,
   avoidGaps: "FEMA no tiene mapa de algunas o de todas las calles de aquí, así que este mapa no puede decir cuáles son de alto riesgo.",
+  avoidShared: (names) => `El otro camino usa un tramo de ${names} que está fuera de la zona.`,
   call: "A quién llamar",
   who: "Nombre",
+  farWho: "De otra ciudad",
   phone: "Teléfono",
   office: "Oficina de la escuela",
   rules: "Las reglas",
   rule: [
     "Nunca camine ni maneje por agua de inundación, aunque parezca poca.",
-    "Si hay agua en la calle, dé la vuelta y llame.",
-    "Haga lo que digan las autoridades, los maestros y los guardias de cruce.",
+    "Si hay agua en la calle, regrese a la escuela o al lugar de encuentro, y llame.",
+    "Si alguien está en peligro, llame al 911.",
+    "Haga lo que digan las autoridades, los maestros y los guardias de cruce. Active las alertas de emergencia en su teléfono.",
   ],
   print: "Imprimir este plan",
   share: "Compartir como texto",
@@ -251,6 +277,7 @@ export function verdict(a: Answer, lang: Lang): { title: string; body: string } 
   const es = lang === "es";
   const why = a.reason ? REASONS[lang][a.reason] : "";
   const wet = a.usual?.wetLength ? (es ? `El camino usual pasa ${d(a.usual.wetLength)} dentro de la zona de alto riesgo. ` : `The usual walk spends ${d(a.usual.wetLength)} in the high-risk zone. `) : "";
+  const over = !wet && a.usual?.pieces.some((p) => p.cls === 2) ? (es ? "El camino usual pasa por un puente sobre la zona. " : "The usual walk uses a bridge over the zone. ") : "";
   switch (a.kind) {
     case "usual-dry":
       return es
@@ -261,11 +288,11 @@ export function verdict(a: Answer, lang: Lang): { title: string; body: string } 
       const total = d(a.dry!.length);
       // Within 15 meters, "longer" would be too exact for this map.
       const size = more > 15
-        ? es ? `Es ${d(more)} más largo: ${total} en total.` : `It is ${d(more)} longer: ${total} in all.`
-        : es ? `Mide más o menos lo mismo: ${total} en total.` : `It is about the same length: ${total} in all.`;
+        ? es ? `Este es ${d(more)} más largo: ${total} en total.` : `This one is ${d(more)} longer: ${total} in all.`
+        : es ? `Este mide más o menos lo mismo: ${total} en total.` : `This one is about the same length: ${total} in all.`;
       return es
-        ? { title: "Hay un camino seco", body: `${wet}Otro camino queda fuera. ${size}` }
-        : { title: "There is a dry way", body: `${wet}Another walk stays out of it. ${size}` };
+        ? { title: "Otro camino queda fuera de la zona", body: `${wet}${over}${size} Revise usted las aceras y los cruces.` }
+        : { title: "Another way stays out of the zone", body: `${wet}${over}${size} Check its sidewalks and crossings yourself.` };
     }
     case "none":
       return es
@@ -290,7 +317,7 @@ export function letter(o: { school: string; inZone: 0 | 1 | 2 | 3; total: number
 Estimada dirección de ${o.school}:
 
 Mi familia va y viene de la escuela a pie. ${fact}${
-      o.crossing ? ` Pero desde ${o.crossing} de las ${o.total} esquinas de calles a media milla o menos, el camino más corto a la escuela cruza esa zona.` : ""
+      o.crossing && o.inZone !== 1 ? ` ${o.inZone === 3 ? "Desde" : "Pero desde"} ${o.crossing} de las ${o.total} esquinas de calles a media milla o menos, el camino más corto a la escuela cruza esa zona.` : ""
     }${streets ? ` Las calles cercanas con tramos en la zona incluyen: ${streets}.` : ""}
 
 ¿Me pueden decir:
@@ -315,7 +342,7 @@ Gracias,
 Dear ${o.school} office,
 
 My family walks to and from school. ${fact}${
-    o.crossing ? ` But from ${o.crossing} of the ${o.total} street corners within a half-mile walk, the shortest way to school crosses that zone.` : ""
+    o.crossing && o.inZone !== 1 ? ` ${o.inZone === 3 ? "From" : "But from"} ${o.crossing} of the ${o.total} street corners within a half-mile walk, the shortest way to school crosses that zone.` : ""
   }${streets ? ` Nearby streets with a stretch in the zone include ${streets}.` : ""}
 
 Could you tell me:

@@ -1,4 +1,5 @@
 "use client";
+import { distance } from "@/lib/format";
 import { useLang } from "@/lib/store";
 import { SchoolSearch } from "./SchoolSearch";
 
@@ -21,6 +22,8 @@ export interface Walks {
   noneFound: number;
   crossCannotTell: number;
   schoolOutside: Share;
+  /** Median: how much longer the dry walk is than the usual one. */
+  extraMeters: number | null;
   allCorners: { schools: number; corners: number; meanPct: number };
 }
 export interface National {
@@ -50,7 +53,7 @@ const en = ({ engine, crosscheck, walks: w, national: us }: Props) => ({
       h: "What I found on real walks",
       p: [
         `I took ${w.read} US public schools at random, in ${w.states} states${w.dc ? " and DC" : ""}. Near ${w.read - w.noCorner} of them there is a street corner within a half-mile walk, and I took one at random for each. From ${w.crosses.k} of ${w.crosses.n} corners (${w.crosses.pct}%), the shortest walk goes through a high-risk zone. With a sample this size, the true share is likely between ${w.crosses.low}% and ${w.crosses.high}%.`,
-        `For ${w.dryFound.k} of those ${w.crosses.k} walks (${w.dryFound.pct}%, likely ${w.dryFound.low}% to ${w.dryFound.high}%), there is another walk that stays out the whole way. For ${w.noneFound} there is none on the map, and for ${w.crossCannotTell} I can’t tell.`,
+        `For ${w.dryFound.k} of those ${w.crosses.k} walks (${w.dryFound.pct}%, likely ${w.dryFound.low}% to ${w.dryFound.high}%), there is another walk that stays out the whole way${w.extraMeters === null ? "" : `, and half of them are at least ${distance(w.extraMeters, "en")} longer`}. For ${w.noneFound} there is none on the map, and for ${w.crossCannotTell} I can’t tell.`,
         `Looking up only the school would miss ${w.schoolOutside.k} of the ${w.crosses.k}: there the school’s own point is outside the zone.`,
         `Left out of the first share: ${w.noCorner} schools with no street corner that close, and ${w.cannotTell} walks over a bridge or ground FEMA hasn’t mapped. ${w.asked > w.read ? `${w.asked - w.read} more schools were picked, but their maps would not download. ` : ""}The schools, the corners and the rules were fixed before any walk was worked out.`,
       ],
@@ -107,7 +110,7 @@ const es: typeof en = ({ engine, crosscheck, walks: w, national: us }) => ({
       h: "Qué encontré en caminos reales",
       p: [
         `Elegí al azar ${w.read} escuelas públicas de Estados Unidos, en ${w.states} estados${w.dc ? " y DC" : ""}. Cerca de ${w.read - w.noCorner} hay una esquina a media milla o menos a pie, y tomé una al azar para cada una. Desde ${w.crosses.k} de ${w.crosses.n} esquinas (${w.crosses.pct}%), el camino más corto pasa por una zona de alto riesgo. Con una muestra de este tamaño, la proporción real está probablemente entre ${w.crosses.low}% y ${w.crosses.high}%.`,
-        `Para ${w.dryFound.k} de esos ${w.crosses.k} caminos (${w.dryFound.pct}%, probablemente de ${w.dryFound.low}% a ${w.dryFound.high}%), hay otro que queda fuera todo el tiempo. Para ${w.noneFound} no hay ninguno en el mapa, y para ${w.crossCannotTell} no se puede saber.`,
+        `Para ${w.dryFound.k} de esos ${w.crosses.k} caminos (${w.dryFound.pct}%, probablemente de ${w.dryFound.low}% a ${w.dryFound.high}%), hay otro que queda fuera todo el tiempo${w.extraMeters === null ? "" : `, y la mitad son al menos ${distance(w.extraMeters, "es")} más largos`}. Para ${w.noneFound} no hay ninguno en el mapa, y para ${w.crossCannotTell} no se puede saber.`,
         `Revisar solo la escuela dejaría escapar ${w.schoolOutside.k} de los ${w.crosses.k}: ahí el punto de la escuela está fuera de la zona.`,
         `No cuentan en la primera proporción: ${w.noCorner} escuelas sin una esquina tan cerca, y ${w.cannotTell} caminos sobre un puente o por terreno sin mapa de FEMA. ${w.asked > w.read ? `Otras ${w.asked - w.read} escuelas salieron elegidas, pero sus mapas no se pudieron descargar. ` : ""}Las escuelas, las esquinas y las reglas se fijaron antes de calcular ningún camino.`,
       ],

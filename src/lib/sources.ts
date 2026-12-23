@@ -106,10 +106,20 @@ async function schools(where: string, count: string): Promise<School[]> {
   if (!Array.isArray(data.features)) throw new SourceError("schools", data.error?.message ?? "no list came back");
   return data.features.map((f: { attributes: NcesRow }) => toSchool(f.attributes));
 }
-export const searchSchools = async (q: string) => {
-  const where = schoolWhere(q);
-  return where ? schools(where, "12") : [];
-};
+/**
+ * The federal list files some schools under a town their families never say, so "Kolter Elementary, Houston" is in Bellaire.
+ * When every word together finds nothing, the last words are dropped one at a time, and `loose` says so.
+ */
+export async function searchSchools(q: string): Promise<{ schools: School[]; loose: boolean }> {
+  const words = q.split(/[\s,]+/).filter(Boolean);
+  for (let n = words.length; n > 0 && words.length - n < 4; n--) {
+    const where = schoolWhere(words.slice(0, n).join(" "));
+    if (!where) break;
+    const found = await schools(where, "12");
+    if (found.length) return { schools: found, loose: n < words.length };
+  }
+  return { schools: [], loose: false };
+}
 export const schoolById = async (id: string): Promise<School | null> => (/^\d{12}$/.test(id) ? ((await schools(`NCESSCH = '${id}'`, "1"))[0] ?? null) : null);
 
 function box(school: School, half: number) {

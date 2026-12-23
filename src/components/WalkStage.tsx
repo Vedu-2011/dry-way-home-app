@@ -10,15 +10,15 @@ import { useLang, usePlan } from "@/lib/store";
 import { HALF, type Area, type Pt } from "@/lib/types";
 import { SchoolSearch } from "./SchoolSearch";
 import { useClock } from "./useClock";
-import { drawTime, frame, keep, progress, WalkMap, type View } from "./WalkMap";
+import { drawTime, frame, keep, progress, WalkMap, ZoneKey, type View } from "./WalkMap";
 
 /** A location that could be off by more than this many meters is not good enough to start a walk from. */
 const ROUGH = 100;
 
-const MARK = { "usual-dry": "text-dry", "dry-found": "text-dry", none: "text-wet", unknown: "text-ink" };
+const MARK = { "usual-dry": "text-ink", "dry-found": "text-dry", none: "text-wet", unknown: "text-ink" };
 
 /** The map, the drawing and the answer. With `headline`, it waits behind the headline for one tap. */
-export function WalkStage({ area, headline, found }: { area: Area; headline?: number; found?: { schools: number; k: number; n: number } | null }) {
+export function WalkStage({ area, headline, found }: { area: Area; headline?: number; found?: { schools: number; k: number; n: number; dry: number } | null }) {
   const [lang] = useLang();
   const t = COPY[lang];
   const { plan, save } = usePlan(area.school.id);
@@ -96,6 +96,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
           clock={running ? clock : 0}
           lang={lang}
           quiet={waiting}
+          under={70}
         />
         {!waiting && (
           <>
@@ -103,14 +104,17 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
               <button type="button" className="square" aria-label={t.zoomIn} onClick={() => zoom(0.7)}>+</button>
               <button type="button" className="square" aria-label={t.zoomOut} onClick={() => zoom(1.4)}>−</button>
             </div>
-            <a className="absolute bottom-3 left-3 rounded bg-paper px-2 py-1 text-xs" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+            <div className="absolute bottom-3 left-3 grid justify-items-start gap-1.5">
+              <ZoneKey area={area} lang={lang} className="max-lg:hidden rounded bg-paper px-2 py-1 text-[13px] font-semibold" />
+              <a className="rounded bg-paper px-2 py-1 text-xs" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+            </div>
           </>
         )}
       </div>
 
       {waiting ? (
         <div className="hero absolute inset-0 grid content-end p-5 pb-9 sm:p-10 lg:content-center lg:p-16">
-          <h1 className="max-w-[14ch] font-display text-[clamp(3.1rem,8.6vw,10rem)] leading-[0.92] font-black tracking-[-0.035em] text-balance">
+          <h1 className={`max-w-[14ch] font-display ${lang === "es" ? "text-[clamp(2.9rem,7vw,8.2rem)]" : "text-[clamp(3.1rem,8.6vw,10rem)]"} leading-[0.92] font-black tracking-[-0.035em] text-balance`}>
             {t.headline(headline.toLocaleString("en-US")).map((s) => <span key={s} className="block rise">{s}</span>)}
           </h1>
           {lost && <p role="alert" className="mt-4 max-w-md font-semibold">{t.areaError.offline}</p>}
@@ -122,6 +126,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
         </div>
       ) : (
         <div className="grid content-start gap-5 p-5 pb-12 lg:overflow-y-auto lg:px-8 lg:pt-24">
+          <ZoneKey area={area} lang={lang} className="-mb-2 text-[15px] font-semibold lg:hidden" />
           <div>
             <h1 className="font-semibold">{schoolName(area.school.name)}</h1>
             <p>{cityName(area.school)}</p>
@@ -137,6 +142,9 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
               <div className="grid gap-2" data-testid="result" data-kind={result!.kind}>
                 <h2 className={`font-display text-[2.4rem] leading-none font-black tracking-tight text-balance ${MARK[result!.kind]}`}>{words.title}</h2>
                 <p className="text-lg">{words.body}</p>
+                {result!.kind === "none" && <p className="text-lg font-semibold">{t.noWay}</p>}
+                {result!.kind === "usual-dry" && <p className="text-lg font-semibold">{t.notAll}</p>}
+                {corners.crossing > 0 && <p>{t.corners(corners.crossing, corners.total)} {t.around(corners.around, corners.crossing)}</p>}
               </div>
             ) : null}
           </div>
@@ -150,7 +158,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
               {searching && <SchoolSearch autoFocus />}
 
               <div className="grid gap-2 rounded-xl bg-peach p-4">
-                <p>{own ? t.tapHint : example?.picked === "crossing" ? t.exampleCrossing : t.examplePlain}</p>
+                <p>{own ? t.tapAgain : example ? t.example[example.picked] : ""}</p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                   <button type="button" className="link" onClick={locate} disabled={locating === "busy"}>{locating === "busy" ? t.locating : t.useLocation}</button>
                   <button type="button" className="link" onClick={draw}>{t.again}</button>
@@ -163,7 +171,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
 
               {found && (
                 <p>
-                  {t.found(found.schools, found.k, found.n)} <Link href="/method" className="link">{t.foundLink}</Link>
+                  {t.found(found.schools, found.k, found.n, found.dry)} <Link href="/method" className="link">{t.foundLink}</Link>
                 </p>
               )}
 
@@ -175,7 +183,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
                   <Steps title={t.usualWalk} route={result.usual} />
                   {result.kind === "dry-found" && <Steps title={t.dryWay} route={result.dry!} />}
                   {result.maybe && <Steps title={t.maybeWay} route={result.maybe} />}
-                  {corners.total > 0 && <p className="mt-3">{t.corners(corners.crossing, corners.total)}</p>}
+                  {corners.total > 0 && !corners.crossing && <p className="mt-3">{t.corners(corners.crossing, corners.total)}</p>}
                 </details>
               )}
               <Link href={`/letter/${id}`} className="link w-fit">{t.writeSchool}</Link>

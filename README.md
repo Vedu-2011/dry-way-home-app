@@ -20,7 +20,7 @@ Plain code, no AI. The same start always gives the same answer.
 | Answer | Meaning |
 |---|---|
 | The usual walk stays out | The shortest walk never enters a mapped high-risk zone |
-| There is a dry way | The shortest walk goes in, and another mapped walk does not |
+| Another way stays out of the zone | The shortest walk goes in, and another mapped walk does not |
 | No dry way found | None on the streets in this map |
 | Can't tell | The only way round uses a bridge over a zone, or ground FEMA has not mapped |
 

@@ -6,7 +6,7 @@ import { liveArea, searchSchools } from "../src/lib/sources";
 
 const [max, ...qs] = process.argv.slice(2);
 mkdirSync(".cache/areas", { recursive: true });
-const list = (await Promise.all(qs.map((q) => searchSchools(q)))).flatMap((l) => l.slice(0, Number(max)));
+const list = (await Promise.all(qs.map((q) => searchSchools(q)))).flatMap((l) => l.schools.slice(0, Number(max)));
 const work = async () => {
   for (let s = list.shift(); s; s = list.shift()) {
     const file = `.cache/areas/${s.id}.json`;

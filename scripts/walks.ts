@@ -36,6 +36,8 @@ function wilson(k: number, n: number) {
   return { k, n, pct: pct(p), low: pct(mid - half), high: pct(mid + half) };
 }
 
+const median = (v: number[]) => (v.length ? Math.round((v.sort((a, b) => a - b)[Math.floor((v.length - 1) / 2)] + v[Math.floor(v.length / 2)]) / 2) : null);
+
 type Raw = { NCESSCH: string; NAME: string; CITY: string; STATE: string; LAT: number; LON: number };
 type Admin = { NCESSCH: string; SY_STATUS_TEXT: string; VIRTUAL: string };
 function sample(): { frame: number; list: School[] } {
@@ -111,6 +113,7 @@ const out = {
   crosses: wilson(cross.length, judged),
   dryFound: wilson(kinds("dry-found"), cross.length), noneFound: kinds("none"), crossCannotTell: kinds("unknown"),
   schoolOutside: wilson(cross.filter((r) => r.schoolClass === 0).length, cross.length),
+  extraMeters: median(cross.flatMap((r) => ("meters" in r && r.meters.dry !== null && r.meters.usual !== null ? [r.meters.dry - r.meters.usual] : []))),
   allCorners: { schools: perSchool.length, corners: every.reduce((n, c) => n + c.crosses + c.clear, 0), meanPct: Math.round((1000 * perSchool.reduce((a, b) => a + b, 0)) / perSchool.length) / 10 },
   rows,
 };

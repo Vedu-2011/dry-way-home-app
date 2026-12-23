@@ -34,3 +34,4 @@ It is about mapped walks on a flood map, not about water on a street or about wh
 
 ## Changes
 - Dec 23, 2026, with about 70 of 300 maps downloaded: the "second look" code did not follow the rule above (it put can't-tell corners in the total). Fixed to follow it. No rule changed, and the main count was not touched.
+- Dec 23, 2026, after seeing results for 111 schools: one line added to the report, the median extra length of the dry walks, because the only dry walk so far was over six times as long as the usual one. It is a description, not a new rule.
