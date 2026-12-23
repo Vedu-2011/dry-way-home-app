@@ -37,6 +37,10 @@ From one random street corner near each of 300 random US public schools (seed 20
 
 The other 44: 9 schools have no street corner within a half-mile walk, and 35 walks can't be told. One route bug was fixed after the first count (25 of 251); [the method](docs/WALKS-METHOD.md) shows both. Rows: `data/walks.json`.
 
+Across the country, 65.7% of the 90,571 public schools on FEMA's digital map have a high-risk zone within 800 m, straight line. Only 2.1% sit in one (`data/national.json`).
+
+After 20 real floods, 1,227 of 9,377 high-water marks (13.1%) were more than 30 meters outside today's high-risk zone (`data/floods.json`). That is not the share of floods FEMA misses. It is why the app never promises a dry walk.
+
 A separate program of mine, written without looking at the route code, worked out 60 walks first and could settle 53. The app gave the same answer on 41 at first try (77.4%, 64.5 to 86.5%; 8 of the 12 misses were map-server errors) and on 49 once those were asked again (92.5%, 82.1 to 97.0%). Looking up only the school matched on 31. Both programs use the same maps, and nobody walked these routes. That was before the bug fix.
 
 - Small made-up towns, each simple enough to solve by hand: see `tests/unit` and `data/results.json`.
@@ -52,6 +56,8 @@ npm run dev        # http://localhost:3150
 npm test           # engine tests
 npm run build && npm start && npm run e2e
 ```
+`npm run e2e` also starts a copy with every outside server blocked, to prove the ready-made schools still open.
+
 No keys are needed.
 
 More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/CREDITS.md](docs/CREDITS.md)

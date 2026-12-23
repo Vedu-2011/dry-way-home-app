@@ -5,5 +5,5 @@ import { WalkStage } from "@/components/WalkStage";
 
 export default function SchoolPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  return <AreaGate key={id} id={id}>{(area) => <WalkStage area={area} />}</AreaGate>;
+  return <AreaGate key={id} id={id}>{(area) => <main><WalkStage area={area} /></main>}</AreaGate>;
 }

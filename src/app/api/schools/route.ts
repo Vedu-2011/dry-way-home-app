@@ -1,4 +1,4 @@
-import { schoolWhere, searchSchools } from "@/lib/sources";
+import { readySchools, schoolWhere, searchSchools } from "@/lib/sources";
 
 export const maxDuration = 15;
 
@@ -9,6 +9,6 @@ export async function GET(req: Request) {
     return Response.json(await searchSchools(q), { headers: { "Cache-Control": "public, s-maxage=86400, max-age=3600" } });
   } catch (e) {
     console.error(e);
-    return Response.json({ error: "schools" }, { status: 502 });
+    return Response.json({ error: "schools", schools: readySchools(q) }, { status: 502 });
   }
 }

@@ -1,3 +1,4 @@
+import ready from "../../public/areas/index.json";
 import { buildArea, type FemaFeature, type OsmElement } from "./engine/build";
 import { projector } from "./engine/geometry";
 import { HALF, type Area, type School } from "./types";
@@ -83,35 +84,68 @@ function shortState(words: string[]): string[] {
   return words;
 }
 
-/** Each word must appear in the name, city, street or as the state. Letters, digits and a few marks only. */
-export function schoolWhere(q: string): string | null {
+/** Letters, digits and a few marks only. Null when there is too little to search for. */
+function searchWords(q: string): string[] | null {
   let words = q.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9'. -]/g, " ").split(/\s+/).filter(Boolean);
   words = shortState(words).slice(0, 7);
   if (words.length > 1) words = words.filter((w) => w !== "SCHOOL");
   if (words.join("").replace(/[^A-Z0-9]/g, "").length < 3) return null;
-  return words
-    .map((w) => {
-      const v = w.replace(/'/g, "''");
-      const parts = [`UPPER(NAME) LIKE '%${v}%'`, `UPPER(CITY) LIKE '${v}%'`, `UPPER(CITY) LIKE '% ${v}%'`];
-      if (/^[A-Z]{2}$/.test(w)) parts.push(`STATE = '${v}'`);
-      for (const short of SHORT[w] ?? []) parts.push(`UPPER(NAME) LIKE '% ${short}'`, `UPPER(NAME) LIKE '% ${short} %'`);
-      return `(${parts.join(" OR ")})`;
-    })
-    .join(" AND ");
+  return words;
+}
+/** Each word must appear in the name, the city or as the state. */
+export function schoolWhere(q: string): string | null {
+  return searchWords(q)?.map(clause).join(" AND ") ?? null;
+}
+function clause(w: string): string {
+  const v = w.replace(/'/g, "''");
+  const parts = [`UPPER(NAME) LIKE '%${v}%'`, `UPPER(CITY) LIKE '${v}%'`, `UPPER(CITY) LIKE '% ${v}%'`];
+  if (/^[A-Z]{2}$/.test(w)) parts.push(`STATE = '${v}'`);
+  for (const short of SHORT[w] ?? []) parts.push(`UPPER(NAME) LIKE '% ${short}'`, `UPPER(NAME) LIKE '% ${short} %'`);
+  return `(${parts.join(" OR ")})`;
+}
+
+/** One letter wrong, missing, extra, or two swapped. */
+export function oneSlip(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  const rest = (x: string, y: string) => a.slice(i + x.length) === b.slice(i + y.length);
+  if (a.length !== b.length) return a.length > b.length ? rest("-", "") : rest("", "-");
+  return rest("-", "-") || (a[i] === b[i + 1] && a[i + 1] === b[i] && rest("--", "--"));
+}
+/** Long words that could hold a typo. Very common ones are left alone. */
+const PLAIN = new Set(["ELEMENTARY", "MIDDLE", "SCHOOL", "ACADEMY"]);
+const maybeWrong = (w: string) => /^[A-Z]{5,20}$/.test(w) && !PLAIN.has(w);
+/**
+ * Like schoolWhere, but one word may have a slip in it: one search for each word it could be.
+ * A slip leaves the first or the second half of a word as it was, unless the two letters in the middle are swapped.
+ * That keeps the search short, because the federal server takes ten seconds over a pattern for every letter.
+ */
+export function closeWhere(words: string[]): string[] {
+  return words.flatMap((w, i) => {
+    if (!maybeWrong(w)) return [];
+    const half = Math.ceil(w.length / 2);
+    const [head, tail] = [w.slice(0, half), w.slice(half)];
+    const swapped = `${head.slice(0, -1)}__${tail.slice(1)}`;
+    const near = [`UPPER(NAME) LIKE '${head}%'`, `UPPER(NAME) LIKE '% ${head}%'`, `UPPER(NAME) LIKE '%${tail}%'`, `UPPER(NAME) LIKE '%${swapped}%'`,
+      `UPPER(CITY) LIKE '${head}%'`, `UPPER(CITY) LIKE '%${tail}'`, `UPPER(CITY) LIKE '${swapped}%'`];
+    return [[...words.filter((_, j) => j !== i).map(clause), `(${near.join(" OR ")})`].join(" AND ")];
+  }).slice(0, 3);
 }
 
 async function schools(where: string, count: string, ms = 9000): Promise<School[]> {
   const data = await getJson("schools", query(NCES, {
-    where, outFields: "NCESSCH,NAME,STREET,CITY,STATE,LAT,LON", returnGeometry: "false", orderByFields: "NAME", resultRecordCount: count,
-  }), { ms });
+    outFields: "NCESSCH,NAME,STREET,CITY,STATE,LAT,LON", returnGeometry: "false", orderByFields: "NAME", resultRecordCount: count,
+  }), { ms, method: "POST", body: new URLSearchParams({ where }) }); // a search for typos is too long for an address
   if (!Array.isArray(data.features)) throw new SourceError("schools", data.error?.message ?? "no list came back");
   return data.features.map((f: { attributes: NcesRow }) => toSchool(f.attributes));
 }
 /**
  * The federal list files some schools under a town their families never say, so "Kolter Elementary, Houston" is in Bellaire.
- * When every word together finds nothing, the last words are dropped one at a time, and `loose` says so.
+ * When every word together finds nothing, it looks for names one letter away and says `close`.
+ * Then the last words are dropped one at a time, and `loose` says so.
  */
-export async function searchSchools(q: string): Promise<{ schools: School[]; loose: boolean }> {
+export async function searchSchools(q: string): Promise<{ schools: School[]; loose: boolean; close?: boolean }> {
   const all = shortState(q.toUpperCase().split(/[\s,]+/).filter(Boolean));
   const state = all.length > 1 && CODES.has(all.at(-1)!) ? all.at(-1)! : null;
   const words = state ? all.slice(0, -1) : all;
@@ -125,8 +159,31 @@ export async function searchSchools(q: string): Promise<{ schools: School[]; loo
     // A state the family typed always counts, however many other words are dropped.
     const found = await schools(state ? `${where} AND STATE = '${state}'` : where, "12", Math.max(500, Math.min(9000, until - Date.now())));
     if (found.length) return { schools: found, loose: n < words.length };
+    if (n === words.length) {
+      const near = await closeSchools(searchWords(some) ?? [], state, until);
+      if (near.length) return { schools: near, loose: false, close: true };
+    }
   }
   return { schools: [], loose: false };
+}
+/** This look is extra, so when it fails or is slow the plain search goes on without it. */
+async function closeSchools(words: string[], state: string | null, until: number): Promise<School[]> {
+  const ms = Math.min(5000, until - Date.now());
+  if (ms < 500) return [];
+  const lists = await Promise.all(closeWhere(words).map((where) => schools(state ? `${where} AND STATE = '${state}'` : where, "2000", ms).catch(() => [])));
+  const list = [...new Map(lists.flat().map((s) => [s.id, s])).values()];
+  const typed = words.filter(maybeWrong);
+  // Half a word matches many names, so each result is checked here.
+  return list.filter((s) => {
+    const has = `${s.name} ${s.city}`.toUpperCase().split(/[^A-Z0-9']+/);
+    return typed.every((t) => has.some((w) => w.includes(t) || oneSlip(t, w)));
+  }).slice(0, 12);
+}
+/** Schools whose maps ship with the site. They open even when every other server is down. */
+export function readySchools(q: string): School[] {
+  const words = searchWords(q) ?? [];
+  const hits = (ready as School[]).filter((s) => words.every((w) => ` ${s.name} ${s.city} ${s.state}`.toUpperCase().includes(w.length < 3 ? ` ${w}` : w)));
+  return hits.length ? hits : (ready as School[]).slice(0, 5);
 }
 export const schoolById = async (id: string): Promise<School | null> => (/^\d{12}$/.test(id) ? ((await schools(`NCESSCH = '${id}'`, "1"))[0] ?? null) : null);
 

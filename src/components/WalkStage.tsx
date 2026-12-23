@@ -83,7 +83,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
   const id = area.school.id;
 
   return (
-    <main className={waiting ? "relative h-svh min-h-[560px] overflow-hidden" : "stage"} data-done={done || undefined}>
+    <div className={waiting ? "relative h-svh min-h-[560px] overflow-hidden" : "stage"} data-done={done || undefined}>
       <div className={waiting ? "absolute inset-x-0 top-0 h-[50%] lg:left-[50%] lg:h-full" : "relative h-[52svh] min-h-[300px] bg-land lg:h-svh"}>
         <WalkMap
           className="block h-full w-full bg-land"
@@ -192,7 +192,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
           )}
         </div>
       )}
-    </main>
+    </div>
   );
 }
 

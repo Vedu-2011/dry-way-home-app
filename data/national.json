@@ -1,1 +1,10 @@
-null
+{
+ "schools": 98024,
+ "unmapped": 7453,
+ "mapped": 90571,
+ "inZone": 1935,
+ "inZonePct": 2.1,
+ "zoneNear": 59472,
+ "zoneNearPct": 65.7,
+ "readTo": "2026-12-23T10:38:02+00:00"
+}
