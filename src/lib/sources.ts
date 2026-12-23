@@ -1,0 +1,135 @@
+import { buildArea, HALF, type FemaFeature, type OsmElement } from "./engine/build";
+import { projector } from "./engine/geometry";
+import type { Area, School } from "./types";
+
+/** Live data for schools that are not prebuilt. Only a school name or id ever goes out, never a start point. */
+const AGENT = "dry-way-home/0.1 (student project)";
+const NCES = "https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PUBLICSCH_2425/MapServer/0/query";
+const FEMA = "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query";
+const OVERPASS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+];
+
+const BACKUP_AFTER = 6000;
+
+export class SourceError extends Error {
+  constructor(
+    public source: "schools" | "streets" | "flood",
+    detail: string,
+  ) {
+    super(`${source}: ${detail}`);
+  }
+}
+
+async function getJson(source: SourceError["source"], url: string, init: RequestInit & { ms: number }) {
+  const { ms, ...rest } = init;
+  try {
+    const res = await fetch(url, { ...rest, headers: { "User-Agent": AGENT, ...rest.headers }, signal: AbortSignal.timeout(ms) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    // Overpass and ArcGIS both report some errors with a 200, so a body that is not JSON is an error too.
+    return JSON.parse(await res.text());
+  } catch (e) {
+    throw new SourceError(source, e instanceof Error ? e.message : "failed");
+  }
+}
+
+const query = (base: string, params: Record<string, string>) => `${base}?${new URLSearchParams({ f: "json", ...params })}`;
+
+interface NcesRow {
+  NCESSCH: string;
+  NAME: string;
+  STREET: string | null;
+  CITY: string;
+  STATE: string;
+  LAT: number;
+  LON: number;
+}
+const toSchool = (r: NcesRow): School => ({ id: r.NCESSCH, name: r.NAME, street: r.STREET ?? undefined, city: r.CITY, state: r.STATE, lat: r.LAT, lon: r.LON });
+
+/** Many districts file short names: "KOLTER EL", "LAMAR H S". */
+const SHORT: Record<string, string[]> = { ELEMENTARY: ["EL", "ELEM", "ES"], MIDDLE: ["MS", "M S"], HIGH: ["HS", "H S"] };
+
+/** Each word must appear in the name, city, street or as the state. Letters, digits and a few marks only. */
+export function schoolWhere(q: string): string | null {
+  let words = q.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9'. -]/g, " ").split(/\s+/).filter(Boolean).slice(0, 7);
+  if (words.length > 1) words = words.filter((w) => w !== "SCHOOL");
+  if (words.join("").replace(/[^A-Z0-9]/g, "").length < 3) return null;
+  return words
+    .map((w) => {
+      const v = w.replace(/'/g, "''");
+      const parts = [`UPPER(NAME) LIKE '%${v}%'`, `UPPER(CITY) LIKE '${v}%'`, `UPPER(CITY) LIKE '% ${v}%'`];
+      if (/^[A-Z]{2}$/.test(w)) parts.push(`STATE = '${v}'`);
+      for (const short of SHORT[w] ?? []) parts.push(`UPPER(NAME) LIKE '% ${short}'`, `UPPER(NAME) LIKE '% ${short} %'`);
+      return `(${parts.join(" OR ")})`;
+    })
+    .join(" AND ");
+}
+
+async function schools(where: string, count: string): Promise<School[]> {
+  const data = await getJson("schools", query(NCES, {
+    where, outFields: "NCESSCH,NAME,STREET,CITY,STATE,LAT,LON", returnGeometry: "false", orderByFields: "NAME", resultRecordCount: count,
+  }), { ms: 9000 });
+  if (!Array.isArray(data.features)) throw new SourceError("schools", data.error?.message ?? "no list came back");
+  return data.features.map((f: { attributes: NcesRow }) => toSchool(f.attributes));
+}
+export const searchSchools = async (q: string) => {
+  const where = schoolWhere(q);
+  return where ? schools(where, "12") : [];
+};
+export const schoolById = async (id: string): Promise<School | null> => (/^\d{12}$/.test(id) ? ((await schools(`NCESSCH = '${id}'`, "1"))[0] ?? null) : null);
+
+function box(school: School, half: number) {
+  const { toLatLon } = projector(school.lat, school.lon);
+  const sw = toLatLon([-half, -half]);
+  const ne = toLatLon([half, half]);
+  return { s: sw.lat, w: sw.lon, n: ne.lat, e: ne.lon };
+}
+
+export async function fetchStreets(school: School): Promise<{ elements: OsmElement[]; date: string | null }> {
+  const { s, w, n, e } = box(school, HALF);
+  const bb = [s, w, n, e].map((v) => v.toFixed(6)).join(",");
+  const ql = `[out:json][timeout:25][bbox:${bb}];
+(way[highway][highway!~"^(motorway|motorway_link|proposed|construction|raceway)$"][service!~"^(driveway|parking_aisle|drive-through)$"];way[waterway~"^(river|stream|canal)$"];way[natural=water];);
+out geom qt;
+(nwr[amenity~"^(library|community_centre|fire_station|place_of_worship|school|townhall)$"][name];nwr[leisure=park][name];);
+out tags center qt;`;
+  const ask = async (url: string) => {
+    const data = await getJson("streets", url, { method: "POST", body: new URLSearchParams({ data: ql }), ms: 24000 });
+    if (data.remark && /error|timed out/i.test(data.remark)) throw new SourceError("streets", data.remark);
+    if (!Array.isArray(data.elements) || !data.elements.length) throw new SourceError("streets", "nothing came back");
+    return { elements: data.elements as OsmElement[], date: (data.osm3s?.timestamp_osm_base as string) ?? null };
+  };
+  // The second server is only asked when the first one fails or is slow.
+  const first = ask(OVERPASS[0]);
+  const slow = new Promise<void>((done) => {
+    const timer = setTimeout(done, BACKUP_AFTER);
+    first.then(() => clearTimeout(timer), () => (clearTimeout(timer), done()));
+  });
+  try {
+    return await Promise.any([first, slow.then(() => ask(OVERPASS[1]))]);
+  } catch (e) {
+    throw e instanceof AggregateError ? e.errors[0] : e;
+  }
+}
+
+export async function fetchFlood(school: School): Promise<FemaFeature[]> {
+  const { s, w, n, e } = box(school, HALF + 80);
+  const out: FemaFeature[] = [];
+  for (let offset = 0; ; offset = out.length) {
+    const data = await getJson("flood", query(FEMA, {
+      where: "1=1", geometry: [w, s, e, n].join(","), geometryType: "esriGeometryEnvelope", inSR: "4326", outSR: "4326",
+      spatialRel: "esriSpatialRelIntersects", outFields: "FLD_ZONE,SFHA_TF", returnGeometry: "true", geometryPrecision: "6",
+      orderByFields: "OBJECTID", resultOffset: String(offset),
+    }), { ms: 24000 });
+    // An error must never look like "no flood zones here".
+    if (!Array.isArray(data.features)) throw new SourceError("flood", data.error?.message ?? "no shapes came back");
+    out.push(...data.features);
+    if (!data.exceededTransferLimit || !data.features.length) return out;
+  }
+}
+
+export async function liveArea(school: School): Promise<Area> {
+  const [streets, fema] = await Promise.all([fetchStreets(school), fetchFlood(school)]);
+  return buildArea({ school, osm: streets.elements, fema, osmDate: streets.date, builtAt: new Date().toISOString() });
+}

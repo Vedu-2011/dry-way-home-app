@@ -244,7 +244,7 @@ describe("the plan helpers", () => {
     expect(streetsToAvoid(net, a.usual)).toEqual(["Main St", "Creek Ln"]);
   });
   it("39. meeting spots leave out places in the zone and sort by dry walk", () => {
-    const nodes = [
+    const nodes: { at: Pt; tags: Record<string, string> }[] = [
       { at: [350, 10] as Pt, tags: { amenity: "library", name: "Wet Library" } },
       { at: [780, 190] as Pt, tags: { amenity: "library", name: "Far Library" } },
       { at: [10, 195] as Pt, tags: { leisure: "park", name: "Near Park" } },
@@ -266,7 +266,13 @@ describe("the plan helpers", () => {
     expect(ex.picked).toBe("crossing");
     near(ex.at[0], 700);
   });
-  it("42. the mirror image of a town gives the mirror image of the answer", () => {
+  it("42. an equally short dry walk is the usual walk", () => {
+    const tie = street("Tie Rd", [0, 0], [0, 2], [800, 2], [800, 0]); // 804 m, against 800 m on Main St
+    const a = ask(world([main, tie], { zones: [rect(300, -50, 400, 1)] }), START);
+    expect(a.kind).toBe("usual-dry");
+    expect(names(a.usual)).toEqual(["Tie Rd"]);
+  });
+  it("43. the mirror image of a town gives the mirror image of the answer", () => {
     const flip = (pts: Pt[]) => pts.map(([x, y]): Pt => [-x, y]);
     const a = ask(world([main, north], { zones: [creek] }), START);
     const b = ask(world([main, north].map((w) => ({ ...w, pts: flip(w.pts) })), { zones: [flip(creek)] }), [-800, 0]);

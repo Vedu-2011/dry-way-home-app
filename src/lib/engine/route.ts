@@ -12,6 +12,9 @@ const SNAP_MAX = 8;
 /** Crossing open ground to reach the street costs more, so it is never used as a shortcut. */
 const OFF_PATH = 3;
 
+/** Street grids have many walks of equal length. If a dry one is within this many meters, it is the usual walk. */
+export const TIE = 5;
+
 const MASK_ALL = 0b1111;
 const MASK_DRY = 1 << DRY;
 const MASK_MAYBE = MASK_DRY | (1 << BRIDGE) | (1 << UNMAPPED);
@@ -230,6 +233,7 @@ export function answer(net: Net, start: Pt): Answer {
   if (usual.pieces.every((p) => p.cls === DRY)) return { kind: "usual-dry", reason: null, usual, dry: usual, maybe: null };
 
   const dry = search(overlay, s, e, MASK_DRY);
+  if (dry && dry.length <= usual.length + TIE) return { kind: "usual-dry", reason: null, usual: dry, dry, maybe: null };
   if (dry) return { kind: "dry-found", reason: null, usual, dry, maybe: null };
 
   const maybe = search(overlay, s, e, MASK_MAYBE);
@@ -272,6 +276,13 @@ export function reach(net: Net, mask = MASK_ALL) {
 
 const HALF_MILE = 804.672;
 
+/** Corners whose shortest walk to school crosses a zone, not counting ties with a dry walk. */
+function crossers(net: Net) {
+  const { length, wet } = reach(net);
+  const dry = reach(net, MASK_DRY).length;
+  return { length, dry, crosses: (n: number) => !!wet.get(n) && !((dry.get(n) ?? Infinity) <= length.get(n)! + TIE) };
+}
+
 /** Street corners: places where three or more pieces of mapped street or path meet. */
 function corners(net: Net) {
   const { nodes } = net.area;
@@ -282,14 +293,14 @@ function corners(net: Net) {
 
 /** Of the mapped corners within a half-mile walk, how many usual walks cross a zone? */
 export function cornersNearby(net: Net) {
-  const { length, wet } = reach(net);
+  const { length, crosses } = crossers(net);
   let total = 0;
   let crossing = 0;
   for (const n of corners(net)) {
     const d = length.get(n);
     if (d === undefined || d > HALF_MILE) continue;
     total++;
-    if (wet.get(n)) crossing++;
+    if (crosses(n)) crossing++;
   }
   return { total, crossing };
 }
@@ -299,7 +310,7 @@ export function cornersNearby(net: Net) {
  * so the page must say that it was picked for that.
  */
 export function exampleStart(net: Net): { at: Pt; picked: "crossing" | "plain" } | null {
-  const { length, wet } = reach(net);
+  const { length, dry, crosses } = crossers(net);
   const near = corners(net)
     .filter((n) => {
       const d = length.get(n);
@@ -307,10 +318,9 @@ export function exampleStart(net: Net): { at: Pt; picked: "crossing" | "plain" }
     })
     .sort((a, b) => Math.abs(length.get(a)! - HALF_MILE) - Math.abs(length.get(b)! - HALF_MILE) || a - b);
   if (!near.length) return null;
-  const crossing = near.filter((n) => wet.get(n));
+  const crossing = near.filter(crosses);
   if (!crossing.length) return { at: net.area.nodes[near[0]], picked: "plain" };
-  const dryReach = reach(net, MASK_DRY).length;
-  const withWay = crossing.find((n) => dryReach.has(n) && dryReach.get(n)! < 2200);
+  const withWay = crossing.find((n) => (dry.get(n) ?? Infinity) < 2200);
   return { at: net.area.nodes[withWay ?? crossing[0]], picked: "crossing" };
 }
 
