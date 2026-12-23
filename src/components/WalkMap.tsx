@@ -188,6 +188,13 @@ export function WalkMap(props: {
     const [cx, cy] = at([view.x, view.y]);
     const wetPiece = answer?.usual?.pieces.filter((p) => p.cls === WET).sort((a, b) => b.length - a.length)[0];
     const zoneWidth = cutAt ? wide(t.inZone(distance(answer!.usual!.wetLength, lang))) : 0;
+    const taken: [number, number, number, number][] = [
+        [-4, -36, 22, 6],
+        // the zoom buttons and the map credit sit on top of the drawing
+        ...(onStart ? [[cx + w - 68 / big, cy + h - 130 / big, cx + w, cy + h], [cx - w, cy + h - 40 / big, cx - w + 150 / big, cy + h]] as [number, number, number, number][] : []),
+        ...(start ? [[at(start)[0] - 12, at(start)[1] - 12, at(start)[0] + 12, at(start)[1] + 12] as [number, number, number, number]] : []),
+      ];
+    const edge: [number, number, number, number] = [cx - w + 4, cy - h + 4 + under / big, cx + w - 4, cy + h - 4];
     const placed = placeSigns(
       [
         { at: [[0, 0]], width: wide(t.school) },
@@ -195,16 +202,17 @@ export function WalkMap(props: {
         cutAt && !quiet ? { at: [...(wetPiece ? along(wetPiece.pts, [0.5, 0.3, 0.7]) : []), at(cutAt)], width: zoneWidth } : null,
         otherPts && !quiet ? { at: along(otherPts, [0.5, 0.4, 0.6, 0.3, 0.7]), width: wide(words.other) } : null,
         words.doubt && !quiet ? { at: along(doubt[0].pts, [0.5, 0, 1]), width: wide(words.doubt) } : null,
-        // This one shows alone, before the others, so it goes last and moves none of them.
-        cutAt && !quiet ? { at: [at(cutAt)], width: wide(t.zoneStarts) } : null,
       ],
       walk,
-      [[-4, -36, 22, 6], ...(start ? [[at(start)[0] - 12, at(start)[1] - 12, at(start)[0] + 12, at(start)[1] + 12] as [number, number, number, number]] : [])],
-      [cx - w + 4, cy - h + 4 + under / big, cx + w - 4, cy + h - 4],
+      taken,
+      edge,
     );
+    // "Flood zone starts here" shows before the last three, so only what is drawn by then is in its way.
+    const soFar = cutAt && usual ? along(upTo(usual, answer!.usual!.cut!.along), Array.from({ length: 80 }, (_, i) => i / 79)) : [];
+    placed.push(cutAt && !quiet ? placeSigns([{ at: [[0, 0]], width: wide(t.school) }, start ? { at: [at(start)], width: wide(t.start) } : null, { at: [at(cutAt)], width: wide(t.zoneStarts) }], soFar, taken, edge)[2] : null);
     return placed.map((p): Pt | null => p && [p[0] * s, -p[1] * s]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [usual, otherPts, answer, start, view, size, u, big, lang, quiet, under, words.other, words.doubt]);
+  }, [usual, otherPts, answer, start, view, size, u, big, lang, quiet, under, words.other, words.doubt, !onStart]);
 
   // --- tap, drag, keys ---
   const drag = useRef<{ id: number; x: number; y: number; view: View; moved: boolean } | null>(null);
