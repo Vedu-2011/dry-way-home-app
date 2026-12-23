@@ -32,7 +32,7 @@ test("one tap: the finished walk is on screen within 10 seconds of page load", a
   const map = page.getByRole("application");
   await expect(map).toBeInViewport({ ratio: 0.9 });
   await expect(map.getByText(`In the flood zone: ${feet} ft`)).toBeInViewport();
-  await expect(map.getByText(/Dry way: /)).toBeInViewport();
+  await expect(map.getByText(/Outside the zone: /)).toBeInViewport();
   await expect(page.getByRole("link", { name: "Make my family plan" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Try your school" })).toBeVisible();
 });

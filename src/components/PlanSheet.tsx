@@ -107,19 +107,19 @@ export function PlanSheet({ area }: { area: Area }) {
       <section className="grid gap-5 sm:grid-cols-2 print:grid-cols-2 print:gap-4">
         <Place label={t.meet} value={meet} spots={spots} onChange={(meet) => save({ meet })} />
         <Place label={t.second} value={second} spots={spots} onChange={(second) => save({ second })} />
-        <p className="text-[15px] sm:col-span-2 print:col-span-2 print:text-[9.5pt]">{suggested > 0 && `${t.suggested(suggested)} `}{spots.length ? t.askFirst : t.spotsNone}</p>
+        <p className="text-[15px] sm:col-span-2 print:col-span-2 print:text-[9.5pt]">{suggested > 0 && `${t.suggested(suggested)} `}{!spots.length ? t.spotsNone : !indoor.length && !meet ? t.spotsWet : t.askFirst}</p>
       </section>
 
-      <section className="grid gap-5 sm:grid-cols-[3fr_2fr] print:grid-cols-[3fr_2fr] print:gap-4">
+      <section className="grid gap-5 sm:grid-cols-[3fr_2fr] print:grid-cols-2 print:gap-4">
         <div className="grid content-start gap-2 print:gap-1">
-          <WalkMap className="aspect-[5/4] w-full rounded-xl bg-land print:h-[80mm]" area={area} start={start} answer={result} view={view} clock={Infinity} lang={lang} />
+          <WalkMap className="aspect-[5/4] w-full rounded-xl bg-land print:h-[74mm]" area={area} start={start} answer={result} view={view} clock={Infinity} lang={lang} />
           <ZoneKey area={area} lang={lang} className="text-[15px] print:text-[9.5pt]" />
         </div>
         <div className="grid content-start gap-4 print:gap-2">
           <div>
             <h2 className="heading">{t.planWalk}</h2>
             {words && <p><strong>{words.title}.</strong> {words.body}</p>}
-            {result?.kind === "none" && <p className="font-semibold">{t.noWay}</p>}
+            {(result?.kind === "none" || (result?.kind === "unknown" && !!result.usual?.wetLength)) && <p className="font-semibold">{t.noWay}</p>}
             {!plan.start && (
               <p className="mt-2 rounded-lg bg-peach px-3 py-2 print:p-0">
                 {t.planExample} <Link href={`/school/${area.school.id}`} className="link no-print">{t.planSetStart}</Link>

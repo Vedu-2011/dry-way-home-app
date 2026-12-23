@@ -199,7 +199,7 @@ export function WalkMap(props: {
       [
         { at: [[0, 0]], width: wide(t.school) },
         start ? { at: [at(start)], width: wide(t.start) } : null,
-        cutAt && !quiet ? { at: [...(wetPiece ? along(wetPiece.pts, [0.5, 0.3, 0.7]) : []), at(cutAt)], width: zoneWidth } : null,
+        cutAt && !quiet ? { at: [...(wetPiece ? along(wetPiece.pts, [0.5, 0.4, 0.6, 0.25, 0.75]) : [at(cutAt)])], width: zoneWidth } : null,
         otherPts && !quiet ? { at: along(otherPts, [0.5, 0.4, 0.6, 0.3, 0.7]), width: wide(words.other) } : null,
         words.doubt && !quiet ? { at: along(doubt[0].pts, [0.5, 0, 1]), width: wide(words.doubt) } : null,
       ],
