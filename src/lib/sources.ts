@@ -62,9 +62,28 @@ const toSchool = (r: NcesRow): School => ({ id: r.NCESSCH, name: r.NAME, street:
 /** Many districts file short names: "KOLTER EL", "LAMAR H S". */
 const SHORT: Record<string, string[]> = { ELEMENTARY: ["EL", "ELEM", "ES"], MIDDLE: ["MS", "M S"], HIGH: ["HS", "H S"] };
 
+const STATES: Record<string, string> = {
+  ALABAMA: "AL", ALASKA: "AK", ARIZONA: "AZ", ARKANSAS: "AR", CALIFORNIA: "CA", COLORADO: "CO", CONNECTICUT: "CT", DELAWARE: "DE", FLORIDA: "FL",
+  GEORGIA: "GA", HAWAII: "HI", IDAHO: "ID", ILLINOIS: "IL", INDIANA: "IN", IOWA: "IA", KANSAS: "KS", KENTUCKY: "KY", LOUISIANA: "LA", MAINE: "ME",
+  MARYLAND: "MD", MASSACHUSETTS: "MA", MICHIGAN: "MI", MINNESOTA: "MN", MISSISSIPPI: "MS", MISSOURI: "MO", MONTANA: "MT", NEBRASKA: "NE", NEVADA: "NV",
+  "NEW HAMPSHIRE": "NH", "NEW JERSEY": "NJ", "NEW MEXICO": "NM", "NEW YORK": "NY", "NORTH CAROLINA": "NC", "NORTH DAKOTA": "ND", OHIO: "OH",
+  OKLAHOMA: "OK", OREGON: "OR", PENNSYLVANIA: "PA", "RHODE ISLAND": "RI", "SOUTH CAROLINA": "SC", "SOUTH DAKOTA": "SD", TENNESSEE: "TN", TEXAS: "TX",
+  UTAH: "UT", VERMONT: "VT", VIRGINIA: "VA", WASHINGTON: "WA", "WEST VIRGINIA": "WV", WISCONSIN: "WI", WYOMING: "WY",
+};
+/** "Lincoln Portland Oregon" -> "Lincoln Portland OR". Only at the end, because "Washington Elementary" is a school. */
+function shortState(words: string[]): string[] {
+  for (const n of [2, 1]) {
+    const code = words.length > n ? STATES[words.slice(-n).join(" ")] : undefined;
+    // "George Washington" is far more often a school than a state, so Washington needs a school and a city in front.
+    if (code && !(code === "WA" && words.length < 3)) return [...words.slice(0, -n), code];
+  }
+  return words;
+}
+
 /** Each word must appear in the name, city, street or as the state. Letters, digits and a few marks only. */
 export function schoolWhere(q: string): string | null {
-  let words = q.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9'. -]/g, " ").split(/\s+/).filter(Boolean).slice(0, 7);
+  let words = q.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9'. -]/g, " ").split(/\s+/).filter(Boolean);
+  words = shortState(words).slice(0, 7);
   if (words.length > 1) words = words.filter((w) => w !== "SCHOOL");
   if (words.join("").replace(/[^A-Z0-9]/g, "").length < 3) return null;
   return words

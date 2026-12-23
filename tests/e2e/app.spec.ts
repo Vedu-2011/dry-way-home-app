@@ -50,9 +50,9 @@ test("reduced motion shows the end at once", async ({ page }) => {
   await expect(result(page)).toBeVisible({ timeout: 700 });
 });
 
-test("front page, plan, letter and method pass axe, fit the screen and never say safe", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const path of ["/", `/plan/${SAMPLE}`, `/letter/${SAMPLE}`, "/method"]) {
+for (const path of ["/", `/plan/${SAMPLE}`, `/letter/${SAMPLE}`, "/method"])
+  test(`${path} passes axe, fits the screen and never says safe`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
     await expect(page.locator("h1")).toBeVisible();
     await axe(page);
@@ -62,9 +62,7 @@ test("front page, plan, letter and method pass axe, fit the screen and never say
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
     await fits(page);
     await neverSafe(page);
-    await page.getByRole("button", { name: "English" }).click();
-  }
-});
+  });
 
 for (const s of SCHOOLS)
   test(`real school in ${s.state}: ${s.kind}`, async ({ page }) => {
@@ -112,7 +110,7 @@ test("the map answers to the keyboard", async ({ page }) => {
 });
 
 test("a stranger gets from a school name to a one-page plan", async ({ page }) => {
-  // The school list is a live federal server, so the search answer is fixed here. The live one is checked by scripts/live-check.ts.
+  // The school list is a live federal server, so the search answer is fixed here. The live one is checked by hand, see the handoff.
   await page.route("**/api/schools?*", (r) => r.fulfill({ json: { schools: [{ id: "062664004012", name: "Bel Aire Park Elementary", city: "Napa", state: "CA", lat: 38.3, lon: -122.3 }] } }));
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
@@ -131,17 +129,16 @@ test("a stranger gets from a school name to a one-page plan", async ({ page }) =
   expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
 });
 
-test("every printed plan is one page, in both languages", async ({ page }) => {
-  for (const lang of ["en", "es"])
-    for (const id of [SAMPLE, ...SCHOOLS.map((s) => s.id)]) {
+for (const lang of ["en", "es"])
+  for (const id of [SAMPLE, ...SCHOOLS.map((s) => s.id)])
+    test(`printed plan is one page: ${id} ${lang}`, async ({ page }) => {
+      await page.addInitScript((l) => localStorage.setItem("dwh:lang", l), lang);
       await page.goto(`/plan/${id}`);
-      await page.evaluate((l) => localStorage.setItem("dwh:lang", l), lang);
-      await page.reload();
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expect(page.locator("h1")).toBeVisible();
       const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
-      expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g), `${id} ${lang}`).toHaveLength(1);
-    }
-});
+      expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+    });
 
 test("says what went wrong when a map server is down, and tries again", async ({ page }) => {
   let down = true;
