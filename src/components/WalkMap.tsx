@@ -119,11 +119,9 @@ export function WalkMap(props: {
   const layers = useMemo(
     () => (
       <>
-        <mask id="gap">
-          <path d={base.gap} fill="#fff" />
-          {base.covered.map((d, i) => <path key={i} d={d} fill="#000" stroke="#000" strokeWidth={2} fillRule="evenodd" />)}
-        </mask>
-        <path d={base.gap} fill="url(#dots)" mask="url(#gap)" />
+        {/* Dots everywhere, then mapped ground painted over them. A mask would be shorter, but PDFs get masks wrong. */}
+        <path d={base.gap} fill="url(#dots)" />
+        {base.covered.map((d, i) => <path key={i} d={d} fill="var(--land)" stroke="var(--land)" strokeWidth={2} fillRule="evenodd" />)}
         <path d={base.water} fill="var(--water)" />
         <path d={base.creeks} fill="none" stroke="var(--water)" strokeWidth={5} strokeLinejoin="round" />
         {base.zones.map((d, i) => <path key={i} d={d} fill="var(--zone)" fillRule="evenodd" />)}
