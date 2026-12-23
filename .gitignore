@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+coverage
+test-results
+playwright-report
+.env*.local
+.netlify
+next-env.d.ts
+*.tsbuildinfo
+.cache
+.DS_Store
+# planning notes stay on the Mac
+docs/AUTOPLAN.md
+docs/PLAN-DRY-WAY-HOME.md
