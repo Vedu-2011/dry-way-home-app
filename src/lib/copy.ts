@@ -63,14 +63,14 @@ const en = {
   offPath: "straight across to the nearest street, with no path on the map",
   cls: ["outside the zone", "in the flood zone", "bridge over the zone", "not mapped by FEMA"],
   corners: (x: number, n: number) => `From ${x} of the ${n} street corners within a half-mile walk, the shortest way to school crosses the zone.`,
-  around: (k: number, of: number): string => (k ? `From ${k} of those ${of}, another way stays out of it.` : "I found no way around it from any of them."),
-  noWay: "Don’t plan on walking when it floods. Plan a pickup, or waiting at school until officials say the streets are open.",
+  around: (k: number, of: number): string => (k ? `From ${k} of those ${of}, another way stays out of it.` : "I can’t confirm a way around it from any of them."),
+  noWay: "Don’t plan on walking when it floods. Plan a pickup, or waiting with school staff until officials say the streets are open.",
   notAll: "That is not a promise. FEMA maps miss flash floods and street flooding.",
   planExample: "This map uses an example corner, not yours.",
   planSetStart: "Set your start",
   planWalk: "The walk",
   planTitle: "Our flood plan",
-  stay: "If streets are flooded, stay at school until this person comes",
+  stay: "If streets are flooded, stay with school staff until this person comes",
   stayWhy: "Tell the school office this name too. Ask who is allowed to pick up your child.",
   meet: "If the school closes early, we meet at",
   second: "If we can’t get there, go to",
@@ -95,7 +95,7 @@ const en = {
   rules: "The rules",
   rule: [
     "Never walk or drive through flood water, even if it looks shallow.",
-    "If water is on the street, turn around, go back to school or our meeting place, and call.",
+    "If water is on the street, turn around, go back to school staff or our meeting place, and call.",
     "If anyone is in danger, call 911.",
     "Do what officials, teachers and crossing guards say. Turn on emergency alerts on your phone.",
   ],
@@ -185,14 +185,14 @@ const es: Copy = {
   offPath: "línea recta hasta la calle más cercana, sin camino en el mapa",
   cls: ["fuera de la zona", "en zona de inundación", "puente sobre la zona", "sin mapa de FEMA"],
   corners: (x, n) => `Desde ${x} de las ${n} esquinas de calles a media milla o menos a pie, el camino más corto a la escuela cruza la zona.`,
-  around: (k, of) => (k ? `Desde ${k} de esas ${of}, otro camino queda fuera.` : "No encontré cómo rodearla desde ninguna de ellas."),
-  noWay: "No cuente con ir a pie cuando se inunde. Planee que alguien los recoja, o esperar en la escuela hasta que las autoridades digan que las calles están abiertas.",
+  around: (k, of) => (k ? `Desde ${k} de esas ${of}, otro camino queda fuera.` : "No puedo confirmar cómo rodearla desde ninguna de ellas."),
+  noWay: "No cuente con ir a pie cuando se inunde. Planee que alguien los recoja, o esperar con el personal de la escuela hasta que las autoridades digan que las calles están abiertas.",
   notAll: "Eso no es una promesa. Los mapas de FEMA no muestran las inundaciones repentinas ni las de calles.",
   planExample: "Este mapa usa una esquina de ejemplo, no la suya.",
   planSetStart: "Marcar su inicio",
   planWalk: "El camino",
   planTitle: "Nuestro plan para inundaciones",
-  stay: "Si las calles están inundadas, espera en la escuela hasta que llegue",
+  stay: "Si las calles están inundadas, espera con el personal de la escuela hasta que llegue",
   stayWhy: "Dé este nombre también a la oficina de la escuela. Pregunte quién puede recoger a su hijo.",
   meet: "Si la escuela cierra temprano, nos vemos en",
   second: "Si no podemos llegar, vamos a",
@@ -217,7 +217,7 @@ const es: Copy = {
   rules: "Las reglas",
   rule: [
     "Nunca camine ni maneje por agua de inundación, aunque parezca poca.",
-    "Si hay agua en la calle, regrese a la escuela o al lugar de encuentro, y llame.",
+    "Si hay agua en la calle, regrese con el personal de la escuela o al lugar de encuentro, y llame.",
     "Si alguien está en peligro, llame al 911.",
     "Haga lo que digan las autoridades, los maestros y los guardias de cruce. Active las alertas de emergencia en su teléfono.",
   ],
@@ -265,7 +265,7 @@ const REASONS: Record<Lang, Record<Reason, string>> = {
     bridge: "La única vuelta usa un puente sobre la zona. El mapa no dice si el puente queda por encima del agua.",
     unmapped: "Parte del camino está en terreno sin mapa de FEMA. Sin mapa no quiere decir sin riesgo.",
     "bridge-and-unmapped": "La única vuelta usa un puente sobre la zona y terreno sin mapa de FEMA.",
-    "no-path-near-start": "No hay calle ni camino en el mapa cerca de ese inicio. Toque más cerca de una calle.",
+    "no-path-near-start": "Desde ese inicio no encontré calle ni camino cercano en el mapa al que se llegue sin cruzar agua, una autopista o vías de tren. Toque más cerca de una calle.",
     "no-path-near-school": "No hay calle ni camino en el mapa cerca del punto de esta escuela.",
     "not-connected": "Las calles del mapa no conectan este inicio con la escuela.",
     "outside-map": "Ese inicio está fuera del mapa. Toque a menos de una milla de la escuela.",
@@ -277,7 +277,8 @@ export function verdict(a: Answer, lang: Lang): { title: string; body: string } 
   const es = lang === "es";
   const why = a.reason ? REASONS[lang][a.reason] : "";
   const wet = a.usual?.wetLength ? (es ? `El camino usual pasa ${d(a.usual.wetLength)} dentro de la zona de alto riesgo. ` : `The usual walk spends ${d(a.usual.wetLength)} in the high-risk zone. `) : "";
-  const over = !wet && a.usual?.pieces.some((p) => p.cls === 2) ? (es ? "El camino usual pasa por un puente sobre la zona. " : "The usual walk uses a bridge over the zone. ") : "";
+  const over = !wet && a.usual?.pieces.some((p) => p.cls === 2) ? (es ? "El camino usual pasa por un puente sobre la zona. " : "The usual walk uses a bridge over the zone. ")
+    : !wet && a.kind === "dry-found" && a.usual?.pieces.some((p) => p.cls === 3) ? (es ? "El camino usual pasa por terreno sin mapa de FEMA. " : "The usual walk is partly on ground FEMA hasn’t mapped. ") : "";
   switch (a.kind) {
     case "usual-dry":
       return es
@@ -289,6 +290,8 @@ export function verdict(a: Answer, lang: Lang): { title: string; body: string } 
       // Within 15 meters, "longer" would be too exact for this map.
       const size = more > 15
         ? es ? `Este es ${d(more)} más largo: ${total} en total.` : `This one is ${d(more)} longer: ${total} in all.`
+        : more < -15
+        ? es ? `Este es ${d(-more)} más corto: ${total} en total.` : `This one is ${d(-more)} shorter: ${total} in all.`
         : es ? `Este mide más o menos lo mismo: ${total} en total.` : `This one is about the same length: ${total} in all.`;
       const far = more > 1609 ? (es ? " Es una vuelta larga para ir a pie." : " That is a long way round on foot.") : "";
       return es

@@ -46,7 +46,7 @@ export function PlanSheet({ area }: { area: Area }) {
   const wetStreets = useMemo(() => streetsToAvoid(net, result?.usual ?? null), [net, result]);
   const gaps = useMemo(() => gapsNearby(net), [net]);
   const avoid = wetStreets.slice(0, SHOWN);
-  const shared = avoid.filter((s) => result?.dry?.pieces.some((p) => p.name === s));
+  const shared = avoid.filter((s) => result?.kind === "dry-found" && result.dry!.pieces.some((p) => p.name === s));
   const more = wetStreets.length - avoid.length;
   const view = useMemo(() => {
     const routes = [result?.usual, result?.dry, result?.maybe];

@@ -187,8 +187,7 @@ export function WalkMap(props: {
     const [w, h] = [(size.w * u) / s / 2, (size.h * u) / s / 2];
     const [cx, cy] = at([view.x, view.y]);
     const wetPiece = answer?.usual?.pieces.filter((p) => p.cls === WET).sort((a, b) => b.length - a.length)[0];
-    // The long sign and the short one take turns in the same place, so leave room for the long one.
-    const zoneWidth = cutAt ? Math.max(wide(t.zoneStarts), wide(t.inZone(distance(answer!.usual!.wetLength, lang)))) : 0;
+    const zoneWidth = cutAt ? wide(t.inZone(distance(answer!.usual!.wetLength, lang))) : 0;
     const placed = placeSigns(
       [
         { at: [[0, 0]], width: wide(t.school) },
@@ -196,6 +195,8 @@ export function WalkMap(props: {
         cutAt && !quiet ? { at: [...(wetPiece ? along(wetPiece.pts, [0.5, 0.3, 0.7]) : []), at(cutAt)], width: zoneWidth } : null,
         otherPts && !quiet ? { at: along(otherPts, [0.5, 0.4, 0.6, 0.3, 0.7]), width: wide(words.other) } : null,
         words.doubt && !quiet ? { at: along(doubt[0].pts, [0.5, 0, 1]), width: wide(words.doubt) } : null,
+        // This one shows alone, before the others, so it goes last and moves none of them.
+        cutAt && !quiet ? { at: [at(cutAt)], width: wide(t.zoneStarts) } : null,
       ],
       walk,
       [[-4, -36, 22, 6], ...(start ? [[at(start)[0] - 12, at(start)[1] - 12, at(start)[0] + 12, at(start)[1] + 12] as [number, number, number, number]] : [])],
@@ -325,7 +326,7 @@ export function WalkMap(props: {
           )}
           {signs[0] && <g transform={pin(signs[0])}><Tag text={t.school} /></g>}
           {signs[1] && <g transform={pin(signs[1])}><Tag text={t.start} /></g>}
-          {stopped && signs[2] && <g transform={pin(signs[2])}><Tag text={words.zone} tone="var(--wet)" /></g>}
+          {stopped && signs[wet >= 1 ? 2 : 5] && <g transform={pin(signs[wet >= 1 ? 2 : 5]!)}><Tag text={words.zone} tone="var(--wet)" /></g>}
           {detour >= 1 && signs[3] && <g transform={pin(signs[3])}><Tag text={words.other} tone={answer!.dry ? "var(--dry)" : "var(--ink)"} /></g>}
           {stopped && signs[4] && <g transform={pin(signs[4])}><Tag text={words.doubt} /></g>}
         </g>

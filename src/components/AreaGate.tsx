@@ -8,9 +8,10 @@ import { SchoolSearch, seen } from "./SchoolSearch";
 type Problem = keyof (typeof COPY)["en"]["areaError"];
 const loaded = new Map<string, Area>();
 
-async function load(id: string, onRetry: () => void, tries = 2): Promise<Area> {
+async function load(id: string, onRetry: () => void, tries = 1): Promise<Area> {
   const had = loaded.get(id);
   if (had) return had;
+  const began = Date.now();
   const get = (url: string) => fetch(url).catch(() => Promise.reject("offline"));
   let res = await get(`/areas/${id}.json`);
   if (!res.ok) res = await get(`/api/area/${id}`);
@@ -19,8 +20,8 @@ async function load(id: string, onRetry: () => void, tries = 2): Promise<Area> {
     // FEMA or the street server is down. A plan saved on this device still opens.
     const kept = await (window.caches?.match(`/areas/${id}.json`) ?? Promise.resolve(undefined)).catch(() => undefined);
     if (kept) return kept.json();
-    // These servers drop a request now and then. The second or third try often works.
-    if (res.status >= 500 && tries > 0) {
+    // These servers drop a request now and then, and a second try often works. After a slow failure they are down, so say so.
+    if (res.status >= 500 && tries > 0 && Date.now() - began < 12_000) {
       onRetry();
       await new Promise((r) => setTimeout(r, 1500));
       return load(id, onRetry, tries - 1);

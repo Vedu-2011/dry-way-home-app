@@ -142,9 +142,9 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
               <div className="grid gap-2" data-testid="result" data-kind={result!.kind}>
                 <h2 className={`font-display text-[2.4rem] leading-none font-black tracking-tight text-balance ${MARK[result!.kind]}`}>{words.title}</h2>
                 <p className="text-lg">{words.body}</p>
-                {result!.kind === "none" && <p className="text-lg font-semibold">{t.noWay}</p>}
+                {(result!.kind === "none" || (result!.kind === "unknown" && !!result!.usual?.wetLength)) && <p className="text-lg font-semibold">{t.noWay}</p>}
                 {result!.kind === "usual-dry" && <p className="text-lg font-semibold">{t.notAll}</p>}
-                {corners.crossing > 0 && <p>{t.corners(corners.crossing, corners.total)} {t.around(corners.around, corners.crossing)}</p>}
+                {corners.crossing > 0 && <p>{t.corners(corners.crossing, corners.total)} {(corners.around > 0 || result!.kind !== "dry-found") && t.around(corners.around, corners.crossing)}</p>}
               </div>
             ) : null}
           </div>

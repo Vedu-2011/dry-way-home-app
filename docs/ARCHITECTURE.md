@@ -34,6 +34,7 @@ The map is drawn from the area file itself. There is no tile server, so nobody o
 The usual walk is always the shortest one, even when a dry walk is just as short, so the wet part is never hidden.
 A zone counts as high-risk when FEMA flags it or when its letter starts with A or V. Ground counts as low-risk only when FEMA says so outright; an empty flag is "not mapped".
 From the start to the nearest street the line is straight. It may not cross mapped water, freeways or tracks. Fords and locked gates stop a walk.
+- A start within 5 meters of a street is on it and follows it. It never cuts across to another street.
 - If the paths nearest the school or the start join nothing (footpaths inside a campus), every street within the limit is tried, not only those close to the nearest path.
 A meeting place is offered only if its whole outline is outside every zone (25 meters clear when it is a single point), and never the school itself.
 

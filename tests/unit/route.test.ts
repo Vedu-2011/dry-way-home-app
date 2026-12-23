@@ -343,4 +343,12 @@ describe("messy real-world data", () => {
     expect(a.usual!.length).toBeLessThan(1040);
     expect(cornersNearby(prepare(town)).total).toBeGreaterThan(5);
   });
+  it("53. a start on a street follows it, and never cuts across to a street the zone misses", () => {
+    // Low Rd dips into the zone 100 m from the start. High Rd runs 50 m away and joins it past the zone.
+    const low = street("Low Rd", [800, 0], [400, 0], [0, 0]);
+    const high = street("High Rd", [900, 50], [800, 50], [400, 50], [400, 0]);
+    const a = ask(world([low, high], { zones: [rect(600, -20, 700, 20)] }), START);
+    expect(a.kind).toBe("none");
+    expect(a.usual!.wetLength).toBeGreaterThan(90);
+  });
 });

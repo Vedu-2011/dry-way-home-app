@@ -11,6 +11,8 @@ const SNAP_EXTRA = 60;
 /** When the school's nearest paths lead to less than this share of the map, they are an island. */
 const ISLAND = 0.1;
 const SNAP_MAX = 8;
+/** A start this close to a street is on it, and follows it. Cutting across to another street could hide a zone on the first one. */
+const ON_STREET = 5;
 /** Crossing open ground to reach the street costs more, so it is never used as a shortcut. */
 const OFF_PATH = 3;
 
@@ -243,7 +245,8 @@ export function answer(net: Net, start: Pt): Answer {
 function solve(net: Net, start: Pt, wide: boolean): Answer {
   const { area, flood } = net;
   if (Math.abs(start[0]) > area.half || Math.abs(start[1]) > area.half) return unknown("outside-map");
-  const startSnaps = snaps(net, start, START_SNAP, wide);
+  let startSnaps = snaps(net, start, START_SNAP, wide);
+  if (!wide && startSnaps[0]?.d <= ON_STREET) startSnaps = startSnaps.filter((s) => s.d <= ON_STREET);
   if (!startSnaps.length) return unknown("no-path-near-start");
   const schoolSnaps = snaps(net, [0, 0], SCHOOL_SNAP, wide);
   if (!schoolSnaps.length) return unknown("no-path-near-school");

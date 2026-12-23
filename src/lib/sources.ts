@@ -72,6 +72,7 @@ const STATES: Record<string, string> = {
   OKLAHOMA: "OK", OREGON: "OR", PENNSYLVANIA: "PA", "RHODE ISLAND": "RI", "SOUTH CAROLINA": "SC", "SOUTH DAKOTA": "SD", TENNESSEE: "TN", TEXAS: "TX",
   UTAH: "UT", VERMONT: "VT", VIRGINIA: "VA", WASHINGTON: "WA", "WEST VIRGINIA": "WV", WISCONSIN: "WI", WYOMING: "WY",
 };
+const CODES = new Set([...Object.values(STATES), "DC"]);
 /** "Lincoln Portland Oregon" -> "Lincoln Portland OR". Only at the end, because "Washington Elementary" is a school. */
 function shortState(words: string[]): string[] {
   for (const n of [2, 1]) {
@@ -99,10 +100,10 @@ export function schoolWhere(q: string): string | null {
     .join(" AND ");
 }
 
-async function schools(where: string, count: string): Promise<School[]> {
+async function schools(where: string, count: string, ms = 9000): Promise<School[]> {
   const data = await getJson("schools", query(NCES, {
     where, outFields: "NCESSCH,NAME,STREET,CITY,STATE,LAT,LON", returnGeometry: "false", orderByFields: "NAME", resultRecordCount: count,
-  }), { ms: 9000 });
+  }), { ms });
   if (!Array.isArray(data.features)) throw new SourceError("schools", data.error?.message ?? "no list came back");
   return data.features.map((f: { attributes: NcesRow }) => toSchool(f.attributes));
 }
@@ -111,11 +112,18 @@ async function schools(where: string, count: string): Promise<School[]> {
  * When every word together finds nothing, the last words are dropped one at a time, and `loose` says so.
  */
 export async function searchSchools(q: string): Promise<{ schools: School[]; loose: boolean }> {
-  const words = q.split(/[\s,]+/).filter(Boolean);
+  const all = shortState(q.toUpperCase().split(/[\s,]+/).filter(Boolean));
+  const state = all.length > 1 && CODES.has(all.at(-1)!) ? all.at(-1)! : null;
+  const words = state ? all.slice(0, -1) : all;
+  const until = Date.now() + 13_000;
   for (let n = words.length; n > 0 && words.length - n < 4; n--) {
-    const where = schoolWhere(words.slice(0, n).join(" "));
+    const some = words.slice(0, n).join(" ");
+    // A stub like "St" would match half the country.
+    if (n < words.length && some.replace(/[^A-Z0-9]/g, "").length < 4) break;
+    const where = schoolWhere(some);
     if (!where) break;
-    const found = await schools(where, "12");
+    // A state the family typed always counts, however many other words are dropped.
+    const found = await schools(state ? `${where} AND STATE = '${state}'` : where, "12", Math.max(500, Math.min(9000, until - Date.now())));
     if (found.length) return { schools: found, loose: n < words.length };
   }
   return { schools: [], loose: false };

@@ -39,7 +39,7 @@
  "allCorners": {
   "schools": 259,
   "corners": 9127,
-  "meanPct": 8.6
+  "meanPct": 8.7
  },
  "rows": [
   {
@@ -1879,8 +1879,8 @@
    "osmDate": "2026-12-23T08:39:35Z",
    "readAt": "2026-12-23T08:41:23.780Z",
    "everyCorner": {
-    "crosses": 14,
-    "clear": 1,
+    "crosses": 15,
+    "clear": 0,
     "cannotTell": 0
    },
    "usual": "crosses",
@@ -2211,7 +2211,7 @@
    "kind": "unknown",
    "reason": "unmapped",
    "meters": {
-    "usual": 254.70457331000637,
+    "usual": 336.1920090418584,
     "wet": 0,
     "dry": null
    }
@@ -4347,8 +4347,8 @@
    "osmDate": "2026-07-24T11:04:51Z",
    "readAt": "2026-12-23T08:54:53.645Z",
    "everyCorner": {
-    "crosses": 27,
-    "clear": 51,
+    "crosses": 28,
+    "clear": 50,
     "cannotTell": 0
    },
    "usual": "clear",
@@ -5364,9 +5364,9 @@
    "kind": "usual-dry",
    "reason": null,
    "meters": {
-    "usual": 125.98205141963555,
+    "usual": 95.24345053258044,
     "wet": 0,
-    "dry": 125.98205141963555
+    "dry": 95.24345053258044
    }
   },
   {
