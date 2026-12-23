@@ -189,3 +189,34 @@ test("the method page shows the saved results", async ({ page }) => {
   expect(results.crosscheck.schools).toBeGreaterThanOrEqual(20);
   await expect(page.getByText(`For ${results.crosscheck.schools} real schools`)).toBeVisible();
 });
+
+test("a saved plan opens with no internet", async ({ page, context }) => {
+  await page.goto(`/plan/${SAMPLE}`);
+  await page.getByLabel("Name 1").fill("Aunt Example");
+  await expect(page.getByTestId("offline")).toContainText("opens on this device with no internet", { timeout: 20_000 });
+  await context.setOffline(true);
+  // A new tab, so nothing is left over in memory.
+  const tab = await context.newPage();
+  await tab.goto(`/plan/${SAMPLE}`);
+  await expect(tab.getByLabel("Name 1")).toHaveValue("Aunt Example");
+  await expect(tab.getByRole("img", { name: "Usual walk" })).toBeVisible();
+  expect(await tab.evaluate(() => document.fonts.ready.then(() => document.fonts.check("700 20px 'Gabarito Variable'")))).toBe(true);
+  await tab.getByRole("link", { name: "Back to the walk" }).click();
+  await expect(result(tab)).toBeVisible({ timeout: 10_000 });
+  // The installed app opens on the front page, and leads back to the plan.
+  await tab.goto("/");
+  await tab.getByRole("link", { name: "My plan" }).click();
+  await expect(tab.getByLabel("Name 1")).toHaveValue("Aunt Example");
+  // A school that was never saved says why it can't open.
+  await tab.goto(`/school/${SCHOOLS[0].id}`);
+  await expect(tab).toHaveURL(/\/$/);
+  await context.setOffline(false);
+  await page.getByRole("button", { name: "Erase what I wrote" }).click();
+  await expect.poll(() => page.evaluate(async (id) => !!(await caches.match(`/plan/${id}`)), SAMPLE)).toBe(false);
+});
+
+test("the site can be installed", async ({ request }) => {
+  const m = await (await request.get("/manifest.webmanifest")).json();
+  expect(m.display).toBe("standalone");
+  for (const i of m.icons) expect((await request.get(i.src)).ok()).toBe(true);
+});

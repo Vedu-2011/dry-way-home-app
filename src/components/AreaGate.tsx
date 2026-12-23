@@ -11,8 +11,9 @@ const loaded = new Map<string, Area>();
 async function load(id: string): Promise<Area> {
   const had = loaded.get(id);
   if (had) return had;
-  let res = await fetch(`/areas/${id}.json`);
-  if (!res.ok) res = await fetch(`/api/area/${id}`);
+  const get = (url: string) => fetch(url).catch(() => Promise.reject("offline"));
+  let res = await get(`/areas/${id}.json`);
+  if (!res.ok) res = await get(`/api/area/${id}`);
   const data = await res.json().catch(() => ({ error: "unknown" }));
   if (!res.ok) throw data.error;
   loaded.set(id, data);

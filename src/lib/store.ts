@@ -59,6 +59,10 @@ function parse(raw: string | null): Plan {
     return EMPTY;
   }
 }
+/** The last plan opened, so the menu can lead back to it. */
+export const useLastPlan = () => useStored("dwh:last");
+export const rememberPlan = (id: string | null) => write("dwh:last", id);
+
 export function usePlan(id: string) {
   const key = `dwh:plan:${id}`;
   const plan = parse(useStored(key));

@@ -4,6 +4,7 @@ import type { Answer, PlaceKind, Reason } from "./types";
 /** All words on the site, English and Spanish side by side. */
 const en = {
   methodLink: "How this works",
+  myPlan: "My plan",
   otherLang: "Español",
   walkButton: "Walk to school",
   again: "Draw it again",
@@ -44,6 +45,7 @@ const en = {
     flood: "FEMA’s flood map server isn’t answering. I won’t guess without it. Try again in a minute.",
     schools: "The federal school list isn’t answering right now. Wait a minute and try again.",
     "not-found": "I couldn’t find that school in the federal list. Search for it by name.",
+    offline: "I can’t reach the internet. Plans you opened before still work without it.",
     unknown: "Something went wrong getting this map. Try again in a minute.",
   },
   tryAgain: "Try again",
@@ -85,6 +87,7 @@ const en = {
   copied: "Copied. Paste it anywhere.",
   copyFail: "Copying didn’t work. Select the text and copy it.",
   deviceOnly: "What you write stays on this device.",
+  offlineReady: "Saved. This plan opens on this device with no internet.",
   forget: "Erase what I wrote",
   forgot: "Erased.",
   shareFor: (school: string) => `Flood plan for ${school}`,
@@ -106,6 +109,7 @@ type Copy = typeof en;
 
 const es: Copy = {
   methodLink: "Cómo funciona",
+  myPlan: "Mi plan",
   otherLang: "English",
   walkButton: "Caminar a la escuela",
   again: "Dibujar otra vez",
@@ -146,6 +150,7 @@ const es: Copy = {
     flood: "El servidor de mapas de FEMA no responde. No voy a adivinar sin él. Intente de nuevo en un minuto.",
     schools: "La lista federal de escuelas no responde. Espere un minuto e intente de nuevo.",
     "not-found": "No encontré esa escuela en la lista federal. Búsquela por nombre.",
+    offline: "No hay conexión a internet. Los planes que ya abrió sí funcionan sin ella.",
     unknown: "Algo falló al preparar este mapa. Intente de nuevo en un minuto.",
   },
   tryAgain: "Intentar de nuevo",
@@ -187,6 +192,7 @@ const es: Copy = {
   copied: "Copiado. Péguelo donde quiera.",
   copyFail: "No se pudo copiar. Seleccione el texto y cópielo.",
   deviceOnly: "Lo que escribe se queda en este dispositivo.",
+  offlineReady: "Guardado. Este plan se abre en este dispositivo sin internet.",
   forget: "Borrar lo que escribí",
   forgot: "Borrado.",
   shareFor: (school) => `Plan para inundaciones de ${school}`,

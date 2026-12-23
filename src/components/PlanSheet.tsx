@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { COPY, verdict } from "@/lib/copy";
 import { answer, exampleStart, gapsNearby, meetingSpots, prepare, streetsToAvoid, type Spot } from "@/lib/engine/route";
 import { cityName, day, distance, schoolName } from "@/lib/format";
-import { useLang, usePlan } from "@/lib/store";
+import { forgetOffline, keepOffline } from "@/lib/offline";
+import { rememberPlan, useLang, usePlan } from "@/lib/store";
 import type { Area } from "@/lib/types";
 import { frame, keep, WalkMap } from "./WalkMap";
 
@@ -19,6 +20,15 @@ export function PlanSheet({ area }: { area: Area }) {
   const t = COPY[lang];
   const { plan, save, erase } = usePlan(area.school.id);
   const [note, setNote] = useState("");
+  const [kept, setKept] = useState(false);
+  useEffect(() => {
+    let live = true;
+    rememberPlan(area.school.id);
+    keepOffline(area).then((ok) => live && setKept(ok));
+    return () => {
+      live = false;
+    };
+  }, [area]);
   const net = useMemo(() => prepare(area), [area]);
   const start = plan.start ?? exampleStart(net)?.at ?? null;
   const [sx, sy] = start ?? [NaN, NaN];
@@ -75,6 +85,7 @@ export function PlanSheet({ area }: { area: Area }) {
         <button type="button" className="button" onClick={() => window.print()}>{t.print}</button>
         <button type="button" className="button second" onClick={share}>{t.share}</button>
         <p role="status" className="w-full empty:hidden">{note}</p>
+        <p role="status" className="w-full font-semibold empty:hidden" data-testid="offline">{kept && t.offlineReady}</p>
       </div>
 
       <section className="grid gap-5 sm:grid-cols-2 print:grid-cols-2 print:gap-4">
@@ -120,7 +131,7 @@ export function PlanSheet({ area }: { area: Area }) {
         </div>
         <p className="no-print mt-3 text-[15px]">
           {t.deviceOnly}{" "}
-          <button type="button" className="link" onClick={() => (erase(), setNote(t.forgot))}>{t.forget}</button>
+          <button type="button" className="link" onClick={() => (erase(), rememberPlan(null), setKept(false), void forgetOffline(area.school.id), setNote(t.forgot))}>{t.forget}</button>
         </p>
       </section>
 
