@@ -57,7 +57,7 @@ const n = (v: number) => v.toLocaleString("en-US");
 const link = (href: string, text: string) => <a className="link" href={href}>{text}</a>;
 const NCES = "https://nces.ed.gov/programs/edge/Geographic/SchoolLocations";
 const FEMA = "https://www.fema.gov/flood-maps/national-flood-hazard-layer";
-const USGS = "https://api.waterdata.usgs.gov/stnservices";
+const USGS = "https://www.usgs.gov/tools/flood-event-viewer";
 const OSM = "https://www.openstreetmap.org/copyright";
 
 const en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods: f, near: c }: Props) => ({
@@ -143,20 +143,20 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
     ...(w ? [{
       h: "Qué encontré en caminos reales",
       p: [
-        `Elegí al azar ${w.read} escuelas públicas de Estados Unidos, en ${w.states} estados${w.dc ? " y DC" : ""}. Cerca de ${w.read - w.noCorner} hay una esquina a media milla o menos a pie, y tomé una al azar para cada una. Desde ${w.crosses.k} de ${w.crosses.n} esquinas (${w.crosses.pct}%), el camino más corto pasa por una zona de alto riesgo. Con una muestra de este tamaño, la proporción real está probablemente entre ${w.crosses.low}% y ${w.crosses.high}%.`,
-        `Para ${w.dryFound.k} de esos ${w.crosses.k} caminos (${w.dryFound.pct}%, probablemente de ${w.dryFound.low}% a ${w.dryFound.high}%), hay otro que queda fuera todo el tiempo${w.extraMeters === null ? "" : `, y la mitad son al menos ${distance(w.extraMeters, "es")} más largos`}. Para ${w.noneFound} no hay ninguno en el mapa, y para ${w.crossCannotTell} no se puede saber.`,
+        `Elegí al azar ${w.read} escuelas públicas de Estados Unidos, en ${w.states} estados${w.dc ? " y DC" : ""}. Cerca de ${w.read - w.noCorner} hay una esquina a media milla o menos a pie, y tomé una al azar para cada una. Desde ${w.crosses.k} de ${w.crosses.n} esquinas (${w.crosses.pct}%), el camino más corto pasa por una zona de alto riesgo de inundación. Con una muestra de este tamaño, la proporción real está probablemente entre ${w.crosses.low}% y ${w.crosses.high}%.`,
+        `Para ${w.dryFound.k} de esos ${w.crosses.k} caminos (${w.dryFound.pct}%, probablemente de ${w.dryFound.low}% a ${w.dryFound.high}%), hay otro que queda fuera de la zona en todo el recorrido${w.extraMeters === null ? "" : `, y la mitad son al menos ${distance(w.extraMeters, "es")} más largos`}. Para ${w.noneFound} no hay ninguno en el mapa, y para ${w.crossCannotTell} no se puede saber.`,
         `Revisar solo la escuela dejaría escapar ${w.schoolOutside.k} de los ${w.crosses.k}: ahí el punto de la escuela está fuera de la zona.`,
-        `No cuentan en la primera proporción: ${w.noCorner} escuelas sin una esquina tan cerca, y ${w.cannotTell} caminos que no se pueden saber: un puente, terreno sin mapa de FEMA o ningún sendero que la aplicación pudiera usar. ${w.asked > w.read ? `Otras ${w.asked - w.read} escuelas salieron elegidas, pero sus mapas no se pudieron descargar. ` : ""}Las escuelas y las reglas se fijaron antes de calcular ningún camino. Después corregí dos errores en el código y lo calculé todo otra vez tras cada uno. Con el primer arreglo entraron 5 escuelas más; antes eran 25 de 251. El segundo no cambió ninguno de estos conteos.`,
+        `No cuentan en la primera proporción: ${w.noCorner} escuelas sin una esquina tan cerca, y ${w.cannotTell} caminos sobre los que no puedo dar una respuesta, porque hay un puente, terreno sin mapa de FEMA o ninguna calle ni sendero que la aplicación pudiera usar. ${w.asked > w.read ? `Otras ${w.asked - w.read} escuelas salieron elegidas, pero sus mapas no se pudieron descargar. ` : ""}Las escuelas y las reglas se fijaron antes de calcular ningún camino. Después corregí dos errores en el código y lo calculé todo otra vez tras cada uno. Con el primer arreglo entraron 5 escuelas más; antes eran 25 de 251. El segundo no cambió ninguno de estos conteos.`,
       ],
     }] : []),
     ...(us ? [{
       h: "En todo el país",
-      p: [`Revisé ${n(us.schools)} escuelas públicas abiertas. El mapa digital de FEMA cubre ${n(us.mapped)}. De esas, ${us.inZonePct}% está en una zona de alto riesgo, y ${us.zoneNearPct}% tiene una a 800 m o menos, en línea recta. Es cerca de media milla en el mapa, no a pie.`],
+      p: [`Revisé ${n(us.schools)} escuelas públicas abiertas. El mapa digital de FEMA cubre ${n(us.mapped)}. De esas, ${us.inZonePct}% está en una zona de alto riesgo de inundación, y ${us.zoneNearPct}% tiene una a 800 m o menos, en línea recta. Es cerca de media milla en el mapa, no a pie.`],
     }] : []),
     {
       h: "Qué pasó en inundaciones reales",
       p: [
-        `Después de ${f.floods} inundaciones entre ${f.from} y ${f.to}, equipos del Servicio Geológico de Estados Unidos marcaron hasta dónde subió el agua. ${n(f.spots)} de los lugares que marcaron están en el mapa digital de FEMA. En ${n(f.far)} (${f.farPct}%), la marca quedó a más de 30 metros fuera de la zona de alto riesgo de hoy.`,
+        `Después de ${f.floods} inundaciones entre ${f.from} y ${f.to}, equipos del Servicio Geológico de los Estados Unidos marcaron hasta dónde subió el agua. ${n(f.spots)} de los lugares que marcaron están en el mapa digital de FEMA. En ${n(f.far)} (${f.farPct}%), la marca quedó a más de 30 metros fuera de la zona actual de alto riesgo de inundación.`,
         "Eso no es la proporción de inundaciones que FEMA no ve. Los equipos eligen dónde medir, y algunas inundaciones son más grandes que la que FEMA usa para dibujar su zona. Por eso esta aplicación nunca promete que un camino fuera de la zona siga seco.",
       ],
     },
@@ -164,24 +164,24 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
       id: "flood-check",
       h: "Inundaciones reales cerca de escuelas",
       p: [
-        `Miré ${c.cases.n} casos de una escuela de Estados Unidos con agua de inundación medida a 800 metros o menos, en ${c.floods} inundaciones reales. En ${c.cases.k} (${c.cases.pct}%, probablemente de ${c.cases.low}% a ${c.cases.high}%), parte de esa agua estaba a más de 30 metros fuera de la zona de alto riesgo de FEMA de hoy. Sin el huracán Ida son ${c.withoutIda.k} de ${c.withoutIda.n} (${c.withoutIda.pct}%). Los equipos eligen dónde medir, así que esto no es una nota para el mapa de FEMA.`,
-        `Después probé los caminos de esta aplicación. Tomé al azar ${c.walks.picked} escuelas cerca de agua así, y una esquina al azar cerca de cada una. ${c.walks.noCorner} no tenían una esquina tan cerca, y en ${c.walks.cannotTell} la aplicación no puede saber. Dijo que ${c.walks.n} de los caminos quedan fuera de la zona. ${c.walks.k} de ellos (${c.walks.pct}%, probablemente de ${c.walks.low}% a ${c.walks.high}%) pasan a 30 metros o menos de un punto donde los equipos marcaron agua por encima del suelo. Donde no encontró otro camino, fueron ${c.walks.noWay.k} de ${c.walks.noWay.n}. Así que esta revisión no demuestra que quedar fuera de la zona aleje un camino del agua.`,
+        `Miré ${c.cases.n} casos de una escuela de Estados Unidos con agua de inundación medida a 800 metros o menos, en ${c.floods} inundaciones reales. En ${c.cases.k} (${c.cases.pct}%, probablemente de ${c.cases.low}% a ${c.cases.high}%), parte de esa agua estaba a más de 30 metros fuera de la zona actual de alto riesgo de inundación de FEMA. Sin el huracán Ida son ${c.withoutIda.k} de ${c.withoutIda.n} (${c.withoutIda.pct}%). Los equipos eligen dónde medir, así que esto no es una calificación del mapa de FEMA.`,
+        `Después probé los caminos de esta aplicación. Tomé al azar ${c.walks.picked} escuelas cerca de agua así, y una esquina al azar cerca de cada una. ${c.walks.noCorner} no tenían una esquina tan cerca, y en ${c.walks.cannotTell} la aplicación no puede saber. Dijo que ${c.walks.n} de los caminos quedan fuera de la zona. ${c.walks.k} de ellos (${c.walks.pct}%, probablemente de ${c.walks.low}% a ${c.walks.high}%) pasan a 30 metros o menos de un punto donde los equipos marcaron agua por encima del suelo. Donde no encontró un camino que evite la zona, fueron ${c.walks.noWay.k} de ${c.walks.noWay.n}. Así que esta revisión no demuestra que quedar fuera de la zona aleje un camino del agua.`,
         "Una marca cerca no quiere decir que la escuela o el camino quedara bajo el agua. Elegí estas escuelas porque los equipos marcaron agua cerca, así que los números no dicen nada de una escuela cualquiera.",
       ],
     },
     {
       h: "Qué hace",
       p: [
-        "Busca el camino más corto por calles y senderos del mapa, desde su inicio hasta la escuela. Compara cada tramo con las zonas de alto riesgo de FEMA. Si el camino entra en una, busca el más corto que quede fuera todo el tiempo.",
-        "Ninguna IA decide nada aquí. El mismo inicio siempre da la misma respuesta.",
+        "Busca el camino más corto por calles y senderos del mapa, desde su punto de partida hasta la escuela. Compara cada tramo con las zonas de alto riesgo de inundación de FEMA. Si el camino entra en una, busca el más corto que quede fuera de la zona en todo el recorrido.",
+        "Ninguna IA decide nada aquí. El mismo punto de partida siempre da la misma respuesta.",
       ],
     },
     {
       h: "Qué quiere decir “no se puede saber”",
       p: [
-        "FEMA no tiene mapa de todos los lugares. Si la única vuelta usa terreno sin mapa, la respuesta es “no se puede saber”. Sin mapa no quiere decir sin riesgo.",
+        "FEMA no tiene mapa de todos los lugares. Si la única forma de rodear la zona pasa por terreno sin mapa, la respuesta es “no se puede saber”. Sin mapa no quiere decir sin riesgo.",
         "Un puente sobre la zona también recibe “no se puede saber”. El mapa no dice si el puente queda por encima del agua.",
-        "“No encontré otro camino” quiere decir que no hay ninguno en las calles de este mapa, más o menos una milla alrededor de la escuela.",
+        "“No encontré en este mapa un camino que evite la zona” quiere decir que no hay ninguno en las calles de este mapa, más o menos una milla alrededor de la escuela.",
       ],
     },
     {
@@ -189,7 +189,7 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
       p: [
         "Las zonas de FEMA no incluyen la mayoría de las inundaciones repentinas ni las de calles. Un camino fuera de la zona también puede quedar bajo el agua.",
         "La escuela es un solo punto de la lista federal, y ese punto puede estar lejos de la puerta. Faltan algunos senderos, portones y aceras en el mapa.",
-        "Entre su inicio y la calle más cercana dibuja una línea recta. Esa línea nunca cruza agua, autopistas ni vías de tren del mapa, pero no puede ver cercas ni patios privados.",
+        "Entre su punto de partida y la calle más cercana dibuja una línea recta. Esa línea nunca cruza agua, autopistas ni vías de tren del mapa, pero no puede ver cercas ni patios privados.",
         "“Camino usual” es el más corto del mapa. Su familia puede usar otro. El regreso a casa es por las mismas calles, al revés.",
       ],
     },
@@ -198,21 +198,21 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
       p: [
         `${engine.passed} de ${engine.cases} pruebas en pueblos inventados, tan simples que se pueden resolver a mano, dieron la respuesta esperada.`,
         `Para ${crosscheck.schools} escuelas reales, un segundo programa escrito por separado consultó el mismo mapa de FEMA. Los dos coincidieron en ${crosscheck.same} sobre si el punto de la escuela está en la zona. Esto revisa el código, no el mapa de FEMA.`,
-        `Después, otro programa, hecho para este proyecto sin mirar el código de las rutas, resolvió primero ${key.schools} caminos reales a escuelas. Pudo decidir ${key.settled}. Al primer intento, esta aplicación dio la misma respuesta en ${key.first.k} (${key.first.pct}%, probablemente de ${key.first.low}% a ${key.first.high}%). ${key.first.serverErrors} de las fallas fueron servidores de mapas que no contestaron. Al preguntar otra vez, coincidió en ${key.retried.k} (${key.retried.pct}%, probablemente de ${key.retried.low}% a ${key.retried.high}%). De los ${key.falseDry.n} caminos decididos sin un camino que quede fuera, esta aplicación nunca dijo que lo hubiera una vez cargados todos los mapas. Sí lo dijo en uno de los que quedaron sin decidir, con uno más largo que el límite de ese programa. Revisar solo la escuela coincidió en ${key.schoolOnly.k}.`,
+        `Después, otro programa, hecho para este proyecto sin mirar el código de las rutas, resolvió primero ${key.schools} caminos reales a escuelas. Llegó a una respuesta clara en ${key.settled}. Al primer intento, esta aplicación dio la misma respuesta en ${key.first.k} (${key.first.pct}%, probablemente de ${key.first.low}% a ${key.first.high}%). ${key.first.serverErrors} de las fallas fueron servidores de mapas que no contestaron. Al preguntar otra vez, coincidió en ${key.retried.k} (${key.retried.pct}%, probablemente de ${key.retried.low}% a ${key.retried.high}%). En ${key.falseDry.n} de los caminos con respuesta clara, ninguna ruta queda fuera de la zona. En esos casos, con todos los mapas cargados, esta aplicación nunca dijo que hubiera una. Sí lo dijo en uno de los que quedaron sin respuesta clara, con una ruta más larga que el límite de ese programa. Revisar solo la escuela coincidió en ${key.schoolOnly.k}.`,
         "Una de esas fallas fue un error de esta aplicación: unos senderos dentro de la escuela tapaban la calle de atrás. Lo corregí después de esa revisión.",
-        `Corregí la aplicación después de ver esos resultados y volví a probar los mismos ${key.settled} caminos. Este segundo resultado no es una prueba a ciegas. El primer intento salió peor: coincidieron ${key.rerun.first.k} (${key.rerun.first.pct}%, probablemente de ${key.rerun.first.low}% a ${key.rerun.first.high}%), porque los servidores de mapas fallaron en ${key.rerun.first.serverErrors}. Al preguntar otra vez, coincidieron ${key.rerun.retried.k} (${key.rerun.retried.pct}%, probablemente de ${key.rerun.retried.low}% a ${key.rerun.retried.high}%). En los otros ${key.rerun.bridgeCannotTell}, un puente hizo que esta aplicación dijera que no puede saber. En estos caminos decididos, sigue sin decir que uno queda fuera cuando el otro programa no encontró ninguno.`,
+        `Corregí la aplicación después de ver esos resultados y volví a probar los mismos ${key.settled} caminos. Este segundo resultado no es una prueba a ciegas. El primer intento salió peor: coincidieron ${key.rerun.first.k} (${key.rerun.first.pct}%, probablemente de ${key.rerun.first.low}% a ${key.rerun.first.high}%), porque los servidores de mapas fallaron en ${key.rerun.first.serverErrors}. Al preguntar otra vez, coincidieron ${key.rerun.retried.k} (${key.rerun.retried.pct}%, probablemente de ${key.rerun.retried.low}% a ${key.rerun.retried.high}%). En los otros ${key.rerun.bridgeCannotTell}, un puente hizo que esta aplicación dijera que no puede saber. En estos caminos con respuesta clara, sigue sin decir que uno queda fuera cuando el otro programa no encontró ninguno.`,
         "Falta que alguien los recorra a pie, y saber qué calles de un camino quedaron de verdad bajo el agua en una inundación.",
       ],
     },
     {
       h: "Qué se queda con usted",
-      p: ["Su punto de inicio, sus contactos y sus notas se quedan en este navegador. La escuela que busca sí llega a este sitio, y de ahí a la lista federal de escuelas y a los servidores de FEMA y OpenStreetMap. Si comparte o envía algo, va a donde usted lo mande."],
+      p: ["Su punto de partida, sus contactos y sus notas se quedan en este navegador. La escuela que busca sí llega a este sitio, y de ahí a la lista federal de escuelas y a los servidores de FEMA y OpenStreetMap. Si comparte o envía algo, va a donde usted lo mande."],
     },
   ],
   sources: "De dónde vienen los datos",
-  names: ["Ubicación de escuelas públicas 2024-25, National Center for Education Statistics", "National Flood Hazard Layer, FEMA", "Calles, senderos y lugares, © colaboradores de OpenStreetMap", "Marcas de agua, US Geological Survey"],
+  names: ["Ubicación de escuelas públicas 2024-25, National Center for Education Statistics", "National Flood Hazard Layer, FEMA", "Calles, senderos y lugares, © colaboradores de OpenStreetMap", "Marcas del nivel máximo del agua, Servicio Geológico de los Estados Unidos (USGS)"],
   next: "Ahora revise su escuela",
-  dots: { label: "Una marca por cada escuela", out: "el camino queda fuera de la zona", none: "la cruza, y no encontré otro camino", unsure: "la cruza, y no puedo saber si hay otro camino", around: "la cruza, y otro camino queda fuera", left: "no se puede saber, o no hay esquina cerca" },
+  dots: { label: "Una marca por cada escuela", out: "el camino queda fuera de la zona", none: "el camino cruza la zona, y no encontré uno que la evite", unsure: "el camino cruza la zona, y no puedo saber si otro la evita", around: "el camino cruza la zona, y otro queda fuera", left: "no se puede saber, o no hay esquina cerca" },
 });
 
 export function Method(props: Props) {

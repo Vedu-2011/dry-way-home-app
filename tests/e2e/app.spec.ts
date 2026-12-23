@@ -21,7 +21,7 @@ const axe = async (page: Page) => {
   const { violations } = await new AxeBuilder({ page: page as never }).analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`)).toEqual([]);
 };
-const neverSafe = async (page: Page) => expect(await page.locator("body").innerText()).not.toMatch(/\bsafe|\bsegur[oa]\b/i);
+const neverSafe = async (page: Page) => expect(await page.locator("body").innerText()).not.toMatch(/\bsafe|\bsegur(?:[oa]s?|idad)\b|\ba salvo\b|sin peligro|libres? de/i);
 const fits = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 const result = (page: Page) => page.getByTestId("result");
 
@@ -265,7 +265,7 @@ test("the front page answer gives the same share of walks, in both languages", a
   const { k, n, pct } = walks.crosses!;
   await expect(page.getByText(`within a half-mile walk. Where I could tell, ${k} of ${n} walks (${pct}%) cross a zone`)).toBeVisible();
   await page.getByRole("button", { name: "Español" }).click();
-  await expect(page.getByText(`a media milla o menos a pie. Donde se puede saber, ${k} de ${n} caminos (${pct}%) cruzan una zona`)).toBeVisible();
+  await expect(page.getByText(`a media milla o menos a pie. Donde pude saberlo, ${k} de ${n} caminos (${pct}%) cruzan una zona de alto riesgo de inundación`)).toBeVisible();
   await fits(page);
 });
 
@@ -311,7 +311,7 @@ for (const lang of ["en", "es"])
     for (const n of [cases.k, cases.n, `${cases.low}%`, `${cases.high}%`, rest.k, rest.n, `${rest.pct}%`]) await expect(shares).toContainText(String(n));
     const walked = box.locator("p", { hasText: `${w.pct}%` });
     for (const n of [`${w.k} ${lang === "en" ? "of them" : "de ellos"}`, w.n, `${w.low}%`, `${w.high}%`, `${w.noWay.k} ${lang === "en" ? "of" : "de"} ${w.noWay.n}`, w.picked, w.noCorner, w.cannotTell]) await expect(walked).toContainText(String(n));
-    await expect(box).toContainText(lang === "en" ? "this is not a score for FEMA’s map" : "esto no es una nota para el mapa de FEMA");
+    await expect(box).toContainText(lang === "en" ? "this is not a score for FEMA’s map" : "esto no es una calificación del mapa de FEMA");
     await expect(box).toContainText(lang === "en" ? "does not mean the school or the walk was under water" : "no quiere decir que la escuela o el camino quedara bajo el agua");
     await expect(page.locator("main")).not.toContainText(/(misses|no ve|se le escapa)[^.]{0,30}\d/);
   });
