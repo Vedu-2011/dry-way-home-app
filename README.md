@@ -68,7 +68,7 @@ npx playwright install chromium
 npm run build
 npm run e2e
 ```
-`npm run e2e` starts the site by itself on port 3150, so nothing else should be running there. It also starts a copy with every outside server blocked, to prove the ready-made schools still open. The "fetch failed" lines it prints come from that copy and are expected; look for "130 passed" at the end.
+`npm run e2e` starts the site by itself on port 3150 and a copy with every outside server blocked on port 3151, to prove the ready-made schools still open. Nothing else should be running on those two ports. The "fetch failed" lines it prints come from that copy and are expected; look for "130 passed" at the end.
 
 No keys are needed.
 
