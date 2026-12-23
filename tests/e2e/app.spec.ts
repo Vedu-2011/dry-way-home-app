@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import near from "../../data/flood-check.json" with { type: "json" };
 import national from "../../data/national.json" with { type: "json" };
 import walks from "../../data/walks.json" with { type: "json" };
 import results from "../../data/results.json" with { type: "json" };
@@ -239,6 +240,24 @@ test("the method page shows the saved results", async ({ page }) => {
   await expect(page.locator('[data-kind="none"] strong')).toHaveText(String(walks.noneFound));
   await expect(page.locator('[data-kind="unsure"] strong')).toHaveText(String(walks.crossCannotTell));
 });
+
+for (const lang of ["en", "es"])
+  test(`the real-flood check gives both shares and never blames the map or a school: ${lang}`, async ({ page }) => {
+    await page.addInitScript((l) => localStorage.setItem("dwh:lang", l), lang);
+    await page.goto("/method");
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    const { cases, withoutIda: rest, walks: w } = near;
+    const box = page.getByTestId("flood-check");
+    // The share with every flood never stands without the share that leaves Ida out.
+    const shares = box.locator("p", { hasText: `${cases.pct}%` });
+    await expect(shares).toHaveCount(1);
+    for (const n of [cases.k, cases.n, `${cases.low}%`, `${cases.high}%`, rest.k, rest.n, `${rest.pct}%`]) await expect(shares).toContainText(String(n));
+    const walked = box.locator("p", { hasText: `${w.pct}%` });
+    for (const n of [w.k, w.n, `${w.low}%`, `${w.high}%`, w.noWay.k, w.noWay.n]) await expect(walked).toContainText(String(n));
+    await expect(box).toContainText(lang === "en" ? "this is not a score for FEMA’s map" : "esto no es una nota para el mapa de FEMA");
+    await expect(box).toContainText(lang === "en" ? "does not mean the school or the walk was under water" : "no quiere decir que la escuela o el camino quedara bajo el agua");
+    await expect(page.locator("main")).not.toContainText(/FEMA (misses|no ve) \d/);
+  });
 
 test("a saved plan opens with no internet", async ({ page, context }) => {
   await page.goto(`/plan/${SAMPLE}`);

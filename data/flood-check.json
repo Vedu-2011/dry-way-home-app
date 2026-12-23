@@ -1,0 +1,30 @@
+{
+ "floods": 13,
+ "cases": {
+  "k": 342,
+  "n": 787,
+  "pct": 43.5,
+  "low": 20.6,
+  "high": 60.9
+ },
+ "withoutIda": {
+  "k": 141,
+  "n": 526,
+  "pct": 26.8
+ },
+ "walks": {
+  "engine": "f378a68",
+  "picked": 300,
+  "noCorner": 8,
+  "cannotTell": 22,
+  "k": 11,
+  "n": 206,
+  "pct": 5.3,
+  "low": 3,
+  "high": 9.3,
+  "noWay": {
+   "k": 2,
+   "n": 64
+  }
+ }
+}

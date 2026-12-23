@@ -35,6 +35,13 @@ export interface National {
   zoneNearPct: number;
 }
 export interface Floods { floods: number; from: number; to: number; spots: number; far: number; farPct: number }
+/** Schools and this app's own walks, near places where crews marked flood water above the ground. */
+export interface FloodCheck {
+  floods: number;
+  cases: Share;
+  withoutIda: { k: number; n: number; pct: number };
+  walks: Share & { picked: number; noCorner: number; cannotTell: number; noWay: { k: number; n: number } };
+}
 interface Score { k: number; pct: number; low: number; high: number }
 interface Props {
   engine: { cases: number; passed: number };
@@ -44,6 +51,7 @@ interface Props {
   walks: Walks | null;
   national: National | null;
   floods: Floods;
+  near: FloodCheck;
 }
 const n = (v: number) => v.toLocaleString("en-US");
 const link = (href: string, text: string) => <a className="link" href={href}>{text}</a>;
@@ -52,7 +60,7 @@ const FEMA = "https://www.fema.gov/flood-maps/national-flood-hazard-layer";
 const USGS = "https://api.waterdata.usgs.gov/stnservices";
 const OSM = "https://www.openstreetmap.org/copyright";
 
-const en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods: f }: Props) => ({
+const en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods: f, near: c }: Props) => ({
   title: "A flood map for the walk, not just the school",
   parts: [
     ...(w ? [{
@@ -73,6 +81,15 @@ const en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods
       p: [
         `After ${f.floods} floods from ${f.from} to ${f.to}, US Geological Survey crews marked how high the water came. ${n(f.spots)} of the places they marked are on FEMA’s digital map. At ${n(f.far)} of them (${f.farPct}%), the water mark was more than 30 meters outside today’s high-risk zone.`,
         "That is not the share of floods FEMA misses. Crews choose where to look, and some floods are bigger than the one FEMA draws its zone for. It is why this app never promises that a walk outside the zone stays dry.",
+      ],
+    },
+    {
+      id: "flood-check",
+      h: "Real floods near schools",
+      p: [
+        `I looked at ${c.cases.n} cases of a US school with surveyed flood water within 800 meters, across ${c.floods} real floods. In ${c.cases.k} of them (${c.cases.pct}%, likely ${c.cases.low}% to ${c.cases.high}%), some of that water was more than 30 meters outside today’s FEMA high-risk zone. Without Hurricane Ida it is ${c.withoutIda.k} of ${c.withoutIda.n} (${c.withoutIda.pct}%). Crews choose where to survey, so this is not a score for FEMA’s map.`,
+        `Then I tried this app’s own walks. I took ${c.walks.picked} of those schools at random, and one random street corner near each. This app called ${c.walks.n} of the walks outside the zone. ${c.walks.k} of them (${c.walks.pct}%, likely ${c.walks.low}% to ${c.walks.high}%) pass within 30 meters of a spot where crews marked water above the ground. Where this app found no way around, it was ${c.walks.noWay.k} of ${c.walks.noWay.n}. So this check does not show that staying out of the zone keeps a walk away from flood water.`,
+        "A mark nearby does not mean the school or the walk was under water. These schools were picked because crews marked water near them, so the numbers say nothing about an ordinary school.",
       ],
     },
     {
@@ -106,7 +123,7 @@ const en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods
         `For ${crosscheck.schools} real schools, a second program written separately looked up the same FEMA map. Both agreed on ${crosscheck.same} about whether the school’s point is in the zone. This checks the code, not FEMA’s map.`,
         `Then my own separate program, written without looking at this one, worked out ${key.schools} real school walks first. It could settle ${key.settled}. On the first try this app gave the same answer on ${key.first.k} (${key.first.pct}%, likely ${key.first.low}% to ${key.first.high}%). ${key.first.serverErrors} of the misses were map servers that didn’t answer. Asked again, it matched on ${key.retried.k} (${key.retried.pct}%, likely ${key.retried.low}% to ${key.retried.high}%). Of the ${key.falseDry.n} settled walks with no way that stays out, this app never said there was one once every map had loaded. It did on one of the walks left unsettled, with one longer than that program’s limit. Checking only the school matched on ${key.schoolOnly.k}.`,
         "One of those misses was a mistake in this app: footpaths inside a campus hid the street behind them. I fixed it after that check, so the scores above are from before the fix.",
-        "Not done: checking whole walks against a real flood, or having people walk them.",
+        "Not done: having people walk them, or finding out which streets on a walk were really under water in a flood.",
       ],
     },
     {
@@ -119,7 +136,7 @@ const en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods
   next: "Now check your school",
   dots: { label: "One mark for each school", out: "the walk stays out of the zone", none: "crosses, and I found no way around", unsure: "crosses, and I can’t tell if there is a way around", around: "crosses, and another way stays out", left: "can’t tell, or no corner close enough" },
 });
-const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods: f }) => ({
+const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods: f, near: c }) => ({
   title: "Un mapa de inundación para el camino, no solo para la escuela",
   parts: [
     ...(w ? [{
@@ -140,6 +157,15 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
       p: [
         `Después de ${f.floods} inundaciones entre ${f.from} y ${f.to}, equipos del Servicio Geológico de Estados Unidos marcaron hasta dónde subió el agua. ${n(f.spots)} de los lugares que marcaron están en el mapa digital de FEMA. En ${n(f.far)} (${f.farPct}%), la marca quedó a más de 30 metros fuera de la zona de alto riesgo de hoy.`,
         "Eso no es la proporción de inundaciones que FEMA no ve. Los equipos eligen dónde medir, y algunas inundaciones son más grandes que la que FEMA usa para dibujar su zona. Por eso esta aplicación nunca promete que un camino fuera de la zona siga seco.",
+      ],
+    },
+    {
+      id: "flood-check",
+      h: "Inundaciones reales cerca de escuelas",
+      p: [
+        `Miré ${c.cases.n} casos de una escuela de Estados Unidos con agua de inundación medida a 800 metros o menos, en ${c.floods} inundaciones reales. En ${c.cases.k} (${c.cases.pct}%, probablemente de ${c.cases.low}% a ${c.cases.high}%), parte de esa agua estaba a más de 30 metros fuera de la zona de alto riesgo de FEMA de hoy. Sin el huracán Ida son ${c.withoutIda.k} de ${c.withoutIda.n} (${c.withoutIda.pct}%). Los equipos eligen dónde medir, así que esto no es una nota para el mapa de FEMA.`,
+        `Después probé los caminos de esta aplicación. Tomé al azar ${c.walks.picked} de esas escuelas y una esquina al azar cerca de cada una. Esta aplicación dijo que ${c.walks.n} de los caminos quedan fuera de la zona. ${c.walks.k} de ellos (${c.walks.pct}%, probablemente de ${c.walks.low}% a ${c.walks.high}%) pasan a 30 metros o menos de un punto donde los equipos marcaron agua por encima del suelo. Donde esta aplicación no encontró otro camino, fueron ${c.walks.noWay.k} de ${c.walks.noWay.n}. Así que esta revisión no demuestra que quedar fuera de la zona aleje un camino del agua.`,
+        "Una marca cerca no quiere decir que la escuela o el camino quedara bajo el agua. Elegí estas escuelas porque los equipos marcaron agua cerca, así que los números no dicen nada de una escuela cualquiera.",
       ],
     },
     {
@@ -173,7 +199,7 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
         `Para ${crosscheck.schools} escuelas reales, un segundo programa escrito por separado consultó el mismo mapa de FEMA. Los dos coincidieron en ${crosscheck.same} sobre si el punto de la escuela está en la zona. Esto revisa el código, no el mapa de FEMA.`,
         `Después, otro programa mío, escrito sin mirar este, resolvió primero ${key.schools} caminos reales a escuelas. Pudo decidir ${key.settled}. Al primer intento, esta aplicación dio la misma respuesta en ${key.first.k} (${key.first.pct}%, probablemente de ${key.first.low}% a ${key.first.high}%). ${key.first.serverErrors} de las fallas fueron servidores de mapas que no contestaron. Al preguntar otra vez, coincidió en ${key.retried.k} (${key.retried.pct}%, probablemente de ${key.retried.low}% a ${key.retried.high}%). De los ${key.falseDry.n} caminos decididos sin un camino que quede fuera, esta aplicación nunca dijo que lo hubiera una vez cargados todos los mapas. Sí lo dijo en uno de los que quedaron sin decidir, con uno más largo que el límite de ese programa. Revisar solo la escuela coincidió en ${key.schoolOnly.k}.`,
         "Una de esas fallas fue un error de esta aplicación: unos senderos dentro de la escuela tapaban la calle de atrás. Lo corregí después de esa revisión, así que los resultados de arriba son de antes del arreglo.",
-        "Falta comparar caminos completos con una inundación real, y que alguien los recorra a pie.",
+        "Falta que alguien los recorra a pie, y saber qué calles de un camino quedaron de verdad bajo el agua en una inundación.",
       ],
     },
     {
@@ -194,7 +220,7 @@ export function Method(props: Props) {
     <main className="mx-auto grid max-w-2xl gap-9 px-5 pt-24 pb-20 sm:px-8 lg:pt-32">
       <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] leading-[0.95] font-black tracking-tight text-balance">{t.title}</h1>
       {t.parts.map((s, i) => (
-        <section key={s.h} className="grid gap-3">
+        <section key={s.h} className="grid gap-3" data-testid={"id" in s ? s.id : undefined}>
           <h2 className="font-display text-2xl font-extrabold tracking-tight">{s.h}</h2>
           {i === 0 && props.walks && <WalkDots walks={props.walks} words={t.dots} />}
           {s.p.map((p) => <p key={p}>{p}</p>)}

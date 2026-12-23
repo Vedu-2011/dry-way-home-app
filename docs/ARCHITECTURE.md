@@ -49,12 +49,12 @@ The school or the start sitting in the zone is reported as its own reason.
 ## Pages
 - `/`: the headline and one button. `data/sample-area.json` ships inside the page, so nothing loads after the tap. The headline number is worked out from that file. Below the first screen, `Below.tsx` shows the national number once. It covers a smaller square, so a start tapped here opens `/school/[id]`, where the map is full size.
 - `/school/[id]`: the same stage for any school. `/plan/[id]`: one printed page. `/letter/[id]`: a letter to copy or open in a mail app.
-- `/method`: numbers come only from files in `data/` (`results.json`, `walks.json`, `national.json`, `floods.json`).
+- `/method`: numbers come only from files in `data/` (`results.json`, `walks.json`, `national.json`, `floods.json`, `flood-check.json`).
 
 ## Files made by scripts
 - `npx tsx scripts/build-areas.ts`: prebuilt schools in `public/areas` (safe to rerun: raw downloads are kept in `.cache/raw`, so only missing ones are fetched).
 - `npx vitest run --reporter=json --outputFile=.cache/vitest.json && npx tsx scripts/results.ts`: `data/results.json`.
-- `npx tsx scripts/national.ts`: `data/national.json` and `data/floods.json`, copied from the data repo with its sums checked.
+- `npx tsx scripts/national.ts`: `data/national.json`, `data/floods.json` and `data/flood-check.json`, copied from the data repo with its sums checked.
 - `node scripts/screenshots.mjs`: `docs/screenshots/design`.
 
 ## Live data
