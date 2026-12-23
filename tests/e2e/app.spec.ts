@@ -265,6 +265,7 @@ for (const lang of ["en", "es"])
     for (const s of lang === "en" ? ["not a blind test", "got worse", `failed on ${rerun.first.serverErrors}`] : ["no es una prueba a ciegas", "salió peor", `fallaron en ${rerun.first.serverErrors}`])
       await expect(again).toContainText(s);
     await expect(again).toContainText(`${rerun.retried.pct}%`);
+    await expect(page.getByText(/from before the fix|de antes del arreglo/)).toHaveCount(0);
     await expect(page.locator("p, li", { hasText: `${first.pct}%` })).toHaveCount(1); // the blind score stays on the page
   });
 
