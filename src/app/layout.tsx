@@ -7,7 +7,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Dry Way Home", template: "%s | Dry Way Home" },
-  description: "See if the walk to school crosses a flood zone, look for a dry way, and print a family plan.",
+  description: "See if the walk to school crosses a flood zone, look for a way around it, and print a family plan.",
   robots: { index: false },
 };
 export const viewport: Viewport = { themeColor: "#ffdcc0" };

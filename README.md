@@ -2,7 +2,7 @@
 
 A school can sit outside the flood zone while the walk to it goes straight through one. Pick a school, watch the walk draw, and see where a FEMA high-risk flood zone cuts it. If there is a walk that stays out the whole way, it draws that too. Then leave with a one-page family plan.
 
-![The usual walk stops at the flood zone, and a dry way is drawn around it](docs/screenshots/design/dry-1440.png)
+![The usual walk stops at the flood zone, and another way that stays out is drawn](docs/screenshots/design/dry-1440.png)
 
 It is for planning before a flood, never for directions during one. Never walk or drive through flood water. Follow officials.
 
@@ -21,7 +21,7 @@ Plain code, no AI. The same start always gives the same answer.
 |---|---|
 | The usual walk stays out | The shortest walk never enters a mapped high-risk zone |
 | Another way stays out of the zone | The shortest walk goes in, or crosses a bridge or unmapped ground, and another mapped walk does not |
-| No dry way found | None on the streets in this map |
+| No way around found | None on the streets in this map |
 | Can't tell | The only way round uses a bridge over a zone, or ground FEMA has not mapped |
 
 FEMA's zones leave out most flash and street flooding, so a walk outside the zone can still be under water.

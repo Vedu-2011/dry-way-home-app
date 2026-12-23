@@ -87,7 +87,7 @@ const en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods
       p: [
         "FEMA hasn’t mapped every place. If the only way round uses unmapped ground, the answer is “can’t tell”. No map is not the same as no risk.",
         "A bridge over the zone also gets “can’t tell”. The map doesn’t say if the bridge stays above the water.",
-        "“No dry way found” means none on the streets in this map, about a mile around the school.",
+        "“No way around found” means none on the streets in this map, about a mile around the school.",
       ],
     },
     {
@@ -104,7 +104,7 @@ const en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods
       p: [
         `${engine.passed} of ${engine.cases} checks on small made-up towns, each simple enough to work out by hand, gave the expected answer.`,
         `For ${crosscheck.schools} real schools, a second program written separately looked up the same FEMA map. Both agreed on ${crosscheck.same} about whether the school’s point is in the zone. This checks the code, not FEMA’s map.`,
-        `Then my own separate program, written without looking at this one, worked out ${key.schools} real school walks first. It could settle ${key.settled}. On the first try this app gave the same answer on ${key.first.k} (${key.first.pct}%, likely ${key.first.low}% to ${key.first.high}%). ${key.first.serverErrors} of the misses were map servers that didn’t answer. Asked again, it matched on ${key.retried.k} (${key.retried.pct}%, likely ${key.retried.low}% to ${key.retried.high}%). Of the ${key.falseDry.n} settled walks with no dry way, this app never said there was one once every map had loaded. It did on one of the walks left unsettled, with a dry way longer than that program’s limit. Checking only the school matched on ${key.schoolOnly.k}.`,
+        `Then my own separate program, written without looking at this one, worked out ${key.schools} real school walks first. It could settle ${key.settled}. On the first try this app gave the same answer on ${key.first.k} (${key.first.pct}%, likely ${key.first.low}% to ${key.first.high}%). ${key.first.serverErrors} of the misses were map servers that didn’t answer. Asked again, it matched on ${key.retried.k} (${key.retried.pct}%, likely ${key.retried.low}% to ${key.retried.high}%). Of the ${key.falseDry.n} settled walks with no way that stays out, this app never said there was one once every map had loaded. It did on one of the walks left unsettled, with one longer than that program’s limit. Checking only the school matched on ${key.schoolOnly.k}.`,
         "One of those misses was a mistake in this app: footpaths inside a campus hid the street behind them. I fixed it after that check, so the scores above are from before the fix.",
         "Not done: checking whole walks against a real flood, or having people walk them.",
       ],
@@ -154,7 +154,7 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
       p: [
         "FEMA no tiene mapa de todos los lugares. Si la única vuelta usa terreno sin mapa, la respuesta es “no se puede saber”. Sin mapa no quiere decir sin riesgo.",
         "Un puente sobre la zona también recibe “no se puede saber”. El mapa no dice si el puente queda por encima del agua.",
-        "“No hay camino seco” quiere decir que no hay ninguno en las calles de este mapa, más o menos una milla alrededor de la escuela.",
+        "“No encontré otro camino” quiere decir que no hay ninguno en las calles de este mapa, más o menos una milla alrededor de la escuela.",
       ],
     },
     {
@@ -171,7 +171,7 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
       p: [
         `${engine.passed} de ${engine.cases} pruebas en pueblos inventados, tan simples que se pueden resolver a mano, dieron la respuesta esperada.`,
         `Para ${crosscheck.schools} escuelas reales, un segundo programa escrito por separado consultó el mismo mapa de FEMA. Los dos coincidieron en ${crosscheck.same} sobre si el punto de la escuela está en la zona. Esto revisa el código, no el mapa de FEMA.`,
-        `Después, otro programa mío, escrito sin mirar este, resolvió primero ${key.schools} caminos reales a escuelas. Pudo decidir ${key.settled}. Al primer intento, esta aplicación dio la misma respuesta en ${key.first.k} (${key.first.pct}%, probablemente de ${key.first.low}% a ${key.first.high}%). ${key.first.serverErrors} de las fallas fueron servidores de mapas que no contestaron. Al preguntar otra vez, coincidió en ${key.retried.k} (${key.retried.pct}%, probablemente de ${key.retried.low}% a ${key.retried.high}%). De los ${key.falseDry.n} caminos decididos sin opción seca, esta aplicación nunca dijo que la hubiera una vez cargados todos los mapas. Sí lo dijo en uno de los que quedaron sin decidir, con un camino seco más largo que el límite de ese programa. Revisar solo la escuela coincidió en ${key.schoolOnly.k}.`,
+        `Después, otro programa mío, escrito sin mirar este, resolvió primero ${key.schools} caminos reales a escuelas. Pudo decidir ${key.settled}. Al primer intento, esta aplicación dio la misma respuesta en ${key.first.k} (${key.first.pct}%, probablemente de ${key.first.low}% a ${key.first.high}%). ${key.first.serverErrors} de las fallas fueron servidores de mapas que no contestaron. Al preguntar otra vez, coincidió en ${key.retried.k} (${key.retried.pct}%, probablemente de ${key.retried.low}% a ${key.retried.high}%). De los ${key.falseDry.n} caminos decididos sin un camino que quede fuera, esta aplicación nunca dijo que lo hubiera una vez cargados todos los mapas. Sí lo dijo en uno de los que quedaron sin decidir, con uno más largo que el límite de ese programa. Revisar solo la escuela coincidió en ${key.schoolOnly.k}.`,
         "Una de esas fallas fue un error de esta aplicación: unos senderos dentro de la escuela tapaban la calle de atrás. Lo corregí después de esa revisión, así que los resultados de arriba son de antes del arreglo.",
         "Falta comparar caminos completos con una inundación real, y que alguien los recorra a pie.",
       ],

@@ -20,7 +20,7 @@ const en = {
   notMapped: "Not mapped by FEMA",
   drawing: "Drawing the walk…",
   step: { walk: "walked so far", wet: "in the flood zone", detour: "along another way" },
-  found: (schools: number, k: number, of: number, dry: number) => `It isn’t only this school. I checked one random corner near each of ${schools} random US schools. Where I could tell, ${k} of ${of} walks cross a zone, and ${dry} of those ${k} ${dry === 1 ? "has" : "have"} a dry way.`,
+  found: (schools: number, k: number, of: number, dry: number) => `It isn’t only this school. I checked one random corner near each of ${schools} random US schools. Where I could tell, ${k} of ${of} walks cross a zone, and ${dry} of those ${k} ${dry === 1 ? "has" : "have"} another way that stays out.`,
   foundLink: "See the count",
   near: "of US public schools on FEMA’s flood map have a high-risk zone within 800 m, straight line.",
   nearIn: (pct: number) => `Only ${pct}% sit in one.`,
@@ -86,7 +86,7 @@ const en = {
   other: "Somewhere else",
   otherLabel: "Name of the place",
   spotWalk: (d: string) => `${d} walk from school, outside the zone`,
-  spotFar: "outside the zone, but I found no dry walk there",
+  spotFar: "outside the zone, but I found no walk there that stays out of it",
   spotsWet: "I found no indoor place here that you can walk to without entering the zone, so I left these empty. Plan to be picked up at school.",
   spotsNone: "I found no named public place outside the zone on this map. Write one in.",
   suggested: (n: number): string => (n > 1 ? "I filled in two indoor places outside the zone. Change them to yours." : "I filled in one indoor place outside the zone. Change it to yours."),
@@ -151,7 +151,7 @@ const es: Copy = {
   notMapped: "Sin mapa de FEMA",
   drawing: "Dibujando el camino…",
   step: { walk: "caminados hasta aquí", wet: "en zona de inundación", detour: "por otro camino" },
-  found: (schools, k, of, dry) => `No es solo esta escuela. Revisé una esquina al azar cerca de cada una de ${schools} escuelas al azar en Estados Unidos. Donde se puede saber, ${k} de ${of} caminos cruzan una zona, y ${dry} de esos ${k} ${dry === 1 ? "tiene" : "tienen"} un camino seco.`,
+  found: (schools, k, of, dry) => `No es solo esta escuela. Revisé una esquina al azar cerca de cada una de ${schools} escuelas al azar en Estados Unidos. Donde se puede saber, ${k} de ${of} caminos cruzan una zona, y ${dry} de esos ${k} ${dry === 1 ? "tiene" : "tienen"} otro camino que queda fuera.`,
   foundLink: "Ver el conteo",
   near: "de las escuelas públicas de Estados Unidos en el mapa de FEMA tienen una zona de alto riesgo a 800 m o menos, en línea recta.",
   nearIn: (pct) => `Solo ${pct}% está dentro de una.`,
@@ -217,7 +217,7 @@ const es: Copy = {
   other: "Otro lugar",
   otherLabel: "Nombre del lugar",
   spotWalk: (d) => `a ${d} a pie de la escuela, fuera de la zona`,
-  spotFar: "fuera de la zona, pero no encontré un camino seco hasta allí",
+  spotFar: "fuera de la zona, pero no encontré un camino hasta allí que quede fuera de ella",
   spotsWet: "No encontré aquí un lugar techado al que se llegue a pie sin entrar en la zona, así que los dejé vacíos. Planee que alguien los recoja en la escuela.",
   spotsNone: "No encontré un lugar público con nombre fuera de la zona en este mapa. Escriba uno.",
   suggested: (n) => (n > 1 ? "Puse dos lugares techados fuera de la zona. Cámbielos por los suyos." : "Puse un lugar techado fuera de la zona. Cámbielo por el suyo."),
@@ -318,8 +318,8 @@ export function verdict(a: Answer, lang: Lang): { title: string; body: string } 
     }
     case "none":
       return es
-        ? { title: "No hay camino seco en este mapa", body: `${wet}${why || "Busqué en todas las calles y caminos de este mapa y todos entran en la zona."}` }
-        : { title: "No dry way found on this map", body: `${wet}${why || "I tried every mapped street and path here, and each way goes into the zone."}` };
+        ? { title: "No encontré otro camino en este mapa", body: `${wet}${why || "Busqué en todas las calles y caminos de este mapa y todos entran en la zona."}` }
+        : { title: "No way around found on this map", body: `${wet}${why || "I tried every mapped street and path here, and each way goes into the zone."}` };
     case "unknown":
       return { title: es ? "No se puede saber" : "Can’t tell", body: wet + why };
   }
