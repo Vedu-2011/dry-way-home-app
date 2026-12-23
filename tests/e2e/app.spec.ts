@@ -258,6 +258,17 @@ for (const lang of ["en", "es"] as const)
     await fits(page);
   });
 
+test("the front page answer gives the same share of walks, in both languages", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Walk to school" }).click();
+  const { k, n, pct } = walks.crosses!;
+  await expect(page.getByText(`within a half-mile walk. Where I could tell, ${k} of ${n} walks (${pct}%) cross a zone`)).toBeVisible();
+  await page.getByRole("button", { name: "Español" }).click();
+  await expect(page.getByText(`a media milla o menos a pie. Donde se puede saber, ${k} de ${n} caminos (${pct}%) cruzan una zona`)).toBeVisible();
+  await fits(page);
+});
+
 test("the method page shows the saved results", async ({ page }) => {
   await page.goto("/method");
   await expect(page.getByText(`${results.engine.passed} of ${results.engine.cases} checks on small made-up towns`)).toBeVisible();

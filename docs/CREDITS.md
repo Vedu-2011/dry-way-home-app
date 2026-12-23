@@ -13,7 +13,7 @@ All application code in this repo was written new for this project, starting Dec
 - Terms for each source: [LICENSE-DATA.md](../LICENSE-DATA.md).
 
 ## Libraries
-- Next.js, React, Tailwind CSS (MIT). Vitest and tsx (MIT). Playwright (Apache 2.0). axe-core (MPL 2.0). TypeScript (Apache 2.0). The programs in `answer-key/` use Shapely (BSD), certifi (MPL 2.0) and Python.
+- Next.js, React, Tailwind CSS (MIT). Vitest and tsx (MIT). Playwright (Apache 2.0). axe-core (MPL 2.0). TypeScript (Apache 2.0). The programs in `answer-key/` use Shapely and NumPy (BSD), pyproj (MIT), certifi (MPL 2.0) and Python.
 - Fonts: Gabarito and Hanken Grotesk (SIL Open Font License), through Fontsource.
 
 ## AI use

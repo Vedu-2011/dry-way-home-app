@@ -22,14 +22,14 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ## What is here
 - `METHOD.md`: the rules, written before the app's route code was opened. `RESULTS.md`: the scores and the cause of every disagreement. `KEY-RECORD.md`: notes on the freeze.
 - `key.json`, `key.csv`: the 60 answers. `KEY.sha256`: checksums made when the key was frozen.
-- `solve.py`: the program. `1_` to `7_`: drawing the sample, downloading, making the key, a second way to the answers, scoring, running the app, and causes.
+- `solve.py`: the program. `1_` to `7_`: drawing the sample, downloading, making the key, a second way to the answers, scoring, running the app, and causes. They are here to read. `1_sample.py` and `6_run_engine.mts` need files that are not here, and `3_starts_and_key.py` downloads today's maps and writes over `inputs/` and `key.json`, so don't run it in this folder. To check the key, run `check.py`.
 - `engine-answers.json`, `engine-answers-retry.json`: what the app said on the first run.
 - `inputs/`: streets and flood zones around each school.
 
 ## What to know before you trust it
 - **AI wrote both programs.** Claude Code wrote this one and the app, in separate sessions. Nobody walked these routes, and no expert has reviewed them.
 - Both programs read the same public maps. If a map is wrong, both are wrong.
-- The key was frozen in a private repo, so the commit ids in these files are not in this one. The checksums show the files have not changed since. They can't prove the date to you.
+- The key was frozen in a private repo, so the commit id of the key is not in this one. The checksums show the files have not changed since. They can't prove the date to you.
 - **One thing was trimmed for this copy.** Street maps carry tags the program never reads, such as shop phone numbers and a landowner's name. The 60 `inputs/*-paths.json.gz` files keep only the 7 tags it does read, so they no longer match their lines in `KEY.sha256`, and `5_score.py` stops at that check. `check.py` scores with the same code and checks the other 66 files.
 - "Lane" in the notes means one working session.
 - Every start point is a random spot on a street, not a home.
