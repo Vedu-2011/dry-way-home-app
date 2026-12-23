@@ -1,0 +1,182 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { COPY, verdict } from "@/lib/copy";
+import { projector } from "@/lib/engine/geometry";
+import { answer as solve, cornersNearby, exampleStart, prepare } from "@/lib/engine/route";
+import { cityName, distance, schoolName } from "@/lib/format";
+import { useLang, usePlan } from "@/lib/store";
+import type { Area, Pt } from "@/lib/types";
+import { SchoolSearch } from "./SchoolSearch";
+import { useClock } from "./useClock";
+import { drawTime, frame, keep, WalkMap, type View } from "./WalkMap";
+
+const MARK = { "usual-dry": "text-dry", "dry-found": "text-dry", none: "text-wet", unknown: "text-ink" };
+
+/** The map, the drawing and the answer. With `headline`, it waits behind the headline for one tap. */
+export function WalkStage({ area, headline }: { area: Area; headline?: number }) {
+  const [lang] = useLang();
+  const t = COPY[lang];
+  const { plan, save } = usePlan(area.school.id);
+  const net = useMemo(() => prepare(area), [area]);
+  const example = useMemo(() => exampleStart(net), [net]);
+  const corners = useMemo(() => cornersNearby(net), [net]);
+  // The front page always opens on its own example, so one tap shows the same walk to everybody.
+  const [mine, setMine] = useState<Pt | null>(null);
+  const saved = headline === undefined ? plan.start : null;
+  const start = mine ?? saved ?? example?.at ?? null;
+  const [sx, sy] = start ?? [NaN, NaN];
+  const result = useMemo(() => (Number.isNaN(sx) ? null : solve(net, [sx, sy])), [net, sx, sy]);
+  const { clock, start: draw, running, done } = useClock(result ? drawTime(result) : 0);
+  const [moved, setMoved] = useState<View | null>(null);
+  const [locating, setLocating] = useState<"" | "busy" | "no" | "far">("");
+  const [searching, setSearching] = useState(false);
+  const waiting = headline !== undefined && !running;
+
+  const fit = useMemo(() => {
+    const pts: Pt[] = [[0, 0]];
+    if (!Number.isNaN(sx)) pts.push([sx, sy]);
+    for (const r of [result?.usual, result?.dry, result?.maybe]) for (const p of r?.pieces ?? []) pts.push(...p.pts);
+    return keep(frame(pts), area);
+  }, [result, sx, sy, area]);
+  const view = moved ?? fit;
+
+  useEffect(() => {
+    if (headline === undefined) draw();
+  }, [headline, draw]);
+
+  const choose = (p: Pt) => {
+    setMine(p);
+    save({ start: p });
+    setMoved(null);
+    draw();
+  };
+  const locate = () => {
+    if (!navigator.geolocation) return setLocating("no");
+    setLocating("busy");
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        const p = projector(area.school.lat, area.school.lon).toXY(coords.latitude, coords.longitude);
+        if (Math.max(Math.abs(p[0]), Math.abs(p[1])) > area.half) return setLocating("far");
+        setLocating("");
+        choose(p);
+      },
+      () => setLocating("no"),
+      { enableHighAccuracy: true, timeout: 10000 },
+    );
+  };
+  const zoom = (f: number) => setMoved(keep({ ...view, span: view.span * f }, area));
+  const own = mine ?? saved;
+  const words = result && verdict(result, lang);
+  const id = area.school.id;
+
+  return (
+    <main className={waiting ? "relative h-svh min-h-[560px] overflow-hidden" : "stage"} data-done={done || undefined}>
+      <div className={waiting ? "absolute inset-x-0 top-0 h-[60%] lg:left-[42%] lg:h-full" : "relative h-[52svh] min-h-[300px] bg-land lg:h-svh"}>
+        <WalkMap
+          className="block h-full w-full bg-land"
+          area={area}
+          start={start}
+          answer={result}
+          view={view}
+          onView={setMoved}
+          onStart={waiting ? undefined : choose}
+          clock={running ? clock : 0}
+          lang={lang}
+          quiet={waiting}
+        />
+        {!waiting && (
+          <>
+            <div className="absolute right-3 bottom-3 grid gap-2">
+              <button type="button" className="square" aria-label={t.zoomIn} onClick={() => zoom(0.7)}>+</button>
+              <button type="button" className="square" aria-label={t.zoomOut} onClick={() => zoom(1.4)}>−</button>
+            </div>
+            <a className="absolute bottom-3 left-3 rounded bg-paper px-2 py-1 text-xs" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+          </>
+        )}
+      </div>
+
+      {waiting ? (
+        <div className="hero absolute inset-0 grid content-end p-5 pb-9 sm:p-10 lg:content-center lg:p-16">
+          <h1 className="max-w-[14ch] font-display text-[clamp(3.1rem,8.6vw,10rem)] leading-[0.92] font-black tracking-[-0.035em] text-balance">
+            {t.headline(headline.toLocaleString("en-US")).map((s) => <span key={s} className="block">{s}</span>)}
+          </h1>
+          <div className="mt-7">
+            <button type="button" className="button text-xl sm:text-2xl" onClick={draw}>{t.walkButton}</button>
+          </div>
+        </div>
+      ) : (
+        <div className="grid content-start gap-5 p-5 pb-12 lg:overflow-y-auto lg:px-8 lg:pt-24">
+          <div>
+            <p className="font-semibold">{schoolName(area.school.name)}</p>
+            <p>{cityName(area.school)}</p>
+          </div>
+
+          <div aria-live="polite">
+            {!done && result?.usual ? (
+              <p className="font-display text-3xl font-extrabold tracking-tight">{t.drawing}</p>
+            ) : words ? (
+              <div className="grid gap-2" data-testid="result" data-kind={result!.kind}>
+                <h2 className={`font-display text-[2.4rem] leading-none font-black tracking-tight text-balance ${MARK[result!.kind]}`}>{words.title}</h2>
+                <p className="text-lg">{words.body}</p>
+              </div>
+            ) : null}
+          </div>
+
+          {(done || !result?.usual) && (
+            <>
+              <div className="flex flex-wrap gap-3">
+                <Link href={`/plan/${id}`} className="button">{t.makePlan}</Link>
+                <button type="button" className="button second" aria-expanded={searching} onClick={() => setSearching(!searching)}>{t.trySchool}</button>
+              </div>
+              {searching && <SchoolSearch autoFocus />}
+
+              <div className="grid gap-2 rounded-xl bg-peach p-4">
+                <p>{own ? t.tapHint : example?.picked === "crossing" ? t.exampleCrossing : t.examplePlain}</p>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <button type="button" className="link" onClick={locate} disabled={locating === "busy"}>{locating === "busy" ? t.locating : t.useLocation}</button>
+                  <button type="button" className="link" onClick={draw}>{t.again}</button>
+                </div>
+                <p aria-live="polite" className={locating === "no" || locating === "far" ? "font-semibold" : "sr-only"}>
+                  {locating === "no" ? t.locationNo : locating === "far" ? t.locationFar : ""}
+                </p>
+                <p className="text-[15px]">{t.tapPrivate}</p>
+              </div>
+
+              <p className="text-[15px]" data-testid="safety">{t.safety}</p>
+
+              {result?.usual && (
+                <details>
+                  <summary className="link w-fit cursor-pointer">{t.streetByStreet}</summary>
+                  <Steps title={t.usualWalk} route={result.usual} />
+                  {result.kind === "dry-found" && <Steps title={t.dryWay} route={result.dry!} />}
+                  {result.maybe && <Steps title={t.maybeWay} route={result.maybe} />}
+                  {corners.total > 0 && <p className="mt-3">{t.corners(corners.crossing, corners.total)}</p>}
+                </details>
+              )}
+              <Link href={`/letter/${id}`} className="link w-fit">{t.writeSchool}</Link>
+            </>
+          )}
+        </div>
+      )}
+    </main>
+  );
+}
+
+function Steps({ title, route }: { title: string; route: NonNullable<ReturnType<typeof solve>["usual"]> }) {
+  const [lang] = useLang();
+  const t = COPY[lang];
+  const steps = route.pieces.filter((p) => p.length >= 3 || p.cls !== 0);
+  return (
+    <div className="mt-3">
+      <h3 className="font-semibold">{title}</h3>
+      <ol className="mt-1 grid gap-1">
+        {steps.map((p, i) => (
+          <li key={i} className={p.cls === 1 ? "font-semibold text-wet" : undefined}>
+            {p.name ?? t.unnamed}, {distance(p.length, lang)}, {t.cls[p.cls]}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}

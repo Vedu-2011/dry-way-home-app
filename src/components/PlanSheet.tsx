@@ -1,0 +1,160 @@
+"use client";
+import Link from "next/link";
+import { useId, useMemo, useState } from "react";
+import { COPY, verdict } from "@/lib/copy";
+import { answer, exampleStart, meetingSpots, prepare, streetsToAvoid, type Spot } from "@/lib/engine/route";
+import { cityName, day, distance, schoolName } from "@/lib/format";
+import { useLang, usePlan } from "@/lib/store";
+import type { Area } from "@/lib/types";
+import { frame, keep, WalkMap } from "./WalkMap";
+
+/** A chosen place is stored by name. A written-in place starts with this mark. */
+const OWN = "other:";
+const said = (v: string) => (v.startsWith(OWN) ? v.slice(OWN.length) : v);
+
+export function PlanSheet({ area }: { area: Area }) {
+  const [lang] = useLang();
+  const t = COPY[lang];
+  const { plan, save, erase } = usePlan(area.school.id);
+  const [note, setNote] = useState("");
+  const net = useMemo(() => prepare(area), [area]);
+  const start = plan.start ?? exampleStart(net)?.at ?? null;
+  const [sx, sy] = start ?? [NaN, NaN];
+  const result = useMemo(() => (Number.isNaN(sx) ? null : answer(net, [sx, sy])), [net, sx, sy]);
+  const spots = useMemo(() => {
+    const seen = new Set<string>();
+    return meetingSpots(net).filter((s) => !seen.has(s.name) && seen.add(s.name)).slice(0, 12);
+  }, [net]);
+  const avoid = useMemo(() => streetsToAvoid(net, result?.usual ?? null, 6), [net, result]);
+  const view = useMemo(() => {
+    const routes = [result?.usual, result?.dry, result?.maybe];
+    return keep(frame([[0, 0], ...(start ? [start] : []), ...routes.flatMap((r) => r?.pieces.flatMap((p) => p.pts) ?? [])], 1.45, -0.03), area);
+  }, [result, start, area]);
+  const words = result && verdict(result, lang);
+  const school = schoolName(area.school.name);
+
+  const share = async () => {
+    const contacts = plan.contacts.filter((c) => c.who || c.phone).map((c) => `${c.who} ${c.phone}`.trim());
+    const text = [
+      t.shareFor(school),
+      `${t.meet}: ${said(plan.meet) || "____"}`,
+      `${t.second}: ${said(plan.second) || "____"}`,
+      avoid.length ? `${t.avoid}: ${avoid.join(", ")}` : t.avoidNone,
+      ...(plan.office ? [`${t.office}: ${plan.office}`] : []),
+      ...contacts,
+      ...t.rule,
+      t.safety,
+    ].join("\n");
+    try {
+      if (navigator.share) await navigator.share({ text });
+      else {
+        await navigator.clipboard.writeText(text);
+        setNote(t.copied);
+      }
+    } catch (e) {
+      if ((e as Error).name !== "AbortError") setNote(t.copyFail);
+    }
+  };
+  const contact = (i: number, change: { who?: string; phone?: string }) =>
+    save({ contacts: plan.contacts.map((c, j) => (i === j ? { ...c, ...change } : c)) });
+
+  return (
+    <main className="sheet mx-auto grid max-w-3xl gap-7 px-5 pt-24 pb-16 sm:px-8">
+      <div>
+        <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] leading-[0.95] font-black tracking-tight print:text-[26pt]">{t.planTitle}</h1>
+        <p className="mt-2 text-lg font-semibold print:mt-1 print:text-[12pt]">{school}, {cityName(area.school)}</p>
+      </div>
+
+      <div className="no-print flex flex-wrap gap-3">
+        <button type="button" className="button" onClick={() => window.print()}>{t.print}</button>
+        <button type="button" className="button second" onClick={share}>{t.share}</button>
+        <p role="status" className="w-full empty:hidden">{note}</p>
+      </div>
+
+      <section className="grid gap-5 sm:grid-cols-2 print:grid-cols-2 print:gap-4">
+        <Place label={t.meet} value={plan.meet} spots={spots} onChange={(meet) => save({ meet })} />
+        <Place label={t.second} value={plan.second} spots={spots} onChange={(second) => save({ second })} />
+        <p className="text-[15px] sm:col-span-2 print:col-span-2 print:text-[9.5pt]">{spots.length ? t.askFirst : t.spotsNone}</p>
+      </section>
+
+      <section className="grid gap-5 sm:grid-cols-[3fr_2fr] print:grid-cols-[3fr_2fr] print:gap-4">
+        <WalkMap className="aspect-[5/4] w-full rounded-xl bg-land print:h-[74mm]" area={area} start={start} answer={result} view={view} clock={Infinity} lang={lang} />
+        <div className="grid content-start gap-4 print:gap-2">
+          <div>
+            <h2 className="heading">{t.planWalk}</h2>
+            {words && <p><strong>{words.title}.</strong> {words.body}</p>}
+            {!plan.start && (
+              <p className="mt-2 rounded-lg bg-peach px-3 py-2 print:p-0">
+                {t.planExample} <Link href={`/school/${area.school.id}`} className="link no-print">{t.planSetStart}</Link>
+              </p>
+            )}
+          </div>
+          <div>
+            <h2 className="heading">{t.avoid}</h2>
+            {avoid.length ? <ul className="font-semibold">{avoid.map((s) => <li key={s}>{s}</li>)}</ul> : <p>{t.avoidNone}</p>}
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="heading">{t.call}</h2>
+        <div className="mt-2 grid gap-3 print:gap-1">
+          <label className="grid items-center gap-1 sm:grid-cols-[1fr_1fr] sm:gap-3 print:grid-cols-2">
+            <span className="font-semibold">{t.office}</span>
+            <input className="field" type="tel" autoComplete="off" value={plan.office} placeholder={t.phone} onChange={(e) => save({ office: e.target.value })} />
+          </label>
+          {plan.contacts.map((c, i) => (
+            <div key={i} className="grid grid-cols-2 gap-3">
+              <input className="field" autoComplete="off" aria-label={`${t.who} ${i + 1}`} placeholder={t.who} value={c.who} onChange={(e) => contact(i, { who: e.target.value })} />
+              <input className="field" type="tel" autoComplete="off" aria-label={`${t.phone} ${i + 1}`} placeholder={t.phone} value={c.phone} onChange={(e) => contact(i, { phone: e.target.value })} />
+            </div>
+          ))}
+        </div>
+        <p className="no-print mt-3 text-[15px]">
+          {t.deviceOnly}{" "}
+          <button type="button" className="link" onClick={() => (erase(), setNote(t.forgot))}>{t.forget}</button>
+        </p>
+      </section>
+
+      <section>
+        <h2 className="heading">{t.rules}</h2>
+        <ol className="mt-1 grid list-decimal gap-1 pl-6 print:gap-0">{t.rule.map((r) => <li key={r}>{r}</li>)}</ol>
+      </section>
+
+      <div className="grid gap-2 text-[15px] print:gap-1 print:text-[8.5pt]">
+        <p data-testid="safety">{t.safety}</p>
+        <p>{t.madeWith(day(area.builtAt, lang))} © OpenStreetMap</p>
+      </div>
+
+      <div className="no-print flex flex-wrap gap-x-6 gap-y-2">
+        <Link href={`/letter/${area.school.id}`} className="link">{t.writeSchool}</Link>
+        <Link href={`/school/${area.school.id}`} className="link">{t.backToWalk}</Link>
+      </div>
+    </main>
+  );
+}
+
+function Place({ label, value, spots, onChange }: { label: string; value: string; spots: Spot[]; onChange: (v: string) => void }) {
+  const [lang] = useLang();
+  const t = COPY[lang];
+  const id = useId();
+  const own = value.startsWith(OWN);
+  const spot = spots.find((s) => s.name === value);
+  const typing = own || !spots.length;
+  return (
+    <div className="grid content-start gap-2 print:gap-0">
+      <label htmlFor={id} className="heading">{label}</label>
+      {spots.length > 0 && (
+        <select id={id} className={`field ${own ? "no-print" : ""}`} value={own ? OWN : spot ? value : ""} onChange={(e) => onChange(e.target.value)}>
+          <option value="">{t.pick}</option>
+          {spots.map((s) => <option key={s.name} value={s.name}>{s.name} ({t.place[s.kind]})</option>)}
+          <option value={OWN}>{t.other}</option>
+        </select>
+      )}
+      {typing && (
+        <input id={spots.length ? undefined : id} aria-label={spots.length ? `${label}: ${t.otherLabel}` : undefined} className="field" placeholder={t.otherLabel} value={said(value)} onChange={(e) => onChange(OWN + e.target.value)} />
+      )}
+      {spot && <p className="text-[15px] print:text-[9.5pt]">{spot.walk === null ? t.spotFar : t.spotWalk(distance(spot.walk, lang))}</p>}
+    </div>
+  );
+}

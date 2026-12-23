@@ -1,0 +1,304 @@
+import { distance, type Lang } from "./format";
+import type { Answer, PlaceKind, Reason } from "./types";
+
+/** All words on the site, English and Spanish side by side. */
+const en = {
+  methodLink: "How this works",
+  otherLang: "Español",
+  walkButton: "Walk to school",
+  again: "Draw it again",
+  headline: (n: string) => [`${n} feet of this walk to school is in a flood zone.`, "The school isn’t."],
+  start: "Start",
+  school: "School",
+  zoneStarts: "Flood zone starts here",
+  inZone: (d: string) => `In the flood zone: ${d}`,
+  dryWay: "Dry way",
+  usualWalk: "Usual walk",
+  maybeWay: "Can’t tell",
+  highZone: "FEMA high-risk flood zone",
+  notMapped: "Not mapped by FEMA",
+  drawing: "Drawing the walk…",
+  trySchool: "Try your school",
+  makePlan: "Make my family plan",
+  writeSchool: "Write to the school",
+  tapHint: "Tap the map where your walk starts.",
+  tapPrivate: "Your start point stays on this device.",
+  useLocation: "Start from where I am",
+  locating: "Finding you…",
+  locationNo: "I couldn’t get your location. Tap the map instead.",
+  locationFar: "You are more than a mile from this school. Tap the map where the walk starts.",
+  exampleCrossing: "This is an example corner. I picked it because its walk crosses the zone. Tap the map to use yours.",
+  examplePlain: "This is an example corner about a half mile away. Tap the map to use yours.",
+  mapLabel: "Map of the walk to school. Tap to set the start. With a keyboard, use the arrow keys to move the start.",
+  zoomIn: "Zoom in",
+  zoomOut: "Zoom out",
+  searchLabel: "School name and city",
+  searchPlaceholder: "Lincoln Elementary, Omaha",
+  searching: "Looking…",
+  searchNone: "No public school matched. Try fewer words, or the city by itself.",
+  searchError: "The federal school list isn’t answering right now. Wait a minute and try again.",
+  loadingArea: "Getting the streets and flood map around this school. This can take up to 30 seconds.",
+  areaError: {
+    streets: "The street map server is busy. Your school is fine to try again in a minute.",
+    flood: "FEMA’s flood map server isn’t answering. I won’t guess without it. Try again in a minute.",
+    schools: "The federal school list isn’t answering right now. Wait a minute and try again.",
+    "not-found": "I couldn’t find that school in the federal list. Search for it by name.",
+    unknown: "Something went wrong getting this map. Try again in a minute.",
+  },
+  tryAgain: "Try again",
+  safety: "For planning before a flood, not directions during one. Never walk or drive through flood water. Follow officials. FEMA maps miss flash floods and street flooding.",
+  streetByStreet: "Street by street",
+  unnamed: "path with no name",
+  cls: ["outside the zone", "in the flood zone", "bridge over the zone", "not mapped by FEMA"],
+  corners: (x: number, n: number) => `From ${x} of the ${n} mapped corners within a half-mile walk, the shortest way to school crosses the zone.`,
+  planExample: "This map uses an example corner, not yours.",
+  planSetStart: "Set your start",
+  planWalk: "The walk",
+  planTitle: "Our flood plan",
+  meet: "If the school closes early, we meet at",
+  second: "If we can’t get there, go to",
+  pick: "Choose a place",
+  other: "Somewhere else",
+  otherLabel: "Name of the place",
+  spotWalk: (d: string) => `${d} walk from school, outside the zone`,
+  spotFar: "outside the zone, but I found no dry walk there",
+  spotsNone: "I found no named public place outside the zone on this map. Write one in.",
+  askFirst: "Ask the place first if families can wait there.",
+  avoid: "Streets with a part in the zone",
+  avoidNone: "No named street near the school is in a high-risk zone on this map. Water can still cover other streets.",
+  call: "Who to call",
+  who: "Name",
+  phone: "Phone",
+  office: "School office",
+  rules: "The rules",
+  rule: [
+    "Never walk or drive through flood water, even if it looks shallow.",
+    "If water is on the street, turn around and call.",
+    "Do what officials, teachers and crossing guards say.",
+  ],
+  print: "Print this plan",
+  share: "Share as text",
+  copied: "Copied. Paste it anywhere.",
+  copyFail: "Copying didn’t work. Select the text and copy it.",
+  deviceOnly: "What you write stays on this device.",
+  forget: "Erase what I wrote",
+  forgot: "Erased.",
+  shareFor: (school: string) => `Flood plan for ${school}`,
+  notFound: "That page isn’t here. Find your school instead.",
+  crashed: "Something broke on this page. What you wrote is still saved on this device.",
+  backToWalk: "Back to the walk",
+  madeWith: (fema: string) => `Made with Dry Way Home from FEMA and OpenStreetMap data read ${fema}.`,
+  letterTitle: "Ask the school for its flood plan",
+  letterLabel: "Your letter. Change anything you like.",
+  copy: "Copy the letter",
+  mail: "Open in my mail app",
+  letterNote: "Add the school’s address yourself. Nothing is sent from this site.",
+  place: {
+    library: "library", community_centre: "community center", fire_station: "fire station", place_of_worship: "place of worship",
+    school: "school", park: "park", townhall: "town hall",
+  } as Record<PlaceKind, string>,
+};
+type Copy = typeof en;
+
+const es: Copy = {
+  methodLink: "Cómo funciona",
+  otherLang: "English",
+  walkButton: "Caminar a la escuela",
+  again: "Dibujar otra vez",
+  headline: (n) => [`${n} pies de este camino a la escuela están en zona de inundación.`, "La escuela no."],
+  start: "Inicio",
+  school: "Escuela",
+  zoneStarts: "Aquí empieza la zona de inundación",
+  inZone: (d) => `En zona de inundación: ${d}`,
+  dryWay: "Camino seco",
+  usualWalk: "Camino usual",
+  maybeWay: "No se sabe",
+  highZone: "Zona de alto riesgo de inundación (FEMA)",
+  notMapped: "Sin mapa de FEMA",
+  drawing: "Dibujando el camino…",
+  trySchool: "Busque su escuela",
+  makePlan: "Hacer mi plan familiar",
+  writeSchool: "Escribir a la escuela",
+  tapHint: "Toque el mapa donde empieza su camino.",
+  tapPrivate: "Su punto de inicio se queda en este dispositivo.",
+  useLocation: "Empezar desde donde estoy",
+  locating: "Buscando su ubicación…",
+  locationNo: "No pude obtener su ubicación. Toque el mapa.",
+  locationFar: "Está a más de una milla de esta escuela. Toque el mapa donde empieza el camino.",
+  exampleCrossing: "Esta es una esquina de ejemplo. La elegí porque su camino cruza la zona. Toque el mapa para usar la suya.",
+  examplePlain: "Esta es una esquina de ejemplo a media milla, más o menos. Toque el mapa para usar la suya.",
+  mapLabel: "Mapa del camino a la escuela. Toque para marcar el inicio. Con teclado, use las flechas para mover el inicio.",
+  zoomIn: "Acercar",
+  zoomOut: "Alejar",
+  searchLabel: "Nombre de la escuela y ciudad",
+  searchPlaceholder: "Lincoln Elementary, Omaha",
+  searching: "Buscando…",
+  searchNone: "Ninguna escuela pública coincide. Use menos palabras o solo la ciudad.",
+  searchError: "La lista federal de escuelas no responde. Espere un minuto e intente de nuevo.",
+  loadingArea: "Buscando las calles y el mapa de inundación de esta escuela. Puede tardar hasta 30 segundos.",
+  areaError: {
+    streets: "El servidor del mapa de calles está ocupado. Intente de nuevo en un minuto.",
+    flood: "El servidor de mapas de FEMA no responde. No voy a adivinar sin él. Intente de nuevo en un minuto.",
+    schools: "La lista federal de escuelas no responde. Espere un minuto e intente de nuevo.",
+    "not-found": "No encontré esa escuela en la lista federal. Búsquela por nombre.",
+    unknown: "Algo falló al preparar este mapa. Intente de nuevo en un minuto.",
+  },
+  tryAgain: "Intentar de nuevo",
+  safety: "Para planear antes de una inundación, no para guiarse durante una. Nunca camine ni maneje por agua de inundación. Siga a las autoridades. Los mapas de FEMA no muestran las inundaciones repentinas ni las de calles.",
+  streetByStreet: "Calle por calle",
+  unnamed: "camino sin nombre",
+  cls: ["fuera de la zona", "en zona de inundación", "puente sobre la zona", "sin mapa de FEMA"],
+  corners: (x, n) => `Desde ${x} de las ${n} esquinas del mapa a media milla o menos a pie, el camino más corto a la escuela cruza la zona.`,
+  planExample: "Este mapa usa una esquina de ejemplo, no la suya.",
+  planSetStart: "Marcar su inicio",
+  planWalk: "El camino",
+  planTitle: "Nuestro plan para inundaciones",
+  meet: "Si la escuela cierra temprano, nos vemos en",
+  second: "Si no podemos llegar, vamos a",
+  pick: "Elija un lugar",
+  other: "Otro lugar",
+  otherLabel: "Nombre del lugar",
+  spotWalk: (d) => `a ${d} a pie de la escuela, fuera de la zona`,
+  spotFar: "fuera de la zona, pero no encontré un camino seco hasta allí",
+  spotsNone: "No encontré un lugar público con nombre fuera de la zona en este mapa. Escriba uno.",
+  askFirst: "Pregunte antes si las familias pueden esperar allí.",
+  avoid: "Calles con un tramo en la zona",
+  avoidNone: "Ninguna calle con nombre cerca de la escuela está en zona de alto riesgo en este mapa. El agua puede cubrir otras calles.",
+  call: "A quién llamar",
+  who: "Nombre",
+  phone: "Teléfono",
+  office: "Oficina de la escuela",
+  rules: "Las reglas",
+  rule: [
+    "Nunca camine ni maneje por agua de inundación, aunque parezca poca.",
+    "Si hay agua en la calle, dé la vuelta y llame.",
+    "Haga lo que digan las autoridades, los maestros y los guardias de cruce.",
+  ],
+  print: "Imprimir este plan",
+  share: "Compartir como texto",
+  copied: "Copiado. Péguelo donde quiera.",
+  copyFail: "No se pudo copiar. Seleccione el texto y cópielo.",
+  deviceOnly: "Lo que escribe se queda en este dispositivo.",
+  forget: "Borrar lo que escribí",
+  forgot: "Borrado.",
+  shareFor: (school) => `Plan para inundaciones de ${school}`,
+  notFound: "Esa página no existe. Busque su escuela.",
+  crashed: "Algo falló en esta página. Lo que escribió sigue guardado en este dispositivo.",
+  backToWalk: "Volver al camino",
+  madeWith: (fema) => `Hecho con Dry Way Home con datos de FEMA y OpenStreetMap leídos el ${fema}.`,
+  letterTitle: "Pida a la escuela su plan para inundaciones",
+  letterLabel: "Su carta. Cambie lo que quiera.",
+  copy: "Copiar la carta",
+  mail: "Abrir en mi correo",
+  letterNote: "Agregue usted la dirección de la escuela. Este sitio no envía nada.",
+  place: {
+    library: "biblioteca", community_centre: "centro comunitario", fire_station: "estación de bomberos", place_of_worship: "lugar de culto",
+    school: "escuela", park: "parque", townhall: "ayuntamiento",
+  },
+};
+
+export const COPY: Record<Lang, Copy> = { en, es };
+
+const REASONS: Record<Lang, Record<Reason, string>> = {
+  en: {
+    "school-in-zone": "The school itself sits in the zone, so every walk ends in it. Ask the school where children go when it floods.",
+    "start-in-zone": "The start is in the zone, so every walk begins in it.",
+    bridge: "The only way around uses a bridge over the zone. The flood map doesn’t say if the bridge stays above water.",
+    unmapped: "Part of the way is on ground FEMA hasn’t mapped. No map is not the same as no risk.",
+    "bridge-and-unmapped": "The only way around uses a bridge over the zone and ground FEMA hasn’t mapped.",
+    "no-path-near-start": "There is no mapped street or path near that start. Tap closer to a street.",
+    "no-path-near-school": "There is no mapped street or path near this school’s map pin.",
+    "not-connected": "The mapped streets don’t connect this start to the school.",
+    "outside-map": "That start is off the map. Tap within a mile of the school.",
+  },
+  es: {
+    "school-in-zone": "La escuela misma está en la zona, así que todo camino termina en ella. Pregunte a dónde van los niños cuando se inunda.",
+    "start-in-zone": "El inicio está en la zona, así que todo camino empieza en ella.",
+    bridge: "La única vuelta usa un puente sobre la zona. El mapa no dice si el puente queda por encima del agua.",
+    unmapped: "Parte del camino está en terreno sin mapa de FEMA. Sin mapa no quiere decir sin riesgo.",
+    "bridge-and-unmapped": "La única vuelta usa un puente sobre la zona y terreno sin mapa de FEMA.",
+    "no-path-near-start": "No hay calle ni camino en el mapa cerca de ese inicio. Toque más cerca de una calle.",
+    "no-path-near-school": "No hay calle ni camino en el mapa cerca del punto de esta escuela.",
+    "not-connected": "Las calles del mapa no conectan este inicio con la escuela.",
+    "outside-map": "Ese inicio está fuera del mapa. Toque a menos de una milla de la escuela.",
+  },
+};
+
+export function verdict(a: Answer, lang: Lang): { title: string; body: string } {
+  const d = (m: number) => distance(m, lang);
+  const es = lang === "es";
+  const why = a.reason ? REASONS[lang][a.reason] : "";
+  const wet = a.usual?.wetLength ? (es ? `El camino usual pasa ${d(a.usual.wetLength)} dentro de la zona de alto riesgo. ` : `The usual walk spends ${d(a.usual.wetLength)} in the high-risk zone. `) : "";
+  switch (a.kind) {
+    case "usual-dry":
+      return es
+        ? { title: "El camino usual queda fuera de la zona", body: `${d(a.usual!.length)}, sin entrar en una zona de alto riesgo en este mapa.` }
+        : { title: "The usual walk stays out of the zone", body: `${d(a.usual!.length)}, never entering a high-risk zone on this map.` };
+    case "dry-found": {
+      const extra = d(a.dry!.length - a.usual!.length);
+      return es
+        ? { title: "Hay un camino seco", body: `${wet}Otro camino queda fuera. Es ${extra} más largo: ${d(a.dry!.length)} en total.` }
+        : { title: "There is a dry way", body: `${wet}Another walk stays out of it. It is ${extra} longer: ${d(a.dry!.length)} in all.` };
+    }
+    case "none":
+      return es
+        ? { title: "No hay camino seco en este mapa", body: `${wet}${why || "Busqué en todas las calles y caminos de este mapa y todos entran en la zona."}` }
+        : { title: "No dry way found on this map", body: `${wet}${why || "I tried every mapped street and path here, and each way goes into the zone."}` };
+    case "unknown":
+      return { title: es ? "No se puede saber" : "Can’t tell", body: wet + why };
+  }
+}
+
+export function letter(o: { school: string; inZone: 0 | 1 | 2 | 3; total: number; crossing: number; avoid: string[]; date: string }, lang: Lang) {
+  const streets = o.avoid.slice(0, 5).join(", ");
+  if (lang === "es") {
+    const fact =
+      o.inZone === 1
+        ? "Según el mapa de FEMA, la escuela está en una zona de alto riesgo de inundación."
+        : o.inZone === 3
+          ? "FEMA no tiene un mapa de inundación para el terreno de la escuela."
+          : "Según el mapa de FEMA, la escuela está fuera de la zona de alto riesgo de inundación.";
+    return `Asunto: ¿Cuál es el plan de la escuela para una inundación?
+
+Estimada dirección de ${o.school}:
+
+Mi familia va y viene de la escuela a pie. ${fact}${
+      o.crossing ? ` Pero desde ${o.crossing} de las ${o.total} esquinas a media milla o menos, el camino más corto a la escuela cruza esa zona.` : ""
+    }${streets ? ` Las calles cercanas con tramos en la zona incluyen: ${streets}.` : ""}
+
+¿Me pueden decir:
+1. Cómo avisan a las familias si la escuela cierra temprano o se retrasa la salida por una inundación?
+2. Dónde esperan los niños si no pueden irse a pie?
+3. Dónde podemos recogerlos si las calles alrededor de la escuela están cerradas?
+4. Si hay un plan escrito que puedan compartir con las familias?
+
+Los datos son del mapa de FEMA y de OpenStreetMap, leídos el ${o.date}. Los mapas de FEMA no muestran todas las inundaciones.
+
+Gracias,
+`;
+  }
+  const fact =
+    o.inZone === 1
+      ? "FEMA’s map puts the school in a high-risk flood zone."
+      : o.inZone === 3
+        ? "FEMA has no flood map for the school’s ground."
+        : "FEMA’s map puts the school outside the high-risk flood zone.";
+  return `Subject: What is the school’s plan for a flood?
+
+Dear ${o.school} office,
+
+My family walks to and from school. ${fact}${
+    o.crossing ? ` But from ${o.crossing} of the ${o.total} street corners within a half-mile walk, the shortest way to school crosses that zone.` : ""
+  }${streets ? ` Nearby streets with a stretch in the zone include ${streets}.` : ""}
+
+Could you tell me:
+1. How do you reach families if school closes early or dismissal is held because of flooding?
+2. Where do children wait if they can’t walk home?
+3. Where can we pick them up if the streets around the school are closed?
+4. Is there a written plan you can share with families?
+
+This comes from FEMA’s flood map and OpenStreetMap, read ${o.date}. FEMA’s maps don’t show every flood.
+
+Thank you,
+`;
+}

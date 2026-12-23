@@ -1,0 +1,27 @@
+"use client";
+import Link from "next/link";
+import { useEffect, type ReactNode } from "react";
+import { COPY } from "@/lib/copy";
+import { useLang } from "@/lib/store";
+
+export function Shell({ children }: { children: ReactNode }) {
+  const [lang, setLang] = useLang();
+  const t = COPY[lang];
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+  return (
+    <>
+      <header className="no-print fixed inset-x-0 top-0 z-20 flex justify-center px-3 pt-3">
+        <nav className="flex items-center gap-1 rounded-[10px] bg-paper px-2 py-1 text-[15px] font-semibold shadow-nav" aria-label="Dry Way Home">
+          <Link href="/" className="rounded-md px-3 py-2.5 font-display font-extrabold tracking-tight">Dry Way Home</Link>
+          <Link href="/method" className="rounded-md px-3 py-2.5 hover:bg-peach">{t.methodLink}</Link>
+          <button type="button" className="rounded-md px-3 py-2.5 hover:bg-peach" lang={lang === "en" ? "es" : "en"} onClick={() => setLang(lang === "en" ? "es" : "en")}>
+            {t.otherLang}
+          </button>
+        </nav>
+      </header>
+      {children}
+    </>
+  );
+}

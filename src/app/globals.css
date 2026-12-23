@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0b2b33;
+  --paper: #fff8f1;
+  --peach: #ffe3cc;
+  --land: #ffdcc0;
+  --street: #fffaf5;
+  --zone: #7fcbdd;
+  --zone-line: #3f9fb7;
+  --water: #4aa9c2;
+  --wet: #c0260a;
+  --dry: #08613f;
+}
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-peach: var(--peach);
+  --color-land: var(--land);
+  --color-wet: var(--wet);
+  --color-dry: var(--dry);
+  --font-display: "Gabarito Variable", "Trebuchet MS", sans-serif;
+  --font-sans: "Hanken Grotesk Variable", "Trebuchet MS", sans-serif;
+  --shadow-nav: 0 6px 24px rgb(120 60 20 / 0.16);
+}
+html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.map-type { font-family: "Hanken Grotesk Variable", sans-serif; pointer-events: none; user-select: none; }
+
+/* The headline sits on the land color, and the town shows through on the other side. */
+.hero { background: linear-gradient(0deg, var(--land) 58%, rgb(255 220 192 / 0) 88%); box-shadow: inset 0 0 120px rgb(255 160 100 / 0.45); }
+@media (min-width: 1024px) {
+  .hero { background: linear-gradient(90deg, var(--land) 46%, rgb(255 220 192 / 0) 76%); }
+  .stage { display: grid; grid-template-columns: 1fr minmax(400px, 30vw); height: 100svh; }
+}
+
+.button {
+  display: inline-block; border-radius: 9px; background: var(--ink); color: var(--paper); padding: 0.75em 1.25em;
+  font-weight: 700; line-height: 1.2; transition: transform 130ms cubic-bezier(0.23, 1, 0.32, 1), background-color 130ms; cursor: pointer;
+}
+.button:hover { background: #164552; }
+.button:active { transform: scale(0.97); }
+.button.second { background: var(--peach); color: var(--ink); }
+.button.second:hover { background: #ffd2ae; }
+.link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; font-weight: 650; padding-block: 4px; cursor: pointer; }
+.square { width: 44px; height: 44px; border-radius: 8px; background: var(--paper); font-size: 24px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-nav); }
+.field { width: 100%; border-radius: 8px; background: #fff; color: var(--ink); padding: 0.7em 0.8em; font-size: max(16px, 1em); box-shadow: inset 0 0 0 2px var(--ink); }
+.field::placeholder { color: #55696e; }
+.heading { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+.waiting { animation: breathe 1.6s ease-in-out infinite alternate; }
+@keyframes breathe { from { opacity: 0.75; } }
+@media (prefers-reduced-motion: reduce) { .waiting { animation: none; } .button { transition: none; } }
+
+.print-only { display: none; }
+@media print {
+  @page { size: letter; margin: 11mm 13mm; }
+  html, body { background: #fff; }
+  body { font-size: 10.5pt; line-height: 1.32; }
+  .no-print { display: none !important; }
+  .print-only { display: block; }
+  .heading { font-size: 12.5pt; }
+  .sheet { padding: 0 !important; max-width: none !important; gap: 9pt !important; }
+  .sheet .field { box-shadow: none; border-bottom: 1.2pt solid #000; border-radius: 0; padding: 1pt 0; font-size: 11pt; appearance: none; background: none; }
+  .sheet .field::placeholder { color: transparent; }
+  .sheet svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

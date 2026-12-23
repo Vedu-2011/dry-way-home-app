@@ -22,6 +22,18 @@ export class SourceError extends Error {
   }
 }
 
+/** ArcGIS servers drop a request now and then. Try twice more before giving up. */
+async function patiently<T>(run: () => Promise<T>): Promise<T> {
+  for (let wait = 500; ; wait *= 3) {
+    try {
+      return await run();
+    } catch (e) {
+      if (wait > 1500) throw e;
+      await new Promise((done) => setTimeout(done, wait));
+    }
+  }
+}
+
 async function getJson(source: SourceError["source"], url: string, init: RequestInit & { ms: number }) {
   const { ms, ...rest } = init;
   try {
@@ -117,13 +129,16 @@ export async function fetchFlood(school: School): Promise<FemaFeature[]> {
   const { s, w, n, e } = box(school, HALF + 80);
   const out: FemaFeature[] = [];
   for (let offset = 0; ; offset = out.length) {
-    const data = await getJson("flood", query(FEMA, {
-      where: "1=1", geometry: [w, s, e, n].join(","), geometryType: "esriGeometryEnvelope", inSR: "4326", outSR: "4326",
-      spatialRel: "esriSpatialRelIntersects", outFields: "FLD_ZONE,SFHA_TF", returnGeometry: "true", geometryPrecision: "6",
-      orderByFields: "OBJECTID", resultOffset: String(offset),
-    }), { ms: 24000 });
-    // An error must never look like "no flood zones here".
-    if (!Array.isArray(data.features)) throw new SourceError("flood", data.error?.message ?? "no shapes came back");
+    const data = await patiently(async () => {
+      const page = await getJson("flood", query(FEMA, {
+        where: "1=1", geometry: [w, s, e, n].join(","), geometryType: "esriGeometryEnvelope", inSR: "4326", outSR: "4326",
+        spatialRel: "esriSpatialRelIntersects", outFields: "FLD_ZONE,SFHA_TF", returnGeometry: "true", geometryPrecision: "6",
+        orderByFields: "OBJECTID", resultOffset: String(offset),
+      }), { ms: 8000 });
+      // An error must never look like "no flood zones here".
+      if (!Array.isArray(page.features)) throw new SourceError("flood", page.error?.message ?? "no shapes came back");
+      return page;
+    });
     out.push(...data.features);
     if (!data.exceededTransferLimit || !data.features.length) return out;
   }

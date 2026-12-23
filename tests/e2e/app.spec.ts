@@ -1,0 +1,150 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const SAMPLE = "080249000128";
+/** Five real schools in five states, one per kind of answer worth seeing. */
+const SCHOOLS = [
+  { id: "062664004012", state: "CA", kind: "dry-found" },
+  { id: "120201203140", state: "FL", kind: "none" }, // the school itself is in the zone
+  { id: "190354000056", state: "IA", kind: "usual-dry" },
+  { id: "317122002477", state: "NE", kind: "none" },
+  { id: "500042500423", state: "VT", kind: "unknown" }, // FEMA has no digital map there
+];
+const axe = async (page: Page) => {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`)).toEqual([]);
+};
+const neverSafe = async (page: Page) => expect(await page.locator("body").innerText()).not.toMatch(/\bsafe|\bsegur[oa]\b/i);
+const fits = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+const result = (page: Page) => page.getByTestId("result");
+
+test("one tap: the finished walk is on screen within 10 seconds of page load", async ({ page }) => {
+  await page.goto("/", { waitUntil: "commit" });
+  const t0 = Date.now();
+  await page.getByRole("button", { name: "Walk to school" }).click();
+  await expect(result(page)).toHaveAttribute("data-kind", "dry-found", { timeout: 10_000 });
+  expect(Date.now() - t0).toBeLessThan(10_000);
+  const map = page.getByRole("application");
+  await expect(map).toBeInViewport({ ratio: 0.9 });
+  await expect(map.getByText(/In the flood zone: 930 ft/)).toBeInViewport();
+  await expect(map.getByText(/Dry way: /)).toBeInViewport();
+  await expect(page.getByRole("link", { name: "Make my family plan" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Try your school" })).toBeVisible();
+});
+
+test("reduced motion shows the end at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Walk to school" }).click();
+  await expect(result(page)).toBeVisible({ timeout: 700 });
+});
+
+test("front page, plan, letter and method pass axe, fit the screen and never say safe", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const path of ["/", `/plan/${SAMPLE}`, `/letter/${SAMPLE}`, "/method"]) {
+    await page.goto(path);
+    await expect(page.locator("h1")).toBeVisible();
+    await axe(page);
+    await fits(page);
+    await neverSafe(page);
+    await page.getByRole("button", { name: "Español" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await fits(page);
+    await neverSafe(page);
+    await page.getByRole("button", { name: "English" }).click();
+  }
+});
+
+for (const s of SCHOOLS)
+  test(`real school in ${s.state}: ${s.kind}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`/school/${s.id}`);
+    await expect(result(page)).toHaveAttribute("data-kind", s.kind);
+    await expect(page.getByTestId("safety")).toContainText("Never walk or drive through flood water");
+    await axe(page);
+    await fits(page);
+    await neverSafe(page);
+  });
+
+test("the start point and contacts never leave the browser", async ({ page }) => {
+  const sent: string[] = [];
+  page.on("request", (r) => sent.push(`${r.method()} ${r.url()} ${r.postData() ?? ""}`));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`/school/${SAMPLE}`);
+  await expect(result(page)).toBeVisible();
+  await page.getByRole("application").click({ position: { x: 120, y: 260 } });
+  await expect(page.getByText("Tap the map where your walk starts.")).toBeVisible();
+  const [x, y] = await page.evaluate((id) => JSON.parse(localStorage.getItem(`dwh:plan:${id}`)!).start as number[], SAMPLE);
+  await page.getByRole("link", { name: "Make my family plan" }).click();
+  await page.getByLabel("Name 1").fill("Aunt Example");
+  await page.getByLabel("Phone 1").fill("555-0100");
+  await page.reload();
+  await expect(page.getByLabel("Name 1")).toHaveValue("Aunt Example");
+  await expect(page.getByText("This map uses an example corner")).toHaveCount(0);
+  const host = new URL(page.url()).host;
+  for (const r of sent) {
+    expect(new URL(r.split(" ")[1]).host).toBe(host);
+    expect(r.startsWith("GET ")).toBe(true);
+    for (const secret of [String(x), String(y), "Aunt", "555-0100"]) expect(decodeURIComponent(r)).not.toContain(secret);
+  }
+  await page.getByRole("button", { name: "Erase what I wrote" }).click();
+  await expect(page.getByLabel("Name 1")).toHaveValue("");
+});
+
+test("the map answers to the keyboard", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`/school/${SAMPLE}`);
+  await expect(result(page)).toBeVisible();
+  await page.getByRole("application").focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.getByText("Tap the map where your walk starts.")).toBeVisible();
+});
+
+test("a stranger gets from a school name to a one-page plan", async ({ page }) => {
+  // The school list is a live federal server, so the search answer is fixed here. The live one is checked by scripts/live-check.ts.
+  await page.route("**/api/schools?*", (r) => r.fulfill({ json: { schools: [{ id: "062664004012", name: "Bel Aire Park Elementary", city: "Napa", state: "CA", lat: 38.3, lon: -122.3 }] } }));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Walk to school" }).click();
+  await page.getByRole("button", { name: "Try your school" }).click();
+  await page.getByLabel("School name and city").fill("Bel Aire Napa");
+  await page.getByRole("link", { name: /Bel Aire Park/ }).click();
+  await expect(result(page)).toBeVisible();
+  await page.getByRole("link", { name: "Make my family plan" }).click();
+  for (const label of ["If the school closes early, we meet at", "If we can’t get there, go to"]) {
+    const box = page.getByLabel(label);
+    if ((await box.evaluate((e) => e.tagName)) === "SELECT") await box.selectOption({ index: 1 });
+    else await box.fill("The library");
+  }
+  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+  expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+});
+
+test("every printed plan is one page, in both languages", async ({ page }) => {
+  for (const lang of ["en", "es"])
+    for (const id of [SAMPLE, ...SCHOOLS.map((s) => s.id)]) {
+      await page.goto(`/plan/${id}`);
+      await page.evaluate((l) => localStorage.setItem("dwh:lang", l), lang);
+      await page.reload();
+      await expect(page.locator("h1")).toBeVisible();
+      const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+      expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g), `${id} ${lang}`).toHaveLength(1);
+    }
+});
+
+test("says what went wrong when a map server is down, and tries again", async ({ page }) => {
+  let down = true;
+  await page.route("**/api/area/999999999999", (r) => r.fulfill(down ? { status: 503, json: { error: "flood" } } : { status: 404, json: { error: "not-found" } }));
+  await page.goto("/school/999999999999");
+  await expect(page.getByText(/FEMA’s flood map server isn’t answering/)).toBeVisible();
+  await axe(page);
+  down = false;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByText(/couldn’t find that school/)).toBeVisible();
+});
+
+test("the letter keeps the start point out and opens in a mail app with no address", async ({ page }) => {
+  await page.goto(`/letter/${SAMPLE}`);
+  await expect(page.getByRole("textbox", { name: /Your letter/ })).toHaveValue(/Dear Creekside Elementary/);
+  expect(await page.getByRole("link", { name: "Open in my mail app" }).getAttribute("href")).toMatch(/^mailto:\?subject=What%20is/);
+});

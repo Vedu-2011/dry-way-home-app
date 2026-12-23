@@ -1,0 +1,81 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useId, useRef, useState } from "react";
+import { COPY } from "@/lib/copy";
+import { cityName, schoolName } from "@/lib/format";
+import { useLang } from "@/lib/store";
+import type { School } from "@/lib/types";
+
+type State = { q: string; list: School[]; error?: boolean } | null;
+
+export function SchoolSearch({ autoFocus }: { autoFocus?: boolean }) {
+  const [lang] = useLang();
+  const t = COPY[lang];
+  const id = useId();
+  const [q, setQ] = useState("");
+  const [found, setFound] = useState<State>(null);
+  const [again, setAgain] = useState(0);
+  const input = useRef<HTMLInputElement>(null);
+  const long = q.replace(/[^\p{L}\p{N}]/gu, "").length >= 3;
+
+  useEffect(() => {
+    if (autoFocus) input.current?.focus();
+  }, [autoFocus]);
+
+  useEffect(() => {
+    if (!long) return;
+    const stop = new AbortController();
+    const wait = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/schools?q=${encodeURIComponent(q)}`, { signal: stop.signal });
+        const data = await res.json();
+        setFound({ q, list: data.schools ?? [], error: !res.ok });
+      } catch {
+        if (!stop.signal.aborted) setFound({ q, list: [], error: true });
+      }
+    }, 300);
+    return () => {
+      clearTimeout(wait);
+      stop.abort();
+    };
+  }, [q, long, again]);
+
+  const fresh = long && found?.q === q ? found : null;
+  return (
+    <div className="grid gap-2">
+      <label htmlFor={id} className="font-semibold">{t.searchLabel}</label>
+      <input
+        ref={input}
+        id={id}
+        type="search"
+        autoComplete="off"
+        className="field text-lg"
+        placeholder={t.searchPlaceholder}
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+      />
+      <div aria-live="polite">
+        {long && !fresh && <p className="py-2">{t.searching}</p>}
+        {fresh?.error && (
+          <p className="py-2">
+            {t.searchError}{" "}
+            <button type="button" className="link" onClick={() => (setFound(null), setAgain(again + 1))}>{t.tryAgain}</button>
+          </p>
+        )}
+        {fresh && !fresh.error && !fresh.list.length && <p className="py-2">{t.searchNone}</p>}
+      </div>
+      {!!fresh?.list.length && (
+        <ul className="grid gap-1">
+          {fresh.list.map((s) => (
+            <li key={s.id}>
+              <Link href={`/school/${s.id}`} className="block rounded-lg bg-paper px-3 py-2.5 hover:bg-white focus-visible:bg-white">
+                <span className="block font-semibold">{schoolName(s.name)}</span>
+                <span className="block text-[15px]">{cityName(s)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

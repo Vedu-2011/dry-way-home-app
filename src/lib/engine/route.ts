@@ -311,11 +311,12 @@ export function cornersNearby(net: Net) {
  */
 export function exampleStart(net: Net): { at: Pt; picked: "crossing" | "plain" } | null {
   const { length, dry, crosses } = crossers(net);
-  const near = corners(net)
-    .filter((n) => {
-      const d = length.get(n);
-      return d !== undefined && d >= 400 && d <= 1200 && net.flood.at(net.area.nodes[n]) === DRY;
-    })
+  const inRange = corners(net).filter((n) => {
+    const d = length.get(n);
+    return d !== undefined && d >= 400 && d <= 1200;
+  });
+  const dryCorners = inRange.filter((n) => net.flood.at(net.area.nodes[n]) === DRY);
+  const near = (dryCorners.length ? dryCorners : inRange)
     .sort((a, b) => Math.abs(length.get(a)! - HALF_MILE) - Math.abs(length.get(b)! - HALF_MILE) || a - b);
   if (!near.length) return null;
   const crossing = near.filter(crosses);

@@ -1,0 +1,55 @@
+"use client";
+import { useEffect, useState, type ReactNode } from "react";
+import { COPY } from "@/lib/copy";
+import { useLang } from "@/lib/store";
+import type { Area } from "@/lib/types";
+import { SchoolSearch } from "./SchoolSearch";
+
+type Problem = keyof (typeof COPY)["en"]["areaError"];
+const loaded = new Map<string, Area>();
+
+async function load(id: string): Promise<Area> {
+  const had = loaded.get(id);
+  if (had) return had;
+  let res = await fetch(`/areas/${id}.json`);
+  if (!res.ok) res = await fetch(`/api/area/${id}`);
+  const data = await res.json().catch(() => ({ error: "unknown" }));
+  if (!res.ok) throw data.error;
+  loaded.set(id, data);
+  return data;
+}
+
+/** Gets a school's map, and says plainly what went wrong when it can't. */
+export function AreaGate({ id, children }: { id: string; children: (area: Area) => ReactNode }) {
+  const [lang] = useLang();
+  const t = COPY[lang];
+  const [state, setState] = useState<{ area?: Area; problem?: Problem }>({});
+  const [turn, setTurn] = useState(0);
+  useEffect(() => {
+    let live = true;
+    load(id).then(
+      (area) => live && setState({ area }),
+      (e) => live && setState({ problem: typeof e === "string" && e in COPY.en.areaError ? (e as Problem) : "unknown" }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [id, turn]);
+
+  if (state.area) return children(state.area);
+  return (
+    <main className="mx-auto grid max-w-xl gap-6 px-5 pt-28 pb-16">
+      {state.problem ? (
+        <>
+          <p role="alert" className="font-display text-3xl leading-tight font-extrabold tracking-tight">{t.areaError[state.problem]}</p>
+          {state.problem !== "not-found" && (
+            <button type="button" className="button w-fit" onClick={() => (setState({}), setTurn(turn + 1))}>{t.tryAgain}</button>
+          )}
+          <SchoolSearch />
+        </>
+      ) : (
+        <p role="status" className="waiting font-display text-3xl leading-tight font-extrabold tracking-tight">{t.loadingArea}</p>
+      )}
+    </main>
+  );
+}

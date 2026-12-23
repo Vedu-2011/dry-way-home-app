@@ -1,0 +1,123 @@
+"use client";
+import { useLang } from "@/lib/store";
+import { SchoolSearch } from "./SchoolSearch";
+
+interface Props {
+  engine: { cases: number; passed: number };
+  crosscheck: { schools: number; same: number };
+}
+const link = (href: string, text: string) => <a className="link" href={href}>{text}</a>;
+const NCES = "https://nces.ed.gov/programs/edge/Geographic/SchoolLocations";
+const FEMA = "https://www.fema.gov/flood-maps/national-flood-hazard-layer";
+const OSM = "https://www.openstreetmap.org/copyright";
+
+const en = ({ engine, crosscheck }: Props) => ({
+  title: "A flood map for the walk, not just the school",
+  parts: [
+    {
+      h: "What it does",
+      p: [
+        "It finds the shortest walk on mapped streets and paths from your start to the school. It checks every stretch against FEMA’s high-risk flood zones. If the walk goes in, it looks for the shortest walk that stays out the whole way.",
+        "No AI decides anything here. The same start always gives the same answer.",
+      ],
+    },
+    {
+      h: "What “can’t tell” means",
+      p: [
+        "FEMA hasn’t mapped every place. If the only way round uses unmapped ground, the answer is “can’t tell”. No map is not the same as no risk.",
+        "A bridge over the zone also gets “can’t tell”. The map doesn’t say if the bridge stays above the water.",
+        "“No dry way found” means none on the streets in this map, about a mile around the school.",
+      ],
+    },
+    {
+      h: "What it can miss",
+      p: [
+        "FEMA’s zones leave out most flash floods and street flooding. A walk outside the zone can still be under water.",
+        "The school is one point from the federal list, and that point can sit away from the door. Some paths, gates and sidewalks aren’t on the street map.",
+        "“Usual walk” means the shortest one on the map. Your family may walk another way.",
+      ],
+    },
+    {
+      h: "How it was checked",
+      p: [
+        `${engine.passed} of ${engine.cases} small test towns, each simple enough to check by hand, gave the expected answer.`,
+        `For ${crosscheck.schools} real schools, a second program written separately looked up the same FEMA map. Both agreed on ${crosscheck.same} about whether the school’s point is in the zone. This checks the code, not FEMA’s map.`,
+        "Not done yet: comparing the zones with high-water marks measured after real floods. Until then, this page can’t say how often the zones miss.",
+      ],
+    },
+    {
+      h: "What stays with you",
+      p: ["Your start point, contacts and notes stay in this browser. The school you search for does go to this site, and from there to the federal school list, FEMA and OpenStreetMap servers. If you share or email something, it goes where you send it."],
+    },
+  ],
+  sources: "Where the data comes from",
+  names: ["Public school locations 2024-25, National Center for Education Statistics", "National Flood Hazard Layer, FEMA", "Streets, paths and places, © OpenStreetMap contributors"],
+  next: "Now check your school",
+});
+const es: typeof en = ({ engine, crosscheck }) => ({
+  title: "Un mapa de inundación para el camino, no solo para la escuela",
+  parts: [
+    {
+      h: "Qué hace",
+      p: [
+        "Busca el camino más corto por calles y senderos del mapa, desde su inicio hasta la escuela. Compara cada tramo con las zonas de alto riesgo de FEMA. Si el camino entra en una, busca el más corto que quede fuera todo el tiempo.",
+        "Ninguna IA decide nada aquí. El mismo inicio siempre da la misma respuesta.",
+      ],
+    },
+    {
+      h: "Qué quiere decir “no se puede saber”",
+      p: [
+        "FEMA no tiene mapa de todos los lugares. Si la única vuelta usa terreno sin mapa, la respuesta es “no se puede saber”. Sin mapa no quiere decir sin riesgo.",
+        "Un puente sobre la zona también recibe “no se puede saber”. El mapa no dice si el puente queda por encima del agua.",
+        "“No hay camino seco” quiere decir que no hay ninguno en las calles de este mapa, más o menos una milla alrededor de la escuela.",
+      ],
+    },
+    {
+      h: "Qué se le puede escapar",
+      p: [
+        "Las zonas de FEMA no incluyen la mayoría de las inundaciones repentinas ni las de calles. Un camino fuera de la zona también puede quedar bajo el agua.",
+        "La escuela es un solo punto de la lista federal, y ese punto puede estar lejos de la puerta. Faltan algunos senderos, portones y aceras en el mapa.",
+        "“Camino usual” es el más corto del mapa. Su familia puede usar otro.",
+      ],
+    },
+    {
+      h: "Cómo se revisó",
+      p: [
+        `${engine.passed} de ${engine.cases} pueblos de prueba, tan simples que se pueden revisar a mano, dieron la respuesta esperada.`,
+        `Para ${crosscheck.schools} escuelas reales, un segundo programa escrito por separado consultó el mismo mapa de FEMA. Los dos coincidieron en ${crosscheck.same} sobre si el punto de la escuela está en la zona. Esto revisa el código, no el mapa de FEMA.`,
+        "Falta comparar las zonas con marcas de agua medidas después de inundaciones reales. Hasta entonces, esta página no puede decir con qué frecuencia fallan las zonas.",
+      ],
+    },
+    {
+      h: "Qué se queda con usted",
+      p: ["Su punto de inicio, sus contactos y sus notas se quedan en este navegador. La escuela que busca sí llega a este sitio, y de ahí a la lista federal de escuelas y a los servidores de FEMA y OpenStreetMap. Si comparte o envía algo, va a donde usted lo mande."],
+    },
+  ],
+  sources: "De dónde vienen los datos",
+  names: ["Ubicación de escuelas públicas 2024-25, National Center for Education Statistics", "National Flood Hazard Layer, FEMA", "Calles, senderos y lugares, © colaboradores de OpenStreetMap"],
+  next: "Ahora revise su escuela",
+});
+
+export function Method(props: Props) {
+  const [lang] = useLang();
+  const t = (lang === "es" ? es : en)(props);
+  return (
+    <main className="mx-auto grid max-w-2xl gap-9 px-5 pt-24 pb-20 sm:px-8 lg:pt-32">
+      <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] leading-[0.95] font-black tracking-tight text-balance">{t.title}</h1>
+      {t.parts.map((s) => (
+        <section key={s.h} className="grid gap-3">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight">{s.h}</h2>
+          {s.p.map((p) => <p key={p}>{p}</p>)}
+        </section>
+      ))}
+      <section className="grid gap-3">
+        <h2 className="font-display text-2xl font-extrabold tracking-tight">{t.sources}</h2>
+        <ul className="grid gap-2">{[NCES, FEMA, OSM].map((u, i) => <li key={u}>{link(u, t.names[i])}</li>)}</ul>
+      </section>
+      <section className="grid gap-3 rounded-xl bg-peach p-5">
+        <h2 className="font-display text-2xl font-extrabold tracking-tight">{t.next}</h2>
+        <SchoolSearch />
+      </section>
+    </main>
+  );
+}
