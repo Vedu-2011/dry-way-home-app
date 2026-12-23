@@ -8,6 +8,8 @@ export const START_SNAP = 150;
 export const SCHOOL_SNAP = 250;
 /** Try other nearby streets too, not only the very closest one. */
 const SNAP_EXTRA = 60;
+/** When the school's nearest paths lead to less than this share of the map, they are an island. */
+const ISLAND = 0.1;
 const SNAP_MAX = 8;
 /** Crossing open ground to reach the street costs more, so it is never used as a shortcut. */
 const OFF_PATH = 3;
@@ -34,6 +36,8 @@ export interface Net {
   links: Link[][];
   /** Water, freeways and tracks: lines nobody may cut straight across. */
   walls: [Pt, Pt][];
+  /** the school's nearest paths join nothing, so streets further out count too */
+  island?: boolean;
 }
 
 export function prepare(area: Area): Net {
@@ -123,7 +127,7 @@ const side = (a: Pt, b: Pt, p: Pt) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[
 const cross = (a: Pt, b: Pt, c: Pt, d: Pt) => side(a, b, c) * side(a, b, d) <= 0 && side(c, d, a) * side(c, d, b) <= 0;
 
 /** Nearby streets that a straight line reaches without crossing water, a freeway or tracks. */
-export function snaps({ area, walls }: Net, p: Pt, limit: number): Snap[] {
+export function snaps({ area, walls }: Net, p: Pt, limit: number, wide = false): Snap[] {
   const close = walls.filter(([a, b]) => projectOnto(p, a, b).d <= limit);
   const best = new Map<number, Snap>();
   let nearest = Infinity;
@@ -137,9 +141,9 @@ export function snaps({ area, walls }: Net, p: Pt, limit: number): Snap[] {
     best.set(way, { edge, ...hit });
   });
   return [...best.values()]
-    .filter((s) => s.d <= nearest + SNAP_EXTRA)
+    .filter((s) => wide || s.d <= nearest + SNAP_EXTRA)
     .sort((x, y) => x.d - y.d)
-    .slice(0, SNAP_MAX);
+    .slice(0, wide ? undefined : SNAP_MAX);
 }
 
 function attach(net: Net, overlay: Overlay, ends: { p: Pt; snaps: Snap[] }[]) {
@@ -227,13 +231,21 @@ function toRoute(steps: { a: Pt; b: Pt; link: Link }[]): Route {
 
 const unknown = (reason: Reason, usual: Route | null = null, maybe: Route | null = null): Answer => ({ kind: "unknown", reason, usual, dry: null, maybe });
 
-/** The whole decision. Every branch is listed in docs/ARCHITECTURE.md. */
+/**
+ * The whole decision. Every branch is listed in docs/ARCHITECTURE.md.
+ * The nearest path can be an island that joins nothing, like footpaths inside a campus. Then every street in reach is tried.
+ */
 export function answer(net: Net, start: Pt): Answer {
+  const first = solve(net, start, false);
+  return first.reason === "not-connected" ? solve(net, start, true) : first;
+}
+
+function solve(net: Net, start: Pt, wide: boolean): Answer {
   const { area, flood } = net;
   if (Math.abs(start[0]) > area.half || Math.abs(start[1]) > area.half) return unknown("outside-map");
-  const startSnaps = snaps(net, start, START_SNAP);
+  const startSnaps = snaps(net, start, START_SNAP, wide);
   if (!startSnaps.length) return unknown("no-path-near-start");
-  const schoolSnaps = snaps(net, [0, 0], SCHOOL_SNAP);
+  const schoolSnaps = snaps(net, [0, 0], SCHOOL_SNAP, wide);
   if (!schoolSnaps.length) return unknown("no-path-near-school");
 
   const overlay = new Overlay(net);
@@ -260,8 +272,13 @@ export function answer(net: Net, start: Pt): Answer {
 
 /** Shortest walks from the school to every node, and whether each one touches a zone. */
 export function reach(net: Net, mask = MASK_ALL) {
+  net.island ??= spread(net, MASK_ALL, false).length.size < net.area.nodes.length * ISLAND;
+  return spread(net, mask, net.island);
+}
+
+function spread(net: Net, mask: number, wide: boolean) {
   const overlay = new Overlay(net);
-  const [root] = attach(net, overlay, [{ p: [0, 0], snaps: snaps(net, [0, 0], SCHOOL_SNAP) }]);
+  const [root] = attach(net, overlay, [{ p: [0, 0], snaps: snaps(net, [0, 0], SCHOOL_SNAP, wide) }]);
   const cost = new Map<number, number>([[root, 0]]);
   const length = new Map<number, number>([[root, 0]]);
   const wet = new Map<number, boolean>([[root, false]]);

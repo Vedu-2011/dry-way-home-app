@@ -331,4 +331,16 @@ describe("messy real-world data", () => {
     const nodes = ["Test Elementary School", "Other Elementary School"].map((name, i) => ({ at: [100 + i * 300, 10] as Pt, tags: { amenity: "school", name } }));
     expect(meetingSpots(prepare(world([main], { nodes }))).map((s) => s.name)).toEqual(["Other Elementary School"]);
   });
+  it("52. a footpath island beside the school does not hide the street behind it", () => {
+    const island = { pts: [[-20, 20], [20, 20]] as Pt[], tags: { highway: "footway" } };
+    const road = street("Back Rd", [-600, 120], ...Array.from({ length: 12 }, (_, i): Pt => [i * 60, 120]), [800, 120], [800, 0]);
+    const more = Array.from({ length: 12 }, (_, i) => street("Side " + i, ...Array.from({ length: 12 }, (_, j): Pt => [i * 60, 120 + j * 40])));
+    const town = world([island, road, ...more]);
+    const a = ask(town, START);
+    expect(a.kind).toBe("usual-dry");
+    // 120 up, 800 across, 120 down, a little less for leaving the school at a slant
+    expect(a.usual!.length).toBeGreaterThan(950);
+    expect(a.usual!.length).toBeLessThan(1040);
+    expect(cornersNearby(prepare(town)).total).toBeGreaterThan(5);
+  });
 });

@@ -290,9 +290,10 @@ export function verdict(a: Answer, lang: Lang): { title: string; body: string } 
       const size = more > 15
         ? es ? `Este es ${d(more)} más largo: ${total} en total.` : `This one is ${d(more)} longer: ${total} in all.`
         : es ? `Este mide más o menos lo mismo: ${total} en total.` : `This one is about the same length: ${total} in all.`;
+      const far = more > 1609 ? (es ? " Es una vuelta larga para ir a pie." : " That is a long way round on foot.") : "";
       return es
-        ? { title: "Otro camino queda fuera de la zona", body: `${wet}${over}${size} Revise usted las aceras y los cruces.` }
-        : { title: "Another way stays out of the zone", body: `${wet}${over}${size} Check its sidewalks and crossings yourself.` };
+        ? { title: "Otro camino queda fuera de la zona", body: `${wet}${over}${size}${far} Revise usted las aceras y los cruces.` }
+        : { title: "Another way stays out of the zone", body: `${wet}${over}${size}${far} Check its sidewalks and crossings yourself.` };
     }
     case "none":
       return es

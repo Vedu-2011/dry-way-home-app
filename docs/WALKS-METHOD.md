@@ -35,3 +35,10 @@ It is about mapped walks on a flood map, not about water on a street or about wh
 ## Changes
 - Dec 23, 2026, with about 70 of 300 maps downloaded: the "second look" code did not follow the rule above (it put can't-tell corners in the total). Fixed to follow it. No rule changed, and the main count was not touched.
 - Dec 23, 2026, after seeing results for 111 schools: one line added to the report, the median extra length of the dry walks, because the only dry walk so far was over six times as long as the usual one. It is a description, not a new rule.
+- Dec 23, 2026, after seeing all 300 results: one engine bug was fixed and the sample was run again on the same saved maps. A separate check (not this sample) found it: when a school's nearest paths are a small island of campus footpaths joined to nothing, the app never tried the street behind them. Now, when those paths lead to less than a tenth of the map, every street within 250 meters is tried. Five schools moved from "no corner" to an answer. No other row changed.
+
+| | Before the fix | After |
+| --- | --- | --- |
+| No corner | 14 | 9 |
+| Crosses | 25 of 251, 10.0% (6.8 to 14.3) | 26 of 256, 10.2% (7.0 to 14.5) |
+| Dry way found, of those | 4 of 25, 16.0% (6.4 to 34.7) | 4 of 26, 15.4% (6.2 to 33.5) |

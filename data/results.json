@@ -1,8 +1,8 @@
 {
- "madeAt": "2026-12-23T08:24:05.662Z",
+ "madeAt": "2026-12-23T09:22:01.285Z",
  "engine": {
-  "cases": 51,
-  "passed": 51
+  "cases": 52,
+  "passed": 52
  },
  "crosscheck": {
   "schools": 20,
@@ -158,10 +158,11 @@
    "schoolClass": 0,
    "corners": {
     "total": 61,
-    "crossing": 45
+    "crossing": 45,
+    "around": 5
    },
    "example": {
-    "picked": "crossing",
+    "picked": "around",
     "kind": "dry-found",
     "reason": null,
     "usual": 684.6712730749481,
@@ -176,10 +177,11 @@
    "schoolClass": 0,
    "corners": {
     "total": 51,
-    "crossing": 7
+    "crossing": 7,
+    "around": 1
    },
    "example": {
-    "picked": "crossing",
+    "picked": "around",
     "kind": "dry-found",
     "reason": null,
     "usual": 818.8335861498128,
@@ -194,10 +196,11 @@
    "schoolClass": 0,
    "corners": {
     "total": 28,
-    "crossing": 21
+    "crossing": 21,
+    "around": 0
    },
    "example": {
-    "picked": "crossing",
+    "picked": "around",
     "kind": "dry-found",
     "reason": null,
     "usual": 847.2935239625632,
@@ -212,7 +215,8 @@
    "schoolClass": 1,
    "corners": {
     "total": 42,
-    "crossing": 42
+    "crossing": 42,
+    "around": 0
    },
    "example": {
     "picked": "crossing",
@@ -230,10 +234,11 @@
    "schoolClass": 0,
    "corners": {
     "total": 59,
-    "crossing": 59
+    "crossing": 59,
+    "around": 20
    },
    "example": {
-    "picked": "crossing",
+    "picked": "around",
     "kind": "dry-found",
     "reason": null,
     "usual": 808.7473105694767,
@@ -248,10 +253,11 @@
    "schoolClass": 0,
    "corners": {
     "total": 3,
-    "crossing": 0
+    "crossing": 0,
+    "around": 0
    },
    "example": {
-    "picked": "crossing",
+    "picked": "around",
     "kind": "dry-found",
     "reason": null,
     "usual": 1023.6791938314849,
@@ -266,10 +272,11 @@
    "schoolClass": 0,
    "corners": {
     "total": 70,
-    "crossing": 3
+    "crossing": 3,
+    "around": 0
    },
    "example": {
-    "picked": "crossing",
+    "picked": "around",
     "kind": "dry-found",
     "reason": null,
     "usual": 814.2257710848538,
@@ -284,7 +291,8 @@
    "schoolClass": 1,
    "corners": {
     "total": 51,
-    "crossing": 51
+    "crossing": 51,
+    "around": 0
    },
    "example": {
     "picked": "crossing",
@@ -302,7 +310,8 @@
    "schoolClass": 1,
    "corners": {
     "total": 22,
-    "crossing": 22
+    "crossing": 22,
+    "around": 0
    },
    "example": {
     "picked": "crossing",
@@ -320,7 +329,8 @@
    "schoolClass": 0,
    "corners": {
     "total": 62,
-    "crossing": 0
+    "crossing": 0,
+    "around": 0
    },
    "example": {
     "picked": "plain",
@@ -338,7 +348,8 @@
    "schoolClass": 3,
    "corners": {
     "total": 42,
-    "crossing": 0
+    "crossing": 0,
+    "around": 0
    },
    "example": {
     "picked": "plain",
@@ -356,7 +367,8 @@
    "schoolClass": 0,
    "corners": {
     "total": 89,
-    "crossing": 0
+    "crossing": 0,
+    "around": 0
    },
    "example": {
     "picked": "plain",
@@ -374,7 +386,8 @@
    "schoolClass": 1,
    "corners": {
     "total": 21,
-    "crossing": 21
+    "crossing": 21,
+    "around": 0
    },
    "example": {
     "picked": "crossing",
@@ -392,10 +405,11 @@
    "schoolClass": 0,
    "corners": {
     "total": 22,
-    "crossing": 0
+    "crossing": 0,
+    "around": 0
    },
    "example": {
-    "picked": "crossing",
+    "picked": "around",
     "kind": "dry-found",
     "reason": null,
     "usual": 791.6492207299406,
@@ -410,10 +424,11 @@
    "schoolClass": 0,
    "corners": {
     "total": 41,
-    "crossing": 4
+    "crossing": 4,
+    "around": 0
    },
    "example": {
-    "picked": "crossing",
+    "picked": "around",
     "kind": "dry-found",
     "reason": null,
     "usual": 1199.3071663886763,
@@ -428,7 +443,8 @@
    "schoolClass": 0,
    "corners": {
     "total": 32,
-    "crossing": 0
+    "crossing": 0,
+    "around": 0
    },
    "example": {
     "picked": "plain",
@@ -446,7 +462,8 @@
    "schoolClass": 0,
    "corners": {
     "total": 30,
-    "crossing": 1
+    "crossing": 1,
+    "around": 0
    },
    "example": {
     "picked": "crossing",
@@ -464,7 +481,8 @@
    "schoolClass": 0,
    "corners": {
     "total": 69,
-    "crossing": 0
+    "crossing": 0,
+    "around": 0
    },
    "example": {
     "picked": "plain",
@@ -482,10 +500,11 @@
    "schoolClass": 0,
    "corners": {
     "total": 94,
-    "crossing": 47
+    "crossing": 47,
+    "around": 0
    },
    "example": {
-    "picked": "crossing",
+    "picked": "around",
     "kind": "dry-found",
     "reason": null,
     "usual": 806.2355023504501,
@@ -500,7 +519,8 @@
    "schoolClass": 3,
    "corners": {
     "total": 11,
-    "crossing": 0
+    "crossing": 0,
+    "around": 0
    },
    "example": {
     "picked": "plain",
@@ -518,7 +538,8 @@
    "schoolClass": 0,
    "corners": {
     "total": 74,
-    "crossing": 0
+    "crossing": 0,
+    "around": 0
    },
    "example": {
     "picked": "plain",
@@ -536,7 +557,8 @@
    "schoolClass": 3,
    "corners": {
     "total": 36,
-    "crossing": 0
+    "crossing": 0,
+    "around": 0
    },
    "example": {
     "picked": "plain",

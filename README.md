@@ -27,7 +27,17 @@ Plain code, no AI. The same start always gives the same answer.
 FEMA's zones leave out most flash and street flooding, so a walk outside the zone can still be under water.
 
 ## Results
-<!-- walks -->
+From one random street corner near each of 300 random US public schools (seed 20261223, 48 states and DC):
+
+| Question | Result | 95% interval |
+|---|---|---|
+| Does the shortest walk go through a high-risk zone? | 26 of 256, 10.2% | 7.0 to 14.5% |
+| Of those, is there another mapped walk that stays out? | 4 of 26, 15.4% | 6.2 to 33.5% |
+| Of those, is the school's own point outside the zone? | 21 of 26, 80.8% | 62.1 to 91.5% |
+
+The other 44: 9 schools have no street corner within a half-mile walk, and 35 walks can't be told. One route bug was fixed after the first count (25 of 251); [the method](docs/WALKS-METHOD.md) shows both. Rows: `data/walks.json`.
+
+A separate program of mine, written without looking at the route code, worked out 60 walks first and could settle 53. The app gave the same answer on 41 at first try (77.4%, 64.5 to 86.5%; 8 of the 12 misses were map-server errors) and on 49 once those were asked again (92.5%, 82.1 to 97.0%). Looking up only the school matched on 31. Both programs use the same maps, and nobody walked these routes. That was before the bug fix.
 
 - Small made-up towns, each simple enough to solve by hand: see `tests/unit` and `data/results.json`.
 - How the sample of real walks was drawn, written before any walk was computed: [docs/WALKS-METHOD.md](docs/WALKS-METHOD.md).

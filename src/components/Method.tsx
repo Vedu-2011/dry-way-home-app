@@ -33,8 +33,10 @@ export interface National {
   inZonePct: number;
   zoneNearPct: number;
 }
+interface Score { k: number; pct: number; low: number; high: number }
 interface Props {
   engine: { cases: number; passed: number };
+  answerKey: { schools: number; settled: number; first: Score & { serverErrors: number }; retried: Score; falseDry: { n: number }; schoolOnly: { k: number } };
   crosscheck: { schools: number; same: number };
   /** Both stay null until the whole count is finished. */
   walks: Walks | null;
@@ -46,7 +48,7 @@ const NCES = "https://nces.ed.gov/programs/edge/Geographic/SchoolLocations";
 const FEMA = "https://www.fema.gov/flood-maps/national-flood-hazard-layer";
 const OSM = "https://www.openstreetmap.org/copyright";
 
-const en = ({ engine, crosscheck, walks: w, national: us }: Props) => ({
+const en = ({ engine, answerKey: key, crosscheck, walks: w, national: us }: Props) => ({
   title: "A flood map for the walk, not just the school",
   parts: [
     ...(w ? [{
@@ -55,7 +57,7 @@ const en = ({ engine, crosscheck, walks: w, national: us }: Props) => ({
         `I took ${w.read} US public schools at random, in ${w.states} states${w.dc ? " and DC" : ""}. Near ${w.read - w.noCorner} of them there is a street corner within a half-mile walk, and I took one at random for each. From ${w.crosses.k} of ${w.crosses.n} corners (${w.crosses.pct}%), the shortest walk goes through a high-risk zone. With a sample this size, the true share is likely between ${w.crosses.low}% and ${w.crosses.high}%.`,
         `For ${w.dryFound.k} of those ${w.crosses.k} walks (${w.dryFound.pct}%, likely ${w.dryFound.low}% to ${w.dryFound.high}%), there is another walk that stays out the whole way${w.extraMeters === null ? "" : `, and half of them are at least ${distance(w.extraMeters, "en")} longer`}. For ${w.noneFound} there is none on the map, and for ${w.crossCannotTell} I can’t tell.`,
         `Looking up only the school would miss ${w.schoolOutside.k} of the ${w.crosses.k}: there the school’s own point is outside the zone.`,
-        `Left out of the first share: ${w.noCorner} schools with no street corner that close, and ${w.cannotTell} walks over a bridge or ground FEMA hasn’t mapped. ${w.asked > w.read ? `${w.asked - w.read} more schools were picked, but their maps would not download. ` : ""}The schools, the corners and the rules were fixed before any walk was worked out.`,
+        `Left out of the first share: ${w.noCorner} schools with no street corner that close, and ${w.cannotTell} walks over a bridge or ground FEMA hasn’t mapped. ${w.asked > w.read ? `${w.asked - w.read} more schools were picked, but their maps would not download. ` : ""}The schools and the rules were fixed before any walk was worked out. Afterwards I fixed one mistake in the route code and ran it all again, which let 5 more schools in. Before that it was 25 of 251.`,
       ],
     }] : []),
     ...(us ? [{
@@ -91,6 +93,8 @@ const en = ({ engine, crosscheck, walks: w, national: us }: Props) => ({
       p: [
         `${engine.passed} of ${engine.cases} checks on small made-up towns, each simple enough to work out by hand, gave the expected answer.`,
         `For ${crosscheck.schools} real schools, a second program written separately looked up the same FEMA map. Both agreed on ${crosscheck.same} about whether the school’s point is in the zone. This checks the code, not FEMA’s map.`,
+        `Then my own separate program, written without looking at this one, worked out ${key.schools} real school walks first. It could settle ${key.settled}. On the first try this app gave the same answer on ${key.first.k} (${key.first.pct}%, likely ${key.first.low}% to ${key.first.high}%). ${key.first.serverErrors} of the misses were map servers that didn’t answer. Asked again, it matched on ${key.retried.k} (${key.retried.pct}%, likely ${key.retried.low}% to ${key.retried.high}%). Of the ${key.falseDry.n} settled walks with no dry way, this app never said there was one once every map had loaded. It did on one of the walks left unsettled, with a dry way longer than that program’s limit. Checking only the school matched on ${key.schoolOnly.k}.`,
+        "One of those misses was a mistake in this app: footpaths inside a campus hid the street behind them. I fixed it after that check, so the scores above are from before the fix.",
         "Not done yet: comparing the zones with high-water marks measured after real floods. Until then, this page can’t say how often the zones miss.",
       ],
     },
@@ -103,7 +107,7 @@ const en = ({ engine, crosscheck, walks: w, national: us }: Props) => ({
   names: ["Public school locations 2024-25, National Center for Education Statistics", "National Flood Hazard Layer, FEMA", "Streets, paths and places, © OpenStreetMap contributors"],
   next: "Now check your school",
 });
-const es: typeof en = ({ engine, crosscheck, walks: w, national: us }) => ({
+const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national: us }) => ({
   title: "Un mapa de inundación para el camino, no solo para la escuela",
   parts: [
     ...(w ? [{
@@ -112,7 +116,7 @@ const es: typeof en = ({ engine, crosscheck, walks: w, national: us }) => ({
         `Elegí al azar ${w.read} escuelas públicas de Estados Unidos, en ${w.states} estados${w.dc ? " y DC" : ""}. Cerca de ${w.read - w.noCorner} hay una esquina a media milla o menos a pie, y tomé una al azar para cada una. Desde ${w.crosses.k} de ${w.crosses.n} esquinas (${w.crosses.pct}%), el camino más corto pasa por una zona de alto riesgo. Con una muestra de este tamaño, la proporción real está probablemente entre ${w.crosses.low}% y ${w.crosses.high}%.`,
         `Para ${w.dryFound.k} de esos ${w.crosses.k} caminos (${w.dryFound.pct}%, probablemente de ${w.dryFound.low}% a ${w.dryFound.high}%), hay otro que queda fuera todo el tiempo${w.extraMeters === null ? "" : `, y la mitad son al menos ${distance(w.extraMeters, "es")} más largos`}. Para ${w.noneFound} no hay ninguno en el mapa, y para ${w.crossCannotTell} no se puede saber.`,
         `Revisar solo la escuela dejaría escapar ${w.schoolOutside.k} de los ${w.crosses.k}: ahí el punto de la escuela está fuera de la zona.`,
-        `No cuentan en la primera proporción: ${w.noCorner} escuelas sin una esquina tan cerca, y ${w.cannotTell} caminos sobre un puente o por terreno sin mapa de FEMA. ${w.asked > w.read ? `Otras ${w.asked - w.read} escuelas salieron elegidas, pero sus mapas no se pudieron descargar. ` : ""}Las escuelas, las esquinas y las reglas se fijaron antes de calcular ningún camino.`,
+        `No cuentan en la primera proporción: ${w.noCorner} escuelas sin una esquina tan cerca, y ${w.cannotTell} caminos sobre un puente o por terreno sin mapa de FEMA. ${w.asked > w.read ? `Otras ${w.asked - w.read} escuelas salieron elegidas, pero sus mapas no se pudieron descargar. ` : ""}Las escuelas y las reglas se fijaron antes de calcular ningún camino. Después corregí un error en el código y lo calculé todo otra vez, y entraron 5 escuelas más. Antes eran 25 de 251.`,
       ],
     }] : []),
     ...(us ? [{
@@ -148,6 +152,8 @@ const es: typeof en = ({ engine, crosscheck, walks: w, national: us }) => ({
       p: [
         `${engine.passed} de ${engine.cases} pruebas en pueblos inventados, tan simples que se pueden resolver a mano, dieron la respuesta esperada.`,
         `Para ${crosscheck.schools} escuelas reales, un segundo programa escrito por separado consultó el mismo mapa de FEMA. Los dos coincidieron en ${crosscheck.same} sobre si el punto de la escuela está en la zona. Esto revisa el código, no el mapa de FEMA.`,
+        `Después, otro programa mío, escrito sin mirar este, resolvió primero ${key.schools} caminos reales a escuelas. Pudo decidir ${key.settled}. Al primer intento, esta aplicación dio la misma respuesta en ${key.first.k} (${key.first.pct}%, probablemente de ${key.first.low}% a ${key.first.high}%). ${key.first.serverErrors} de las fallas fueron servidores de mapas que no contestaron. Al preguntar otra vez, coincidió en ${key.retried.k} (${key.retried.pct}%, probablemente de ${key.retried.low}% a ${key.retried.high}%). De los ${key.falseDry.n} caminos decididos sin opción seca, esta aplicación nunca dijo que la hubiera una vez cargados todos los mapas. Sí lo dijo en uno de los que quedaron sin decidir, con un camino seco más largo que el límite de ese programa. Revisar solo la escuela coincidió en ${key.schoolOnly.k}.`,
+        "Una de esas fallas fue un error de esta aplicación: unos senderos dentro de la escuela tapaban la calle de atrás. Lo corregí después de esa revisión, así que los resultados de arriba son de antes del arreglo.",
         "Falta comparar las zonas con marcas de agua medidas después de inundaciones reales. Hasta entonces, esta página no puede decir con qué frecuencia fallan las zonas.",
       ],
     },
