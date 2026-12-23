@@ -42,6 +42,17 @@ export function frame(pts: Pt[], pad = 1.5, drop = 0.07): View {
   return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 + span * drop, span };
 }
 
+/** What the drawing has reached at a given time, for the big number beside the map. */
+export function progress(a: Answer, clock: number) {
+  const total = a.usual?.length ?? 0;
+  if (a.kind === "usual-dry") return { step: "walk" as const, meters: total * ease(clock / WALK) };
+  if (clock < WALK + PAUSE) return { step: "walk" as const, meters: stopOf(a) * ease(clock / WALK) };
+  if (clock < WALK + PAUSE + WETTING + 300 || !(a.dry || a.maybe)) return { step: "wet" as const, meters: (a.usual?.wetLength ?? 0) * ease((clock - WALK - PAUSE) / WETTING) };
+  return { step: "detour" as const, meters: (a.dry ?? a.maybe)!.length * ease((clock - WALK - PAUSE - WETTING) / DETOUR) };
+}
+// Stop where the zone cuts the walk. A bridge or a gap in the map stops it too.
+const stopOf = (a: Answer) => (a.usual ? (a.usual.cut?.along ?? firstDoubt(a.usual)) : 0);
+
 /** Times in ms. The whole drawing is over in under six seconds. */
 const WALK = 2100;
 const PAUSE = 500;
@@ -80,7 +91,7 @@ export function WalkMap(props: {
   /** ms since the drawing began. Infinity = finished. */
   clock: number;
   lang: Lang;
-  /** hide labels and pins (behind the headline) */
+  /** no walk and no street names yet (behind the headline) */
   quiet?: boolean;
   className?: string;
 }) {
@@ -142,15 +153,17 @@ export function WalkMap(props: {
 
   const plain = answer?.kind === "usual-dry";
   const total = answer?.usual?.length ?? 0;
-  // Stop where the zone cuts the walk. A bridge or a gap in the map stops it too.
-  const stopAt = answer?.usual ? (answer.usual.cut?.along ?? firstDoubt(answer.usual)) : 0;
+  const stopAt = answer ? stopOf(answer) : 0;
   const walked = plain ? total * ease(clock / WALK) : stopAt * ease(clock / WALK);
   const stopped = !plain && clock >= WALK * 0.95;
   const wet = ease((clock - WALK - PAUSE) / WETTING);
   const detour = ease((clock - WALK - PAUSE - WETTING) / DETOUR);
 
-  const w = 5 * u;
-  const pin = (p: Pt) => `translate(${X(p)} ${Y(p)}) scale(${u})`;
+  // Lines and signs grow on a projector.
+  const big = Math.min(1.45, Math.max(1, Math.min(size.w, size.h) / 750));
+  const w = 5 * u * big;
+  const pin = (p: Pt) => `translate(${X(p)} ${Y(p)}) scale(${u * big})`;
+  const tip = !usual || clock === Infinity || clock <= 0 ? null : detour > 0 && otherPts ? upTo(otherPts, pathLength(otherPts) * detour).at(-1)! : upTo(usual, walked).at(-1)!;
   const cutAt = answer?.usual?.cut?.at ?? null;
   const doubt = answer?.usual?.pieces.filter((p) => p.cls === BRIDGE || p.cls === UNMAPPED) ?? [];
 
@@ -216,10 +229,10 @@ export function WalkMap(props: {
       {layers}
 
       {!quiet && (
-        <g aria-hidden className="map-type" fill="var(--ink)" fontSize={10.5 * u} fillOpacity={0.72}>
+        <g aria-hidden className="map-type" fill="var(--ink)" fontSize={10.5 * u * big} fillOpacity={0.72}>
           {base.labels.slice(0, 26).map((l) =>
-            l.len / u > l.name.length * 5.6 ? (
-              <text key={l.name} transform={`translate(${X(l.at)} ${Y(l.at)}) rotate(${l.angle.toFixed(1)})`} textAnchor="middle" dy="0.35em" stroke="var(--street)" strokeWidth={3 * u} paintOrder="stroke">
+            l.len / u > l.name.length * 5.6 * big ? (
+              <text key={l.name} transform={`translate(${X(l.at)} ${Y(l.at)}) rotate(${l.angle.toFixed(1)})`} textAnchor="middle" dy="0.35em" stroke="var(--street)" strokeWidth={3 * u * big} paintOrder="stroke">
                 {l.name}
               </text>
             ) : null,
@@ -251,7 +264,6 @@ export function WalkMap(props: {
         </g>
       )}
 
-      {!quiet && (
         <g className="map-type" fontSize={13} fontWeight={650}>
           <g transform={pin([0, 0])}>
             <path d="M-1.5 0V-34H20L15-27L20-20H1.5V0Z" fill="var(--ink)" stroke="#fff" strokeWidth={2} paintOrder="stroke" />
@@ -264,6 +276,7 @@ export function WalkMap(props: {
               <Tag x={0} y={start[1] > 0 ? -26 : 26} text={t.start} />
             </g>
           )}
+          {tip && <circle transform={pin(tip)} r={8} fill={detour > 0 && answer?.dry ? "var(--dry)" : "var(--ink)"} stroke="#fff" strokeWidth={3.5} />}
           {stopped && cutAt && (
             <g transform={pin(cutAt)}>
               <path d="M-7-7L7 7M7-7L-7 7" stroke="#fff" strokeWidth={9} strokeLinecap="round" />
@@ -282,7 +295,6 @@ export function WalkMap(props: {
             </g>
           )}
         </g>
-      )}
     </svg>
   );
 }

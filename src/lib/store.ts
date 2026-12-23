@@ -10,12 +10,13 @@ export interface Contact {
 }
 export interface Plan {
   start: Pt | null;
-  meet: string;
-  second: string;
+  /** null: not chosen yet, so the plan suggests a place. */
+  meet: string | null;
+  second: string | null;
   office: string;
   contacts: Contact[];
 }
-export const EMPTY: Plan = { start: null, meet: "", second: "", office: "", contacts: [{ who: "", phone: "" }, { who: "", phone: "" }, { who: "", phone: "" }] };
+export const EMPTY: Plan = { start: null, meet: null, second: null, office: "", contacts: [{ who: "", phone: "" }, { who: "", phone: "" }, { who: "", phone: "" }] };
 
 const listeners = new Set<() => void>();
 const memory = new Map<string, string>(); // keeps the page working when storage is blocked

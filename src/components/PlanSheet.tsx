@@ -37,6 +37,11 @@ export function PlanSheet({ area }: { area: Area }) {
     const seen = new Set<string>();
     return meetingSpots(net).filter((s) => !seen.has(s.name) && seen.add(s.name)).slice(0, 12);
   }, [net]);
+  // A first plan, ready to print: indoor places outside the zone with a dry walk from school, public buildings first, then nearest.
+  const indoor = spots.filter((s) => s.walk !== null && s.kind !== "park").sort((a, b) => +(a.kind === "place_of_worship") - +(b.kind === "place_of_worship"));
+  const meet = plan.meet ?? indoor[0]?.name ?? "";
+  const second = plan.second ?? indoor.find((s) => s.name !== meet)?.name ?? "";
+  const suggested = !!((plan.meet === null && meet) || (plan.second === null && second));
   const wetStreets = useMemo(() => streetsToAvoid(net, result?.usual ?? null), [net, result]);
   const gaps = useMemo(() => gapsNearby(net), [net]);
   const avoid = wetStreets.slice(0, SHOWN);
@@ -52,8 +57,8 @@ export function PlanSheet({ area }: { area: Area }) {
     const contacts = plan.contacts.filter((c) => c.who || c.phone).map((c) => `${c.who} ${c.phone}`.trim());
     const text = [
       t.shareFor(school),
-      `${t.meet}: ${said(plan.meet) || "____"}`,
-      `${t.second}: ${said(plan.second) || "____"}`,
+      `${t.meet}: ${said(meet) || "____"}`,
+      `${t.second}: ${said(second) || "____"}`,
       ...(wetStreets.length ? [`${t.avoid}: ${wetStreets.join(", ")}`] : gaps ? [] : [t.avoidNone]),
       ...(gaps ? [t.avoidGaps] : []),
       ...(plan.office ? [`${t.office}: ${plan.office}`] : []),
@@ -89,9 +94,9 @@ export function PlanSheet({ area }: { area: Area }) {
       </div>
 
       <section className="grid gap-5 sm:grid-cols-2 print:grid-cols-2 print:gap-4">
-        <Place label={t.meet} value={plan.meet} spots={spots} onChange={(meet) => save({ meet })} />
-        <Place label={t.second} value={plan.second} spots={spots} onChange={(second) => save({ second })} />
-        <p className="text-[15px] sm:col-span-2 print:col-span-2 print:text-[9.5pt]">{spots.length ? t.askFirst : t.spotsNone}</p>
+        <Place label={t.meet} value={meet} spots={spots} onChange={(meet) => save({ meet })} />
+        <Place label={t.second} value={second} spots={spots} onChange={(second) => save({ second })} />
+        <p className="text-[15px] sm:col-span-2 print:col-span-2 print:text-[9.5pt]">{suggested && `${t.suggested} `}{spots.length ? t.askFirst : t.spotsNone}</p>
       </section>
 
       <section className="grid gap-5 sm:grid-cols-[3fr_2fr] print:grid-cols-[3fr_2fr] print:gap-4">

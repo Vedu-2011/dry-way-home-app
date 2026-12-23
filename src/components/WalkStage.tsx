@@ -10,7 +10,7 @@ import { useLang, usePlan } from "@/lib/store";
 import { HALF, type Area, type Pt } from "@/lib/types";
 import { SchoolSearch } from "./SchoolSearch";
 import { useClock } from "./useClock";
-import { drawTime, frame, keep, WalkMap, type View } from "./WalkMap";
+import { drawTime, frame, keep, progress, WalkMap, type View } from "./WalkMap";
 
 /** A location that could be off by more than this many meters is not good enough to start a walk from. */
 const ROUGH = 100;
@@ -18,7 +18,7 @@ const ROUGH = 100;
 const MARK = { "usual-dry": "text-dry", "dry-found": "text-dry", none: "text-wet", unknown: "text-ink" };
 
 /** The map, the drawing and the answer. With `headline`, it waits behind the headline for one tap. */
-export function WalkStage({ area, headline }: { area: Area; headline?: number }) {
+export function WalkStage({ area, headline, found }: { area: Area; headline?: number; found?: { schools: number; k: number; n: number } | null }) {
   const [lang] = useLang();
   const t = COPY[lang];
   const { plan, save } = usePlan(area.school.id);
@@ -41,8 +41,8 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
     const pts: Pt[] = [[0, 0]];
     if (!Number.isNaN(sx)) pts.push([sx, sy]);
     for (const r of [result?.usual, result?.dry, result?.maybe]) for (const p of r?.pieces ?? []) pts.push(...p.pts);
-    return keep(frame(pts), area);
-  }, [result, sx, sy, area]);
+    return keep(waiting ? frame(pts, 1.6, 0.1) : frame(pts), area);
+  }, [result, sx, sy, area, waiting]);
   const view = moved ?? fit;
 
   useEffect(() => {
@@ -82,7 +82,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
 
   return (
     <main className={waiting ? "relative h-svh min-h-[560px] overflow-hidden" : "stage"} data-done={done || undefined}>
-      <div className={waiting ? "absolute inset-x-0 top-0 h-[60%] lg:left-[42%] lg:h-full" : "relative h-[52svh] min-h-[300px] bg-land lg:h-svh"}>
+      <div className={waiting ? "absolute inset-x-0 top-0 h-[50%] lg:left-[50%] lg:h-full" : "relative h-[52svh] min-h-[300px] bg-land lg:h-svh"}>
         <WalkMap
           className="block h-full w-full bg-land"
           area={area}
@@ -109,10 +109,10 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
       {waiting ? (
         <div className="hero absolute inset-0 grid content-end p-5 pb-9 sm:p-10 lg:content-center lg:p-16">
           <h1 className="max-w-[14ch] font-display text-[clamp(3.1rem,8.6vw,10rem)] leading-[0.92] font-black tracking-[-0.035em] text-balance">
-            {t.headline(headline.toLocaleString("en-US")).map((s) => <span key={s} className="block">{s}</span>)}
+            {t.headline(headline.toLocaleString("en-US")).map((s) => <span key={s} className="block rise">{s}</span>)}
           </h1>
           <div className="mt-7">
-            <button type="button" className="button text-xl sm:text-2xl" onClick={draw}>{t.walkButton}</button>
+            <button type="button" className="button text-[clamp(1.3rem,1.9vw,2.2rem)]" onClick={draw}>{t.walkButton}</button>
             {/* A tap that lands before the page's code has loaded is remembered, not lost. */}
             <script dangerouslySetInnerHTML={{ __html: "document.currentScript.previousElementSibling.addEventListener('click',function(){window.earlyTap=true},{once:true})" }} />
           </div>
@@ -126,7 +126,10 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
 
           <div aria-live="polite">
             {!done && result?.usual ? (
-              <p className="font-display text-3xl font-extrabold tracking-tight">{t.drawing}</p>
+              <>
+                <p className="sr-only">{t.drawing}</p>
+                <Count {...progress(result, clock)} />
+              </>
             ) : words ? (
               <div className="grid gap-2" data-testid="result" data-kind={result!.kind}>
                 <h2 className={`font-display text-[2.4rem] leading-none font-black tracking-tight text-balance ${MARK[result!.kind]}`}>{words.title}</h2>
@@ -155,6 +158,12 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
                 <p className="text-[15px]">{t.tapPrivate}</p>
               </div>
 
+              {found && (
+                <p>
+                  {t.found(found.schools, found.k, found.n)} <Link href="/method" className="link">{t.foundLink}</Link>
+                </p>
+              )}
+
               <p className="text-[15px]" data-testid="safety">{t.safety}</p>
 
               {result?.usual && (
@@ -172,6 +181,17 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
         </div>
       )}
     </main>
+  );
+}
+
+/** The big number that runs while the walk is drawn. */
+function Count({ step, meters }: ReturnType<typeof progress>) {
+  const [lang] = useLang();
+  return (
+    <div aria-hidden className={step === "wet" ? "text-wet" : step === "detour" ? "text-dry" : undefined}>
+      <p className="font-display text-[clamp(3.6rem,6vw,7rem)] leading-none font-black tracking-tight tabular-nums">{distance(meters, lang)}</p>
+      <p className="mt-1 text-lg font-semibold">{COPY[lang].step[step]}</p>
+    </div>
   );
 }
 

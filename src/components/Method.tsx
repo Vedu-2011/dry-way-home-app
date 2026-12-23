@@ -2,18 +2,61 @@
 import { useLang } from "@/lib/store";
 import { SchoolSearch } from "./SchoolSearch";
 
+interface Share {
+  k: number;
+  n: number;
+  pct: number;
+  low: number;
+  high: number;
+}
+export interface Walks {
+  read: number;
+  states: number;
+  noCorner: number;
+  cannotTell: number;
+  crosses: Share;
+  dryFound: Share;
+  noneFound: number;
+  crossCannotTell: number;
+  schoolOutside: Share;
+  allCorners: { schools: number; corners: number; meanPct: number };
+}
+export interface National {
+  schools: number;
+  mapped: number;
+  unmapped: number;
+  inZonePct: number;
+  zoneNearPct: number;
+}
 interface Props {
   engine: { cases: number; passed: number };
   crosscheck: { schools: number; same: number };
+  /** Both stay null until the whole count is finished. */
+  walks: Walks | null;
+  national: National | null;
 }
+const n = (v: number) => v.toLocaleString("en-US");
 const link = (href: string, text: string) => <a className="link" href={href}>{text}</a>;
 const NCES = "https://nces.ed.gov/programs/edge/Geographic/SchoolLocations";
 const FEMA = "https://www.fema.gov/flood-maps/national-flood-hazard-layer";
 const OSM = "https://www.openstreetmap.org/copyright";
 
-const en = ({ engine, crosscheck }: Props) => ({
+const en = ({ engine, crosscheck, walks: w, national: us }: Props) => ({
   title: "A flood map for the walk, not just the school",
   parts: [
+    ...(w ? [{
+      h: "What I found on real walks",
+      p: [
+        `I took ${w.read} US public schools at random, in ${w.states} states, and one random street corner within a half-mile walk of each. From ${w.crosses.k} of ${w.crosses.n} corners (${w.crosses.pct}%), the shortest walk goes through a high-risk zone. With a sample this size, the true share is likely between ${w.crosses.low}% and ${w.crosses.high}%.`,
+        `For ${w.dryFound.k} of those ${w.crosses.k} walks (${w.dryFound.pct}%, likely ${w.dryFound.low}% to ${w.dryFound.high}%), there is another walk that stays out the whole way. For ${w.noneFound} there is none on the map, and for ${w.crossCannotTell} I can’t tell.`,
+        `Looking up only the school would miss ${w.schoolOutside.k} of the ${w.crosses.k}: there the school’s own point is outside the zone.`,
+        `Left out of the first share: ${w.noCorner} schools with no street corner that close, and ${w.cannotTell} walks over a bridge or ground FEMA hasn’t mapped. The schools, the corners and the rules were fixed before any walk was worked out.`,
+      ],
+    }] : []),
+    ...(us ? [{
+      h: "Across the country",
+      p: [`I checked ${n(us.schools)} open public schools. FEMA’s digital map covers ${n(us.mapped)} of them. Of those, ${us.inZonePct}% sit in a high-risk zone, and ${us.zoneNearPct}% have one within 800 meters (about a half mile) in a straight line. That is distance on a map, not a walk.`],
+    }] : []),
     {
       h: "What it does",
       p: [
@@ -55,9 +98,22 @@ const en = ({ engine, crosscheck }: Props) => ({
   names: ["Public school locations 2024-25, National Center for Education Statistics", "National Flood Hazard Layer, FEMA", "Streets, paths and places, © OpenStreetMap contributors"],
   next: "Now check your school",
 });
-const es: typeof en = ({ engine, crosscheck }) => ({
+const es: typeof en = ({ engine, crosscheck, walks: w, national: us }) => ({
   title: "Un mapa de inundación para el camino, no solo para la escuela",
   parts: [
+    ...(w ? [{
+      h: "Qué encontré en caminos reales",
+      p: [
+        `Elegí al azar ${w.read} escuelas públicas de Estados Unidos, en ${w.states} estados, y una esquina al azar a media milla o menos a pie de cada una. Desde ${w.crosses.k} de ${w.crosses.n} esquinas (${w.crosses.pct}%), el camino más corto pasa por una zona de alto riesgo. Con una muestra de este tamaño, la proporción real está probablemente entre ${w.crosses.low}% y ${w.crosses.high}%.`,
+        `Para ${w.dryFound.k} de esos ${w.crosses.k} caminos (${w.dryFound.pct}%, probablemente de ${w.dryFound.low}% a ${w.dryFound.high}%), hay otro que queda fuera todo el tiempo. Para ${w.noneFound} no hay ninguno en el mapa, y para ${w.crossCannotTell} no se puede saber.`,
+        `Revisar solo la escuela dejaría escapar ${w.schoolOutside.k} de los ${w.crosses.k}: ahí el punto de la escuela está fuera de la zona.`,
+        `No cuentan en la primera proporción: ${w.noCorner} escuelas sin una esquina tan cerca, y ${w.cannotTell} caminos sobre un puente o por terreno sin mapa de FEMA. Las escuelas, las esquinas y las reglas se fijaron antes de calcular ningún camino.`,
+      ],
+    }] : []),
+    ...(us ? [{
+      h: "En todo el país",
+      p: [`Revisé ${n(us.schools)} escuelas públicas abiertas. El mapa digital de FEMA cubre ${n(us.mapped)}. De esas, ${us.inZonePct}% está en una zona de alto riesgo, y ${us.zoneNearPct}% tiene una a 800 metros o menos (cerca de media milla) en línea recta. Es distancia en el mapa, no a pie.`],
+    }] : []),
     {
       h: "Qué hace",
       p: [

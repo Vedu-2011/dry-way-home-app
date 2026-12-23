@@ -1,4 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
+import national from "../../data/national.json" with { type: "json" };
+import walks from "../../data/walks.json" with { type: "json" };
 import results from "../../data/results.json" with { type: "json" };
 import SAMPLE_AREA from "../../data/sample-area.json" with { type: "json" };
 import { expect, test, type Page } from "@playwright/test";
@@ -183,11 +185,25 @@ test("the letter keeps the start point out and opens in a mail app with no addre
   expect(await page.getByRole("link", { name: "Open in my mail app" }).getAttribute("href")).toMatch(/^mailto:\?subject=What%20is/);
 });
 
+test("the plan opens with places filled in, and a family's own choice wins", async ({ page }) => {
+  await page.goto(`/plan/${SAMPLE}`);
+  const meet = page.getByLabel("If the school closes early, we meet at");
+  await expect(meet).not.toHaveValue("");
+  await expect(page.getByText("I filled in indoor places outside the zone")).toBeVisible();
+  await meet.selectOption("");
+  await page.reload();
+  await expect(meet).toHaveValue("");
+});
+
 test("the method page shows the saved results", async ({ page }) => {
   await page.goto("/method");
   await expect(page.getByText(`${results.engine.passed} of ${results.engine.cases} checks on small made-up towns`)).toBeVisible();
   expect(results.crosscheck.schools).toBeGreaterThanOrEqual(20);
   await expect(page.getByText(`For ${results.crosscheck.schools} real schools`)).toBeVisible();
+  // The sample and the national count show only once they are finished.
+  await expect(page.getByText("What I found on real walks")).toHaveCount(walks.complete ? 1 : 0);
+  if (walks.complete) await expect(page.getByText(`From ${walks.crosses!.k} of ${walks.crosses!.n} corners`)).toBeVisible();
+  await expect(page.getByText("Across the country")).toHaveCount(national ? 1 : 0);
 });
 
 test("a saved plan opens with no internet", async ({ page, context }) => {
