@@ -52,7 +52,7 @@ The school or the start sitting in the zone is reported as its own reason.
 ## Files made by scripts
 - `npx tsx scripts/build-areas.ts`: prebuilt schools in `public/areas` (safe to rerun: raw downloads are kept in `.cache/raw`, so only missing ones are fetched).
 - `npx vitest run --reporter=json --outputFile=.cache/vitest.json && npx tsx scripts/results.ts`: `data/results.json`.
-- `node scripts/screenshots.mjs`: `docs/screenshots/first`.
+- `node scripts/screenshots.mjs`: `docs/screenshots/design`.
 
 ## Live data
 - FEMA: three tries. After the first, shapes may be simplified by about a meter, because some coasts are too heavy to send whole.

@@ -173,7 +173,7 @@ function Place({ label, value, spots, onChange }: { label: string; value: string
       {spots.length > 0 && (
         <select id={id} className="field no-print" value={own ? OWN : spot ? value : ""} onChange={(e) => onChange(e.target.value)}>
           <option value="">{t.pick}</option>
-          {spots.map((s) => <option key={s.name} value={s.name}>{s.name} ({t.place[s.kind]})</option>)}
+          {spots.map((s) => <option key={s.name} value={s.name}>{s.name}</option>)}
           <option value={OWN}>{t.other}</option>
         </select>
       )}
@@ -181,7 +181,7 @@ function Place({ label, value, spots, onChange }: { label: string; value: string
         <input id={spots.length ? undefined : id} aria-label={spots.length ? `${label}: ${t.otherLabel}` : undefined} className="field no-print" placeholder={t.otherLabel} value={said(value)} onChange={(e) => onChange(OWN + e.target.value)} />
       )}
       <p className="print-only written">{said(value)}</p>
-      {spot && <p className="text-[15px] print:text-[9.5pt]">{spot.walk === null ? t.spotFar : t.spotWalk(distance(spot.walk, lang))}</p>}
+      {spot && <p className="text-[15px] first-letter:uppercase print:text-[9.5pt]">{t.place[spot.kind]}, {spot.walk === null ? t.spotFar : t.spotWalk(distance(spot.walk, lang))}</p>}
     </div>
   );
 }
