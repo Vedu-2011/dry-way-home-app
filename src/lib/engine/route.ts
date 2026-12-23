@@ -313,6 +313,12 @@ function streetCorners(net: Net) {
   return [...names].filter(([, s]) => s.size > 1).map(([n]) => n);
 }
 
+/** Street corners at most a half-mile walk from the school. */
+export function walkCorners(net: Net) {
+  const { length } = reach(net);
+  return streetCorners(net).filter((n) => (length.get(n) ?? Infinity) <= HALF_MILE).sort((a, b) => a - b);
+}
+
 /** Of the street corners within a half-mile walk, how many shortest walks cross a zone? */
 export function cornersNearby(net: Net) {
   const { length, crosses } = crossers(net);

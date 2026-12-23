@@ -1,0 +1,36 @@
+# Real walks: how the sample is made
+
+Written before any walk in the sample was computed. Changes after that go under "Changes", with the reason.
+
+## Questions
+1. From a random street corner near a random US public school, does the usual (shortest) walk enter a FEMA high-risk zone?
+2. When it does, is there a mapped walk that stays out the whole way?
+
+## The schools
+- Frame: NCES 2024-25 public schools in the 50 states and DC. Left out: closed, inactive, future, fully virtual, and schools with no status record. Same rule as `_data/dryway/scripts/rules.py`.
+- Sort by NCES id, shuffle with a seeded generator (seed 20261223), take the first 300. No school is swapped out.
+
+## The walk
+- One walk per school, so the walks are independent.
+- Candidates: street corners (two streets with different names meet) whose shortest walk to the school is at most a half mile. One is picked with a generator seeded by the school id.
+- No such corner: the school has no walk and is counted as such.
+- The app's own engine gives the answer. Nothing is changed for the sample.
+
+## Counting
+- **Crosses**: the usual walk has a piece in a high-risk zone, and no dry walk is within 5 meters of the same length (the app's own tie rule).
+- **Can't tell**: the usual walk touches no zone, but uses a bridge over one or ground FEMA has not mapped. Also any answer with no usual walk.
+- **Does not cross**: every other walk.
+- Share that cross = crosses / (crosses + does not cross). Can't tell is reported next to it, never counted as dry.
+- Of those that cross: dry way found, none found, can't tell. Share = dry way found / all that cross.
+- Intervals are 95% Wilson intervals.
+- Baseline: how many of the crossing walks go to a school whose own point is outside the zone. A school-only lookup misses those.
+- Second look: the same first number using every corner of each school, averaged by school.
+
+## If a download fails
+It is tried again on later runs. Any school still missing at the end is listed by id, and the count is shown.
+
+## What this does not say
+It is about mapped walks on a flood map, not about water on a street or about where children really walk. Corners are not homes.
+
+## Changes
+None.
