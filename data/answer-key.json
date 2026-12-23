@@ -5,5 +5,13 @@
   "first": { "k": 41, "pct": 77.4, "low": 64.5, "high": 86.5, "serverErrors": 8 },
   "retried": { "k": 49, "pct": 92.5, "low": 82.1, "high": 97.0 },
   "falseDry": { "k": 0, "n": 23, "high": 14.3 },
-  "schoolOnly": { "k": 31, "pct": 58.5 }
+  "schoolOnly": { "k": 31, "pct": 58.5 },
+  "rerun": {
+    "source": "data/answer-key-rerun (same key, checksums unchanged; app code e4acc06; Dec 23 2026)",
+    "blind": false,
+    "first": { "k": 37, "pct": 69.8, "low": 56.5, "high": 80.5, "serverErrors": 15 },
+    "retried": { "k": 50, "pct": 94.3, "low": 84.6, "high": 98.1 },
+    "falseDry": { "k": 0, "n": 23 },
+    "bridgeCannotTell": 3
+  }
 }

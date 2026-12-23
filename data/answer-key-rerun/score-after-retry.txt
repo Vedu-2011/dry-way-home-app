@@ -1,0 +1,15 @@
+settled         app 50 of 53 (94.3%, 95% interval 84.6% to 98.1%) | baseline 31 of 53 (58.5%, 95% interval 45.1% to 70.7%)
+settled plain   app 26 of 26 (100.0%, 95% interval 87.1% to 100.0%) | baseline 24 of 26 (92.3%, 95% interval 75.9% to 97.9%)
+settled across  app 24 of 27 (88.9%, 95% interval 71.9% to 96.1%) | baseline 7 of 27 (25.9%, 95% interval 13.2% to 44.7%)
+all 60          app 55 of 60 (91.7%, 95% interval 81.9% to 96.4%) | baseline 35 of 60 (58.3%, 95% interval 45.7% to 69.9%)
+settled says dry, key says none: app [] baseline [4, 6, 13, 14, 16, 20, 24, 26, 28, 30, 34, 38, 40, 42, 44, 46, 50, 52, 54, 58]
+all 60 says dry, key says none: app [8] baseline [4, 6, 8, 13, 14, 16, 20, 24, 26, 28, 30, 34, 38, 40, 41, 42, 44, 46, 50, 52, 54, 58]
+table (key -> app), settled:
+   dry way found {'dry way found': 28, 'no dry way found on this map': 0, "can't tell": 0, 'error': 0}
+   no dry way found on this map {'dry way found': 0, 'no dry way found on this map': 20, "can't tell": 3, 'error': 0}
+   can't tell {'dry way found': 0, 'no dry way found on this map': 0, "can't tell": 2, 'error': 0}
+DIFF 8 across unsettled {'limit 4000 m': 'dry way found'} TX I W AND ELEANOR HYDE EL | key: no dry way found on this map 3602 dry walk is 3602 m, over the limit | app: dry way found {'kind': 'dry-found', 'reason': None, 'usual_m': 1266, 'wet_m': 24, 'dry_m': 3586, 'maybe_m': None, 'off_m': 30, 'streetsDate': '2026-12-23T14:00:18Z'}
+DIFF 19 plain unsettled {'no tracks, driveways or aisles': 'no dry way found on this map'} PA North Allegheny HS | key: dry way found 801  | app: can't tell {'kind': 'unknown', 'reason': 'not-connected', 'usual_m': None, 'wet_m': None, 'dry_m': None, 'maybe_m': None, 'off_m': None, 'streetsDate': '2026-12-23T14:01:20Z'}
+DIFF 30 across settled VT Union Street School | key: no dry way found on this map None every walk touches the zone | app: can't tell {'firstTryError': 'streets: HTTP 502', 'kind': 'unknown', 'reason': 'bridge', 'usual_m': 1182, 'wet_m': 2, 'dry_m': None, 'maybe_m': 1191, 'off_m': None, 'streetsDate': '2026-12-23T14:04:21Z'}
+DIFF 54 across settled WI Riverview Middle | key: no dry way found on this map None every walk touches the zone | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 891, 'wet_m': 1, 'dry_m': None, 'maybe_m': 2375, 'off_m': None, 'streetsDate': '2026-12-23T14:04:21Z'}
+DIFF 58 across settled NY BRONX DEBATE ACADEMY | key: no dry way found on this map None every walk touches the zone | app: can't tell {'firstTryError': 'streets: fetch failed', 'kind': 'unknown', 'reason': 'bridge', 'usual_m': 1848, 'wet_m': 0, 'dry_m': None, 'maybe_m': 1848, 'off_m': None, 'streetsDate': '2026-12-23T14:05:20Z'}

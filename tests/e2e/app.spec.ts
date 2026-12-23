@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import answerKey from "../../data/answer-key.json" with { type: "json" };
 import near from "../../data/flood-check.json" with { type: "json" };
 import national from "../../data/national.json" with { type: "json" };
 import walks from "../../data/walks.json" with { type: "json" };
@@ -252,6 +253,20 @@ test("the method page shows the saved results", async ({ page }) => {
   await expect(page.locator('[data-kind="none"] strong')).toHaveText(String(walks.noneFound));
   await expect(page.locator('[data-kind="unsure"] strong')).toHaveText(String(walks.crossCannotTell));
 });
+
+for (const lang of ["en", "es"])
+  test(`the second answer-key score says it is not blind and that the first try got worse: ${lang}`, async ({ page }) => {
+    await page.addInitScript((l) => localStorage.setItem("dwh:lang", l), lang);
+    await page.goto("/method");
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    const { first, rerun } = answerKey;
+    const again = page.locator("p, li", { hasText: `${rerun.first.pct}%` });
+    await expect(again).toHaveCount(1);
+    for (const s of lang === "en" ? ["not a blind test", "got worse", `failed on ${rerun.first.serverErrors}`] : ["no es una prueba a ciegas", "salió peor", `fallaron en ${rerun.first.serverErrors}`])
+      await expect(again).toContainText(s);
+    await expect(again).toContainText(`${rerun.retried.pct}%`);
+    await expect(page.locator("p, li", { hasText: `${first.pct}%` })).toHaveCount(1); // the blind score stays on the page
+  });
 
 for (const lang of ["en", "es"])
   test(`the real-flood check gives both shares and never blames the map or a school: ${lang}`, async ({ page }) => {

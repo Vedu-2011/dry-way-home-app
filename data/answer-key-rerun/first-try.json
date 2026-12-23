@@ -1,0 +1,603 @@
+[
+ {
+  "case": 1,
+  "answer": null,
+  "firstTryError": "streets: HTTP 502"
+ },
+ {
+  "case": 2,
+  "answer": "no dry way found on this map",
+  "kind": "none",
+  "reason": "school-in-zone",
+  "usual_m": 991,
+  "wet_m": 959,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T13:59:15Z"
+ },
+ {
+  "case": 3,
+  "answer": null,
+  "firstTryError": "streets: HTTP 502"
+ },
+ {
+  "case": 4,
+  "answer": "no dry way found on this map",
+  "kind": "none",
+  "reason": null,
+  "usual_m": 604,
+  "wet_m": 45,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:00:18Z"
+ },
+ {
+  "case": 5,
+  "answer": "no dry way found on this map",
+  "kind": "none",
+  "reason": "school-in-zone",
+  "usual_m": 498,
+  "wet_m": 498,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T13:59:15Z"
+ },
+ {
+  "case": 6,
+  "answer": "no dry way found on this map",
+  "kind": "none",
+  "reason": null,
+  "usual_m": 3110,
+  "wet_m": 751,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:00:18Z"
+ },
+ {
+  "case": 7,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 506,
+  "wet_m": 0,
+  "dry_m": 506,
+  "maybe_m": null,
+  "off_m": 47,
+  "streetsDate": "2026-12-23T14:00:18Z"
+ },
+ {
+  "case": 8,
+  "answer": "dry way found",
+  "kind": "dry-found",
+  "reason": null,
+  "usual_m": 1266,
+  "wet_m": 24,
+  "dry_m": 3586,
+  "maybe_m": null,
+  "off_m": 30,
+  "streetsDate": "2026-12-23T14:00:18Z"
+ },
+ {
+  "case": 9,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 913,
+  "wet_m": 0,
+  "dry_m": 913,
+  "maybe_m": null,
+  "off_m": 9,
+  "streetsDate": "2026-12-23T14:00:18Z"
+ },
+ {
+  "case": 10,
+  "answer": "dry way found",
+  "kind": "dry-found",
+  "reason": null,
+  "usual_m": 638,
+  "wet_m": 329,
+  "dry_m": 761,
+  "maybe_m": null,
+  "off_m": 25,
+  "streetsDate": "2026-12-23T14:00:18Z"
+ },
+ {
+  "case": 11,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 1006,
+  "wet_m": 0,
+  "dry_m": 1006,
+  "maybe_m": null,
+  "off_m": 141,
+  "streetsDate": "2026-12-23T14:00:18Z"
+ },
+ {
+  "case": 12,
+  "answer": "dry way found",
+  "kind": "dry-found",
+  "reason": null,
+  "usual_m": 975,
+  "wet_m": 336,
+  "dry_m": 1217,
+  "maybe_m": null,
+  "off_m": 40,
+  "streetsDate": "2026-12-23T14:00:18Z"
+ },
+ {
+  "case": 13,
+  "answer": "no dry way found on this map",
+  "kind": "none",
+  "reason": null,
+  "usual_m": 1775,
+  "wet_m": 57,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:00:18Z"
+ },
+ {
+  "case": 14,
+  "answer": "no dry way found on this map",
+  "kind": "none",
+  "reason": null,
+  "usual_m": 2279,
+  "wet_m": 26,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:00:18Z"
+ },
+ {
+  "case": 15,
+  "answer": null,
+  "firstTryError": "streets: HTTP 502"
+ },
+ {
+  "case": 16,
+  "answer": "no dry way found on this map",
+  "kind": "none",
+  "reason": null,
+  "usual_m": 3219,
+  "wet_m": 31,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:00:18Z"
+ },
+ {
+  "case": 17,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 948,
+  "wet_m": 0,
+  "dry_m": 948,
+  "maybe_m": null,
+  "off_m": 52,
+  "streetsDate": "2026-12-23T14:01:20Z"
+ },
+ {
+  "case": 18,
+  "answer": "can't tell",
+  "kind": "unknown",
+  "reason": "not-connected",
+  "usual_m": null,
+  "wet_m": null,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:01:20Z"
+ },
+ {
+  "case": 19,
+  "answer": "can't tell",
+  "kind": "unknown",
+  "reason": "not-connected",
+  "usual_m": null,
+  "wet_m": null,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:01:20Z"
+ },
+ {
+  "case": 20,
+  "answer": "no dry way found on this map",
+  "kind": "none",
+  "reason": null,
+  "usual_m": 1028,
+  "wet_m": 31,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:01:20Z"
+ },
+ {
+  "case": 21,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 566,
+  "wet_m": 0,
+  "dry_m": 566,
+  "maybe_m": null,
+  "off_m": 20,
+  "streetsDate": "2026-06-01T08:52:28Z"
+ },
+ {
+  "case": 22,
+  "answer": null,
+  "firstTryError": "flood: fetch failed"
+ },
+ {
+  "case": 23,
+  "answer": null,
+  "firstTryError": "streets: HTTP 429"
+ },
+ {
+  "case": 24,
+  "answer": "no dry way found on this map",
+  "kind": "none",
+  "reason": null,
+  "usual_m": 1953,
+  "wet_m": 49,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:01:20Z"
+ },
+ {
+  "case": 25,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 508,
+  "wet_m": 0,
+  "dry_m": 508,
+  "maybe_m": null,
+  "off_m": 22,
+  "streetsDate": "2026-12-23T14:01:20Z"
+ },
+ {
+  "case": 26,
+  "answer": "no dry way found on this map",
+  "kind": "none",
+  "reason": null,
+  "usual_m": 1042,
+  "wet_m": 436,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:02:19Z"
+ },
+ {
+  "case": 27,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 919,
+  "wet_m": 0,
+  "dry_m": 919,
+  "maybe_m": null,
+  "off_m": 40,
+  "streetsDate": "2026-12-23T14:02:19Z"
+ },
+ {
+  "case": 28,
+  "answer": null,
+  "firstTryError": "streets: HTTP 502"
+ },
+ {
+  "case": 29,
+  "answer": null,
+  "firstTryError": "streets: HTTP 502"
+ },
+ {
+  "case": 30,
+  "answer": null,
+  "firstTryError": "streets: HTTP 502"
+ },
+ {
+  "case": 31,
+  "answer": "no dry way found on this map",
+  "kind": "none",
+  "reason": "school-in-zone",
+  "usual_m": 627,
+  "wet_m": 105,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:02:19Z"
+ },
+ {
+  "case": 32,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 2646,
+  "wet_m": 0,
+  "dry_m": 2646,
+  "maybe_m": null,
+  "off_m": 96,
+  "streetsDate": "2026-12-23T14:02:19Z"
+ },
+ {
+  "case": 33,
+  "answer": null,
+  "firstTryError": "streets: HTTP 502"
+ },
+ {
+  "case": 34,
+  "answer": null,
+  "firstTryError": "streets: HTTP 502"
+ },
+ {
+  "case": 35,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 460,
+  "wet_m": 0,
+  "dry_m": 460,
+  "maybe_m": null,
+  "off_m": 97,
+  "streetsDate": "2026-12-23T14:02:19Z"
+ },
+ {
+  "case": 36,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 964,
+  "wet_m": 0,
+  "dry_m": 964,
+  "maybe_m": null,
+  "off_m": 47,
+  "streetsDate": "2026-12-23T14:02:19Z"
+ },
+ {
+  "case": 37,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 909,
+  "wet_m": 0,
+  "dry_m": 909,
+  "maybe_m": null,
+  "off_m": 43,
+  "streetsDate": "2026-12-23T14:02:19Z"
+ },
+ {
+  "case": 38,
+  "answer": "no dry way found on this map",
+  "kind": "none",
+  "reason": null,
+  "usual_m": 1169,
+  "wet_m": 1040,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:02:19Z"
+ },
+ {
+  "case": 39,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 768,
+  "wet_m": 0,
+  "dry_m": 768,
+  "maybe_m": null,
+  "off_m": 31,
+  "streetsDate": "2026-12-23T14:03:18Z"
+ },
+ {
+  "case": 40,
+  "answer": null,
+  "firstTryError": "flood: fetch failed"
+ },
+ {
+  "case": 41,
+  "answer": null,
+  "firstTryError": "streets: HTTP 504"
+ },
+ {
+  "case": 42,
+  "answer": "no dry way found on this map",
+  "kind": "none",
+  "reason": null,
+  "usual_m": 1033,
+  "wet_m": 160,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:03:18Z"
+ },
+ {
+  "case": 43,
+  "answer": "dry way found",
+  "kind": "dry-found",
+  "reason": null,
+  "usual_m": 836,
+  "wet_m": 37,
+  "dry_m": 860,
+  "maybe_m": null,
+  "off_m": 57,
+  "streetsDate": "2026-12-23T14:03:18Z"
+ },
+ {
+  "case": 44,
+  "answer": null,
+  "firstTryError": "streets: fetch failed"
+ },
+ {
+  "case": 45,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 1034,
+  "wet_m": 0,
+  "dry_m": 1034,
+  "maybe_m": null,
+  "off_m": 63,
+  "streetsDate": "2026-12-23T14:03:18Z"
+ },
+ {
+  "case": 46,
+  "answer": null,
+  "firstTryError": "streets: fetch failed"
+ },
+ {
+  "case": 47,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 851,
+  "wet_m": 0,
+  "dry_m": 851,
+  "maybe_m": null,
+  "off_m": 48,
+  "streetsDate": "2026-07-24T11:04:51Z"
+ },
+ {
+  "case": 48,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 1871,
+  "wet_m": 0,
+  "dry_m": 1871,
+  "maybe_m": null,
+  "off_m": 41,
+  "streetsDate": "2026-12-23T14:03:18Z"
+ },
+ {
+  "case": 49,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 973,
+  "wet_m": 0,
+  "dry_m": 973,
+  "maybe_m": null,
+  "off_m": 69,
+  "streetsDate": "2026-12-23T14:04:21Z"
+ },
+ {
+  "case": 50,
+  "answer": null,
+  "firstTryError": "streets: fetch failed"
+ },
+ {
+  "case": 51,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 939,
+  "wet_m": 0,
+  "dry_m": 939,
+  "maybe_m": null,
+  "off_m": 39,
+  "streetsDate": "2026-12-23T14:04:21Z"
+ },
+ {
+  "case": 52,
+  "answer": "no dry way found on this map",
+  "kind": "none",
+  "reason": null,
+  "usual_m": 1821,
+  "wet_m": 422,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:04:21Z"
+ },
+ {
+  "case": 53,
+  "answer": "can't tell",
+  "kind": "unknown",
+  "reason": "unmapped",
+  "usual_m": 932,
+  "wet_m": 163,
+  "dry_m": null,
+  "maybe_m": 934,
+  "off_m": null,
+  "streetsDate": "2026-05-31T22:37:44Z"
+ },
+ {
+  "case": 54,
+  "answer": "can't tell",
+  "kind": "unknown",
+  "reason": "bridge",
+  "usual_m": 891,
+  "wet_m": 1,
+  "dry_m": null,
+  "maybe_m": 2375,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:04:21Z"
+ },
+ {
+  "case": 55,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 727,
+  "wet_m": 0,
+  "dry_m": 727,
+  "maybe_m": null,
+  "off_m": 62,
+  "streetsDate": "2026-12-23T14:04:21Z"
+ },
+ {
+  "case": 56,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 1097,
+  "wet_m": 0,
+  "dry_m": 1097,
+  "maybe_m": null,
+  "off_m": 37,
+  "streetsDate": "2026-12-23T14:04:21Z"
+ },
+ {
+  "case": 57,
+  "answer": null,
+  "firstTryError": "streets: fetch failed"
+ },
+ {
+  "case": 58,
+  "answer": null,
+  "firstTryError": "streets: fetch failed"
+ },
+ {
+  "case": 59,
+  "answer": "dry way found",
+  "kind": "usual-dry",
+  "reason": null,
+  "usual_m": 1045,
+  "wet_m": 0,
+  "dry_m": 1045,
+  "maybe_m": null,
+  "off_m": 62,
+  "streetsDate": "2026-12-23T14:04:21Z"
+ },
+ {
+  "case": 60,
+  "answer": "can't tell",
+  "kind": "unknown",
+  "reason": "not-connected",
+  "usual_m": null,
+  "wet_m": null,
+  "dry_m": null,
+  "maybe_m": null,
+  "off_m": null,
+  "streetsDate": "2026-12-23T14:05:20Z"
+ }
+]
