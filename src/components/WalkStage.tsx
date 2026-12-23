@@ -143,7 +143,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
                 <h2 className={`font-display text-[2.4rem] leading-none font-black tracking-tight text-balance ${MARK[result!.kind]}`}>{words.title}</h2>
                 <p className="text-lg">{words.body}</p>
                 {(result!.kind === "none" || (result!.kind === "unknown" && !!result!.usual?.wetLength)) && <p className="text-lg font-semibold">{t.noWay}</p>}
-                {result!.kind === "usual-dry" && <p className="text-lg font-semibold">{t.notAll}</p>}
+                {(result!.kind === "usual-dry" || result!.kind === "dry-found") && <p className="text-lg font-semibold">{t.notAll}</p>}
                 {corners.crossing > 0 && <p>{t.corners(corners.crossing, corners.total)} {(corners.around > 0 || result!.kind !== "dry-found") && t.around(corners.around, corners.crossing)}</p>}
               </div>
             ) : null}

@@ -113,9 +113,16 @@ for (const s of SCHOOLS)
     await page.goto(`/school/${s.id}`);
     await expect(result(page)).toHaveAttribute("data-kind", s.kind);
     await expect(page.getByTestId("safety")).toContainText("Never walk or drive through flood water");
+    // An answer someone might follow never stands without its warning.
+    const stays = s.kind === "usual-dry" || s.kind === "dry-found";
+    await expect(result(page).getByText(COPY.en.notAll)).toHaveCount(stays ? 1 : 0);
     await axe(page);
     await fits(page);
     await neverSafe(page);
+    if (!stays) return;
+    await page.getByRole("button", { name: "Español" }).click();
+    await expect(result(page).getByText(COPY.es.notAll)).toBeVisible();
+    await fits(page);
   });
 
 test("the start point and contacts never leave the browser", async ({ page }) => {
@@ -239,6 +246,17 @@ test("the plan says a place was left empty only while both are empty", async ({ 
   await expect(empty).toHaveCount(0);
   await expect(page.getByText(COPY.en.askFirst)).toBeVisible();
 });
+
+for (const lang of ["en", "es"] as const)
+  test(`the front page gives the share of walks and says which schools it covers: ${lang}`, async ({ page }) => {
+    await page.addInitScript((l) => localStorage.setItem("dwh:lang", l), lang);
+    await page.goto("/");
+    const { k, n, pct } = walks.crosses!;
+    const line = page.locator("p", { hasText: lang === "en" ? `${k} of ${n} (${pct}%) cross` : `${k} de ${n} (${pct}%) cruzan` });
+    await expect(line).toHaveCount(1);
+    await expect(line).toContainText(lang === "en" ? "within a half-mile walk" : "a media milla o menos a pie");
+    await fits(page);
+  });
 
 test("the method page shows the saved results", async ({ page }) => {
   await page.goto("/method");
