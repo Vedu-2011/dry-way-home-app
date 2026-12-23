@@ -64,7 +64,8 @@ interface NcesRow {
 const toSchool = (r: NcesRow): School => ({ id: r.NCESSCH, name: r.NAME, street: r.STREET ?? undefined, city: r.CITY, state: r.STATE, lat: r.LAT, lon: r.LON });
 
 /** Many districts file short names: "KOLTER EL", "LAMAR H S". */
-const SHORT: Record<string, string[]> = { ELEMENTARY: ["EL", "ELEM", "ES"], MIDDLE: ["MS", "M S"], HIGH: ["HS", "H S"], HS: ["HIGH", "H S"] };
+const SHORT: Record<string, string[]> = { ELEMENTARY: ["EL", "ELEM", "ES"], MIDDLE: ["MS", "M S"], HIGH: ["HS", "H S"],
+  ELEM: ["ELEMENTARY", "EL", "ES"], ES: ["ELEMENTARY", "EL", "ELEM"], MS: ["MIDDLE", "M S"], HS: ["HIGH", "H S"] };
 
 const STATES: Record<string, string> = {
   ALABAMA: "AL", ALASKA: "AK", ARIZONA: "AZ", ARKANSAS: "AR", CALIFORNIA: "CA", COLORADO: "CO", CONNECTICUT: "CT", DELAWARE: "DE", FLORIDA: "FL",
@@ -85,10 +86,13 @@ function shortState(words: string[]): string[] {
   return words;
 }
 
-/** Letters, digits and a few marks only. Null when there is too little to search for. */
+/** Capital words of letters, digits and a few marks. "H.S." and "H S" become "HS", and a dot at the end of a word goes. */
+const typedWords = (q: string) =>
+  q.replace(/[‘’]/g, "'").toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9'. -]/g, " ")
+    .replace(/(?<![A-Z0-9'.])([HME])[. ]+S(?![A-Z0-9'])\.?/g, "$1S").split(/\s+/).map((w) => w.replace(/\.+$/, "")).filter(Boolean);
+/** Null when there is too little to search for. */
 function searchWords(q: string): string[] | null {
-  let words = q.replace(/[‘’]/g, "'").toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9'. -]/g, " ").split(/\s+/).filter(Boolean);
-  words = shortState(words).slice(0, 7);
+  let words = shortState(typedWords(q)).slice(0, 7);
   if (words.length > 1) words = words.filter((w) => w !== "SCHOOL");
   if (words.join("").replace(/[^A-Z0-9]/g, "").length < 3) return null;
   return words;
@@ -147,7 +151,7 @@ async function schools(where: string, count: string, ms = 9000): Promise<School[
  * Then the last words are dropped one at a time, and `loose` says so.
  */
 export async function searchSchools(q: string): Promise<{ schools: School[]; loose: boolean; close?: boolean; partial?: boolean }> {
-  const all = shortState(q.toUpperCase().split(/[\s,]+/).filter(Boolean));
+  const all = shortState(typedWords(q));
   const state = all.length > 1 && CODES.has(all.at(-1)!) ? all.at(-1)! : null;
   const words = state ? all.slice(0, -1) : all;
   const until = Date.now() + 13_000;
@@ -194,18 +198,23 @@ async function closeSchools(words: string[], state: string | null, until: number
   });
   return { schools: hits.slice(0, 12), partial };
 }
+/** No dots or apostrophes, and single letters joined: "A. D. O'FALLON" is "AD OFALLON". */
+const bare = (text: string) => text.replace(/'/g, "").replace(/\./g, " ").replace(/\s+/g, " ").trim().replace(/\b([A-Z]) (?=[A-Z]\b)/g, "$1");
 /** Schools whose maps ship with the site. They open even when every other server is down. `matched` is false when none fit the search. */
 export function readySchools(q: string): { schools: School[]; matched: boolean } {
-  const words = searchWords(q) ?? [];
-  const fits = (s: School, w: string) => {
+  const words = bare((searchWords(q) ?? []).join(" ")).split(" ").filter(Boolean);
+  const state = words.length > 1 && CODES.has(words.at(-1)!) ? words.at(-1)! : null;
+  const fits = (s: School, w: string, i: number) => {
+    // A state at the end is that state or no match. "MS" may also be a middle school.
+    if (state && i === words.length - 1 && w !== "MS") return s.state === w;
     // Both the name on file and the name on the page count: "ALCOTT EL" is shown as "Alcott Elementary".
-    const text = ` ${`${s.name} ${schoolName(s.name)} ${s.city} ${s.state}`.toUpperCase()} `;
+    const text = ` ${bare(`${s.name} ${schoolName(s.name)} ${s.city} ${s.state}`.toUpperCase())} `;
     return text.includes(w.length < 3 ? ` ${w}` : w) || (SHORT[w] ?? []).some((short) => text.includes(` ${short} `));
   };
   const all = ready as School[];
-  const hits = all.filter((s) => words.every((w) => fits(s, w)));
+  const hits = all.filter((s) => words.every((w, i) => fits(s, w, i)));
   if (hits.length) return { schools: hits, matched: true };
-  const score = (s: School) => words.filter((w) => !PLAIN.has(w) && fits(s, w)).length;
+  const score = (s: School) => words.filter((w, i) => !PLAIN.has(w) && fits(s, w, i)).length;
   return { schools: [...all].sort((a, b) => score(b) - score(a)).slice(0, 5), matched: false };
 }
 export const schoolById = async (id: string): Promise<School | null> => (/^\d{12}$/.test(id) ? ((await schools(`NCESSCH = '${id}'`, "1"))[0] ?? null) : null);

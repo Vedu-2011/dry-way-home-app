@@ -61,6 +61,7 @@ The school or the start sitting in the zone is reported as its own reason.
 - FEMA: three tries. After the first, shapes may be simplified by about a meter, because some coasts are too heavy to send whole.
 - Streets: overpass-api.de, then two public backups. The next one is asked only when the last one fails or takes over 6 seconds.
 - School search looks for every typed word first, then for one word with a slip in it (half of the word must match, then each result is checked here), then drops words. It always says when it loosened the search. The typo look leaves 4.5 seconds for the last step, and an answer with a failed look in it is not cached.
+- When nothing matched and one of the looks failed, search says it could not finish, never "no school matched".
 - If the federal school list is down, search says so and offers the ready-made schools. They are found by the name on file or the name on the page ("ALCOTT EL" or "Alcott Elementary"), and it says so when none match.
 - `tests/e2e/blocked.spec.ts` runs a second copy of the site on port 3151 that can reach no outside server (`block-maps.mjs`). Ready-made schools must work there.
 - A source error is always an error on screen, never "no zones here".

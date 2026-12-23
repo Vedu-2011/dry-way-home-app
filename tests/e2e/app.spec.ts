@@ -151,6 +151,18 @@ test("the map answers to the keyboard", async ({ page }) => {
   await expect(page.getByText("This is the start you picked.")).toBeVisible();
 });
 
+test("a search that could not finish is never shown as no such school", async ({ page }) => {
+  let slow = true;
+  await page.route("**/api/schools?*", (r) => r.fulfill({ json: slow ? { schools: [], loose: false, unfinished: true } : { schools: [], loose: false } }));
+  await page.goto("/method");
+  await page.getByLabel("School name and city").fill("Kolter Elementary Houston");
+  await expect(page.getByText(COPY.en.searchUnfinished)).toBeVisible();
+  await expect(page.getByText(COPY.en.searchNone)).toHaveCount(0);
+  slow = false;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByText(COPY.en.searchNone)).toBeVisible();
+});
+
 test("a stranger gets from a school name to a one-page plan", async ({ page }) => {
   // The school list is a live federal server, so the search answer is fixed here. The live one is checked by hand, see the handoff.
   await page.route("**/api/schools?*", (r) => r.fulfill({ json: { schools: [{ id: "062664004012", name: "Bel Aire Park Elementary", city: "Napa", state: "CA", lat: 38.3, lon: -122.3 }] } }));
@@ -253,10 +265,10 @@ for (const lang of ["en", "es"])
     await expect(shares).toHaveCount(1);
     for (const n of [cases.k, cases.n, `${cases.low}%`, `${cases.high}%`, rest.k, rest.n, `${rest.pct}%`]) await expect(shares).toContainText(String(n));
     const walked = box.locator("p", { hasText: `${w.pct}%` });
-    for (const n of [w.k, w.n, `${w.low}%`, `${w.high}%`, w.noWay.k, w.noWay.n]) await expect(walked).toContainText(String(n));
+    for (const n of [`${w.k} ${lang === "en" ? "of them" : "de ellos"}`, w.n, `${w.low}%`, `${w.high}%`, `${w.noWay.k} ${lang === "en" ? "of" : "de"} ${w.noWay.n}`, w.picked, w.noCorner, w.cannotTell]) await expect(walked).toContainText(String(n));
     await expect(box).toContainText(lang === "en" ? "this is not a score for FEMA’s map" : "esto no es una nota para el mapa de FEMA");
     await expect(box).toContainText(lang === "en" ? "does not mean the school or the walk was under water" : "no quiere decir que la escuela o el camino quedara bajo el agua");
-    await expect(page.locator("main")).not.toContainText(/FEMA (misses|no ve) \d/);
+    await expect(page.locator("main")).not.toContainText(/(misses|no ve|se le escapa)[^.]{0,30}\d/);
   });
 
 test("a saved plan opens with no internet", async ({ page, context }) => {

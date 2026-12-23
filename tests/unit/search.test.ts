@@ -55,6 +55,24 @@ test("ready-made schools can be found without any other server", () => {
   expect(ids("Fairview HS Montana")).toEqual(["301029000284"]);
   expect(readySchools("Bel Aire Napa").matched).toBe(true);
 });
+test("ready-made schools: short forms, dots and apostrophes don't hide a school", () => {
+  for (const [q, id] of [
+    ["Alcott Elem. Houston", "482364002385"], ["Alcott ES Houston", "482364002385"], ["Fairview H.S.", "301029000284"], ["Fairview H S Montana", "301029000284"],
+    ["Emge Elementary OFallon", "290837002842"], ["Emge Elementary O'Fallon MO.", "290837002842"],
+  ]) expect([q, readySchools(q).matched, ids(q)]).toEqual([q, true, [id]]);
+  for (const q of ["Highland H S Albuquerque", "Future Investment MS Tucson", "Sierra Vista ES Arvin", "Meeker Elementary Ames, IA.", "AD Henderson Boca Raton", "A.D. Henderson Boca Raton"])
+    expect([q, readySchools(q).matched]).toEqual([q, true]);
+});
+test("ready-made schools: a state that is wrong is never a match", () => {
+  for (const q of ["Fairview HI", "Highland HI", "Alcott Elementary CA"]) expect([q, readySchools(q).matched]).toEqual([q, false]);
+  expect(readySchools("Fairview MT").matched).toBe(true);
+});
+test("the live search knows the short forms too", () => {
+  for (const q of ["Fairview H.S. Montana", "Fairview H S Montana"]) expect(schoolWhere(q)).toBe(schoolWhere("Fairview HS Montana"));
+  expect(schoolWhere("Lincoln M.S. Portland")).toContain("LIKE '% MIDDLE %'");
+  expect(schoolWhere("Alcott Elem. Houston")).toContain("LIKE '% ELEMENTARY'");
+  expect(schoolWhere("Alcott Houston TX.")).toContain("STATE = 'TX'");
+});
 test("when no ready-made school fits, it says so and puts the nearest ones first", () => {
   const { schools, matched } = readySchools("Kolter Elementary Houston");
   expect(matched).toBe(false);
@@ -101,11 +119,17 @@ test("search: when the look for typos fails, the shorter search still runs and n
   expect(res.headers.get("Cache-Control")).toBe("no-store");
   expect(await res.json()).toMatchObject({ loose: true, schools: [{ id: "3" }] });
   list((_, typo) => (typo ? fail() : []));
-  expect((await get("Kolter Bellaire")).headers.get("Cache-Control")).toBe("no-store");
+  const empty = await get("Kolter Bellaire");
+  expect(empty.headers.get("Cache-Control")).toBe("no-store");
+  expect(await empty.json()).toMatchObject({ schools: [], unfinished: true });
 });
 test("search: once the full search has answered, a failed shorter one is not the list being down", async () => {
   list((where, typo) => (typo || where.includes("BELLAIRE") ? [] : fail()));
   expect(await searchSchools("Kolter Bellaire")).toEqual({ schools: [], loose: false, partial: true });
+  // The page must be able to tell "none" from "I couldn't finish looking".
+  expect(await (await get("Kolter Bellaire")).json()).toMatchObject({ schools: [], unfinished: true });
+  list(() => []);
+  expect(await (await get("Kolter Bellaire")).json()).not.toHaveProperty("unfinished");
 });
 test("search: the look for typos leaves time for the shorter search", async () => {
   const limits: number[] = [];
@@ -115,6 +139,7 @@ test("search: the look for typos leaves time for the shorter search", async () =
   vi.spyOn(Date, "now").mockImplementation(() => now + passed);
   list((_, typo) => ((passed += typo ? 0 : 7000), []));
   await searchSchools("Kolter Bellaire");
+  expect(limits).toHaveLength(4); // the full search, one look for each word, the shorter search
   expect(limits[0]).toBe(9000);
   expect(limits.slice(1, -1).every((ms) => ms === 1500)).toBe(true); // 13 s less 7 s used and 4.5 s kept back
   expect(limits.at(-1)).toBe(6000);
