@@ -18,23 +18,25 @@ export interface Plan {
 }
 export const EMPTY: Plan = { start: null, meet: null, second: null, office: "", contacts: [{ who: "", phone: "" }, { who: "", phone: "" }, { who: "", phone: "" }] };
 
+const PLAN = "dwh:plan:";
 const listeners = new Set<() => void>();
-const memory = new Map<string, string>(); // keeps the page working when storage is blocked
+const memory = new Map<string, string>(); // used only when storage is blocked or full
 
 function read(key: string) {
   try {
-    return localStorage.getItem(key) ?? memory.get(key) ?? null;
+    return memory.get(key) ?? localStorage.getItem(key);
   } catch {
     return memory.get(key) ?? null;
   }
 }
 function write(key: string, value: string | null) {
-  if (value === null) memory.delete(key);
-  else memory.set(key, value);
+  memory.delete(key);
   try {
     if (value === null) localStorage.removeItem(key);
     else localStorage.setItem(key, value);
-  } catch {}
+  } catch {
+    if (value !== null) memory.set(key, value);
+  }
   listeners.forEach((fn) => fn());
 }
 const subscribe = (fn: () => void) => {
@@ -62,12 +64,20 @@ function parse(raw: string | null): Plan {
 }
 /** The last plan opened, so the menu can lead back to it. */
 export const useLastPlan = () => useStored("dwh:last");
-export const rememberPlan = (id: string | null) => write("dwh:last", id);
+export const rememberPlan = (id: string) => write("dwh:last", id);
+/** After one plan is erased, the menu leads to another plan on this device, if there is one. */
+export function forgetPlan(id: string) {
+  write(PLAN + id, null);
+  let other: string | null = null;
+  try {
+    other = Object.keys(localStorage).find((k) => k.startsWith(PLAN))?.slice(PLAN.length) ?? null;
+  } catch {}
+  write("dwh:last", other);
+}
 
 export function usePlan(id: string) {
-  const key = `dwh:plan:${id}`;
+  const key = PLAN + id;
   const plan = parse(useStored(key));
   const save = useCallback((change: Partial<Plan>) => write(key, JSON.stringify({ ...parse(read(key)), ...change })), [key]);
-  const erase = useCallback(() => write(key, null), [key]);
-  return { plan, save, erase };
+  return { plan, save };
 }

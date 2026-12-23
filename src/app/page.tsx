@@ -10,5 +10,5 @@ export default function Home() {
   const area = sample as unknown as Area;
   const net = prepare(area);
   const wet = answer(net, exampleStart(net)!.at).usual!.wetLength;
-  return <WalkStage area={area} headline={feet(wet)} found={walks && { schools: walks.read, ...walks.crosses }} />;
+  return <WalkStage area={area} headline={feet(wet)} found={walks && { schools: walks.read - walks.noCorner, ...walks.crosses }} />;
 }

@@ -46,9 +46,12 @@ export function frame(pts: Pt[], pad = 1.5, drop = 0.07): View {
 export function progress(a: Answer, clock: number) {
   const total = a.usual?.length ?? 0;
   if (a.kind === "usual-dry") return { step: "walk" as const, meters: total * ease(clock / WALK) };
-  if (clock < WALK + PAUSE) return { step: "walk" as const, meters: stopOf(a) * ease(clock / WALK) };
-  if (clock < WALK + PAUSE + WETTING + 300 || !(a.dry || a.maybe)) return { step: "wet" as const, meters: (a.usual?.wetLength ?? 0) * ease((clock - WALK - PAUSE) / WETTING) };
-  return { step: "detour" as const, meters: (a.dry ?? a.maybe)!.length * ease((clock - WALK - PAUSE - WETTING) / DETOUR) };
+  // A walk that only meets a bridge or unmapped ground never counts feet in the zone.
+  const wet = a.usual?.wetLength ?? 0;
+  const way = a.dry ?? a.maybe;
+  if (clock < WALK + PAUSE || (!wet && (!way || clock < WALK + PAUSE + WETTING))) return { step: "walk" as const, meters: stopOf(a) * ease(clock / WALK) };
+  if ((clock < WALK + PAUSE + WETTING + 300 && wet) || !way) return { step: "wet" as const, meters: wet * ease((clock - WALK - PAUSE) / WETTING) };
+  return { step: "detour" as const, dry: !!a.dry, meters: way.length * ease((clock - WALK - PAUSE - WETTING) / DETOUR) };
 }
 // Stop where the zone cuts the walk. A bridge or a gap in the map stops it too.
 const stopOf = (a: Answer) => (a.usual ? (a.usual.cut?.along ?? firstDoubt(a.usual)) : 0);

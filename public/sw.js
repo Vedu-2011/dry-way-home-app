@@ -26,7 +26,7 @@ async function fresh(request, url) {
     return await live;
   } catch (error) {
     const home = request.mode === "navigate" && url.pathname !== "/" && (await caches.match(url.origin + "/", { ignoreVary: true }));
-    if (home) return Response.redirect("/", 302);
+    if (home) return Response.redirect("/?offline=1", 302);
     throw error;
   }
 }

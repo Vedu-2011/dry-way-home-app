@@ -225,10 +225,49 @@ test("a saved plan opens with no internet", async ({ page, context }) => {
   await expect(tab.getByLabel("Name 1")).toHaveValue("Aunt Example");
   // A school that was never saved says why it can't open.
   await tab.goto(`/school/${SCHOOLS[0].id}`);
-  await expect(tab).toHaveURL(/\/$/);
+  await expect(tab).toHaveURL(/\/\?offline=1$/);
+  await expect(tab.getByRole("alert").filter({ hasText: "I can’t reach the internet" })).toBeVisible();
   await context.setOffline(false);
   await page.getByRole("button", { name: "Erase what I wrote" }).click();
   await expect.poll(() => page.evaluate(async (id) => !!(await caches.match(`/plan/${id}`)), SAMPLE)).toBe(false);
+  // The other open tab must not hold on to what was erased.
+  await expect(tab.getByLabel("Name 1")).toHaveCount(0);
+  await tab.goto(`/plan/${SAMPLE}`);
+  await expect(tab.getByLabel("Name 1")).toHaveValue("");
+});
+
+test("erasing one tab's plan empties the plan in another tab", async ({ page, context }) => {
+  const plan = `/plan/${SAMPLE}`;
+  await page.goto(plan);
+  await page.getByLabel("Name 1").fill("Aunt Example");
+  const tab = await context.newPage();
+  await tab.goto(plan);
+  await tab.getByRole("button", { name: "Erase what I wrote" }).click();
+  await expect(page.getByLabel("Name 1")).toHaveValue("");
+  await page.getByLabel("Name 2").fill("B");
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain("Aunt Example");
+});
+
+test("erasing while the plan is still being saved leaves nothing behind", async ({ page, context }) => {
+  await context.route(`**/letter/${SAMPLE}`, async (r) => (await new Promise((d) => setTimeout(d, 1500)), r.continue()));
+  await page.goto(`/plan/${SAMPLE}`);
+  await page.getByRole("button", { name: "Erase what I wrote" }).click();
+  await page.waitForTimeout(3000);
+  expect(await page.evaluate(async (id) => !!((await caches.match(`/plan/${id}`)) ?? (await caches.match(`/areas/${id}.json`))), SAMPLE)).toBe(false);
+  await expect(page.getByTestId("offline")).toBeEmpty();
+});
+
+test("a saved plan opens when the map servers are down", async ({ page, context }) => {
+  const area = await (await page.request.get(`/areas/${SCHOOLS[0].id}.json`)).json();
+  // A school whose map is not shipped with the site: the file is missing, and the live lookup works once.
+  await context.route(`**/areas/${SCHOOLS[0].id}.json`, (r) => r.fulfill({ status: 404, body: "" }));
+  let up = true;
+  await context.route(`**/api/area/${SCHOOLS[0].id}`, (r) => (up ? r.fulfill({ json: area }) : r.fulfill({ status: 502, json: { error: "flood" } })));
+  await page.goto(`/plan/${SCHOOLS[0].id}`);
+  await expect(page.getByTestId("offline")).toContainText("Saved", { timeout: 20_000 });
+  up = false;
+  await page.reload();
+  await expect(page.getByLabel("Name 1")).toBeVisible();
 });
 
 test("the site can be installed", async ({ request }) => {

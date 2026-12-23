@@ -15,7 +15,12 @@ async function load(id: string): Promise<Area> {
   let res = await get(`/areas/${id}.json`);
   if (!res.ok) res = await get(`/api/area/${id}`);
   const data = await res.json().catch(() => ({ error: "unknown" }));
-  if (!res.ok) throw data.error;
+  if (!res.ok) {
+    // FEMA or the street server is down. A plan saved on this device still opens.
+    const kept = await (window.caches?.match(`/areas/${id}.json`) ?? Promise.resolve(undefined)).catch(() => undefined);
+    if (kept) return kept.json();
+    throw data.error;
+  }
   loaded.set(id, data);
   return data;
 }

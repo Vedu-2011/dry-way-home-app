@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { COPY, verdict } from "@/lib/copy";
 import { projector } from "@/lib/engine/geometry";
 import { answer as solve, cornersNearby, exampleStart, prepare } from "@/lib/engine/route";
@@ -35,13 +35,15 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
   const [moved, setMoved] = useState<View | null>(null);
   const [locating, setLocating] = useState<"" | "busy" | "no" | "far" | "rough">("");
   const [searching, setSearching] = useState(false);
+  // The offline helper sends people here when the page they asked for was never saved on this device.
+  const lost = useSyncExternalStore(() => () => {}, () => headline !== undefined && location.search === "?offline=1", () => false);
   const waiting = headline !== undefined && !running;
 
   const fit = useMemo(() => {
     const pts: Pt[] = [[0, 0]];
     if (!Number.isNaN(sx)) pts.push([sx, sy]);
     for (const r of [result?.usual, result?.dry, result?.maybe]) for (const p of r?.pieces ?? []) pts.push(...p.pts);
-    return keep(waiting ? frame(pts, 1.6, 0.1) : frame(pts), area);
+    return keep(waiting ? frame(pts, 1.6, 0.01) : frame(pts), area);
   }, [result, sx, sy, area, waiting]);
   const view = moved ?? fit;
 
@@ -111,6 +113,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
           <h1 className="max-w-[14ch] font-display text-[clamp(3.1rem,8.6vw,10rem)] leading-[0.92] font-black tracking-[-0.035em] text-balance">
             {t.headline(headline.toLocaleString("en-US")).map((s) => <span key={s} className="block rise">{s}</span>)}
           </h1>
+          {lost && <p role="alert" className="mt-4 max-w-md font-semibold">{t.areaError.offline}</p>}
           <div className="mt-7">
             <button type="button" className="button text-[clamp(1.3rem,1.9vw,2.2rem)]" onClick={draw}>{t.walkButton}</button>
             {/* A tap that lands before the page's code has loaded is remembered, not lost. */}
@@ -176,6 +179,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
                 </details>
               )}
               <Link href={`/letter/${id}`} className="link w-fit">{t.writeSchool}</Link>
+              <Link href="/method" className="link w-fit">{t.methodLink}</Link>
             </>
           )}
         </div>
@@ -185,10 +189,10 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
 }
 
 /** The big number that runs while the walk is drawn. */
-function Count({ step, meters }: ReturnType<typeof progress>) {
+function Count({ step, meters, dry }: ReturnType<typeof progress> & { dry?: boolean }) {
   const [lang] = useLang();
   return (
-    <div aria-hidden className={step === "wet" ? "text-wet" : step === "detour" ? "text-dry" : undefined}>
+    <div aria-hidden className={step === "wet" ? "text-wet" : dry ? "text-dry" : undefined}>
       <p className="font-display text-[clamp(3.6rem,6vw,7rem)] leading-none font-black tracking-tight tabular-nums">{distance(meters, lang)}</p>
       <p className="mt-1 text-lg font-semibold">{COPY[lang].step[step]}</p>
     </div>

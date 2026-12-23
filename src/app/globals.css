@@ -29,7 +29,7 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 .map-type { font-family: "Hanken Grotesk Variable", sans-serif; pointer-events: none; user-select: none; }
 
 /* The headline sits on the land color, and the town shows through on the other side. */
-.hero { background: linear-gradient(0deg, var(--land) 50%, rgb(255 220 192 / 0) 62%); box-shadow: inset 0 0 120px rgb(255 160 100 / 0.45); }
+.hero { background: linear-gradient(0deg, var(--land) 50%, rgb(255 220 192 / 0) 57%); box-shadow: inset 0 0 120px rgb(255 160 100 / 0.45); }
 @media (min-width: 1024px) {
   .hero { background: linear-gradient(90deg, var(--land) 51%, rgb(255 220 192 / 0) 66%); }
   .stage { display: grid; grid-template-columns: 1fr minmax(400px, 30vw); height: 100svh; }

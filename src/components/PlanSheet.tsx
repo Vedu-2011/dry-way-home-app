@@ -5,7 +5,7 @@ import { COPY, verdict } from "@/lib/copy";
 import { answer, exampleStart, gapsNearby, meetingSpots, prepare, streetsToAvoid, type Spot } from "@/lib/engine/route";
 import { cityName, day, distance, schoolName } from "@/lib/format";
 import { forgetOffline, keepOffline } from "@/lib/offline";
-import { rememberPlan, useLang, usePlan } from "@/lib/store";
+import { forgetPlan, rememberPlan, useLang, usePlan } from "@/lib/store";
 import type { Area } from "@/lib/types";
 import { frame, keep, WalkMap } from "./WalkMap";
 
@@ -18,7 +18,7 @@ const said = (v: string) => (v.startsWith(OWN) ? v.slice(OWN.length) : v);
 export function PlanSheet({ area }: { area: Area }) {
   const [lang] = useLang();
   const t = COPY[lang];
-  const { plan, save, erase } = usePlan(area.school.id);
+  const { plan, save } = usePlan(area.school.id);
   const [note, setNote] = useState("");
   const [kept, setKept] = useState(false);
   useEffect(() => {
@@ -37,8 +37,9 @@ export function PlanSheet({ area }: { area: Area }) {
     const seen = new Set<string>();
     return meetingSpots(net).filter((s) => !seen.has(s.name) && seen.add(s.name)).slice(0, 12);
   }, [net]);
-  // A first plan, ready to print: indoor places outside the zone with a dry walk from school, public buildings first, then nearest.
-  const indoor = spots.filter((s) => s.walk !== null && s.kind !== "park").sort((a, b) => +(a.kind === "place_of_worship") - +(b.kind === "place_of_worship"));
+  // A first plan, ready to print: indoor places outside the zone with a dry walk from school. Open-to-all places first, then nearest.
+  const open = (s: Spot) => ["library", "community_centre", "townhall"].includes(s.kind);
+  const indoor = spots.filter((s) => s.walk !== null && s.kind !== "park").sort((a, b) => +open(b) - +open(a));
   const meet = plan.meet ?? indoor[0]?.name ?? "";
   const second = plan.second ?? indoor.find((s) => s.name !== meet)?.name ?? "";
   const suggested = !!((plan.meet === null && meet) || (plan.second === null && second));
@@ -136,7 +137,7 @@ export function PlanSheet({ area }: { area: Area }) {
         </div>
         <p className="no-print mt-3 text-[15px]">
           {t.deviceOnly}{" "}
-          <button type="button" className="link" onClick={() => (erase(), rememberPlan(null), setKept(false), void forgetOffline(area.school.id), setNote(t.forgot))}>{t.forget}</button>
+          <button type="button" className="link" onClick={() => (forgetPlan(area.school.id), setKept(false), void forgetOffline(area.school.id), setNote(t.forgot))}>{t.forget}</button>
         </p>
       </section>
 
@@ -153,6 +154,7 @@ export function PlanSheet({ area }: { area: Area }) {
       <div className="no-print flex flex-wrap gap-x-6 gap-y-2">
         <Link href={`/letter/${area.school.id}`} className="link">{t.writeSchool}</Link>
         <Link href={`/school/${area.school.id}`} className="link">{t.backToWalk}</Link>
+        <Link href="/method" className="link">{t.methodLink}</Link>
       </div>
     </main>
   );

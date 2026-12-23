@@ -33,4 +33,4 @@ It is tried again on later runs. Any school still missing at the end is listed b
 It is about mapped walks on a flood map, not about water on a street or about where children really walk. Corners are not homes.
 
 ## Changes
-None.
+- Dec 23, 2026, with about 70 of 300 maps downloaded: the "second look" code did not follow the rule above (it put can't-tell corners in the total). Fixed to follow it. No rule changed, and the main count was not touched.

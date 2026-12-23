@@ -1,12 +1,13 @@
 /**
  * Real walks near a random, seeded sample of US public schools. The rules are in docs/WALKS-METHOD.md.
+ *   npx tsx scripts/walks.ts --final  the last run: publish even if some maps never came, and say how many
  *   npx tsx scripts/walks.ts        safe to stop and start again: finished schools are kept in .cache/walks
  * Writes data/walks.json: the summary and one row per school.
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { answer, cornersNearby, prepare, TIE, walkCorners } from "../src/lib/engine/route";
+import { answer, prepare, TIE, walkCorners } from "../src/lib/engine/route";
 import { liveArea } from "../src/lib/sources";
 import { BRIDGE, UNMAPPED, type Area, type School } from "../src/lib/types";
 
@@ -57,15 +58,20 @@ function walk(area: Area) {
   const net = prepare(area);
   const { id, state } = area.school;
   const corners = walkCorners(net);
-  const base = { id, state, schoolClass: net.flood.at([0, 0]), corners: cornersNearby(net), osmDate: area.osmDate, readAt: area.builtAt };
+  const base = { id, state, schoolClass: net.flood.at([0, 0]), osmDate: area.osmDate, readAt: area.builtAt };
   if (!corners.length) return { ...base, usual: "no-corner" as const };
   const pick = corners[Math.floor(random(createHash("sha256").update(`${SEED}-${id}`).digest().readInt32LE(0))() * corners.length)];
-  const a = answer(net, area.nodes[pick]);
+  const all = corners.map((n) => judge(net, area, n).usual);
+  const everyCorner = { crosses: all.filter((u) => u === "crosses").length, clear: all.filter((u) => u === "clear").length, cannotTell: all.filter((u) => u === "cannot-tell").length };
+  return { ...base, everyCorner, ...judge(net, area, pick) };
+}
+function judge(net: ReturnType<typeof prepare>, area: Area, corner: number) {
+  const a = answer(net, area.nodes[corner]);
   const wet = (a.usual?.wetLength ?? 0) > 0;
   const tie = !!a.dry && !!a.usual && a.dry.length <= a.usual.length + TIE;
   const doubt = !a.usual || a.usual.pieces.some((p) => p.cls === BRIDGE || p.cls === UNMAPPED);
   return {
-    ...base, usual: wet && !tie ? ("crosses" as const) : doubt && !tie ? ("cannot-tell" as const) : ("clear" as const),
+    usual: wet && !tie ? ("crosses" as const) : doubt && !tie ? ("cannot-tell" as const) : ("clear" as const),
     tie: wet && tie, kind: a.kind, reason: a.reason, meters: { usual: a.usual?.length ?? null, wet: a.usual?.wetLength ?? null, dry: a.dry?.length ?? null },
   };
 }
@@ -95,16 +101,17 @@ const count = (usual: string) => rows.filter((r) => r.usual === usual);
 const cross = count("crosses");
 const kinds = (kind: string) => cross.filter((r) => "kind" in r && r.kind === kind).length;
 const judged = cross.length + count("clear").length;
-const perSchool = rows.filter((r) => r.corners.total).map((r) => r.corners.crossing / r.corners.total);
+const every = rows.flatMap((r) => ("everyCorner" in r ? [r.everyCorner] : []));
+const perSchool = every.filter((c) => c.crosses + c.clear).map((c) => c.crosses / (c.crosses + c.clear));
 const missing = list.filter((s) => !existsSync(file(s.id))).map((s) => s.id);
 const out = {
-  complete: !missing.length, seed: SEED, frame, asked: N, read: rows.length, missing,
-  readFrom: rows.map((r) => r.readAt).sort()[0], readTo: rows.map((r) => r.readAt).sort().at(-1), states: new Set(rows.map((r) => r.state)).size,
+  complete: !missing.length || process.argv.includes("--final"), seed: SEED, frame, asked: N, read: rows.length, missing,
+  readFrom: rows.map((r) => r.readAt).sort()[0], readTo: rows.map((r) => r.readAt).sort().at(-1), states: new Set(rows.map((r) => r.state).filter((s) => s !== "DC")).size, dc: rows.some((r) => r.state === "DC"),
   noCorner: count("no-corner").length, cannotTell: count("cannot-tell").length, ties: rows.filter((r) => "tie" in r && r.tie).length,
   crosses: wilson(cross.length, judged),
   dryFound: wilson(kinds("dry-found"), cross.length), noneFound: kinds("none"), crossCannotTell: kinds("unknown"),
   schoolOutside: wilson(cross.filter((r) => r.schoolClass === 0).length, cross.length),
-  allCorners: { schools: perSchool.length, corners: rows.reduce((n, r) => n + r.corners.total, 0), meanPct: Math.round((1000 * perSchool.reduce((a, b) => a + b, 0)) / perSchool.length) / 10 },
+  allCorners: { schools: perSchool.length, corners: every.reduce((n, c) => n + c.crosses + c.clear, 0), meanPct: Math.round((1000 * perSchool.reduce((a, b) => a + b, 0)) / perSchool.length) / 10 },
   rows,
 };
 writeFileSync("data/walks.json", JSON.stringify(out, null, 1) + "\n");
