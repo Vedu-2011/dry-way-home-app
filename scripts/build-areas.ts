@@ -1,5 +1,5 @@
 /**
- * Build the area files that ship with the site, two schools at a time, and skip the ones already there.
+ * Build the area files that ship with the site, two schools at a time, from raw downloads kept in .cache/raw.
  *   npx tsx scripts/build-areas.ts
  * Reads the schools in data/prebuilt.json, writes public/areas/<id>.json, public/areas/index.json and data/sample-area.json.
  */
@@ -11,15 +11,25 @@ import type { Area } from "../src/lib/types";
 
 const { sample, ids } = JSON.parse(readFileSync("data/prebuilt.json", "utf8")) as { sample: string; ids: string[] };
 mkdirSync("public/areas", { recursive: true });
-const todo = ids.filter((id) => !existsSync(`public/areas/${id}.json`) || (id === sample && !existsSync("data/sample-area.json")));
+mkdirSync(".cache/raw", { recursive: true });
+const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
+/** Raw downloads are kept, so a change in the engine never needs a new download. */
+async function kept<T>(file: string, get: () => Promise<T>): Promise<T> {
+  if (!existsSync(file)) writeFileSync(file, JSON.stringify(await get()));
+  return read(file);
+}
+const todo = [...ids];
 const failed: string[] = [];
 
 async function work() {
   for (let id = todo.shift(); id; id = todo.shift()) {
     try {
-      const school = await schoolById(id);
+      const school = await kept(`.cache/raw/${id}-school.json`, () => schoolById(id));
       if (!school) throw new Error("not in the NCES file");
-      const [streets, fema] = await Promise.all([fetchStreets(school), fetchFlood(school)]);
+      const [streets, fema] = await Promise.all([
+        kept(`.cache/raw/${id}-streets.json`, () => fetchStreets(school)),
+        kept(`.cache/raw/${id}-flood.json`, () => fetchFlood(school)),
+      ]);
       const input = { school, osm: streets.elements, fema, osmDate: streets.date, builtAt: new Date().toISOString() };
       writeFileSync(`public/areas/${id}.json`, JSON.stringify(buildArea(input)));
       // The first screen gets a smaller square so it is there the moment the page is.

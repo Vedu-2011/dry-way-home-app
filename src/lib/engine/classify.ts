@@ -8,22 +8,22 @@ const SLIVER = 0.05;
 
 export class Flood {
   private zones: PolyIndex;
-  private covered: PolyIndex | null;
+  private covered: PolyIndex;
 
-  constructor(zones: Poly[], covered: Poly[] | null) {
+  constructor(zones: Poly[], covered: Poly[]) {
     this.zones = new PolyIndex(zones);
-    this.covered = covered ? new PolyIndex(covered) : null;
+    this.covered = new PolyIndex(covered);
   }
 
   at(p: Pt): Cls {
     if (this.zones.contains(p)) return WET;
-    if (this.covered && !this.covered.near(p, GAP)) return UNMAPPED;
+    if (!this.covered.near(p, GAP)) return UNMAPPED;
     return DRY;
   }
 
   /** Split ab wherever the class changes. Returns fractions with the class of each piece. */
   split(a: Pt, b: Pt, bridge = false): { t0: number; t1: number; cls: Cls }[] {
-    const cuts = [...this.zones.crossings(a, b), ...(this.covered?.crossings(a, b) ?? [])].sort((p, q) => p - q);
+    const cuts = [...this.zones.crossings(a, b), ...this.covered.crossings(a, b)].sort((p, q) => p - q);
     const len = dist(a, b);
     const out: { t0: number; t1: number; cls: Cls }[] = [];
     let t0 = 0;

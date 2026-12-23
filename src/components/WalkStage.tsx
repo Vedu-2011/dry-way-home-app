@@ -1,15 +1,19 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { COPY, verdict } from "@/lib/copy";
 import { projector } from "@/lib/engine/geometry";
 import { answer as solve, cornersNearby, exampleStart, prepare } from "@/lib/engine/route";
 import { cityName, distance, schoolName } from "@/lib/format";
 import { useLang, usePlan } from "@/lib/store";
-import type { Area, Pt } from "@/lib/types";
+import { HALF, type Area, type Pt } from "@/lib/types";
 import { SchoolSearch } from "./SchoolSearch";
 import { useClock } from "./useClock";
 import { drawTime, frame, keep, WalkMap, type View } from "./WalkMap";
+
+/** A location that could be off by more than this many meters is not good enough to start a walk from. */
+const ROUGH = 100;
 
 const MARK = { "usual-dry": "text-dry", "dry-found": "text-dry", none: "text-wet", unknown: "text-ink" };
 
@@ -29,7 +33,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
   const result = useMemo(() => (Number.isNaN(sx) ? null : solve(net, [sx, sy])), [net, sx, sy]);
   const { clock, start: draw, running, done } = useClock(result ? drawTime(result) : 0);
   const [moved, setMoved] = useState<View | null>(null);
-  const [locating, setLocating] = useState<"" | "busy" | "no" | "far">("");
+  const [locating, setLocating] = useState<"" | "busy" | "no" | "far" | "rough">("");
   const [searching, setSearching] = useState(false);
   const waiting = headline !== undefined && !running;
 
@@ -47,9 +51,12 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
     w.earlyTap = false;
   }, [headline, draw]);
 
+  const router = useRouter();
   const choose = (p: Pt) => {
-    setMine(p);
     save({ start: p });
+    // The front page carries a smaller map. A family's own start gets the full one, so the answer is the same everywhere.
+    if (headline !== undefined) return router.push(`/school/${area.school.id}`);
+    setMine(p);
     setMoved(null);
     draw();
   };
@@ -59,7 +66,8 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         const p = projector(area.school.lat, area.school.lon).toXY(coords.latitude, coords.longitude);
-        if (Math.max(Math.abs(p[0]), Math.abs(p[1])) > area.half) return setLocating("far");
+        if (Math.max(Math.abs(p[0]), Math.abs(p[1])) > HALF) return setLocating("far");
+        if (coords.accuracy > ROUGH) return setLocating("rough");
         setLocating("");
         choose(p);
       },
@@ -141,8 +149,8 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
                   <button type="button" className="link" onClick={locate} disabled={locating === "busy"}>{locating === "busy" ? t.locating : t.useLocation}</button>
                   <button type="button" className="link" onClick={draw}>{t.again}</button>
                 </div>
-                <p aria-live="polite" className={locating === "no" || locating === "far" ? "font-semibold" : "sr-only"}>
-                  {locating === "no" ? t.locationNo : locating === "far" ? t.locationFar : ""}
+                <p aria-live="polite" className={locating && locating !== "busy" ? "font-semibold" : "sr-only"}>
+                  {locating === "no" ? t.locationNo : locating === "far" ? t.locationFar : locating === "rough" ? t.locationRough : ""}
                 </p>
                 <p className="text-[15px]">{t.tapPrivate}</p>
               </div>
@@ -177,7 +185,7 @@ function Steps({ title, route }: { title: string; route: NonNullable<ReturnType<
       <ol className="mt-1 grid gap-1">
         {steps.map((p, i) => (
           <li key={i} className={p.cls === 1 ? "font-semibold text-wet" : undefined}>
-            {p.name ?? t.unnamed}, {distance(p.length, lang)}, {t.cls[p.cls]}
+            {p.off ? t.offPath : (p.name ?? t.unnamed)}, {distance(p.length, lang)}, {t.cls[p.cls]}
           </li>
         ))}
       </ol>

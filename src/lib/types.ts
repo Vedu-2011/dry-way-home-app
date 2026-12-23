@@ -1,3 +1,6 @@
+/** Half the width of the map square around a school, meters. */
+export const HALF = 1600;
+
 /** Meters east and north of the school. */
 export type Pt = [number, number];
 export type Ring = Pt[];
@@ -38,7 +41,7 @@ export interface Place {
 }
 
 export interface Area {
-  version: 1;
+  version: 2;
   school: School;
   /** half the width of the map square, meters */
   half: number;
@@ -47,12 +50,15 @@ export interface Area {
   nodes: Pt[];
   edges: Edge[];
   ways: Way[];
-  /** FEMA high-risk zones (SFHA_TF = 'T'), clipped to the square */
+  /** FEMA high-risk zones (every A and V zone, and anything flagged SFHA), clipped to the square */
   zones: Poly[];
-  /** Where FEMA has a determination. null = the whole square is mapped. */
-  covered: Poly[] | null;
+  /** Where FEMA has a determination. Anywhere else is "not mapped", even when no street goes there. */
+  covered: Poly[];
+  /** Freeways and train tracks. Nobody may cut straight across one to reach a street. */
+  barriers: Pt[][];
   waterLines: Pt[][];
   waterAreas: Ring[];
+  /** Public places whose whole outline is outside the zones. The school itself is left out. */
   places: Place[];
 }
 
@@ -61,6 +67,8 @@ export interface Piece {
   pts: Pt[];
   length: number;
   name: string | null;
+  /** A straight line between the start or school and the nearest street. No path is mapped there. */
+  off?: boolean;
 }
 export interface Route {
   pieces: Piece[];

@@ -11,14 +11,16 @@ export interface TestWay {
   tags?: Record<string, string>;
 }
 export const street = (name: string, ...pts: Pt[]): TestWay => ({ pts, tags: { name } });
+/** Anything that is not a street: water, tracks, a building outline. */
+export const thing = (tags: Record<string, string>, ...pts: Pt[]): TestWay => ({ pts, tags: { highway: "", ...tags } });
 export const rect = (x0: number, y0: number, x1: number, y1: number): Pt[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
 const ring = (pts: Pt[]) => [...pts, pts[0]].map((p) => {
   const { lat, lon } = toLatLon(p);
   return [lon, lat] as [number, number];
 });
-export const fema = (zone: string, high: boolean, ...rings: Pt[][]): FemaFeature => ({
-  attributes: { FLD_ZONE: zone, SFHA_TF: high ? "T" : "F" },
+export const fema = (zone: string, high: boolean | null, ...rings: Pt[][]): FemaFeature => ({
+  attributes: { FLD_ZONE: zone, SFHA_TF: high === null ? null : high ? "T" : "F" },
   geometry: { rings: rings.map(ring) },
 });
 
@@ -37,7 +39,7 @@ export function world(ways: TestWay[], o: { zones?: Pt[][]; raw?: FemaFeature[];
     geometry: w.pts.map(toLatLon),
     tags: { highway: "residential", ...w.tags },
   }));
-  for (const n of o.nodes ?? []) osm.push({ type: "node", id: 1e6 + osm.length, ...toLatLon(n.at), tags: n.tags });
+  for (const n of o.nodes ?? []) osm.push({ type: "node", id: ids.get(n.at.join()) ?? 1e6 + osm.length, ...toLatLon(n.at), tags: n.tags });
   // Low-risk ground everywhere, high-risk zones on top, unless the case brings its own flood map.
   const features = o.raw ?? [fema("X", false, rect(-3000, -3000, 3000, 3000)), ...(o.zones ?? []).map((z) => fema("AE", true, z))];
   return buildArea({ school: SCHOOL, osm, fema: features, osmDate: null, builtAt: "2026-12-23T00:00:00Z" });

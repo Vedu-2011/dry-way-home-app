@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { COPY, verdict } from "@/lib/copy";
-import { answer, exampleStart, meetingSpots, prepare, streetsToAvoid, type Spot } from "@/lib/engine/route";
+import { answer, exampleStart, gapsNearby, meetingSpots, prepare, streetsToAvoid, type Spot } from "@/lib/engine/route";
 import { cityName, day, distance, schoolName } from "@/lib/format";
 import { useLang, usePlan } from "@/lib/store";
 import type { Area } from "@/lib/types";
@@ -10,6 +10,8 @@ import { frame, keep, WalkMap } from "./WalkMap";
 
 /** A chosen place is stored by name. A written-in place starts with this mark. */
 const OWN = "other:";
+/** As many streets as fit on one printed page. The rest are counted, never dropped in silence. */
+const SHOWN = 6;
 const said = (v: string) => (v.startsWith(OWN) ? v.slice(OWN.length) : v);
 
 export function PlanSheet({ area }: { area: Area }) {
@@ -25,7 +27,10 @@ export function PlanSheet({ area }: { area: Area }) {
     const seen = new Set<string>();
     return meetingSpots(net).filter((s) => !seen.has(s.name) && seen.add(s.name)).slice(0, 12);
   }, [net]);
-  const avoid = useMemo(() => streetsToAvoid(net, result?.usual ?? null, 6), [net, result]);
+  const wetStreets = useMemo(() => streetsToAvoid(net, result?.usual ?? null), [net, result]);
+  const gaps = useMemo(() => gapsNearby(net), [net]);
+  const avoid = wetStreets.slice(0, SHOWN);
+  const more = wetStreets.length - avoid.length;
   const view = useMemo(() => {
     const routes = [result?.usual, result?.dry, result?.maybe];
     return keep(frame([[0, 0], ...(start ? [start] : []), ...routes.flatMap((r) => r?.pieces.flatMap((p) => p.pts) ?? [])], 1.45, -0.03), area);
@@ -39,7 +44,8 @@ export function PlanSheet({ area }: { area: Area }) {
       t.shareFor(school),
       `${t.meet}: ${said(plan.meet) || "____"}`,
       `${t.second}: ${said(plan.second) || "____"}`,
-      avoid.length ? `${t.avoid}: ${avoid.join(", ")}` : t.avoidNone,
+      ...(wetStreets.length ? [`${t.avoid}: ${wetStreets.join(", ")}`] : gaps ? [] : [t.avoidNone]),
+      ...(gaps ? [t.avoidGaps] : []),
       ...(plan.office ? [`${t.office}: ${plan.office}`] : []),
       ...contacts,
       ...t.rule,
@@ -91,7 +97,9 @@ export function PlanSheet({ area }: { area: Area }) {
           </div>
           <div>
             <h2 className="heading">{t.avoid}</h2>
-            {avoid.length ? <ul className="font-semibold">{avoid.map((s) => <li key={s}>{s}</li>)}</ul> : <p>{t.avoidNone}</p>}
+            {avoid.length ? <ul className="font-semibold">{avoid.map((s) => <li key={s}>{s}</li>)}</ul> : !gaps && <p>{t.avoidNone}</p>}
+            {more > 0 && <p>{t.avoidMore(more)}</p>}
+            {gaps && <p>{t.avoidGaps}</p>}
           </div>
         </div>
       </section>

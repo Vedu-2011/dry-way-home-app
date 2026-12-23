@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { cornersNearby, exampleStart, meetingSpots, prepare, streetsToAvoid } from "@/lib/engine/route";
+import { cornersNearby, exampleStart, gapsNearby, meetingSpots, prepare, streetsToAvoid } from "@/lib/engine/route";
 import type { Answer, Pt } from "@/lib/types";
-import { ask, fema, rect, street, world } from "./world";
+import { ask, fema, rect, street, thing, world } from "./world";
 
 /*
  * Every case is a small town you can sketch on graph paper. The school is at 0,0 and units are meters.
@@ -266,11 +266,12 @@ describe("the plan helpers", () => {
     expect(ex.picked).toBe("crossing");
     near(ex.at[0], 700);
   });
-  it("42. an equally short dry walk is the usual walk", () => {
+  it("42. a dry walk of the same length never hides that the usual walk is wet", () => {
     const tie = street("Tie Rd", [0, 0], [0, 2], [800, 2], [800, 0]); // 804 m, against 800 m on Main St
     const a = ask(world([main, tie], { zones: [rect(300, -50, 400, 1)] }), START);
-    expect(a.kind).toBe("usual-dry");
-    expect(names(a.usual)).toEqual(["Tie Rd"]);
+    expect(a.kind).toBe("dry-found");
+    expect(new Set(names(a.usual))).toEqual(new Set(["Main St"]));
+    near(a.dry?.length, 804);
   });
   it("43. the mirror image of a town gives the mirror image of the answer", () => {
     const flip = (pts: Pt[]) => pts.map(([x, y]): Pt => [-x, y]);
@@ -279,5 +280,55 @@ describe("the plan helpers", () => {
     expect(b.kind).toBe(a.kind);
     near(b.usual?.wetLength, a.usual!.wetLength);
     near(b.dry?.length, a.dry!.length);
+  });
+});
+
+describe("messy real-world data", () => {
+  const low = fema("X", false, rect(-3000, -3000, 3000, 3000));
+  it("44. an A or V zone counts even when FEMA left its high-risk flag empty or wrong", () => {
+    for (const zone of ["A", "AE", "VE"]) for (const flag of [null, false]) {
+      expect(ask(world([main], { raw: [low, fema(zone, flag, creek)] }), START).kind).toBe("none");
+    }
+  });
+  it("45. low-risk ground with an empty flag is not called dry", () => {
+    expect(ask(world([main], { raw: [fema("X", null, rect(-3000, -3000, 3000, 3000))] }), START).kind).toBe("unknown");
+  });
+  it("46. a small unmapped pocket across the street: can't tell", () => {
+    const pocket = fema("X", false, rect(-3000, -3000, 3000, 3000), rect(300, -20, 340, 20));
+    const net = prepare(world([main], { raw: [pocket] }));
+    expect(ask(net.area, START).kind).toBe("unknown");
+    expect(gapsNearby(net)).toBe(true);
+    expect(gapsNearby(prepare(world([main])))).toBe(false);
+  });
+  it("47. a start across a creek, freeway or tracks does not jump over it", () => {
+    for (const tags of [{ waterway: "stream" }, { highway: "motorway" }, { railway: "rail" }] as Record<string, string>[]) {
+      const a = ask(world([main, thing(tags, [-1000, 40], [1000, 40])]), [400, 80]);
+      expect(a.kind).toBe("unknown");
+      expect(a.reason).toBe("no-path-near-start");
+    }
+    expect(ask(world([main]), [400, 80]).kind).toBe("usual-dry");
+  });
+  it("48. a locked gate or a ford in the street stops the walk there", () => {
+    const gated = street("Main St", [0, 0], [400, 0], [800, 0]);
+    for (const tags of [{ barrier: "gate", access: "private" }, { ford: "yes" }] as Record<string, string>[]) {
+      const a = ask(world([gated, north], { nodes: [{ at: [400, 0], tags }] }), START);
+      near(a.usual?.length, 1200);
+      expect(names(a.usual)).toEqual(["North Rd"]);
+    }
+    near(ask(world([gated, north], { nodes: [{ at: [400, 0], tags: { barrier: "gate", foot: "yes", access: "private" } }] }), START).usual?.length, 800);
+  });
+  it("49. streets tagged flood-prone or military are left out", () => {
+    for (const tags of [{ flood_prone: "yes" }, { access: "military" }] as Record<string, string>[]) {
+      near(ask(world([{ pts: main.pts, tags: { name: "Main St", ...tags } }, north]), START).usual?.length, 1200);
+    }
+  });
+  it("50. a meeting spot goes if any part of its outline is in a zone", () => {
+    const hall = (name: string, x: number) => thing({ amenity: "library", name }, ...rect(x, 10, x + 100, 60), [x, 10]);
+    const spots = meetingSpots(prepare(world([main, hall("Touches", 220), hall("Clear", 100)], { zones: [creek] })));
+    expect(spots.map((s) => s.name)).toEqual(["Clear"]);
+  });
+  it("51. the school is never its own fallback spot", () => {
+    const nodes = ["Test Elementary School", "Other Elementary School"].map((name, i) => ({ at: [100 + i * 300, 10] as Pt, tags: { amenity: "school", name } }));
+    expect(meetingSpots(prepare(world([main], { nodes }))).map((s) => s.name)).toEqual(["Other Elementary School"]);
   });
 });

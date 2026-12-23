@@ -34,13 +34,14 @@ const en = ({ engine, crosscheck }: Props) => ({
       p: [
         "FEMA’s zones leave out most flash floods and street flooding. A walk outside the zone can still be under water.",
         "The school is one point from the federal list, and that point can sit away from the door. Some paths, gates and sidewalks aren’t on the street map.",
+        "Between your start and the nearest street it draws a straight line. That line never crosses mapped water, freeways or train tracks, but it can’t see fences or private yards.",
         "“Usual walk” means the shortest one on the map. Your family may walk another way.",
       ],
     },
     {
       h: "How it was checked",
       p: [
-        `${engine.passed} of ${engine.cases} small test towns, each simple enough to check by hand, gave the expected answer.`,
+        `${engine.passed} of ${engine.cases} checks on small made-up towns, each simple enough to work out by hand, gave the expected answer.`,
         `For ${crosscheck.schools} real schools, a second program written separately looked up the same FEMA map. Both agreed on ${crosscheck.same} about whether the school’s point is in the zone. This checks the code, not FEMA’s map.`,
         "Not done yet: comparing the zones with high-water marks measured after real floods. Until then, this page can’t say how often the zones miss.",
       ],
@@ -77,13 +78,14 @@ const es: typeof en = ({ engine, crosscheck }) => ({
       p: [
         "Las zonas de FEMA no incluyen la mayoría de las inundaciones repentinas ni las de calles. Un camino fuera de la zona también puede quedar bajo el agua.",
         "La escuela es un solo punto de la lista federal, y ese punto puede estar lejos de la puerta. Faltan algunos senderos, portones y aceras en el mapa.",
+        "Entre su inicio y la calle más cercana dibuja una línea recta. Esa línea nunca cruza agua, autopistas ni vías de tren del mapa, pero no puede ver cercas ni patios privados.",
         "“Camino usual” es el más corto del mapa. Su familia puede usar otro.",
       ],
     },
     {
       h: "Cómo se revisó",
       p: [
-        `${engine.passed} de ${engine.cases} pueblos de prueba, tan simples que se pueden revisar a mano, dieron la respuesta esperada.`,
+        `${engine.passed} de ${engine.cases} pruebas en pueblos inventados, tan simples que se pueden resolver a mano, dieron la respuesta esperada.`,
         `Para ${crosscheck.schools} escuelas reales, un segundo programa escrito por separado consultó el mismo mapa de FEMA. Los dos coincidieron en ${crosscheck.same} sobre si el punto de la escuela está en la zona. Esto revisa el código, no el mapa de FEMA.`,
         "Falta comparar las zonas con marcas de agua medidas después de inundaciones reales. Hasta entonces, esta página no puede decir con qué frecuencia fallan las zonas.",
       ],

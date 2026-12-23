@@ -23,7 +23,7 @@ const work = async () => {
       const c = cornersNearby(net);
       console.log(s.id, s.name, s.city, s.state, `| ${Math.round(raw.length / 1024)}KB gz ${Math.round(gzipSync(raw).length / 1024)} fetch ${fetched}ms engine ${Date.now() - t1}ms edges ${area.edges.length}`,
         `| ${ex?.picked} ${a?.kind} ${a?.reason ?? ""} usual ${Math.round(a?.usual?.length ?? 0)} wet ${Math.round(a?.usual?.wetLength ?? 0)} dry ${Math.round(a?.dry?.length ?? 0)} | corners ${c.crossing}/${c.total}`,
-        `| school ${net.flood.at([0, 0])} covered ${area.covered === null} spots ${meetingSpots(net).slice(0, 2).map((p) => p.name + " " + Math.round(p.walk ?? -1)).join("; ")} | avoid ${streetsToAvoid(net, a?.usual ?? null).slice(0, 4).join("; ")}`);
+        `| school ${net.flood.at([0, 0])} spots ${meetingSpots(net).slice(0, 2).map((p) => p.name + " " + Math.round(p.walk ?? -1)).join("; ")} | avoid ${streetsToAvoid(net, a?.usual ?? null).slice(0, 4).join("; ")}`);
     } catch (e) {
       console.log(s.id, s.name, "FAILED", (e as Error).message);
     }

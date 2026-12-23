@@ -12,7 +12,7 @@ const SNAP_MAX = 8;
 /** Crossing open ground to reach the street costs more, so it is never used as a shortcut. */
 const OFF_PATH = 3;
 
-/** Street grids have many walks of equal length. If a dry one is within this many meters, it is the usual walk. */
+/** Street grids have many walks of equal length. Corner counts leave out the ones with a dry walk within this many meters. */
 export const TIE = 5;
 
 const MASK_ALL = 0b1111;
@@ -25,12 +25,15 @@ interface Link {
   cost: number;
   cls: Cls;
   name: string | null;
+  off?: boolean;
 }
 
 export interface Net {
   area: Area;
   flood: Flood;
   links: Link[][];
+  /** Water, freeways and tracks: lines nobody may cut straight across. */
+  walls: [Pt, Pt][];
 }
 
 export function prepare(area: Area): Net {
@@ -41,7 +44,10 @@ export function prepare(area: Area): Net {
     links[a].push({ to: b, len, cost: len, cls, name });
     links[b].push({ to: a, len, cost: len, cls, name });
   }
-  return { area, flood: new Flood(area.zones, area.covered), links };
+  const walls: [Pt, Pt][] = [];
+  for (const line of [...area.waterLines, ...area.barriers, ...area.waterAreas.map((r) => [...r, r[0]])])
+    for (let i = 1; i < line.length; i++) walls.push([line[i - 1], line[i]]);
+  return { area, flood: new Flood(area.zones, area.covered), links, walls };
 }
 
 class Heap {
@@ -96,11 +102,11 @@ class Overlay {
   add(p: Pt) {
     return this.pts.push(p) - 1;
   }
-  join(a: number, b: number, cls: Cls, name: string | null, factor = 1) {
+  join(a: number, b: number, cls: Cls, name: string | null, factor = 1, off?: boolean) {
     const len = dist(this.pts[a], this.pts[b]);
     for (const [from, to] of [[a, b], [b, a]]) {
       const list = this.extra.get(from) ?? [];
-      list.push({ to, len, cost: len * factor, cls, name });
+      list.push({ to, len, cost: len * factor, cls, name, off });
       this.extra.set(from, list);
     }
   }
@@ -113,15 +119,22 @@ interface Snap {
   d: number;
 }
 
-export function snaps(area: Area, p: Pt, limit: number): Snap[] {
+const side = (a: Pt, b: Pt, p: Pt) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
+const cross = (a: Pt, b: Pt, c: Pt, d: Pt) => side(a, b, c) * side(a, b, d) <= 0 && side(c, d, a) * side(c, d, b) <= 0;
+
+/** Nearby streets that a straight line reaches without crossing water, a freeway or tracks. */
+export function snaps({ area, walls }: Net, p: Pt, limit: number): Snap[] {
+  const close = walls.filter(([a, b]) => projectOnto(p, a, b).d <= limit);
   const best = new Map<number, Snap>();
   let nearest = Infinity;
   area.edges.forEach(([a, b, , way], edge) => {
     const hit = projectOnto(p, area.nodes[a], area.nodes[b]);
     if (hit.d > limit) return;
-    if (hit.d < nearest) nearest = hit.d;
     const had = best.get(way);
-    if (!had || hit.d < had.d) best.set(way, { edge, ...hit });
+    if (had && hit.d >= had.d) return;
+    if (close.some(([c, d]) => cross(p, hit.at, c, d))) return;
+    if (hit.d < nearest) nearest = hit.d;
+    best.set(way, { edge, ...hit });
   });
   return [...best.values()]
     .filter((s) => s.d <= nearest + SNAP_EXTRA)
@@ -138,7 +151,7 @@ function attach(net: Net, overlay: Overlay, ends: { p: Pt; snaps: Snap[] }[]) {
       let from = id;
       for (const part of net.flood.split(p, s.at)) {
         const to = part.t1 === 1 ? node : overlay.add(lerp(p, s.at, part.t1));
-        overlay.join(from, to, part.cls, null, OFF_PATH);
+        overlay.join(from, to, part.cls, null, OFF_PATH, true);
         from = to;
       }
       const list = onEdge.get(s.edge) ?? [];
@@ -203,10 +216,10 @@ function toRoute(steps: { a: Pt; b: Pt; link: Link }[]): Route {
       wetLength += link.len;
     }
     const last = pieces[pieces.length - 1];
-    if (last && last.cls === link.cls && last.name === link.name) {
+    if (last && last.cls === link.cls && last.name === link.name && last.off === link.off) {
       last.pts.push(b);
       last.length += link.len;
-    } else pieces.push({ cls: link.cls, pts: [a, b], length: link.len, name: link.name });
+    } else pieces.push({ cls: link.cls, pts: [a, b], length: link.len, name: link.name, off: link.off });
     length += link.len;
   }
   return { pieces, length, wetLength, cut };
@@ -218,9 +231,9 @@ const unknown = (reason: Reason, usual: Route | null = null, maybe: Route | null
 export function answer(net: Net, start: Pt): Answer {
   const { area, flood } = net;
   if (Math.abs(start[0]) > area.half || Math.abs(start[1]) > area.half) return unknown("outside-map");
-  const startSnaps = snaps(area, start, START_SNAP);
+  const startSnaps = snaps(net, start, START_SNAP);
   if (!startSnaps.length) return unknown("no-path-near-start");
-  const schoolSnaps = snaps(area, [0, 0], SCHOOL_SNAP);
+  const schoolSnaps = snaps(net, [0, 0], SCHOOL_SNAP);
   if (!schoolSnaps.length) return unknown("no-path-near-school");
 
   const overlay = new Overlay(net);
@@ -233,7 +246,6 @@ export function answer(net: Net, start: Pt): Answer {
   if (usual.pieces.every((p) => p.cls === DRY)) return { kind: "usual-dry", reason: null, usual, dry: usual, maybe: null };
 
   const dry = search(overlay, s, e, MASK_DRY);
-  if (dry && dry.length <= usual.length + TIE) return { kind: "usual-dry", reason: null, usual: dry, dry, maybe: null };
   if (dry) return { kind: "dry-found", reason: null, usual, dry, maybe: null };
 
   const maybe = search(overlay, s, e, MASK_MAYBE);
@@ -249,7 +261,7 @@ export function answer(net: Net, start: Pt): Answer {
 /** Shortest walks from the school to every node, and whether each one touches a zone. */
 export function reach(net: Net, mask = MASK_ALL) {
   const overlay = new Overlay(net);
-  const [root] = attach(net, overlay, [{ p: [0, 0], snaps: snaps(net.area, [0, 0], SCHOOL_SNAP) }]);
+  const [root] = attach(net, overlay, [{ p: [0, 0], snaps: snaps(net, [0, 0], SCHOOL_SNAP) }]);
   const cost = new Map<number, number>([[root, 0]]);
   const length = new Map<number, number>([[root, 0]]);
   const wet = new Map<number, boolean>([[root, false]]);
@@ -271,19 +283,19 @@ export function reach(net: Net, mask = MASK_ALL) {
       }
     }
   }
-  return { length, wet };
+  return { cost, length, wet };
 }
 
 const HALF_MILE = 804.672;
 
 /** Corners whose shortest walk to school crosses a zone, not counting ties with a dry walk. */
 function crossers(net: Net) {
-  const { length, wet } = reach(net);
-  const dry = reach(net, MASK_DRY).length;
-  return { length, dry, crosses: (n: number) => !!wet.get(n) && !((dry.get(n) ?? Infinity) <= length.get(n)! + TIE) };
+  const { cost, length, wet } = reach(net);
+  const { cost: dryCost, length: dry } = reach(net, MASK_DRY);
+  return { length, dry, crosses: (n: number) => !!wet.get(n) && !((dryCost.get(n) ?? Infinity) <= cost.get(n)! + TIE) };
 }
 
-/** Street corners: places where three or more pieces of mapped street or path meet. */
+/** Places where three or more pieces of mapped street or path meet. */
 function corners(net: Net) {
   const { nodes } = net.area;
   const out: number[] = [];
@@ -291,12 +303,22 @@ function corners(net: Net) {
   return out;
 }
 
-/** Of the mapped corners within a half-mile walk, how many usual walks cross a zone? */
+/** What a person would call a street corner: two streets with different names meet. Sidewalks and driveways don't count. */
+function streetCorners(net: Net) {
+  const names = new Map<number, Set<string>>();
+  for (const [a, b, , way] of net.area.edges) {
+    const { name, kind } = net.area.ways[way];
+    if (name && kind === "street") for (const n of [a, b]) names.set(n, (names.get(n) ?? new Set()).add(name));
+  }
+  return [...names].filter(([, s]) => s.size > 1).map(([n]) => n);
+}
+
+/** Of the street corners within a half-mile walk, how many shortest walks cross a zone? */
 export function cornersNearby(net: Net) {
   const { length, crosses } = crossers(net);
   let total = 0;
   let crossing = 0;
-  for (const n of corners(net)) {
+  for (const n of streetCorners(net)) {
     const d = length.get(n);
     if (d === undefined || d > HALF_MILE) continue;
     total++;
@@ -337,7 +359,7 @@ export function meetingSpots(net: Net): Spot[] {
     .filter((p) => flood.at(p.at) === DRY && dist(p.at, [0, 0]) > 120)
     .map((p): Spot => {
       let walk: number | null = null;
-      for (const s of snaps(area, p.at, START_SNAP)) {
+      for (const s of snaps(net, p.at, START_SNAP)) {
         const [a, b, cls] = area.edges[s.edge];
         if (cls !== DRY || net.flood.split(p.at, s.at).some((x) => x.cls !== DRY)) continue;
         for (const n of [a, b]) {
@@ -352,8 +374,14 @@ export function meetingSpots(net: Net): Spot[] {
     .sort((a, b) => (a.walk ?? 1e6 + dist(a.at, [0, 0])) - (b.walk ?? 1e6 + dist(b.at, [0, 0])));
 }
 
+/** Is any mapped street within a half mile on ground FEMA has not mapped? Then a list of zone streets is not complete. */
+export function gapsNearby(net: Net) {
+  const { nodes, edges } = net.area;
+  return net.flood.at([0, 0]) === UNMAPPED || edges.some(([a, b, cls]) => cls === UNMAPPED && dist(lerp(nodes[a], nodes[b], 0.5), [0, 0]) <= HALF_MILE);
+}
+
 /** Named streets with a piece in the zone: the usual walk first, then the rest within a half mile of the school. */
-export function streetsToAvoid(net: Net, usual: Route | null, max = 8): string[] {
+export function streetsToAvoid(net: Net, usual: Route | null): string[] {
   const out: string[] = [];
   for (const p of usual?.pieces ?? []) if ((p.cls === WET || p.cls === BRIDGE) && p.name && !out.includes(p.name)) out.push(p.name);
   const wet = new Map<string, number>();
@@ -364,5 +392,5 @@ export function streetsToAvoid(net: Net, usual: Route | null, max = 8): string[]
     if (dist(lerp(p, q, 0.5), [0, 0]) <= HALF_MILE) wet.set(name, (wet.get(name) ?? 0) + dist(p, q));
   }
   for (const [name] of [...wet].sort((x, y) => y[1] - x[1])) if (!out.includes(name)) out.push(name);
-  return out.slice(0, max);
+  return out;
 }

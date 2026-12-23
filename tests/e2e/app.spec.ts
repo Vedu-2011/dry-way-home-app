@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import results from "../../data/results.json" with { type: "json" };
+import SAMPLE_AREA from "../../data/sample-area.json" with { type: "json" };
 import { expect, test, type Page } from "@playwright/test";
 
 const SAMPLE = "080249000128";
@@ -22,12 +23,13 @@ const result = (page: Page) => page.getByTestId("result");
 test("one tap: the finished walk is on screen within 10 seconds of page load", async ({ page }) => {
   await page.goto("/", { waitUntil: "commit" });
   const t0 = Date.now();
+  const feet = (await page.locator("h1").innerText()).match(/[\d,]+(?= feet| ft)/i)![0];
   await page.getByRole("button", { name: "Walk to school" }).click();
   await expect(result(page)).toHaveAttribute("data-kind", "dry-found", { timeout: 10_000 });
   expect(Date.now() - t0).toBeLessThan(10_000);
   const map = page.getByRole("application");
   await expect(map).toBeInViewport({ ratio: 0.9 });
-  await expect(map.getByText(/In the flood zone: 930 ft/)).toBeInViewport();
+  await expect(map.getByText(`In the flood zone: ${feet} ft`)).toBeInViewport();
   await expect(map.getByText(/Dry way: /)).toBeInViewport();
   await expect(page.getByRole("link", { name: "Make my family plan" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Try your school" })).toBeVisible();
@@ -48,6 +50,30 @@ test("reduced motion shows the end at once", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Walk to school" }).click();
   await expect(result(page)).toBeVisible({ timeout: 700 });
+});
+
+test("a start tapped on the front page opens the full map with that start", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Walk to school" }).click();
+  await expect(result(page)).toBeVisible();
+  await page.getByRole("application").click({ position: { x: 120, y: 260 } });
+  await page.waitForURL(`**/school/${SAMPLE}`);
+  await expect(result(page)).toBeVisible();
+  await expect(page.getByText("Tap the map where your walk starts.")).toBeVisible();
+});
+
+test("a rough location is not used as a start", async ({ page, context }) => {
+  const { lat, lon } = SAMPLE_AREA.school;
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation({ latitude: lat + 0.004, longitude: lon, accuracy: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`/school/${SAMPLE}`);
+  await page.getByRole("button", { name: "Start from where I am" }).click();
+  await expect(page.getByText("Your device only knows roughly where you are.")).toBeVisible();
+  await context.setGeolocation({ latitude: lat + 0.004, longitude: lon, accuracy: 10 });
+  await page.getByRole("button", { name: "Start from where I am" }).click();
+  await expect(page.getByText("Tap the map where your walk starts.")).toBeVisible();
 });
 
 for (const path of ["/", `/plan/${SAMPLE}`, `/letter/${SAMPLE}`, "/method"])
@@ -159,7 +185,7 @@ test("the letter keeps the start point out and opens in a mail app with no addre
 
 test("the method page shows the saved results", async ({ page }) => {
   await page.goto("/method");
-  await expect(page.getByText(`${results.engine.passed} of ${results.engine.cases} small test towns`)).toBeVisible();
+  await expect(page.getByText(`${results.engine.passed} of ${results.engine.cases} checks on small made-up towns`)).toBeVisible();
   expect(results.crosscheck.schools).toBeGreaterThanOrEqual(20);
   await expect(page.getByText(`For ${results.crosscheck.schools} real schools`)).toBeVisible();
 });

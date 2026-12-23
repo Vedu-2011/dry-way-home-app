@@ -1,6 +1,6 @@
-import { buildArea, HALF, type FemaFeature, type OsmElement } from "./engine/build";
+import { buildArea, type FemaFeature, type OsmElement } from "./engine/build";
 import { projector } from "./engine/geometry";
-import type { Area, School } from "./types";
+import { HALF, type Area, type School } from "./types";
 
 /** Live data for schools that are not prebuilt. Only a school name or id ever goes out, never a start point. */
 const AGENT = "dry-way-home/0.1 (student project)";
@@ -123,10 +123,14 @@ export async function fetchStreets(school: School): Promise<{ elements: OsmEleme
   const { s, w, n, e } = box(school, HALF);
   const bb = [s, w, n, e].map((v) => v.toFixed(6)).join(",");
   const ql = `[out:json][timeout:25][bbox:${bb}];
-(way[highway][highway!~"^(motorway|motorway_link|proposed|construction|raceway)$"][service!~"^(driveway|parking_aisle|drive-through)$"];way[waterway~"^(river|stream|canal)$"];way[natural=water];);
+way[highway][highway!~"^(proposed|construction|raceway)$"][service!~"^(driveway|parking_aisle|drive-through)$"]->.w;
+.w out geom qt;
+(node(w.w)[ford];node(w.w)[barrier][~"^(access|foot|locked)$"~"."];);
+out qt;
+(way[railway~"^(rail|light_rail|subway)$"];way[waterway~"^(river|stream|canal)$"];way[natural=water];);
 out geom qt;
 (nwr[amenity~"^(library|community_centre|fire_station|place_of_worship|school|townhall)$"][name];nwr[leisure=park][name];);
-out tags center qt;`;
+out geom qt;`;
   const ask = async (url: string) => {
     const data = await getJson("streets", url, { method: "POST", body: new URLSearchParams({ data: ql }), ms: 24000 });
     if (data.remark && /error|timed out/i.test(data.remark)) throw new SourceError("streets", data.remark);

@@ -108,8 +108,8 @@ export function WalkMap(props: {
     return {
       ...by,
       zones: area.zones.map(rings),
-      gap: area.covered ? `M${-h} ${-h}H${h}V${h}H${-h}Z` : null,
-      covered: area.covered?.map(rings) ?? [],
+      gap: `M${-h} ${-h}H${h}V${h}H${-h}Z`,
+      covered: area.covered.map(rings),
       water: rings(area.waterAreas),
       creeks: area.waterLines.map(line).join(""),
       labels: streetLabels(area),
@@ -119,15 +119,11 @@ export function WalkMap(props: {
   const layers = useMemo(
     () => (
       <>
-        {base.gap && (
-          <>
-            <mask id="gap">
-              <path d={base.gap} fill="#fff" />
-              {base.covered.map((d, i) => <path key={i} d={d} fill="#000" stroke="#000" strokeWidth={2} fillRule="evenodd" />)}
-            </mask>
-            <path d={base.gap} fill="url(#dots)" mask="url(#gap)" />
-          </>
-        )}
+        <mask id="gap">
+          <path d={base.gap} fill="#fff" />
+          {base.covered.map((d, i) => <path key={i} d={d} fill="#000" stroke="#000" strokeWidth={2} fillRule="evenodd" />)}
+        </mask>
+        <path d={base.gap} fill="url(#dots)" mask="url(#gap)" />
         <path d={base.water} fill="var(--water)" />
         <path d={base.creeks} fill="none" stroke="var(--water)" strokeWidth={5} strokeLinejoin="round" />
         {base.zones.map((d, i) => <path key={i} d={d} fill="var(--zone)" fillRule="evenodd" />)}

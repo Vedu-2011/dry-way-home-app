@@ -1,8 +1,8 @@
 {
- "madeAt": "2026-12-23T08:00:44.982Z",
+ "madeAt": "2026-12-23T08:24:05.662Z",
  "engine": {
-  "cases": 43,
-  "passed": 43
+  "cases": 51,
+  "passed": 51
  },
  "crosscheck": {
   "schools": 20,
@@ -157,16 +157,16 @@
    "state": "CO",
    "schoolClass": 0,
    "corners": {
-    "total": 154,
-    "crossing": 131
+    "total": 61,
+    "crossing": 45
    },
    "example": {
     "picked": "crossing",
     "kind": "dry-found",
     "reason": null,
-    "usual": 808.965290894404,
-    "wet": 283.29759590526095,
-    "dry": 1097.3087335984105
+    "usual": 684.6712730749481,
+    "wet": 210.29071332283624,
+    "dry": 845.7736111417069
    }
   },
   {
@@ -175,8 +175,8 @@
    "state": "CA",
    "schoolClass": 0,
    "corners": {
-    "total": 179,
-    "crossing": 11
+    "total": 51,
+    "crossing": 7
    },
    "example": {
     "picked": "crossing",
@@ -193,16 +193,16 @@
    "state": "FL",
    "schoolClass": 0,
    "corners": {
-    "total": 98,
-    "crossing": 25
+    "total": 28,
+    "crossing": 21
    },
    "example": {
     "picked": "crossing",
     "kind": "dry-found",
     "reason": null,
-    "usual": 833.9134309732257,
+    "usual": 847.2935239625632,
     "wet": 429.04593699428796,
-    "dry": 1590.1247858033648
+    "dry": 1550.7854284251446
    }
   },
   {
@@ -211,8 +211,8 @@
    "state": "TX",
    "schoolClass": 1,
    "corners": {
-    "total": 106,
-    "crossing": 106
+    "total": 42,
+    "crossing": 42
    },
    "example": {
     "picked": "crossing",
@@ -229,16 +229,16 @@
    "state": "TX",
    "schoolClass": 0,
    "corners": {
-    "total": 127,
-    "crossing": 100
+    "total": 59,
+    "crossing": 59
    },
    "example": {
     "picked": "crossing",
     "kind": "dry-found",
     "reason": null,
-    "usual": 819.9396223525503,
-    "wet": 750.3057558246921,
-    "dry": 943.0685658186572
+    "usual": 808.7473105694767,
+    "wet": 94.25434143153976,
+    "dry": 807.3817372050306
    }
   },
   {
@@ -247,7 +247,7 @@
    "state": "MD",
    "schoolClass": 0,
    "corners": {
-    "total": 26,
+    "total": 3,
     "crossing": 0
    },
    "example": {
@@ -265,16 +265,16 @@
    "state": "AZ",
    "schoolClass": 0,
    "corners": {
-    "total": 428,
-    "crossing": 36
+    "total": 70,
+    "crossing": 3
    },
    "example": {
     "picked": "crossing",
     "kind": "dry-found",
     "reason": null,
-    "usual": 811.3652855306613,
-    "wet": 150.78120101789506,
-    "dry": 965.2589997106091
+    "usual": 814.2257710848538,
+    "wet": 99.4199045540474,
+    "dry": 2020.4546097586892
    }
   },
   {
@@ -283,8 +283,8 @@
    "state": "CA",
    "schoolClass": 1,
    "corners": {
-    "total": 177,
-    "crossing": 177
+    "total": 51,
+    "crossing": 51
    },
    "example": {
     "picked": "crossing",
@@ -301,8 +301,8 @@
    "state": "FL",
    "schoolClass": 1,
    "corners": {
-    "total": 174,
-    "crossing": 174
+    "total": 22,
+    "crossing": 22
    },
    "example": {
     "picked": "crossing",
@@ -319,7 +319,7 @@
    "state": "IA",
    "schoolClass": 0,
    "corners": {
-    "total": 449,
+    "total": 62,
     "crossing": 0
    },
    "example": {
@@ -332,12 +332,30 @@
    }
   },
   {
+   "id": "172364002587",
+   "name": "Lovejoy Technology Academy",
+   "state": "IL",
+   "schoolClass": 3,
+   "corners": {
+    "total": 42,
+    "crossing": 0
+   },
+   "example": {
+    "picked": "plain",
+    "kind": "unknown",
+    "reason": "unmapped",
+    "usual": 805.3855902271074,
+    "wet": 0,
+    "dry": null
+   }
+  },
+  {
    "id": "210299000784",
    "name": "Carter Traditional Elementary",
    "state": "KY",
    "schoolClass": 0,
    "corners": {
-    "total": 208,
+    "total": 89,
     "crossing": 0
    },
    "example": {
@@ -355,8 +373,8 @@
    "state": "LA",
    "schoolClass": 1,
    "corners": {
-    "total": 20,
-    "crossing": 20
+    "total": 21,
+    "crossing": 21
    },
    "example": {
     "picked": "crossing",
@@ -373,8 +391,8 @@
    "state": "MO",
    "schoolClass": 0,
    "corners": {
-    "total": 152,
-    "crossing": 1
+    "total": 22,
+    "crossing": 0
    },
    "example": {
     "picked": "crossing",
@@ -391,8 +409,8 @@
    "state": "MT",
    "schoolClass": 0,
    "corners": {
-    "total": 80,
-    "crossing": 8
+    "total": 41,
+    "crossing": 4
    },
    "example": {
     "picked": "crossing",
@@ -409,7 +427,7 @@
    "state": "NC",
    "schoolClass": 0,
    "corners": {
-    "total": 227,
+    "total": 32,
     "crossing": 0
    },
    "example": {
@@ -427,7 +445,7 @@
    "state": "NE",
    "schoolClass": 0,
    "corners": {
-    "total": 152,
+    "total": 30,
     "crossing": 1
    },
    "example": {
@@ -445,7 +463,7 @@
    "state": "NJ",
    "schoolClass": 0,
    "corners": {
-    "total": 139,
+    "total": 69,
     "crossing": 0
    },
    "example": {
@@ -463,8 +481,8 @@
    "state": "NM",
    "schoolClass": 0,
    "corners": {
-    "total": 961,
-    "crossing": 268
+    "total": 94,
+    "crossing": 47
    },
    "example": {
     "picked": "crossing",
@@ -481,7 +499,7 @@
    "state": "NY",
    "schoolClass": 3,
    "corners": {
-    "total": 162,
+    "total": 11,
     "crossing": 0
    },
    "example": {
@@ -499,7 +517,7 @@
    "state": "PA",
    "schoolClass": 0,
    "corners": {
-    "total": 147,
+    "total": 74,
     "crossing": 0
    },
    "example": {
@@ -517,7 +535,7 @@
    "state": "VT",
    "schoolClass": 3,
    "corners": {
-    "total": 110,
+    "total": 36,
     "crossing": 0
    },
    "example": {
