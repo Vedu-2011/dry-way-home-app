@@ -56,13 +56,19 @@ I fixed the route code after seeing that result, then ran the same walks again o
 The start point, names and phone numbers stay in your browser. The site's security policy blocks requests to anywhere else. The school you search for goes to this site's server, and from there to the public school, flood and street map services.
 
 ## Run it
+You need Node 22.12 or newer (not 23). I ran these steps on Node 25.9.
 ```
 npm install
-npm run dev        # http://localhost:3150
+npm run dev        # http://localhost:3150, press Ctrl+C to stop it before the next steps
 npm test           # engine tests
-npm run build && npm start && npm run e2e
 ```
-`npm run e2e` also starts a copy with every outside server blocked, to prove the ready-made schools still open.
+Browser tests, one line at a time:
+```
+npx playwright install chromium
+npm run build
+npm run e2e
+```
+`npm run e2e` starts the site by itself on port 3150, so nothing else should be running there. It also starts a copy with every outside server blocked, to prove the ready-made schools still open.
 
 No keys are needed.
 
