@@ -1,6 +1,7 @@
 import ready from "../../public/areas/index.json";
 import { buildArea, type FemaFeature, type OsmElement } from "./engine/build";
 import { projector } from "./engine/geometry";
+import { schoolName } from "./format";
 import { HALF, type Area, type School } from "./types";
 
 /** Live data for schools that are not prebuilt. Only a school name or id ever goes out, never a start point. */
@@ -63,7 +64,7 @@ interface NcesRow {
 const toSchool = (r: NcesRow): School => ({ id: r.NCESSCH, name: r.NAME, street: r.STREET ?? undefined, city: r.CITY, state: r.STATE, lat: r.LAT, lon: r.LON });
 
 /** Many districts file short names: "KOLTER EL", "LAMAR H S". */
-const SHORT: Record<string, string[]> = { ELEMENTARY: ["EL", "ELEM", "ES"], MIDDLE: ["MS", "M S"], HIGH: ["HS", "H S"] };
+const SHORT: Record<string, string[]> = { ELEMENTARY: ["EL", "ELEM", "ES"], MIDDLE: ["MS", "M S"], HIGH: ["HS", "H S"], HS: ["HIGH", "H S"] };
 
 const STATES: Record<string, string> = {
   ALABAMA: "AL", ALASKA: "AK", ARIZONA: "AZ", ARKANSAS: "AR", CALIFORNIA: "CA", COLORADO: "CO", CONNECTICUT: "CT", DELAWARE: "DE", FLORIDA: "FL",
@@ -86,7 +87,7 @@ function shortState(words: string[]): string[] {
 
 /** Letters, digits and a few marks only. Null when there is too little to search for. */
 function searchWords(q: string): string[] | null {
-  let words = q.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9'. -]/g, " ").split(/\s+/).filter(Boolean);
+  let words = q.replace(/[‘’]/g, "'").toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9'. -]/g, " ").split(/\s+/).filter(Boolean);
   words = shortState(words).slice(0, 7);
   if (words.length > 1) words = words.filter((w) => w !== "SCHOOL");
   if (words.join("").replace(/[^A-Z0-9]/g, "").length < 3) return null;
@@ -145,11 +146,12 @@ async function schools(where: string, count: string, ms = 9000): Promise<School[
  * When every word together finds nothing, it looks for names one letter away and says `close`.
  * Then the last words are dropped one at a time, and `loose` says so.
  */
-export async function searchSchools(q: string): Promise<{ schools: School[]; loose: boolean; close?: boolean }> {
+export async function searchSchools(q: string): Promise<{ schools: School[]; loose: boolean; close?: boolean; partial?: boolean }> {
   const all = shortState(q.toUpperCase().split(/[\s,]+/).filter(Boolean));
   const state = all.length > 1 && CODES.has(all.at(-1)!) ? all.at(-1)! : null;
   const words = state ? all.slice(0, -1) : all;
   const until = Date.now() + 13_000;
+  let partial = false; // a later look failed, so tomorrow's answer could be better
   for (let n = words.length; n > 0 && words.length - n < 4; n--) {
     const some = words.slice(0, n).join(" ");
     // A stub like "St" would match half the country.
@@ -157,33 +159,54 @@ export async function searchSchools(q: string): Promise<{ schools: School[]; loo
     const where = schoolWhere(some);
     if (!where) break;
     // A state the family typed always counts, however many other words are dropped.
-    const found = await schools(state ? `${where} AND STATE = '${state}'` : where, "12", Math.max(500, Math.min(9000, until - Date.now())));
-    if (found.length) return { schools: found, loose: n < words.length };
+    let found: School[];
+    try {
+      found = await schools(state ? `${where} AND STATE = '${state}'` : where, "12", Math.max(500, Math.min(9000, until - Date.now())));
+    } catch (e) {
+      // The full search already answered "none", so a slow extra look must not turn that into "the list is down".
+      if (n < words.length) return { schools: [], loose: false, partial: true };
+      throw e;
+    }
+    if (found.length) return { schools: found, loose: n < words.length, ...(partial && { partial }) };
     if (n === words.length) {
       const near = await closeSchools(searchWords(some) ?? [], state, until);
-      if (near.length) return { schools: near, loose: false, close: true };
+      partial = near.partial;
+      if (near.schools.length) return { schools: near.schools, loose: false, close: true, ...(partial && { partial }) };
     }
   }
-  return { schools: [], loose: false };
+  return { schools: [], loose: false, ...(partial && { partial }) };
 }
-/** This look is extra, so when it fails or is slow the plain search goes on without it. */
-async function closeSchools(words: string[], state: string | null, until: number): Promise<School[]> {
-  const ms = Math.min(5000, until - Date.now());
-  if (ms < 500) return [];
-  const lists = await Promise.all(closeWhere(words).map((where) => schools(state ? `${where} AND STATE = '${state}'` : where, "2000", ms).catch(() => [])));
+/** Time kept back for the search with fewer words, which comes after the look for typos. */
+const KEPT = 4500;
+/** This look is extra, so when it fails or is slow the plain search goes on without it, and `partial` says so. */
+async function closeSchools(words: string[], state: string | null, until: number): Promise<{ schools: School[]; partial: boolean }> {
+  const wheres = closeWhere(words);
+  const ms = Math.min(5000, until - Date.now() - KEPT);
+  if (!wheres.length || ms < 500) return { schools: [], partial: !!wheres.length };
+  let partial = false;
+  const lists = await Promise.all(wheres.map((where) => schools(state ? `${where} AND STATE = '${state}'` : where, "2000", ms).catch(() => ((partial = true), []))));
   const list = [...new Map(lists.flat().map((s) => [s.id, s])).values()];
   const typed = words.filter(maybeWrong);
   // Half a word matches many names, so each result is checked here.
-  return list.filter((s) => {
+  const hits = list.filter((s) => {
     const has = `${s.name} ${s.city}`.toUpperCase().split(/[^A-Z0-9']+/);
     return typed.every((t) => has.some((w) => w.includes(t) || oneSlip(t, w)));
-  }).slice(0, 12);
+  });
+  return { schools: hits.slice(0, 12), partial };
 }
-/** Schools whose maps ship with the site. They open even when every other server is down. */
-export function readySchools(q: string): School[] {
+/** Schools whose maps ship with the site. They open even when every other server is down. `matched` is false when none fit the search. */
+export function readySchools(q: string): { schools: School[]; matched: boolean } {
   const words = searchWords(q) ?? [];
-  const hits = (ready as School[]).filter((s) => words.every((w) => ` ${s.name} ${s.city} ${s.state}`.toUpperCase().includes(w.length < 3 ? ` ${w}` : w)));
-  return hits.length ? hits : (ready as School[]).slice(0, 5);
+  const fits = (s: School, w: string) => {
+    // Both the name on file and the name on the page count: "ALCOTT EL" is shown as "Alcott Elementary".
+    const text = ` ${`${s.name} ${schoolName(s.name)} ${s.city} ${s.state}`.toUpperCase()} `;
+    return text.includes(w.length < 3 ? ` ${w}` : w) || (SHORT[w] ?? []).some((short) => text.includes(` ${short} `));
+  };
+  const all = ready as School[];
+  const hits = all.filter((s) => words.every((w) => fits(s, w)));
+  if (hits.length) return { schools: hits, matched: true };
+  const score = (s: School) => words.filter((w) => !PLAIN.has(w) && fits(s, w)).length;
+  return { schools: [...all].sort((a, b) => score(b) - score(a)).slice(0, 5), matched: false };
 }
 export const schoolById = async (id: string): Promise<School | null> => (/^\d{12}$/.test(id) ? ((await schools(`NCESSCH = '${id}'`, "1"))[0] ?? null) : null);
 

@@ -6,9 +6,11 @@ export async function GET(req: Request) {
   const q = (new URL(req.url).searchParams.get("q") ?? "").slice(0, 80);
   if (!schoolWhere(q)) return Response.json({ schools: [] });
   try {
-    return Response.json(await searchSchools(q), { headers: { "Cache-Control": "public, s-maxage=86400, max-age=3600" } });
+    const { partial, ...found } = await searchSchools(q);
+    // An answer with a failed look in it is not kept, so the next family gets a full one.
+    return Response.json(found, { headers: { "Cache-Control": partial ? "no-store" : "public, s-maxage=86400, max-age=3600" } });
   } catch (e) {
     console.error(e);
-    return Response.json({ error: "schools", schools: readySchools(q) }, { status: 502 });
+    return Response.json({ error: "schools", ...readySchools(q) }, { status: 502 });
   }
 }

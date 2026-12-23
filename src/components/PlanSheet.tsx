@@ -107,7 +107,7 @@ export function PlanSheet({ area }: { area: Area }) {
       <section className="grid gap-5 sm:grid-cols-2 print:grid-cols-2 print:gap-4">
         <Place label={t.meet} value={meet} spots={spots} onChange={(meet) => save({ meet })} />
         <Place label={t.second} value={second} spots={spots} onChange={(second) => save({ second })} />
-        <p className="text-[15px] sm:col-span-2 print:col-span-2 print:text-[9.5pt]">{suggested > 0 && `${t.suggested(suggested)} `}{!spots.length ? t.spotsNone : !indoor.length && !meet ? t.spotsWet : t.askFirst}</p>
+        <p className="text-[15px] sm:col-span-2 print:col-span-2 print:text-[9.5pt]">{suggested > 0 && `${t.suggested(suggested)} `}{!spots.length ? t.spotsNone : !indoor.length && !meet && !second ? t.spotsWet : t.askFirst}</p>
       </section>
 
       <section className="grid gap-5 sm:grid-cols-[3fr_2fr] print:grid-cols-2 print:gap-4">

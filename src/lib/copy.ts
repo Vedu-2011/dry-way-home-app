@@ -24,7 +24,7 @@ const en = {
   foundLink: "See the count",
   near: "of US public schools on FEMA’s flood map have a high-risk zone within 800 m, straight line.",
   nearIn: (pct: number) => `Only ${pct}% sit in one.`,
-  nearWalks: (schools: number, k: number, none: number) => `A straight line isn’t a walk, so I drew walks near ${schools} random schools. ${k} cross a zone, and for ${none} of those the map shows no way around. That is why the plan starts with who picks your child up.`,
+  nearWalks: (schools: number, k: number, of: number, none: number) => `A straight line isn’t a walk, so I drew one walk near each of ${schools} random schools. Where I could tell, ${k} of ${of} cross a zone, and for ${none} of those ${k} the map shows no way around. That is why the plan starts with who picks your child up.`,
   nearNone: "See a walk with no way around",
   nearExample: "The walk above is real, from a corner I picked because it crosses the zone and another way doesn’t. The walk home is the same streets in reverse.",
   trySchool: "Try your school",
@@ -53,6 +53,7 @@ const en = {
   searchLoose: "No school matched every word. These match some of them, so check the city. The federal list may use a different town.",
   searchClose: "No exact match. These names are close to what you typed.",
   searchReady: "These schools are saved on this site, so they open now:",
+  searchReadyNone: "None of the schools saved on this site match what you typed. These do open now:",
   retrying: "The map server dropped that request. Trying again now.",
   loadingArea: "Getting the streets and flood map around this school. This can take up to 30 seconds.",
   areaError: {
@@ -154,7 +155,7 @@ const es: Copy = {
   foundLink: "Ver el conteo",
   near: "de las escuelas públicas de Estados Unidos en el mapa de FEMA tienen una zona de alto riesgo a 800 m o menos, en línea recta.",
   nearIn: (pct) => `Solo ${pct}% está dentro de una.`,
-  nearWalks: (schools, k, none) => `Una línea recta no es un camino, así que dibujé caminos cerca de ${schools} escuelas al azar. ${k} cruzan una zona, y para ${none} de esos el mapa no muestra otro camino. Por eso el plan empieza con quién recoge a su hijo.`,
+  nearWalks: (schools, k, of, none) => `Una línea recta no es un camino, así que dibujé un camino cerca de cada una de ${schools} escuelas al azar. Donde pude saberlo, ${k} de ${of} cruzan una zona, y para ${none} de esos ${k} el mapa no muestra otro camino. Por eso el plan empieza con quién recoge a su hijo.`,
   nearNone: "Ver un camino sin otra opción",
   nearExample: "El camino de arriba es real, desde una esquina que elegí porque su camino cruza la zona y hay otro que no la cruza. El regreso a casa es por las mismas calles, al revés.",
   trySchool: "Busque su escuela",
@@ -183,6 +184,7 @@ const es: Copy = {
   searchLoose: "Ninguna escuela coincide con todas las palabras. Estas coinciden con algunas, así que revise la ciudad. La lista federal puede usar otra ciudad.",
   searchClose: "Ninguna coincide exactamente. Estos nombres se parecen a lo que escribió.",
   searchReady: "Estas escuelas están guardadas en este sitio y se abren ahora:",
+  searchReadyNone: "Ninguna escuela guardada en este sitio coincide con lo que escribió. Estas sí se abren ahora:",
   retrying: "El servidor de mapas no contestó. Intentando de nuevo.",
   loadingArea: "Buscando las calles y el mapa de inundación de esta escuela. Puede tardar hasta 30 segundos.",
   areaError: {

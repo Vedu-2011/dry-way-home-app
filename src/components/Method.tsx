@@ -117,7 +117,7 @@ const en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods
   sources: "Where the data comes from",
   names: ["Public school locations 2024-25, National Center for Education Statistics", "National Flood Hazard Layer, FEMA", "Streets, paths and places, © OpenStreetMap contributors", "High-water marks, US Geological Survey"],
   next: "Now check your school",
-  dots: { label: "One mark for each school", out: "the walk stays out of the zone", none: "crosses, and I found no way around", around: "crosses, and another way stays out", left: "can’t tell, or no corner close enough" },
+  dots: { label: "One mark for each school", out: "the walk stays out of the zone", none: "crosses, and I found no way around", unsure: "crosses, and I can’t tell if there is a way around", around: "crosses, and another way stays out", left: "can’t tell, or no corner close enough" },
 });
 const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods: f }) => ({
   title: "Un mapa de inundación para el camino, no solo para la escuela",
@@ -184,7 +184,7 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
   sources: "De dónde vienen los datos",
   names: ["Ubicación de escuelas públicas 2024-25, National Center for Education Statistics", "National Flood Hazard Layer, FEMA", "Calles, senderos y lugares, © colaboradores de OpenStreetMap", "Marcas de agua, US Geological Survey"],
   next: "Ahora revise su escuela",
-  dots: { label: "Una marca por cada escuela", out: "el camino queda fuera de la zona", none: "la cruza, y no encontré otro camino", around: "la cruza, y otro camino queda fuera", left: "no se puede saber, o no hay esquina cerca" },
+  dots: { label: "Una marca por cada escuela", out: "el camino queda fuera de la zona", none: "la cruza, y no encontré otro camino", unsure: "la cruza, y no puedo saber si hay otro camino", around: "la cruza, y otro camino queda fuera", left: "no se puede saber, o no hay esquina cerca" },
 });
 
 export function Method(props: Props) {

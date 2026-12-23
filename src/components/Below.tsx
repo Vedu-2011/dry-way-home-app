@@ -7,7 +7,7 @@ import { useLang } from "@/lib/store";
 const NO_WAY = "317122002477";
 
 /** One scroll down: how common this is, on the flood zone's own color. */
-export function Below({ near, inside, schools, crosses, none }: Record<"near" | "inside" | "schools" | "crosses" | "none", number>) {
+export function Below({ near, inside, schools, crosses, none }: Record<"near" | "inside" | "schools" | "none", number> & { crosses: { k: number; n: number } }) {
   const [lang] = useLang();
   const t = COPY[lang];
   return (
@@ -17,7 +17,7 @@ export function Below({ near, inside, schools, crosses, none }: Record<"near" | 
         <span className="mt-6 block max-w-[24ch] font-display text-[clamp(1.6rem,3vw,3rem)] leading-[1.05] font-extrabold tracking-tight text-balance">{t.near} {t.nearIn(inside)}</span>
       </h2>
       <div className="grid max-w-prose gap-4 text-lg">
-        <p>{t.nearWalks(schools, crosses, none)}</p>
+        <p>{t.nearWalks(schools, crosses.k, crosses.n, none)}</p>
         <Link href={`/school/${NO_WAY}`} className="link w-fit">{t.nearNone}</Link>
         <p>{t.nearExample}</p>
         <Link href="/method" className="link w-fit">{t.methodLink}</Link>

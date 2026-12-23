@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <main>
       <WalkStage area={area} headline={feet(wet)} found={walks && { schools: walks.read - walks.noCorner, ...walks.crosses, dry: walks.dryFound.k }} />
-      {national && walks && <Below near={national.zoneNearPct} inside={national.inZonePct} crosses={walks.crosses.k} none={walks.noneFound} schools={walks.read} />}
+      {national && walks && <Below near={national.zoneNearPct} inside={national.inZonePct} crosses={walks.crosses} none={walks.noneFound} schools={walks.read - walks.noCorner} />}
     </main>
   );
 }

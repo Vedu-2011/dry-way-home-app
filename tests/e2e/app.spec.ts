@@ -3,6 +3,7 @@ import national from "../../data/national.json" with { type: "json" };
 import walks from "../../data/walks.json" with { type: "json" };
 import results from "../../data/results.json" with { type: "json" };
 import SAMPLE_AREA from "../../data/sample-area.json" with { type: "json" };
+import { COPY } from "../../src/lib/copy";
 import { expect, test, type Page } from "@playwright/test";
 
 const SAMPLE = "080249000128";
@@ -216,6 +217,15 @@ test("the plan opens with places filled in, and a family's own choice wins", asy
   await expect(meet).toHaveValue("");
 });
 
+test("the plan says a place was left empty only while both are empty", async ({ page }) => {
+  await page.goto("/plan/120201203140"); // no indoor place with a dry walk here
+  const empty = page.getByText("so I left these empty");
+  await expect(empty).toBeVisible();
+  await page.getByLabel(COPY.en.second).selectOption({ index: 1 });
+  await expect(empty).toHaveCount(0);
+  await expect(page.getByText(COPY.en.askFirst)).toBeVisible();
+});
+
 test("the method page shows the saved results", async ({ page }) => {
   await page.goto("/method");
   await expect(page.getByText(`${results.engine.passed} of ${results.engine.cases} checks on small made-up towns`)).toBeVisible();
@@ -226,6 +236,8 @@ test("the method page shows the saved results", async ({ page }) => {
   if (walks.complete) await expect(page.getByText(`From ${walks.crosses!.k} of ${walks.crosses!.n} corners`)).toBeVisible();
   await expect(page.getByText(`${national.zoneNearPct}% have one within 800 m, straight line.`)).toHaveCount(1);
   await expect(page.getByTestId("dots")).toHaveAttribute("data-marks", String(walks.read));
+  await expect(page.locator('[data-kind="none"] strong')).toHaveText(String(walks.noneFound));
+  await expect(page.locator('[data-kind="unsure"] strong')).toHaveText(String(walks.crossCannotTell));
 });
 
 test("a saved plan opens with no internet", async ({ page, context }) => {
