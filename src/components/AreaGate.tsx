@@ -41,14 +41,14 @@ export function AreaGate({ id, children }: { id: string; children: (area: Area) 
     <main className="mx-auto grid max-w-xl gap-6 px-5 pt-28 pb-16">
       {state.problem ? (
         <>
-          <p role="alert" className="font-display text-3xl leading-tight font-extrabold tracking-tight">{t.areaError[state.problem]}</p>
+          <h1 className="font-display text-3xl leading-tight font-extrabold tracking-tight"><span role="alert">{t.areaError[state.problem]}</span></h1>
           {state.problem !== "not-found" && (
             <button type="button" className="button w-fit" onClick={() => (setState({}), setTurn(turn + 1))}>{t.tryAgain}</button>
           )}
           <SchoolSearch />
         </>
       ) : (
-        <p role="status" className="waiting font-display text-3xl leading-tight font-extrabold tracking-tight">{t.loadingArea}</p>
+        <h1 className="waiting font-display text-3xl leading-tight font-extrabold tracking-tight"><span role="status">{t.loadingArea}</span></h1>
       )}
     </main>
   );

@@ -11,7 +11,7 @@ const SCHOOLS = [
   { id: "500042500423", state: "VT", kind: "unknown" }, // FEMA has no digital map there
 ];
 const axe = async (page: Page) => {
-  const { violations } = await new AxeBuilder({ page }).analyze();
+  const { violations } = await new AxeBuilder({ page: page as never }).analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`)).toEqual([]);
 };
 const neverSafe = async (page: Page) => expect(await page.locator("body").innerText()).not.toMatch(/\bsafe|\bsegur[oa]\b/i);
@@ -30,6 +30,16 @@ test("one tap: the finished walk is on screen within 10 seconds of page load", a
   await expect(map.getByText(/Dry way: /)).toBeInViewport();
   await expect(page.getByRole("link", { name: "Make my family plan" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Try your school" })).toBeVisible();
+});
+
+test("a tap before the page's code has loaded still starts the walk", async ({ page }) => {
+  await page.route("**/_next/static/**/*.js", async (r) => {
+    await new Promise((done) => setTimeout(done, 2000));
+    await r.continue();
+  });
+  await page.goto("/", { waitUntil: "commit" });
+  await page.getByRole("button", { name: "Walk to school" }).click();
+  await expect(result(page)).toBeVisible({ timeout: 10_000 });
 });
 
 test("reduced motion shows the end at once", async ({ page }) => {

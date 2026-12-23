@@ -23,10 +23,10 @@ export class SourceError extends Error {
 }
 
 /** ArcGIS servers drop a request now and then. Try twice more before giving up. */
-async function patiently<T>(run: () => Promise<T>): Promise<T> {
+async function patiently<T>(run: (retry: boolean) => Promise<T>): Promise<T> {
   for (let wait = 500; ; wait *= 3) {
     try {
-      return await run();
+      return await run(wait > 500);
     } catch (e) {
       if (wait > 1500) throw e;
       await new Promise((done) => setTimeout(done, wait));
@@ -129,12 +129,13 @@ export async function fetchFlood(school: School): Promise<FemaFeature[]> {
   const { s, w, n, e } = box(school, HALF + 80);
   const out: FemaFeature[] = [];
   for (let offset = 0; ; offset = out.length) {
-    const data = await patiently(async () => {
+    const data = await patiently(async (retry) => {
+      // Some coasts have shapes too heavy for FEMA's server to send whole. A second try allows edges to move by about a meter.
       const page = await getJson("flood", query(FEMA, {
         where: "1=1", geometry: [w, s, e, n].join(","), geometryType: "esriGeometryEnvelope", inSR: "4326", outSR: "4326",
         spatialRel: "esriSpatialRelIntersects", outFields: "FLD_ZONE,SFHA_TF", returnGeometry: "true", geometryPrecision: "6",
-        orderByFields: "OBJECTID", resultOffset: String(offset),
-      }), { ms: 8000 });
+        orderByFields: "OBJECTID", resultOffset: String(offset), ...(retry && { maxAllowableOffset: "0.00001" }),
+      }), { ms: retry ? 14000 : 8000 });
       // An error must never look like "no flood zones here".
       if (!Array.isArray(page.features)) throw new SourceError("flood", page.error?.message ?? "no shapes came back");
       return page;

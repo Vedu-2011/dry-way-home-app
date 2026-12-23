@@ -42,7 +42,9 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
   const view = moved ?? fit;
 
   useEffect(() => {
-    if (headline === undefined) draw();
+    const w = window as { earlyTap?: boolean };
+    if (headline === undefined || w.earlyTap) draw();
+    w.earlyTap = false;
   }, [headline, draw]);
 
   const choose = (p: Pt) => {
@@ -103,12 +105,14 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
           </h1>
           <div className="mt-7">
             <button type="button" className="button text-xl sm:text-2xl" onClick={draw}>{t.walkButton}</button>
+            {/* A tap that lands before the page's code has loaded is remembered, not lost. */}
+            <script dangerouslySetInnerHTML={{ __html: "document.currentScript.previousElementSibling.addEventListener('click',function(){window.earlyTap=true},{once:true})" }} />
           </div>
         </div>
       ) : (
         <div className="grid content-start gap-5 p-5 pb-12 lg:overflow-y-auto lg:px-8 lg:pt-24">
           <div>
-            <p className="font-semibold">{schoolName(area.school.name)}</p>
+            <h1 className="font-semibold">{schoolName(area.school.name)}</h1>
             <p>{cityName(area.school)}</p>
           </div>
 
