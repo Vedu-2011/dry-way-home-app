@@ -7,7 +7,7 @@ Written before any walk in the sample was computed. Changes after that go under 
 2. When it does, is there a mapped walk that stays out the whole way?
 
 ## The schools
-- Frame: NCES 2024-25 public schools in the 50 states and DC. Left out: closed, inactive, future, fully virtual, and schools with no status record. Same rule as `_data/dryway/scripts/rules.py`.
+- Frame: NCES 2024-25 public schools in the 50 states and DC. Left out: closed, inactive, future, fully virtual, and schools with no status record. The national count uses the same rule.
 - Sort by NCES id, shuffle with a seeded generator (seed 20261223), take the first 300. No school is swapped out.
 
 ## The walk
@@ -42,4 +42,4 @@ It is about mapped walks on a flood map, not about water on a street or about wh
 | No corner | 14 | 9 |
 | Crosses | 25 of 251, 10.0% (6.8 to 14.3) | 26 of 256, 10.2% (7.0 to 14.5) |
 | Dry way found, of those | 4 of 25, 16.0% (6.4 to 34.7) | 4 of 26, 15.4% (6.2 to 33.5) |
-- Dec 23, 2026, later the same day: a code review found that a start on one street could cut straight across open ground to another street, which could hide a zone on the first one. Now a start within 5 meters of a street follows that street. The sample was run again: 4 rows changed in length only, and none of the counts above moved.
+- Dec 23, 2026, later the same day: a code review found that a start on one street could cut straight across open ground to another street, which could hide a zone on the first one. Now a start within 5 meters of a street follows that street. The sample was run again: 4 rows changed: 2 in length, and 2 in how many of the school's corners cross. None of the counts above moved. The second look, every corner averaged by school, went from 8.6% to 8.7%.

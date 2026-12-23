@@ -1,11 +1,12 @@
 /**
- * Copy the national count and the two real-flood checks from _data/dryway into data/national.json, data/floods.json and data/flood-check.json. It refuses until every school has been checked,
+ * Copy the national count and the two real-flood checks from my separate data project (not in this repo; DRYWAY_DATA names its folder) into data/national.json, data/floods.json and data/flood-check.json. It refuses until every school has been checked,
  * so a half-finished number can never reach a page.
  *   npx tsx scripts/national.ts
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { dataFolder } from "./data-folder";
 
-const src = `${process.env.HOME}/Hackathons/_data/dryway/out/headline.json`;
+const src = `${dataFolder()}/out/headline.json`;
 const d = JSON.parse(readFileSync(src, "utf8"));
 if (d.complete !== true || d.schoolsNotCheckedYet) {
   console.error(`Not finished: ${d.schoolsNotCheckedYet} schools are not checked yet. data/national.json was not changed.`);

@@ -2,6 +2,7 @@
  * Real walks near a random, seeded sample of US public schools. The rules are in docs/WALKS-METHOD.md.
  *   npx tsx scripts/walks.ts --final  the last run: publish even if some maps never came, and say how many
  *   npx tsx scripts/walks.ts        safe to stop and start again: finished schools are kept in .cache/walks
+ * Reads the NCES school lists (raw/schools.json, raw/admin.json) from the folder named in DRYWAY_DATA; they are not in this repo.
  * Writes data/walks.json: the summary and one row per school.
  */
 import { createHash } from "node:crypto";
@@ -10,10 +11,11 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { answer, prepare, TIE, walkCorners } from "../src/lib/engine/route";
 import { liveArea } from "../src/lib/sources";
 import { BRIDGE, UNMAPPED, type Area, type School } from "../src/lib/types";
+import { dataFolder } from "./data-folder";
 
 const SEED = 20261223;
 const N = 300;
-const DATA = `${process.env.HOME}/Hackathons/_data/dryway/raw`;
+const DATA = `${dataFolder()}/raw`;
 const STATES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 

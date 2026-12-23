@@ -12,7 +12,7 @@ The map is drawn from the area file itself. There is no tile server, so nobody o
 
 ## Contracts (`src/lib/types.ts`)
 - `School`: id (NCES 12 digits), name, street, city, state, lat, lon.
-- dw1 sample (`_data/dryway/out/schools.sample.json`): id, name, city, state, lat, lon, inZone, zoneNear, mapped, checkedAt.
+- School check list (`schools.sample.json`, made by the separate Python checker, not in this repo): id, name, city, state, lat, lon, inZone, zoneNear, mapped, checkedAt.
 - `Area`: school, half-width in meters, build time, source dates, `nodes`, `edges`, `zones`, `covered` (where FEMA has a determination), `barriers` (freeways and tracks), `waterLines`, `waterAreas`, `places`. `version` is 2; files from an older version must be rebuilt.
   - Coordinates are meters east and north of the school (flat projection; error is far under a meter at this size).
   - Every edge is already split where it crosses a zone boundary, so each piece has exactly one class: `dry`, `wet`, `bridge` (a mapped bridge above a zone), `unmapped` (FEMA has no determination there).
@@ -54,7 +54,7 @@ The school or the start sitting in the zone is reported as its own reason.
 ## Files made by scripts
 - `npx tsx scripts/build-areas.ts`: prebuilt schools in `public/areas` (safe to rerun: raw downloads are kept in `.cache/raw`, so only missing ones are fetched).
 - `npx vitest run --reporter=json --outputFile=.cache/vitest.json && npx tsx scripts/results.ts`: `data/results.json`.
-- `npx tsx scripts/national.ts`: `data/national.json`, `data/floods.json` and `data/flood-check.json`, copied from the data repo with its sums checked.
+- `npx tsx scripts/national.ts`: `data/national.json`, `data/floods.json` and `data/flood-check.json`, copied from my separate data project (not public) with its sums checked. This one, `scripts/results.ts` and `scripts/walks.ts` read that project's files from the folder named in `DRYWAY_DATA`.
 - `node scripts/screenshots.mjs`: `docs/screenshots/design`.
 
 ## Live data

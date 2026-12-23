@@ -1,5 +1,5 @@
 {
-  "source": "_data/dryway-story/answer-key/RESULTS.md (key frozen at 9abc0f8, app engine at 1c7a3fe)",
+  "source": "answer-key/RESULTS.md (key frozen before the app was run; app engine at commit 1c7a3fe)",
   "schools": 60,
   "settled": 53,
   "first": { "k": 41, "pct": 77.4, "low": 64.5, "high": 86.5, "serverErrors": 8 },

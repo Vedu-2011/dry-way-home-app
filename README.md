@@ -2,6 +2,8 @@
 
 A school can sit outside the flood zone while the walk to it goes straight through one. Pick a school, watch the walk draw, and see where a FEMA high-risk flood zone cuts it. If there is a walk that stays out the whole way, it draws that too. Then leave with a one-page family plan.
 
+Try it: https://dry-way-home.vercel.app
+
 ![The usual walk stops at the flood zone, and another way that stays out is drawn](docs/screenshots/design/dry-1440.png)
 
 It is for planning before a flood, never for directions during one. Never walk or drive through flood water. Follow officials.
@@ -35,7 +37,7 @@ From one random street corner near each of 300 random US public schools (seed 20
 | Of those, is there another mapped walk that stays out? | 4 of 26, 15.4% | 6.2 to 33.5% |
 | Of those, is the school's own point outside the zone? | 21 of 26, 80.8% | 62.1 to 91.5% |
 
-The other 44: 9 schools have no street corner within a half-mile walk, and 35 walks can't be told. One route bug was fixed after the first count (25 of 251); [the method](docs/WALKS-METHOD.md) shows both. Rows: `data/walks.json`.
+The other 44: 9 schools have no street corner within a half-mile walk, and 35 walks can't be told. Two route bugs were fixed after the first count. The first moved the count from 25 of 251 to 26 of 256. The second changed none of these counts; [the method](docs/WALKS-METHOD.md) shows both. Rows: `data/walks.json`.
 
 Across the country, 65.7% of the 90,571 public schools on FEMA's digital map have a high-risk zone within 800 m, straight line. Only 2.1% sit in one (`data/national.json`).
 
@@ -43,9 +45,9 @@ After 20 real floods, 1,227 of 9,377 high-water marks (13.1%) were more than 30 
 
 Near schools: in 342 of 787 cases of a school with surveyed flood water within 800 meters, across 13 real floods (43.5%, 20.6 to 60.9%), some of that water was more than 30 meters outside today's high-risk zone. Without Hurricane Ida it is 141 of 526 (26.8%). Crews choose where to survey, so this is not a score for FEMA's map. I then ran the app from one random street corner near each of 300 such schools: 8 had no corner close enough and for 22 it can't tell. Of the 206 walks it calls outside the zone, 11 (5.3%, 3.0 to 9.3%) pass within 30 meters of a surveyed mark; where it finds no way around, it is 2 of 64. So this does not show that staying out of the zone keeps a walk away from flood water (`data/flood-check.json`).
 
-A separate program of mine, written without looking at the route code, worked out 60 walks first and could settle 53. The app gave the same answer on 41 at first try (77.4%, 64.5 to 86.5%; 8 of the 12 misses were map-server errors) and on 49 once those were asked again (92.5%, 82.1 to 97.0%). Looking up only the school matched on 31. Both programs use the same maps, and nobody walked these routes.
+A second program, built for this project without looking at the route code, worked out 60 walks first and could settle 53. The app gave the same answer on 41 at first try (77.4%, 64.5 to 86.5%; 8 of the 12 misses were map-server errors) and on 49 once those were asked again (92.5%, 82.1 to 97.0%). Looking up only the school matched on 31. Both programs use the same maps, and nobody walked these routes. The second program, its answers and the maps it used are in [answer-key](answer-key/README.md).
 
-I fixed the route code after seeing that result, then ran the same walks again on Dec 23. **The second score is not blind.** The first try got worse: 37 of 53 (69.8%, 56.5 to 80.5%), with map servers failing on 15. Asked again, 50 of 53 matched (94.3%, 84.6 to 98.1%). In both runs, on the settled walks, the app never said a way stays out when the key found none (0 of 23). Details: [data/answer-key-rerun](data/answer-key-rerun/README.md).
+I fixed the route code after seeing that result, then ran the same walks again on Dec 23. **The second score is not blind.** The first try got worse: 37 of 53 (69.8%, 56.5 to 80.5%), with map servers failing on 15. Asked again, 50 of 53 matched (94.3%, 84.6 to 98.1%). In both runs, on the settled walks, the app never said a way stays out when the key found none (0 of 23). It did on 1 of the 7 walks the key couldn't settle, where the way around is longer than the key's limit. Details: [data/answer-key-rerun](data/answer-key-rerun/README.md).
 
 - Small made-up towns, each simple enough to solve by hand: see `tests/unit` and `data/results.json`.
 - How the sample of real walks was drawn, written before any walk was computed: [docs/WALKS-METHOD.md](docs/WALKS-METHOD.md).
@@ -63,5 +65,8 @@ npm run build && npm start && npm run e2e
 `npm run e2e` also starts a copy with every outside server blocked, to prove the ready-made schools still open.
 
 No keys are needed.
+
+## License
+The code is [MIT](LICENSE). The street, flood and school data are not mine and keep their own terms: [LICENSE-DATA.md](LICENSE-DATA.md).
 
 More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/CREDITS.md](docs/CREDITS.md)

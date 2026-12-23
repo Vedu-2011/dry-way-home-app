@@ -1,7 +1,8 @@
 /**
  * Write data/results.json, the only source of the numbers on /method.
  *   npx vitest run --reporter=json --outputFile=.cache/vitest.json && npx tsx scripts/results.ts
- * The cross-check asks: does this app put a school's map point in the same class as the separate Python checker in _data/dryway?
+ * The cross-check asks: does this app put a school's map point in the same class as a separate Python checker?
+ * That checker's list is not in this repo. DRYWAY_DATA names the folder of the data project that holds it.
  * Both read the same FEMA layer, so it tests the code, not the map.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -9,6 +10,7 @@ import { answer, cornersNearby, exampleStart, prepare } from "../src/lib/engine/
 import { buildArea } from "../src/lib/engine/build";
 import { fetchFlood } from "../src/lib/sources";
 import type { Area, School } from "../src/lib/types";
+import { dataFolder } from "./data-folder";
 
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const tests = read(".cache/vitest.json");
@@ -16,7 +18,7 @@ const engine = tests.testResults.find((f: { name: string }) => f.name.endsWith("
 
 type Checked = School & { inZone: boolean; mapped: boolean };
 async function crosscheck() {
-  const list = read(`${process.env.HOME}/Hackathons/_data/dryway/out/schools.sample.json`) as Checked[];
+  const list = read(`${dataFolder()}/out/schools.sample.json`) as Checked[];
   const rows: { id: string; state: string; here: number; checker: string; same: boolean }[] = [];
   let missing = 0;
   const work = async () => {
