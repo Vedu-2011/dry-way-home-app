@@ -13,7 +13,7 @@ The map is drawn from the area file itself. There is no tile server, so nobody o
 ## Contracts (`src/lib/types.ts`)
 - `School`: id (NCES 12 digits), name, street, city, state, lat, lon.
 - dw1 sample (`_data/dryway/out/schools.sample.json`): id, name, city, state, lat, lon, inZone, zoneNear, mapped, checkedAt.
-- `Area`: school, half-width in meters, build time, source dates, `nodes`, `edges`, `zones`, `unmapped`, `water`, `places`.
+- `Area`: school, half-width in meters, build time, source dates, `nodes`, `edges`, `zones`, `covered` (where FEMA has a determination; null = everywhere), `waterLines`, `waterAreas`, `places`.
   - Coordinates are meters east and north of the school (flat projection; error is far under a meter at this size).
   - Every edge is already split where it crosses a zone boundary, so each piece has exactly one class: `dry`, `wet`, `bridge` (a mapped bridge above a zone), `unmapped` (FEMA has no determination there).
 
@@ -38,3 +38,18 @@ The school or the start sitting in the zone is reported as its own reason.
 - For planning before a flood. Never live directions.
 - "None found" means none found inside this map square, on paths OpenStreetMap knows about.
 - FEMA zones leave out most street and flash flooding.
+
+## Pages
+- `/`: the headline and one button. `data/sample-area.json` ships inside the page, so nothing loads after the tap. The headline number is worked out from that file.
+- `/school/[id]`: the same stage for any school. `/plan/[id]`: one printed page. `/letter/[id]`: a letter to copy or open in a mail app.
+- `/method`: numbers come only from `data/results.json`.
+
+## Files made by scripts
+- `npx tsx scripts/build-areas.ts`: prebuilt schools in `public/areas` (safe to rerun, skips finished ones).
+- `npx vitest run --reporter=json --outputFile=.cache/vitest.json && npx tsx scripts/results.ts`: `data/results.json`.
+- `node scripts/screenshots.mjs`: `docs/screenshots/first`.
+
+## Live data
+- FEMA: three tries. After the first, shapes may be simplified by about a meter, because some coasts are too heavy to send whole.
+- Streets: overpass-api.de, and a second server if the first fails or takes over 6 seconds.
+- A source error is always an error on screen, never "no zones here".
