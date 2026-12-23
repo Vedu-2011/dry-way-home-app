@@ -78,7 +78,7 @@ export function PlanSheet({ area }: { area: Area }) {
       </section>
 
       <section className="grid gap-5 sm:grid-cols-[3fr_2fr] print:grid-cols-[3fr_2fr] print:gap-4">
-        <WalkMap className="aspect-[5/4] w-full rounded-xl bg-land print:h-[74mm]" area={area} start={start} answer={result} view={view} clock={Infinity} lang={lang} />
+        <WalkMap className="aspect-[5/4] w-full rounded-xl bg-land print:h-[88mm]" area={area} start={start} answer={result} view={view} clock={Infinity} lang={lang} />
         <div className="grid content-start gap-4 print:gap-2">
           <div>
             <h2 className="heading">{t.planWalk}</h2>
@@ -145,15 +145,16 @@ function Place({ label, value, spots, onChange }: { label: string; value: string
     <div className="grid content-start gap-2 print:gap-0">
       <label htmlFor={id} className="heading">{label}</label>
       {spots.length > 0 && (
-        <select id={id} className={`field ${own ? "no-print" : ""}`} value={own ? OWN : spot ? value : ""} onChange={(e) => onChange(e.target.value)}>
+        <select id={id} className="field no-print" value={own ? OWN : spot ? value : ""} onChange={(e) => onChange(e.target.value)}>
           <option value="">{t.pick}</option>
           {spots.map((s) => <option key={s.name} value={s.name}>{s.name} ({t.place[s.kind]})</option>)}
           <option value={OWN}>{t.other}</option>
         </select>
       )}
       {typing && (
-        <input id={spots.length ? undefined : id} aria-label={spots.length ? `${label}: ${t.otherLabel}` : undefined} className="field" placeholder={t.otherLabel} value={said(value)} onChange={(e) => onChange(OWN + e.target.value)} />
+        <input id={spots.length ? undefined : id} aria-label={spots.length ? `${label}: ${t.otherLabel}` : undefined} className="field no-print" placeholder={t.otherLabel} value={said(value)} onChange={(e) => onChange(OWN + e.target.value)} />
       )}
+      <p className="print-only written">{said(value)}</p>
       {spot && <p className="text-[15px] print:text-[9.5pt]">{spot.walk === null ? t.spotFar : t.spotWalk(distance(spot.walk, lang))}</p>}
     </div>
   );

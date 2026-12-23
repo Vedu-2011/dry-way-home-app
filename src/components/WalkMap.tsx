@@ -267,19 +267,19 @@ export function WalkMap(props: {
           {start && (
             <g transform={pin(start)}>
               <circle r={9} fill="#fff" stroke="var(--ink)" strokeWidth={5} />
-              <Tag x={0} y={26} text={t.start} />
+              <Tag x={0} y={start[1] > 0 ? -26 : 26} text={t.start} />
             </g>
           )}
           {stopped && cutAt && (
             <g transform={pin(cutAt)}>
               <path d="M-7-7L7 7M7-7L-7 7" stroke="#fff" strokeWidth={9} strokeLinecap="round" />
               <path d="M-7-7L7 7M7-7L-7 7" stroke="var(--wet)" strokeWidth={5} strokeLinecap="round" />
-              <Tag x={0} y={-26} text={wet >= 1 ? t.inZone(distance(answer!.usual!.wetLength, lang)) : t.zoneStarts} tone="var(--wet)" />
+              <Tag x={0} y={start && start[1] > cutAt[1] ? 26 : -26} text={wet >= 1 ? t.inZone(distance(answer!.usual!.wetLength, lang)) : t.zoneStarts} tone="var(--wet)" />
             </g>
           )}
           {stopped && !cutAt && doubt.length > 0 && (
             <g transform={pin(doubt[0].pts[0])}>
-              <Tag x={0} y={-20} text={t.cls[doubt[0].cls]} />
+              <Tag x={0} y={start && start[1] > 0 ? 26 : -26} text={t.cls[doubt[0].cls]} />
             </g>
           )}
           {other && otherPts && detour >= 1 && (

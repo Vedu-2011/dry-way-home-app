@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import results from "../../data/results.json" with { type: "json" };
 import { expect, test, type Page } from "@playwright/test";
 
 const SAMPLE = "080249000128";
@@ -157,4 +158,11 @@ test("the letter keeps the start point out and opens in a mail app with no addre
   await page.goto(`/letter/${SAMPLE}`);
   await expect(page.getByRole("textbox", { name: /Your letter/ })).toHaveValue(/Dear Creekside Elementary/);
   expect(await page.getByRole("link", { name: "Open in my mail app" }).getAttribute("href")).toMatch(/^mailto:\?subject=What%20is/);
+});
+
+test("the method page shows the saved results", async ({ page }) => {
+  await page.goto("/method");
+  await expect(page.getByText(`${results.engine.passed} of ${results.engine.cases} small test towns`)).toBeVisible();
+  expect(results.crosscheck.schools).toBeGreaterThanOrEqual(20);
+  await expect(page.getByText(`For ${results.crosscheck.schools} real schools`)).toBeVisible();
 });
