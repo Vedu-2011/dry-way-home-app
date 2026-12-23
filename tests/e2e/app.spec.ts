@@ -222,6 +222,26 @@ test("one dropped request is tried again without asking", async ({ page }) => {
   expect(asked).toBe(2);
 });
 
+test("every hint in the plan fits its box on a phone, in both languages", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const lang of ["en", "es"]) {
+    await page.goto(`/plan/${SAMPLE}`);
+    await page.evaluate((l) => localStorage.setItem("dwh:lang", l), lang);
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    const cut = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const pen = document.createElement("canvas").getContext("2d")!;
+      return [...document.querySelectorAll("input")].filter((i) => {
+        const s = getComputedStyle(i);
+        pen.font = s.font;
+        return i.clientWidth > 0 && pen.measureText(i.placeholder).width > i.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+      }).map((i) => i.placeholder);
+    });
+    expect(cut).toEqual([]);
+  }
+});
+
 test("the letter keeps the start point out and opens in a mail app with no address", async ({ page }) => {
   await page.goto(`/letter/${SAMPLE}`);
   await expect(page.getByRole("textbox", { name: /Your letter/ })).toHaveValue(/Dear Creekside Elementary/);

@@ -100,6 +100,7 @@ const en = {
   call: "Who to call",
   who: "Name",
   farWho: "Out of town",
+  farWhoLabel: "Out of town",
   phone: "Phone",
   office: "School office",
   rules: "The rules",
@@ -156,7 +157,7 @@ const es: Copy = {
   foundLink: "Ver el conteo",
   near: "de las escuelas públicas de Estados Unidos en el mapa de FEMA tienen una zona de alto riesgo de inundación a 800 m o menos, en línea recta.",
   nearIn: (pct) => `Solo ${pct}% está dentro de una.`,
-  nearWalks: (schools, k, of, none) => `Una línea recta no es un camino, así que dibujé un camino cerca de cada una de ${schools} escuelas al azar que tienen una esquina a media milla o menos a pie. Donde pude saberlo, ${k} de ${of} (${((100 * k) / of).toFixed(1)}%) cruzan una zona de alto riesgo de inundación, y para ${none} de esos ${k} el mapa no muestra ninguno que evite la zona. Por eso el plan empieza con quién recoge a su hijo.`,
+  nearWalks: (schools, k, of, none) => `Una línea recta no es un camino, así que dibujé un camino cerca de cada una de ${schools} escuelas al azar que tienen una esquina a media milla o menos a pie. Donde pude saberlo, ${k} de ${of} (${((100 * k) / of).toFixed(1)}%) cruzan una zona de alto riesgo de inundación, y para ${none} de esos ${k} el mapa no muestra ninguno que evite la zona. Por eso el plan empieza con quién recoge a su hijo o hija.`,
   nearNone: "Ver un caso donde ningún camino evita la zona",
   nearExample: "El camino de arriba es real, desde una esquina que elegí porque su camino cruza la zona y hay otro que no la cruza. El regreso a casa es por las mismas calles, al revés.",
   trySchool: "Busque su escuela",
@@ -211,7 +212,7 @@ const es: Copy = {
   planSetStart: "Marcar su punto de partida",
   planWalk: "El camino",
   planTitle: "Nuestro plan para inundaciones",
-  stay: "Si las calles están inundadas, espere con el personal de la escuela hasta que llegue",
+  stay: "Si las calles están inundadas, espere con el personal de la escuela hasta que llegue esta persona",
   stayWhy: "Dé este nombre también a la oficina de la escuela. Pregunte quién está autorizado para recoger a su hijo o hija.",
   meet: "Si la escuela cierra temprano, nos vemos en",
   second: "Si no podemos llegar, vamos a",
@@ -231,7 +232,9 @@ const es: Copy = {
   avoidShared: (names) => `El otro camino usa un tramo de ${names} que está fuera de la zona.`,
   call: "A quién llamar",
   who: "Nombre",
-  farWho: "Alguien que viva en otra ciudad",
+  /** Short, because it is a hint inside a half-width box on a phone. The label below says it in full. */
+  farWho: "Alguien de lejos",
+  farWhoLabel: "Alguien que viva en otra ciudad",
   phone: "Teléfono",
   office: "Oficina de la escuela",
   rules: "Las reglas",
@@ -313,14 +316,14 @@ export function verdict(a: Answer, lang: Lang): { title: string; body: string } 
         : more < -15
         ? es ? `El otro camino es ${d(-more)} más corto: ${total} en total.` : `This one is ${d(-more)} shorter: ${total} in all.`
         : es ? `El otro camino mide más o menos lo mismo: ${total} en total.` : `This one is about the same length: ${total} in all.`;
-      const far = more > 1609 ? (es ? " Es una vuelta larga para ir a pie." : " That is a long way round on foot.") : "";
+      const far = more > 1609 ? (es ? " Es un rodeo largo para ir a pie." : " That is a long way round on foot.") : "";
       return es
         ? { title: "Otro camino queda fuera de la zona", body: `${wet}${over}${size}${far} Revise usted las aceras y los cruces.` }
         : { title: "Another way stays out of the zone", body: `${wet}${over}${size}${far} Check its sidewalks and crossings yourself.` };
     }
     case "none":
       return es
-        ? { title: "No encontré en este mapa un camino que evite la zona", body: `${wet}${why || "Busqué en todas las calles y caminos de este mapa y todos entran en la zona."}` }
+        ? { title: "No encontré en este mapa un camino que evite la zona", body: `${wet}${why || "Probé con todas las calles y caminos de este mapa, y cada forma de llegar entra en la zona."}` }
         : { title: "No way around found on this map", body: `${wet}${why || "I tried every mapped street and path here, and each way goes into the zone."}` };
     case "unknown":
       return { title: es ? "No se puede saber" : "Can’t tell", body: wet + why };

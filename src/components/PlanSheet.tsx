@@ -145,7 +145,7 @@ export function PlanSheet({ area }: { area: Area }) {
           </label>
           {plan.contacts.map((c, i) => (
             <div key={i} className="grid grid-cols-2 gap-3">
-              <input className={i === 2 ? "field role" : "field"} autoComplete="off" aria-label={i === 2 ? t.farWho : `${t.who} ${i + 1}`} placeholder={i === 2 ? t.farWho : t.who} value={c.who} onChange={(e) => contact(i, { who: e.target.value })} />
+              <input className={i === 2 ? "field role" : "field"} autoComplete="off" aria-label={i === 2 ? t.farWhoLabel : `${t.who} ${i + 1}`} placeholder={i === 2 ? t.farWho : t.who} value={c.who} onChange={(e) => contact(i, { who: e.target.value })} />
               <input className="field" type="tel" autoComplete="off" aria-label={`${t.phone} ${i + 1}`} placeholder={t.phone} value={c.phone} onChange={(e) => contact(i, { phone: e.target.value })} />
             </div>
           ))}

@@ -69,7 +69,7 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
   .no-print { display: none !important; }
   .print-only { display: block; }
   .heading { font-size: 12.5pt; }
-  .sheet { padding: 0 !important; max-width: none !important; gap: 9pt !important; }
+  .sheet { padding: 0 !important; max-width: none !important; gap: 7pt !important; }
   .sheet .field { box-shadow: none; border-bottom: 1.2pt solid #000; border-radius: 0; padding: 1pt 0; font-size: 11pt; appearance: none; background: none; }
   .sheet .field::placeholder { color: transparent; }
   .sheet .role::placeholder { color: #444; }
