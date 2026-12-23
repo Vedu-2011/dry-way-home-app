@@ -9,6 +9,8 @@ const FEMA = "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServe
 const OVERPASS = [
   "https://overpass-api.de/api/interpreter",
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter", // drops a request now and then, so it gets a second one
 ];
 
 const BACKUP_AFTER = 6000;
@@ -131,17 +133,38 @@ out tags center qt;`;
     if (!Array.isArray(data.elements) || !data.elements.length) throw new SourceError("streets", "nothing came back");
     return { elements: data.elements as OsmElement[], date: (data.osm3s?.timestamp_osm_base as string) ?? null };
   };
-  // The second server is only asked when the first one fails or is slow.
-  const first = ask(OVERPASS[0]);
-  const slow = new Promise<void>((done) => {
-    const timer = setTimeout(done, BACKUP_AFTER);
-    first.then(() => clearTimeout(timer), () => (clearTimeout(timer), done()));
+  return firstToAnswer(OVERPASS.map((url) => () => ask(url)), BACKUP_AFTER);
+}
+
+/** Ask one server. Ask the next one only when the last one asked fails or takes longer than `patience`. The first good answer wins. */
+export function firstToAnswer<T>(asks: (() => Promise<T>)[], patience: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    let next = 0;
+    let open = 0;
+    let settled = false;
+    let firstError: unknown;
+    const go = () => {
+      if (settled || next >= asks.length) return;
+      const mine = ++next;
+      open++;
+      const timer = setTimeout(() => mine === next && go(), patience);
+      asks[mine - 1]().then(
+        (value) => {
+          clearTimeout(timer);
+          settled = true;
+          resolve(value);
+        },
+        (error) => {
+          clearTimeout(timer);
+          firstError ??= error;
+          open--;
+          if (mine === next) go();
+          if (!open && next >= asks.length) reject(firstError);
+        },
+      );
+    };
+    go();
   });
-  try {
-    return await Promise.any([first, slow.then(() => ask(OVERPASS[1]))]);
-  } catch (e) {
-    throw e instanceof AggregateError ? e.errors[0] : e;
-  }
 }
 
 export async function fetchFlood(school: School): Promise<FemaFeature[]> {

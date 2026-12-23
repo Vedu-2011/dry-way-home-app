@@ -51,5 +51,5 @@ The school or the start sitting in the zone is reported as its own reason.
 
 ## Live data
 - FEMA: three tries. After the first, shapes may be simplified by about a meter, because some coasts are too heavy to send whole.
-- Streets: overpass-api.de, and a second server if the first fails or takes over 6 seconds.
+- Streets: overpass-api.de, then two public backups. The next one is asked only when the last one fails or takes over 6 seconds.
 - A source error is always an error on screen, never "no zones here".
