@@ -151,7 +151,7 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
     }] : []),
     ...(us ? [{
       h: "En todo el país",
-      p: [`Revisé ${n(us.schools)} escuelas públicas abiertas. El mapa digital de FEMA cubre ${n(us.mapped)}. De esas, el ${us.inZonePct}% está en una zona de alto riesgo de inundación, y ${us.zoneNearPct}% tiene una a 800 m o menos, en línea recta. Es cerca de media milla en el mapa, no a pie.`],
+      p: [`Revisé ${n(us.schools)} escuelas públicas abiertas. El mapa digital de FEMA cubre ${n(us.mapped)}. De esas, el ${us.inZonePct}% está en una zona de alto riesgo de inundación, y el ${us.zoneNearPct}% tiene una a 800 m o menos, en línea recta. Es cerca de media milla en el mapa, no a pie.`],
     }] : []),
     {
       h: "Qué pasó en inundaciones reales",

@@ -220,8 +220,10 @@ const NO_LINE = "999999999997";
 test("a line that goes silent while a map loads ends in plain words and Try again", async ({ page }) => {
   let silent = true;
   await page.route("**/areas/*.json", (r) => (silent ? undefined : r.fulfill({ json: SAMPLE_AREA })));
+  const asked = page.waitForRequest(`**/areas/${NO_LINE}.json`);
   await page.clock.install();
   await page.goto(`/school/${NO_LINE}`);
+  await asked;
   await expect(page.getByText(COPY.en.loadingArea)).toBeVisible();
   await page.clock.fastForward(29_000);
   await expect(page.getByText(COPY.en.loadingArea)).toBeVisible();
