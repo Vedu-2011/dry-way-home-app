@@ -1,11 +1,11 @@
 import type { Walks } from "./Method";
 
-type Kind = "out" | "unsure" | "none" | "around" | "left";
+export type Kind = "out" | "unsure" | "none" | "around" | "left";
 const STEP = 14;
 const ACROSS = 30;
 
 /** Shape carries the meaning as well as color, so it reads without either red or green. */
-function Mark({ kind, x, y }: { kind: Kind; x: number; y: number }) {
+export function Mark({ kind, x, y }: { kind: Kind; x: number; y: number }) {
   if (kind === "none") return <path d={`M${x - 4} ${y - 4}l8 8m0-8l-8 8`} stroke="var(--wet)" strokeWidth="3" strokeLinecap="round" />;
   if (kind === "unsure") return <path d={`M${x - 4} ${y + 4}l8 -8`} stroke="var(--wet)" strokeWidth="3" strokeLinecap="round" />;
   if (kind === "around") return <circle cx={x} cy={y} r="3.9" fill="none" stroke="var(--dry)" strokeWidth="3.2" />;

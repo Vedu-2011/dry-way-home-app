@@ -169,7 +169,7 @@ if MODE == "wet":
     m = bpy.data.materials.new("water"); m.use_nodes = True
     n, l = m.node_tree.nodes, m.node_tree.links; n.clear()
     out = n.new("ShaderNodeOutputMaterial"); mix = n.new("ShaderNodeMixShader"); tr = n.new("ShaderNodeBsdfTransparent"); pr = n.new("ShaderNodeBsdfPrincipled")
-    tr.inputs[0].default_value = rgb("#9ADBD3"); pr.inputs["Base Color"].default_value = rgb("#1AA0A8"); pr.inputs["Roughness"].default_value = 0.16
+    tr.inputs[0].default_value = rgb("#9CCBE6"); pr.inputs["Base Color"].default_value = rgb("#2490CE"); pr.inputs["Roughness"].default_value = 0.16
     mix.inputs[0].default_value = 0.62
     g = n.new("ShaderNodeNewGeometry"); t = n.new("ShaderNodeTexNoise"); t.inputs["Scale"].default_value = 0.16; t.inputs["Detail"].default_value = 3; t.inputs["Distortion"].default_value = 1.2
     u = n.new("ShaderNodeBump"); u.inputs["Strength"].default_value = 0.9; u.inputs["Distance"].default_value = 2.6

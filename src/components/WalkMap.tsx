@@ -4,7 +4,9 @@ import type { Lang } from "@/lib/format";
 import { distance } from "@/lib/format";
 import { COPY } from "@/lib/copy";
 import { dist, lerp, pathLength } from "@/lib/engine/geometry";
+import type { Corner } from "@/lib/engine/route";
 import { placeSigns } from "@/lib/labels";
+import { Mark } from "./WalkDots";
 import { BRIDGE, UNMAPPED, WET, type Answer, type Area, type Pt, type Ring, type Route } from "@/lib/types";
 
 const X = (p: Pt) => p[0].toFixed(1);
@@ -97,6 +99,8 @@ export function WalkMap(props: {
   lang: Lang;
   /** the walk is only hinted at, with no signs or street names on it (behind the headline) */
   quiet?: boolean;
+  /** Every corner nearby, marked by what its walk to school does. */
+  corners?: Corner[];
   /** Plain colors only. Paper gets this one. */
   flat?: boolean;
   /** height in pixels at the top that the menu covers */
@@ -220,7 +224,7 @@ export function WalkMap(props: {
       [
         { at: [[0, 0]], width: wide(t.school) },
         start ? { at: [at(start)], width: wide(t.start) } : null,
-        cutAt && !quiet ? { at: [...(wetPiece ? along(wetPiece.pts, [0.5, 0.4, 0.6, 0.25, 0.75]) : [at(cutAt)])], width: zoneWidth } : null,
+        cutAt && quiet ? { at: wetPiece ? along(wetPiece.pts, [0.5, 0.4, 0.6, 0.25, 0.75]) : [at(cutAt)], width: wide(t.zone) } : cutAt ? { at: [...(wetPiece ? along(wetPiece.pts, [0.5, 0.4, 0.6, 0.25, 0.75]) : [at(cutAt)])], width: zoneWidth } : null,
         otherPts && !quiet ? { at: along(otherPts, [0.5, 0.4, 0.6, 0.3, 0.7]), width: wide(words.other) } : null,
         words.doubt && !quiet ? { at: along(doubt[0].pts, [0.5, 0, 1]), width: wide(words.doubt) } : null,
       ],
@@ -263,6 +267,7 @@ export function WalkMap(props: {
   const viewBox = `${view.x - view.span / 2} ${-view.y - view.span / 2} ${view.span} ${view.span}`;
   return (
     <div className={`town ${props.className ?? ""}`} style={{ "--vx": view.x, "--vy": view.y, "--span": view.span } as CSSProperties}>
+    <div className="ground">
     <svg aria-hidden className="absolute inset-0 h-full w-full" viewBox={viewBox} preserveAspectRatio="xMidYMid meet">
       <defs>
         <pattern id="waves" width={26} height={14} patternUnits="userSpaceOnUse">
@@ -275,6 +280,7 @@ export function WalkMap(props: {
       {layers}
     </svg>
     {model && <Model filling={quiet} />}
+    </div>
     <svg
       ref={svg}
       className="absolute inset-0 h-full w-full"
@@ -347,6 +353,20 @@ export function WalkMap(props: {
         </g>
       )}
 
+      {props.corners && (
+        <g data-testid="corners">
+          {props.corners.map((c, i) => (
+            <g key={i} transform={pin(c.at)}>
+              {/* They come in the way the walk would reach them, nearest the school first. */}
+              <g className="corner" style={{ animationDelay: `${Math.round(c.walk * 0.8)}ms` }}>
+                <circle r={10} fill="#fffaf0" />
+                <g transform="scale(1.25)"><Mark kind={MARK[c.kind]} x={0} y={0} /></g>
+              </g>
+            </g>
+          ))}
+        </g>
+      )}
+
         <g className="map-type" fontSize={13} fontWeight={650}>
           <g transform={pin([0, 0])}>
             <path d="M-1.5 0V-34H20L15-27L20-20H1.5V0Z" fill="var(--ink)" stroke="#fff" strokeWidth={2} paintOrder="stroke" />
@@ -366,6 +386,7 @@ export function WalkMap(props: {
           )}
           {signs[0] && <g transform={pin(signs[0])}><Tag text={t.school} /></g>}
           {signs[1] && <g transform={pin(signs[1])}><Tag text={t.start} /></g>}
+          {quiet && signs[2] && <g transform={pin(signs[2])}><Tag text={t.zone} tone="var(--deep)" /></g>}
           {stopped && signs[wet >= 1 ? 2 : 5] && <g transform={pin(signs[wet >= 1 ? 2 : 5]!)}><Tag text={words.zone} tone="var(--wet)" /></g>}
           {detour >= 1 && signs[3] && <g transform={pin(signs[3])}><Tag text={words.other} tone={answer!.dry ? "var(--dry)" : "var(--ink)"} /></g>}
           {stopped && signs[4] && <g transform={pin(signs[4])}><Tag text={words.doubt} /></g>}
@@ -409,6 +430,9 @@ export function keep(v: View, area: Area): View {
   const c = (n: number) => Math.max(-area.half, Math.min(area.half, n));
   return { span, x: c(v.x), y: c(v.y) };
 }
+
+/** The same shapes as the count on the "How this works" page. */
+export const MARK = { cross: "none", around: "around", clear: "out" } as const;
 
 const wide = (text: string) => text.length * 6.7 + 14;
 function Tag({ text, tone = "var(--ink)" }: { text: string; tone?: string }) {

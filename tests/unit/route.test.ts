@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cornersNearby, exampleStart, gapsNearby, meetingSpots, prepare, streetsToAvoid } from "@/lib/engine/route";
+import { cornerMarks, cornersNearby, exampleStart, gapsNearby, meetingSpots, prepare, streetsToAvoid } from "@/lib/engine/route";
 import type { Answer, Pt } from "@/lib/types";
 import { ask, fema, rect, street, thing, world } from "./world";
 
@@ -262,6 +262,7 @@ describe("the plan helpers", () => {
     const town = world([street("Main St", [0, 0], [100, 0], [500, 0], [700, 0], [800, 0]), ...side], { zones: [creek] });
     const net = prepare(town);
     expect(cornersNearby(net)).toEqual({ total: 3, crossing: 2, around: 0 });
+    expect(cornerMarks(net).map((m) => [Math.round(m.at[0]), m.kind])).toEqual([[100, "clear"], [500, "cross"], [700, "cross"]]);
     const ex = exampleStart(net)!;
     expect(ex.picked).toBe("crossing");
     near(ex.at[0], 700);

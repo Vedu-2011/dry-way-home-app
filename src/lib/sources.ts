@@ -217,6 +217,8 @@ export function readySchools(q: string): { schools: School[]; matched: boolean }
   const score = (s: School) => words.filter((w, i) => !PLAIN.has(w) && fits(s, w, i)).length;
   return { schools: [...all].sort((a, b) => score(b) - score(a)).slice(0, 5), matched: false };
 }
+/** Every school the federal list puts in one city. Only the scripts ask for this. */
+export const citySchools = (city: string, state: string) => schools(`UPPER(CITY) = '${city.toUpperCase()}' AND STATE = '${state}'`, "200");
 export const schoolById = async (id: string): Promise<School | null> => (/^\d{12}$/.test(id) ? ((await schools(`NCESSCH = '${id}'`, "1"))[0] ?? null) : null);
 
 function box(school: School, half: number) {

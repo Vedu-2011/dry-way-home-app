@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import AxeBuilder from "@axe-core/playwright";
 import answerKey from "../../data/answer-key.json" with { type: "json" };
+import city from "../../data/city.json" with { type: "json" };
 import near from "../../data/flood-check.json" with { type: "json" };
 import national from "../../data/national.json" with { type: "json" };
 import walks from "../../data/walks.json" with { type: "json" };
@@ -95,7 +96,7 @@ test("a rough location is not used as a start", async ({ page, context }) => {
   await expect(page.getByText("This is the start you picked.")).toBeVisible();
 });
 
-for (const path of ["/", `/plan/${SAMPLE}`, `/letter/${SAMPLE}`, "/method"])
+for (const path of ["/", `/plan/${SAMPLE}`, `/letter/${SAMPLE}`, "/method", "/city"])
   test(`${path} passes axe, fits the screen and never says safe`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
@@ -535,4 +536,19 @@ test("the tab name follows the language, also when the page is opened from a lin
   await expect(page).toHaveTitle(es);
   await page.getByRole("button", { name: "English" }).click();
   await expect(page).toHaveTitle("How this works | Dry Way Home");
+});
+
+test("the Boulder list opens a school with no wait on a map server, and its numbers match the map", async ({ page }) => {
+  await page.goto("/city");
+  const top = city.schools[0];
+  await expect(page.locator("ol > li")).toHaveCount(city.schools.filter((s) => s.cross + s.around > 0).length);
+  await expect(page.locator("ol > li").first()).toContainText(`${top.cross + top.around} of ${top.corners} corners cross.`);
+  const csv = await page.request.get("/city.csv");
+  expect((await csv.text()).trim().split("\n")).toHaveLength(city.schools.length + 2);
+  const asked: string[] = [];
+  page.on("request", (r) => asked.push(r.url()));
+  await page.locator("ol > li a").first().click();
+  await expect(page).toHaveURL(new RegExp(`/school/${top.id}$`));
+  await expect(page.getByText(COPY.en.corners(top.cross + top.around, top.corners))).toBeVisible();
+  expect(asked.filter((u) => u.includes("/api/"))).toEqual([]);
 });

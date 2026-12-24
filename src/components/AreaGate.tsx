@@ -72,7 +72,7 @@ export function AreaGate({ id, children }: { id: string; children: (area: Area) 
     <main className="mx-auto grid max-w-xl gap-6 px-5 pt-28 pb-16">
       {state.problem ? (
         <>
-          <h1 className="font-display text-3xl leading-tight font-extrabold tracking-tight"><span role="alert">{t.areaError[state.problem]}</span></h1>
+          <h1 className="font-display text-4xl leading-none font-black tracking-tight text-balance"><span role="alert">{t.areaError[state.problem]}</span></h1>
           {state.problem !== "not-found" && (
             <button type="button" className="button w-fit" onClick={() => (setState({}), setTurn(turn + 1))}>{t.tryAgain}</button>
           )}
@@ -80,11 +80,18 @@ export function AreaGate({ id, children }: { id: string; children: (area: Area) 
         </>
       ) : (
         <>
-          <h1 className="font-display text-3xl leading-tight font-extrabold tracking-tight">{seen.get(id) ?? "Dry Way Home"}</h1>
-          <svg viewBox="0 0 300 40" className="waiting w-full" aria-hidden fill="none">
-            <path d="M12 20H262" stroke="var(--ink)" strokeWidth="6" strokeLinecap="round" strokeDasharray="0 14" />
-            <circle cx="12" cy="20" r="8" fill="#fff" stroke="var(--ink)" strokeWidth="5" />
-            <path d="M280 36V4h16l-4 6 4 6h-13V36z" fill="var(--ink)" />
+          <h1 className="font-display text-4xl leading-none font-black tracking-tight text-balance">{seen.get(id) ?? "Dry Way Home"}</h1>
+          {/* An empty board: the same ground, street and walk the map is about to show. */}
+          <svg viewBox="0 0 300 130" className="w-full rounded-xl" aria-hidden fill="none">
+            <path d="M0 0H300V130H0Z" fill="var(--land)" />
+            <g strokeWidth="11">
+              <path d="M-9 68H310M72-9V140M190-9V68M136 68V140" stroke="var(--shade)" transform="translate(2 3)" />
+              <path d="M-9 68H310M72-9V140M190-9V68M136 68V140" stroke="var(--street)" />
+            </g>
+            <path d="M30 68H262" stroke="#fff" strokeWidth="11" strokeLinecap="round" />
+            <path d="M30 68H262" className="waiting" stroke="var(--ink)" strokeWidth="6" strokeLinecap="round" strokeDasharray="0 13" />
+            <circle cx="30" cy="68" r="9" fill="#fff" stroke="var(--ink)" strokeWidth="5" />
+            <path d="M260 68V34h20l-5 7 5 7h-17V68z" fill="var(--ink)" stroke="#fff" strokeWidth="2" paintOrder="stroke" />
           </svg>
           <p role="status" className="text-lg">{state.retrying ? t.retrying : t.loadingArea}</p>
         </>

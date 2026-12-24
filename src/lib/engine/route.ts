@@ -339,21 +339,29 @@ export function walkCorners(net: Net) {
   return streetCorners(net).filter((n) => (length.get(n) ?? Infinity) <= HALF_MILE).sort((a, b) => a - b);
 }
 
+export interface Corner {
+  at: Pt;
+  /** Meters to school. */
+  walk: number;
+  /** `cross` = the shortest walk crosses a zone. `around` = it does, and another way stays out. `clear` = no crossing found. */
+  kind: "clear" | "cross" | "around";
+}
+
+/** Every street corner within a half-mile walk, and what its shortest walk to school does. */
+export function cornerMarks(net: Net): Corner[] {
+  const { length, dry, crosses } = crossers(net);
+  return streetCorners(net).flatMap((n): Corner[] => {
+    const walk = length.get(n);
+    if (walk === undefined || walk > HALF_MILE) return [];
+    return [{ at: net.area.nodes[n], walk, kind: !crosses(n) ? "clear" : dry.has(n) ? "around" : "cross" }];
+  });
+}
+
 /** Of the street corners within a half-mile walk, how many shortest walks cross a zone? */
 export function cornersNearby(net: Net) {
-  const { length, dry, crosses } = crossers(net);
-  let total = 0;
-  let crossing = 0;
-  let around = 0; // of the crossing ones, how many have a way that stays out
-  for (const n of streetCorners(net)) {
-    const d = length.get(n);
-    if (d === undefined || d > HALF_MILE) continue;
-    total++;
-    if (!crosses(n)) continue;
-    crossing++;
-    if (dry.has(n)) around++;
-  }
-  return { total, crossing, around };
+  const marks = cornerMarks(net);
+  const around = marks.filter((m) => m.kind === "around").length; // of the crossing ones, how many have a way that stays out
+  return { total: marks.length, crossing: marks.filter((m) => m.kind !== "clear").length, around };
 }
 
 /**

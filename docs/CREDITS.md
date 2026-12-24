@@ -9,12 +9,14 @@ All application code in this repo was written new for this project, starting Dec
 - The national count and the flood comparison were worked out in a separate data project of mine, which is not public. `scripts/national.ts` copies only the totals.
 - Streets, paths and public places: OpenStreetMap contributors, ODbL 1.0, read through the Overpass API.
 
+- The model on the front page (`public/model`) is a picture I made from data in this repo and OpenStreetMap, in Blender 5.3, with `scripts/hero`. Streets, water and the zone come from `data/sample-area.json`. Building outlines, trees and fields are © OpenStreetMap contributors, ODbL 1.0, read December 24, 2026 at 08:26 UTC. Roof shapes are made up, and so are heights unless OpenStreetMap has them. The ground is flat in the model. No picture was made by an image AI.
+
 - The saved maps in `answer-key/inputs` come from the same OpenStreetMap and FEMA sources.
 - Terms for each source: [LICENSE-DATA.md](../LICENSE-DATA.md).
 
 ## Libraries
-- Next.js, React, Tailwind CSS (MIT). Vitest and tsx (MIT). Playwright (Apache 2.0). axe-core (MPL 2.0). TypeScript (Apache 2.0). The programs in `answer-key/` use Shapely and NumPy (BSD), pyproj (MIT), certifi (MPL 2.0) and Python.
-- Fonts: Gabarito and Hanken Grotesk (SIL Open Font License), through Fontsource.
+- Next.js, React, Tailwind CSS (MIT). Vitest and tsx (MIT). Playwright (Apache 2.0). axe-core (MPL 2.0). TypeScript (Apache 2.0). The programs in `answer-key/` use Shapely and NumPy (BSD), pyproj (MIT), certifi (MPL 2.0) and Python. `scripts/hero` uses Blender as a Python module (GPL), Shapely and Pillow; none of it ships with the app.
+- Fonts: Overpass and Hanken Grotesk (SIL Open Font License), through Fontsource.
 
 ## AI use
-Claude Code wrote the code, the second program in `answer-key/`, the tests, the data scripts and the page text from a plan made by Vedhanth and his planning assistant. AI subagents (Claude) reviewed the code and scored drafts as pretend judges; none of them is a person. The app itself calls no AI model.
+Claude Code wrote the code (including the Blender script behind the model picture), the second program in `answer-key/`, the tests, the data scripts and the page text from a plan made by Vedhanth and his planning assistant. AI subagents (Claude) reviewed the code and scored drafts as pretend judges; none of them is a person. The app itself calls no AI model.

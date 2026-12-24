@@ -1,0 +1,261 @@
+{
+ "city": "Boulder",
+ "state": "CO",
+ "missing": [
+  "Nevin Platt Middle School"
+ ],
+ "schools": [
+  {
+   "id": "080249000101",
+   "name": "Boulder High School",
+   "inZone": 1,
+   "corners": 80,
+   "cross": 80,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000116",
+   "name": "Foothill Elementary School",
+   "inZone": 0,
+   "corners": 44,
+   "cross": 44,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000104",
+   "name": "Manhattan Middle School of the Arts and Academics",
+   "inZone": 0,
+   "corners": 37,
+   "cross": 37,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000110",
+   "name": "Crest View Elementary School",
+   "inZone": 0,
+   "corners": 44,
+   "cross": 40,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000128",
+   "name": "Creekside Elementary School at Martin Park",
+   "inZone": 0,
+   "corners": 61,
+   "cross": 40,
+   "around": 5,
+   "read": "2026-12-23"
+  },
+  {
+   "id": "080249000115",
+   "name": "Flatirons Elementary School",
+   "inZone": 0,
+   "corners": 81,
+   "cross": 10,
+   "around": 43,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249001630",
+   "name": "Boulder Community School/Integrated Studies",
+   "inZone": 0,
+   "corners": 44,
+   "cross": 27,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249001243",
+   "name": "High Peaks Elementary School",
+   "inZone": 0,
+   "corners": 44,
+   "cross": 27,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000099",
+   "name": "Bear Creek Elementary School",
+   "inZone": 0,
+   "corners": 47,
+   "cross": 23,
+   "around": 5,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000112",
+   "name": "Eisenhower Elementary School",
+   "inZone": 0,
+   "corners": 38,
+   "cross": 12,
+   "around": 5,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000465",
+   "name": "New Vista High School",
+   "inZone": 0,
+   "corners": 56,
+   "cross": 25,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249001227",
+   "name": "Community Montessori School",
+   "inZone": 0,
+   "corners": 60,
+   "cross": 23,
+   "around": 2,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000106",
+   "name": "Casey Middle School",
+   "inZone": 0,
+   "corners": 65,
+   "cross": 10,
+   "around": 12,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000109",
+   "name": "Columbine Elementary School",
+   "inZone": 0,
+   "corners": 65,
+   "cross": 21,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000108",
+   "name": "Centennial Middle School",
+   "inZone": 0,
+   "corners": 27,
+   "cross": 7,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249006199",
+   "name": "Horizons K-8 School",
+   "inZone": 0,
+   "corners": 51,
+   "cross": 10,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000139",
+   "name": "Whittier Elementary School",
+   "inZone": 0,
+   "corners": 98,
+   "cross": 16,
+   "around": 1,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249006571",
+   "name": "Mapleton Early Childhood Center",
+   "inZone": 0,
+   "corners": 97,
+   "cross": 12,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249001517",
+   "name": "Summit Middle Charter School",
+   "inZone": 0,
+   "corners": 33,
+   "cross": 1,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249001219",
+   "name": "Arapahoe Ridge High School",
+   "inZone": 0,
+   "corners": 2,
+   "cross": 0,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249001631",
+   "name": "Boulder Prep Charter High School",
+   "inZone": 0,
+   "corners": 13,
+   "cross": 0,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249006463",
+   "name": "Boulder Universal",
+   "inZone": 0,
+   "corners": 2,
+   "cross": 0,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000111",
+   "name": "Douglass Elementary School",
+   "inZone": 0,
+   "corners": 8,
+   "cross": 0,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000114",
+   "name": "Fairview High School",
+   "inZone": 0,
+   "corners": 36,
+   "cross": 0,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000118",
+   "name": "Heatherwood Elementary School",
+   "inZone": 0,
+   "corners": 48,
+   "cross": 0,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000129",
+   "name": "Mesa Elementary School",
+   "inZone": 0,
+   "corners": 48,
+   "cross": 0,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000134",
+   "name": "Southern Hills Middle School",
+   "inZone": 0,
+   "corners": 19,
+   "cross": 0,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000135",
+   "name": "University Hill Elementary School",
+   "inZone": 0,
+   "corners": 45,
+   "cross": 0,
+   "around": 0,
+   "read": "2026-12-24"
+  }
+ ]
+}

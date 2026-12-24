@@ -4,18 +4,19 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { COPY, verdict } from "@/lib/copy";
 import { projector } from "@/lib/engine/geometry";
-import { answer as solve, cornersNearby, exampleStart, prepare } from "@/lib/engine/route";
+import { answer as solve, cornerMarks, exampleStart, prepare } from "@/lib/engine/route";
 import { cityName, distance, schoolName } from "@/lib/format";
 import { useLang, usePlan } from "@/lib/store";
 import { HALF, type Area, type Pt } from "@/lib/types";
 import { SchoolSearch } from "./SchoolSearch";
 import { useClock } from "./useClock";
-import { drawTime, frame, keep, progress, WalkMap, ZoneKey, type View } from "./WalkMap";
+import { Mark } from "./WalkDots";
+import { drawTime, frame, keep, MARK, progress, WalkMap, ZoneKey, type View } from "./WalkMap";
 
 /** A location that could be off by more than this many meters is not good enough to start a walk from. */
 const ROUGH = 100;
 
-const MARK = { "usual-dry": "text-ink", "dry-found": "text-dry", none: "text-wet", unknown: "text-ink" };
+const TONE = { "usual-dry": "text-ink", "dry-found": "text-dry", none: "text-wet", unknown: "text-ink" };
 
 /** The map, the drawing and the answer. With `headline`, it waits behind the headline for one tap. */
 export function WalkStage({ area, headline, found }: { area: Area; headline?: number; found?: { schools: number; k: number; n: number; dry: number } | null }) {
@@ -24,7 +25,9 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
   const { plan, save } = usePlan(area.school.id);
   const net = useMemo(() => prepare(area), [area]);
   const example = useMemo(() => exampleStart(net), [net]);
-  const corners = useMemo(() => cornersNearby(net), [net]);
+  const marks = useMemo(() => cornerMarks(net), [net]);
+  const corners = { total: marks.length, crossing: marks.filter((m) => m.kind !== "clear").length, around: marks.filter((m) => m.kind === "around").length };
+  const [showing, setShowing] = useState(false);
   // The front page always opens on its own example, so one tap shows the same walk to everybody.
   const [mine, setMine] = useState<Pt | null>(null);
   const saved = headline === undefined ? plan.start : null;
@@ -78,6 +81,13 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
     );
   };
   const zoom = (f: number) => setMoved(keep({ ...view, span: view.span * f }, area));
+  const showAll = () => {
+    setShowing(!showing);
+    if (showing) return setMoved(null);
+    setMoved(keep(frame([[0, 0], ...marks.map((m) => m.at)], 1.2), area));
+    // On a phone the map is above the words.
+    document.querySelector("[role=application]")?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
   const own = mine ?? saved;
   const words = result && verdict(result, lang);
   const id = area.school.id;
@@ -96,6 +106,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
           clock={running ? clock : 0}
           lang={lang}
           quiet={waiting}
+          corners={showing && done ? marks : undefined}
           under={70}
         />
         {!waiting && (
@@ -145,7 +156,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
               </>
             ) : words ? (
               <div className="grid gap-2" data-testid="result" data-kind={result!.kind}>
-                <h2 className={`font-display text-[2.6rem] leading-[0.98] font-black tracking-tight text-balance ${MARK[result!.kind]}`}>{words.title}</h2>
+                <h2 className={`font-display text-[2.6rem] leading-[0.98] font-black tracking-tight text-balance ${TONE[result!.kind]}`}>{words.title}</h2>
                 <p className="text-lg">{words.body}</p>
                 {(result!.kind === "none" || (result!.kind === "unknown" && !!result!.usual?.wetLength)) && <p className="text-lg font-semibold">{t.noWay}</p>}
                 {(result!.kind === "usual-dry" || result!.kind === "dry-found") && <p className="font-semibold">{t.notAll}</p>}
@@ -173,7 +184,25 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
                 <p className="text-[15px]">{t.tapPrivate}</p>
               </div>
 
-              {corners.crossing > 0 && <p>{t.corners(corners.crossing, corners.total)} {(corners.around > 0 || result!.kind !== "dry-found") && t.around(corners.around, corners.crossing)}</p>}
+              {corners.crossing > 0 && (
+                <div className="grid gap-2">
+                  <p>{t.corners(corners.crossing, corners.total)} {(corners.around > 0 || result!.kind !== "dry-found") && t.around(corners.around, corners.crossing)}</p>
+                  {showing && (
+                    <ul className="grid gap-1 text-[15px]">
+                      {(["cross", "around", "clear"] as const).map((k) => {
+                        const n = marks.filter((m) => m.kind === k).length;
+                        return n > 0 && (
+                          <li key={k} className="flex items-baseline gap-2">
+                            <svg viewBox="0 0 14 14" className="h-4 w-4 shrink-0 self-center" aria-hidden><Mark kind={MARK[k]} x={7} y={7} /></svg>
+                            <span><strong className="tabular-nums">{n}</strong> {t.cornerKey[k]}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                  <button type="button" className="link w-fit" aria-pressed={showing} onClick={showAll}>{showing ? t.hideCorners : t.showCorners}</button>
+                </div>
+              )}
               {found && (
                 <p>
                   {t.found(found.schools, found.k, found.n, found.dry)} <Link href="/method" className="link">{t.foundLink}</Link>

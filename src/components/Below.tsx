@@ -20,6 +20,7 @@ export function Below({ near, inside, schools, crosses, none }: Record<"near" | 
         <p>{t.nearWalks(schools, crosses.k, crosses.n, none)}</p>
         <Link href={`/school/${NO_WAY}`} className="link w-fit">{t.nearNone}</Link>
         <p>{t.nearExample}</p>
+        <Link href="/city" className="link w-fit">{t.cityLink}</Link>
         <Link href="/method" className="link w-fit">{t.methodLink}</Link>
       </div>
     </section>

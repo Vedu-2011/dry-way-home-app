@@ -6,13 +6,13 @@
   --peach: #f6e3bd;
   --land: #e6c181;
   --street: #fbeed4;
-  --zone: #1c8d95;
-  --zone-line: #4fb3b6;
-  --bank: #0c565f;
+  --zone: #1f74ab;
+  --zone-line: #5fa9d2;
+  --bank: #0d3f66;
   --lip: #f8dfae;
   --shade: #b98f4e;
-  --water: #2b8f9c;
-  --deep: #0b5a64;
+  --water: #3f93c4;
+  --deep: #0c466b;
   --wet: #c4260b;
   --dry: #0a5c3c;
 }
@@ -36,6 +36,7 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 
 /* The map is a scale model. Its pictures are placed in meters, so they stay under the drawing at every zoom. */
 .town { position: relative; overflow: hidden; container-type: size; }
+.ground { position: absolute; inset: 0; }
 .town.town-fill { position: absolute; inset: 0; }
 .model {
   --x0: -420; --y1: 330; --w: 900; --h: 1050; --m: calc(100cqmin / var(--span));
@@ -51,12 +52,15 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 .hint { animation: hint 420ms cubic-bezier(0.23, 1, 0.32, 1) 1150ms backwards; }
 @keyframes hint { from { opacity: 0; } }
 
+.corner { animation: corner 320ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+@keyframes corner { from { transform: scale(0.4); opacity: 0; } }
+
 /* The paper the headline sits on, with the model running out from under it. */
 .hero { background: radial-gradient(120% 60% at 0% 100%, #ffe2a0, transparent 70%), var(--paper); }
-.hero .town { mask-image: linear-gradient(180deg, #000 82%, transparent); }
+.hero .ground { mask-image: linear-gradient(180deg, #000 82%, transparent); }
 @media (min-width: 1024px) {
   .hero { background: radial-gradient(60% 90% at 0% 100%, #ffdf98, transparent 75%), var(--paper); }
-  .hero .town { mask-image: linear-gradient(90deg, transparent, #000 34%); }
+  .hero .ground { mask-image: linear-gradient(90deg, transparent, #000 34%); }
   .stage { display: grid; grid-template-columns: 1fr minmax(400px, 30vw); height: 100svh; }
 }
 
@@ -83,7 +87,7 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 .heading { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
 .waiting { animation: breathe 1.6s ease-in-out infinite alternate; }
 @keyframes breathe { from { opacity: 0.75; } }
-@media (prefers-reduced-motion: reduce) { .waiting, .rise, .hint { animation: none; } .model-dry { display: none; } .button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .waiting, .rise, .hint, .corner { animation: none; } .model-dry { display: none; } .button { transition: none; } }
 
 .print-only { display: none; }
 @media print {

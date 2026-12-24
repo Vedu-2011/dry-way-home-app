@@ -1,0 +1,30 @@
+﻿School,Federal school ID,School point in high-risk zone,Street corners within a half-mile walk,Corners whose shortest walk crosses,Of those with another way that stays out,Maps read
+Boulder High School,080249000101,yes,80,80,0,2026-12-24
+Foothill Elementary School,080249000116,no,44,44,0,2026-12-24
+Manhattan Middle School of the Arts and Academics,080249000104,no,37,37,0,2026-12-24
+Crest View Elementary School,080249000110,no,44,40,0,2026-12-24
+Creekside Elementary School at Martin Park,080249000128,no,61,45,5,2026-12-23
+Flatirons Elementary School,080249000115,no,81,53,43,2026-12-24
+Boulder Community School/Integrated Studies,080249001630,no,44,27,0,2026-12-24
+High Peaks Elementary School,080249001243,no,44,27,0,2026-12-24
+Bear Creek Elementary School,080249000099,no,47,28,5,2026-12-24
+Eisenhower Elementary School,080249000112,no,38,17,5,2026-12-24
+New Vista High School,080249000465,no,56,25,0,2026-12-24
+Community Montessori School,080249001227,no,60,25,2,2026-12-24
+Casey Middle School,080249000106,no,65,22,12,2026-12-24
+Columbine Elementary School,080249000109,no,65,21,0,2026-12-24
+Centennial Middle School,080249000108,no,27,7,0,2026-12-24
+Horizons K-8 School,080249006199,no,51,10,0,2026-12-24
+Whittier Elementary School,080249000139,no,98,17,1,2026-12-24
+Mapleton Early Childhood Center,080249006571,no,97,12,0,2026-12-24
+Summit Middle Charter School,080249001517,no,33,1,0,2026-12-24
+Arapahoe Ridge High School,080249001219,no,2,0,0,2026-12-24
+Boulder Prep Charter High School,080249001631,no,13,0,0,2026-12-24
+Boulder Universal,080249006463,no,2,0,0,2026-12-24
+Douglass Elementary School,080249000111,no,8,0,0,2026-12-24
+Fairview High School,080249000114,no,36,0,0,2026-12-24
+Heatherwood Elementary School,080249000118,no,48,0,0,2026-12-24
+Mesa Elementary School,080249000129,no,48,0,0,2026-12-24
+Southern Hills Middle School,080249000134,no,19,0,0,2026-12-24
+University Hill Elementary School,080249000135,no,45,0,0,2026-12-24
+"Counts corners, not children. Streets outside the zone can still flood. Data: NCES 2024-25, FEMA, © OpenStreetMap contributors (ODbL)"
