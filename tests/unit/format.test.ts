@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import { letter } from "../../src/lib/copy";
 import { cityName, schoolName } from "../../src/lib/format";
 
 /** Real names from the federal list, except where a line says otherwise. */
@@ -40,4 +41,11 @@ test("names in capitals get the capitals people write", () => {
   expect(cityName({ city: "MCALLEN", state: "TX" })).toBe("McAllen, TX");
   expect(cityName({ city: "MC COOK", state: "NE" })).toBe("Mc Cook, NE");
   expect(cityName({ city: "O'FALLON", state: "MO" })).toBe("O'Fallon, MO");
+});
+
+test("the letter says the same thing about the family in both languages", () => {
+  const facts = { school: "Alcott Elementary", inZone: 2 as const, total: 10, crossing: 0, avoid: [], date: "x" };
+  expect(letter(facts, "en")).toContain("My family walks to and from school.");
+  // Not "Mis hijos": a parent may have one child.
+  expect(letter(facts, "es")).toContain("Mi familia va a la escuela y regresa a pie.");
 });
