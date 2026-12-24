@@ -54,8 +54,9 @@ async function keepAll(area: Area): Promise<boolean> {
       stop();
       await cache.put(url, res);
     }
-    await navigator.storage?.persist?.().catch(() => false);
     stop();
+    // Asks the browser not to clear the files by itself. Firefox can leave this unanswered, and they are saved either way.
+    navigator.storage?.persist?.().catch(() => false);
     return true;
   } catch {
     return false;

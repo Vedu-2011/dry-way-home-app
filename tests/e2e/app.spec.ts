@@ -1,3 +1,5 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import AxeBuilder from "@axe-core/playwright";
 import answerKey from "../../data/answer-key.json" with { type: "json" };
 import near from "../../data/flood-check.json" with { type: "json" };
@@ -214,6 +216,89 @@ test("says what went wrong when a map server is down, and tries again", async ({
   await expect(page.getByText(/couldn’t find that school/)).toBeVisible();
 });
 
+const NO_LINE = "999999999997";
+test("a line that goes silent while a map loads ends in plain words and Try again", async ({ page }) => {
+  let silent = true;
+  await page.route("**/areas/*.json", (r) => (silent ? undefined : r.fulfill({ json: SAMPLE_AREA })));
+  await page.clock.install();
+  await page.goto(`/school/${NO_LINE}`);
+  await expect(page.getByText(COPY.en.loadingArea)).toBeVisible();
+  await page.clock.fastForward(29_000);
+  await expect(page.getByText(COPY.en.loadingArea)).toBeVisible();
+  await page.clock.fastForward(2_000);
+  await expect(page.getByRole("alert").filter({ hasText: COPY.en.areaError.slow })).toBeVisible();
+  await expect(result(page)).toHaveCount(0);
+  silent = false;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(result(page)).toBeVisible({ timeout: 15_000 });
+});
+
+test("a silent map lookup gets the full minute the page promises, and no more", async ({ page }) => {
+  await page.route("**/areas/*.json", (r) => r.fulfill({ status: 404, body: "" }));
+  const asked = page.waitForRequest(`**/api/area/${NO_LINE}`);
+  await page.route("**/api/area/*", () => {});
+  await page.clock.install();
+  await page.goto(`/school/${NO_LINE}`);
+  await asked;
+  await page.clock.fastForward(50_000);
+  await expect(page.getByText(COPY.en.loadingArea)).toBeVisible();
+  await page.clock.fastForward(10_000);
+  await expect(page.getByRole("alert").filter({ hasText: COPY.en.areaError.slow })).toBeVisible();
+});
+
+test("a map that stops halfway through is not waited for either", async ({ page }) => {
+  let halfway = () => {};
+  const began = new Promise<void>((yes) => (halfway = yes));
+  const server = createServer((_, res) => (res.writeHead(200, { "Content-Type": "application/json" }), res.write('{"school":', () => halfway())));
+  await new Promise<void>((up) => server.listen(0, "127.0.0.1", up));
+  try {
+    await page.route("**/areas/*.json", (r) => r.continue({ url: `http://127.0.0.1:${(server.address() as AddressInfo).port}/` }));
+    await page.clock.install();
+    await page.goto(`/school/${NO_LINE}`);
+    await began;
+    await page.clock.fastForward(31_000);
+    await expect(page.getByRole("alert").filter({ hasText: COPY.en.areaError.slow })).toBeVisible();
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
+});
+
+test("a line that goes silent during a search says so, and Try again works", async ({ page }) => {
+  let silent = true;
+  await page.route("**/areas/*.json", (r) => r.fulfill({ status: 404, body: "" }));
+  await page.route("**/api/area/*", (r) => r.fulfill({ status: 404, json: { error: "not-found" } }));
+  await page.route("**/api/schools?*", (r) => (silent ? undefined : r.fulfill({ json: { schools: [{ id: "062664004012", name: "Bel Aire Park Elementary", city: "Napa", state: "CA", lat: 38.3, lon: -122.3 }] } })));
+  await page.clock.install();
+  await page.goto(`/school/${NO_LINE}`);
+  const asked = page.waitForRequest("**/api/schools?*");
+  await page.getByLabel("School name and city").fill("Bel Aire Napa");
+  await page.clock.fastForward(400);
+  await asked;
+  await page.clock.fastForward(18_000);
+  await expect(page.getByText(COPY.en.searching)).toBeVisible();
+  await page.clock.fastForward(3_000);
+  await expect(page.getByText(COPY.en.searchSlow)).toBeVisible();
+  await expect(page.getByText(COPY.en.searching)).toHaveCount(0);
+  silent = false;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await page.clock.fastForward(400);
+  await expect(page.getByRole("link", { name: /Bel Aire Park/ })).toBeVisible();
+});
+
+for (const [w, h] of [[375, 812], [375, 667], [393, 659], [360, 640]])
+  for (const lang of ["es", "en"] as const)
+    test(`the headline never covers the start label: ${w}x${h} ${lang}`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto("/");
+      if (lang === "es") await page.getByRole("button", { name: "Español" }).click();
+      await expect(page.locator("h1")).toContainText(COPY[lang].headline("")[1]);
+      const label = page.locator("svg text").filter({ hasText: new RegExp(`^${COPY[lang].start}$`) }).first();
+      const bottom = await label.evaluate((e) => e.getBoundingClientRect().bottom);
+      // Polled, because the words slide in.
+      await expect.poll(() => page.locator("h1").evaluate((e) => e.getBoundingClientRect().top)).toBeGreaterThan(bottom);
+    });
+
 test("one dropped request is tried again without asking", async ({ page }) => {
   let asked = 0;
   await page.route("**/api/area/999999999998", (r) => r.fulfill(++asked < 2 ? { status: 502, json: { error: "streets" } } : { json: SAMPLE_AREA }));
@@ -364,6 +449,15 @@ test("a saved plan opens with no internet", async ({ page, context }) => {
   await expect(tab.getByLabel("Name 1")).toHaveCount(0);
   await tab.goto(`/plan/${SAMPLE}`);
   await expect(tab.getByLabel("Name 1")).toHaveValue("");
+});
+
+test("Saved shows even when the browser never answers the storage question, as in Firefox", async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.storage.persist = () => ((window as { asked?: boolean }).asked = true, new Promise(() => {}));
+  });
+  await page.goto(`/plan/${SAMPLE}`);
+  await expect(page.getByTestId("offline")).toContainText("Saved", { timeout: 20_000 });
+  expect(await page.evaluate(() => (window as { asked?: boolean }).asked)).toBe(true);
 });
 
 test("erasing one tab's plan empties the plan in another tab", async ({ page, context }) => {

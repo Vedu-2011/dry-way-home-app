@@ -8,23 +8,41 @@ import { SchoolSearch, seen } from "./SchoolSearch";
 type Problem = keyof (typeof COPY)["en"]["areaError"];
 const loaded = new Map<string, Area>();
 
-async function load(id: string, onRetry: () => void, tries = 1): Promise<Area> {
+// A line that goes silent never fails by itself, so the page has to stop waiting. The words on screen promise a minute,
+// which is also the server's own limit. A ready-made file needs no other server, so it gets less.
+const FILE_WAIT = 30_000;
+const WAIT = 60_000;
+
+async function load(id: string, onRetry: () => void, tries = 1, until = Date.now() + WAIT): Promise<Area> {
   const had = loaded.get(id);
   if (had) return had;
   const began = Date.now();
-  const get = (url: string) => fetch(url).catch(() => Promise.reject("offline"));
-  let res = await get(`/areas/${id}.json`);
-  if (!res.ok) res = await get(`/api/area/${id}`);
-  const data = await res.json().catch(() => ({ error: "unknown" }));
+  const get = async (url: string, most: number) => {
+    const stop = new AbortController();
+    const limit = setTimeout(() => stop.abort(), Math.min(most, until - Date.now()));
+    try {
+      const res = await fetch(url, { signal: stop.signal });
+      // The line can also go silent halfway through the file.
+      const data = await res.json().catch((e) => (res.ok ? Promise.reject(e) : { error: "unknown" }));
+      return { ok: res.ok, status: res.status, data };
+    } catch {
+      return { ok: false, status: 0, data: { error: stop.signal.aborted ? "slow" : "offline" } };
+    } finally {
+      clearTimeout(limit);
+    }
+  };
+  let res = await get(`/areas/${id}.json`, FILE_WAIT);
+  if (!res.ok && res.status) res = await get(`/api/area/${id}`, WAIT);
+  const { data } = res;
   if (!res.ok) {
-    // FEMA or the street server is down. A plan saved on this device still opens.
+    // FEMA, the street server or this device's own line is down. A plan saved on this device still opens.
     const kept = await (window.caches?.match(`/areas/${id}.json`) ?? Promise.resolve(undefined)).catch(() => undefined);
     if (kept) return kept.json();
     // These servers drop a request now and then, and a second try often works. After a slow failure they are down, so say so.
     if (res.status >= 500 && tries > 0 && Date.now() - began < 12_000) {
       onRetry();
       await new Promise((r) => setTimeout(r, 1500));
-      return load(id, onRetry, tries - 1);
+      return load(id, onRetry, tries - 1, until);
     }
     throw data.error;
   }

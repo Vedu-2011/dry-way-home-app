@@ -9,7 +9,10 @@ import type { School } from "@/lib/types";
 /** Names from the last search, so the next page can say which school it is getting. */
 export const seen = new Map<string, string>();
 
-type State = { q: string; list: School[]; loose?: boolean; close?: boolean; error?: boolean; unfinished?: boolean; matched?: boolean } | null;
+/** A line that goes silent never fails by itself. The server gives up on the federal list after 15 seconds. */
+const WAIT = 20_000;
+
+type State = { q: string; list: School[]; loose?: boolean; close?: boolean; error?: boolean; slow?: boolean; unfinished?: boolean; matched?: boolean } | null;
 
 export function SchoolSearch({ autoFocus }: { autoFocus?: boolean }) {
   const [lang] = useLang();
@@ -29,6 +32,10 @@ export function SchoolSearch({ autoFocus }: { autoFocus?: boolean }) {
     if (!long) return;
     const stop = new AbortController();
     const wait = setTimeout(async () => {
+      const limit = setTimeout(() => {
+        setFound({ q, list: [], error: true, slow: true });
+        stop.abort();
+      }, WAIT);
       try {
         const res = await fetch(`/api/schools?q=${encodeURIComponent(q)}`, { signal: stop.signal });
         const data = await res.json();
@@ -36,6 +43,8 @@ export function SchoolSearch({ autoFocus }: { autoFocus?: boolean }) {
         setFound({ q, list: data.schools ?? [], loose: data.loose, close: data.close, error: !res.ok, unfinished: data.unfinished, matched: data.matched });
       } catch {
         if (!stop.signal.aborted) setFound({ q, list: [], error: true });
+      } finally {
+        clearTimeout(limit);
       }
     }, 300);
     return () => {
@@ -62,7 +71,7 @@ export function SchoolSearch({ autoFocus }: { autoFocus?: boolean }) {
         {long && !fresh && <p className="py-2">{t.searching}</p>}
         {(fresh?.error || fresh?.unfinished) && (
           <p className="py-2">
-            {fresh.error ? t.searchError : t.searchUnfinished}{" "}
+            {fresh.slow ? t.searchSlow : fresh.error ? t.searchError : t.searchUnfinished}{" "}
             <button type="button" className="link" onClick={() => (setFound(null), setAgain(again + 1))}>{t.tryAgain}</button>
           </p>
         )}

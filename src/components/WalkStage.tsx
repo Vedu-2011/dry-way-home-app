@@ -114,7 +114,8 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
 
       {waiting ? (
         <div className="hero absolute inset-0 grid content-end p-5 pb-9 sm:p-10 lg:content-center lg:p-16">
-          <h1 className={`max-w-[14ch] font-display ${lang === "es" ? "text-[clamp(2.9rem,7vw,8.2rem)]" : "text-[clamp(3.1rem,8.6vw,10rem)]"} leading-[0.92] font-black tracking-[-0.035em] text-balance`}>
+          {/* On a short phone screen the words shrink with the height, so they never cover the "Start" label on the map. */}
+          <h1 className={`max-w-[14ch] font-display ${lang === "es" ? "text-[clamp(min(2.9rem,6.2svh),7vw,8.2rem)]" : "text-[clamp(3.1rem,8.6vw,10rem)] max-[380px]:text-[min(3.1rem,6.2svh)]"} leading-[0.92] font-black tracking-[-0.035em] text-balance`}>
             {t.headline(headline.toLocaleString("en-US")).map((s) => <span key={s} className="block rise">{s}</span>)}
           </h1>
           {lost && <p role="alert" className="mt-4 max-w-md font-semibold">{t.areaError.offline}</p>}
