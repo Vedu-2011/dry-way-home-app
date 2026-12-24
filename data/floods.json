@@ -4,6 +4,8 @@
  "to": 2025,
  "offMap": 1175,
  "spots": 9377,
+ "outside": 2717,
+ "outsidePct": 29,
  "far": 1227,
  "farPct": 13.1
 }

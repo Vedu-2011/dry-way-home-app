@@ -110,7 +110,7 @@ const en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods
     {
       h: "What it can miss",
       p: [
-        "FEMA’s zones leave out most flash floods and street flooding. A walk outside the zone can still be under water.",
+        "FEMA maps largely leave out flash floods, and streets outside the zone can still flood. A walk outside the zone can still be under water.",
         "The school is one point from the federal list, and that point can sit away from the door. Some paths, gates and sidewalks aren’t on the street map.",
         "Between your start and the nearest street it draws a straight line. That line never crosses mapped water, freeways or train tracks, but it can’t see fences or private yards.",
         "“Usual walk” means the shortest one on the map. Your family may walk another way. The walk home is the same streets in reverse.",
@@ -151,7 +151,7 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
     }] : []),
     ...(us ? [{
       h: "En todo el país",
-      p: [`Revisé ${n(us.schools)} escuelas públicas abiertas. El mapa digital de FEMA cubre ${n(us.mapped)}. De esas, ${us.inZonePct}% está en una zona de alto riesgo de inundación, y ${us.zoneNearPct}% tiene una a 800 m o menos, en línea recta. Es cerca de media milla en el mapa, no a pie.`],
+      p: [`Revisé ${n(us.schools)} escuelas públicas abiertas. El mapa digital de FEMA cubre ${n(us.mapped)}. De esas, el ${us.inZonePct}% está en una zona de alto riesgo de inundación, y ${us.zoneNearPct}% tiene una a 800 m o menos, en línea recta. Es cerca de media milla en el mapa, no a pie.`],
     }] : []),
     {
       h: "Qué pasó en inundaciones reales",
@@ -165,7 +165,7 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
       h: "Inundaciones reales cerca de escuelas",
       p: [
         `Miré ${c.cases.n} casos de una escuela de Estados Unidos con agua de inundación medida a 800 metros o menos, en ${c.floods} inundaciones reales. En ${c.cases.k} (${c.cases.pct}%, probablemente de ${c.cases.low}% a ${c.cases.high}%), parte de esa agua estaba a más de 30 metros fuera de la zona actual de alto riesgo de inundación de FEMA. Sin el huracán Ida son ${c.withoutIda.k} de ${c.withoutIda.n} (${c.withoutIda.pct}%). Los equipos eligen dónde medir, así que esto no es una calificación del mapa de FEMA.`,
-        `Después probé los caminos de esta aplicación. Tomé al azar ${c.walks.picked} escuelas cerca de agua así, y una esquina al azar cerca de cada una. ${c.walks.noCorner} no tenían una esquina tan cerca, y en ${c.walks.cannotTell} la aplicación no puede saber. Dijo que ${c.walks.n} de los caminos quedan fuera de la zona. ${c.walks.k} de ellos (${c.walks.pct}%, probablemente de ${c.walks.low}% a ${c.walks.high}%) pasan a 30 metros o menos de un punto donde los equipos marcaron agua por encima del suelo. Donde no encontró un camino que evite la zona, fueron ${c.walks.noWay.k} de ${c.walks.noWay.n}. Así que esta revisión no demuestra que quedar fuera de la zona aleje un camino del agua.`,
+        `Después probé los caminos de esta aplicación. Tomé al azar ${c.walks.picked} escuelas cerca de agua de inundación medida, y una esquina al azar cerca de cada una. ${c.walks.noCorner} no tenían una esquina tan cerca, y en ${c.walks.cannotTell} la aplicación no puede saber. Dijo que ${c.walks.n} de los caminos quedan fuera de la zona. ${c.walks.k} de ellos (${c.walks.pct}%, probablemente de ${c.walks.low}% a ${c.walks.high}%) pasan a 30 metros o menos de un punto donde los equipos marcaron agua por encima del suelo. Donde no encontró un camino que evite la zona, fueron ${c.walks.noWay.k} de ${c.walks.noWay.n}. Así que esta revisión no demuestra que quedar fuera de la zona mantenga un camino lejos del agua.`,
         "Una marca cerca no quiere decir que la escuela o el camino quedara bajo el agua. Elegí estas escuelas porque los equipos marcaron agua cerca, así que los números no dicen nada de una escuela cualquiera.",
       ],
     },
@@ -187,10 +187,10 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
     {
       h: "Qué se le puede escapar",
       p: [
-        "Las zonas de FEMA no incluyen la mayoría de las inundaciones repentinas ni las de calles. Un camino fuera de la zona también puede quedar bajo el agua.",
+        "Los mapas de FEMA dejan fuera gran parte de las inundaciones repentinas, y las calles fuera de la zona también se pueden inundar. Un camino fuera de la zona también puede quedar bajo el agua.",
         "La escuela es un solo punto de la lista federal, y ese punto puede estar lejos de la puerta. Faltan algunos senderos, portones y aceras en el mapa.",
         "Entre su punto de partida y la calle más cercana dibuja una línea recta. Esa línea nunca cruza agua, autopistas ni vías de tren del mapa, pero no puede ver cercas ni patios privados.",
-        "“Camino usual” es el más corto del mapa. Su familia puede usar otro. El regreso a casa es por las mismas calles, al revés.",
+        "“Camino usual” es el más corto del mapa. Su familia puede usar otro. El regreso a casa es por las mismas calles, en sentido contrario.",
       ],
     },
     {

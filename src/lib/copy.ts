@@ -68,7 +68,7 @@ const en = {
     unknown: "Something went wrong getting this map. Try again in a minute.",
   },
   tryAgain: "Try again",
-  safety: "For planning before a flood, not directions during one. Never walk or drive through flood water. Follow officials. FEMA maps miss flash floods and street flooding.",
+  safety: "For planning before a flood, not directions during one. Never walk or drive through flood water. Follow officials. FEMA maps largely leave out flash floods, and streets outside the zone can still flood.",
   streetByStreet: "Street by street",
   unnamed: "path with no name",
   offPath: "straight across to the nearest street, with no path on the map",
@@ -76,7 +76,7 @@ const en = {
   corners: (x: number, n: number) => `From ${x} of the ${n} street corners within a half-mile walk, the shortest way to school crosses the zone.`,
   around: (k: number, of: number): string => (k ? `From ${k} of those ${of}, another way stays out of it.` : "I can’t confirm a way around it from any of them."),
   noWay: "Don’t plan on walking when it floods. Plan a pickup, or waiting with school staff until officials say the streets are open.",
-  notAll: "That is not a promise. FEMA maps miss flash floods and street flooding.",
+  notAll: "That is not a promise. FEMA maps largely leave out flash floods, and streets outside the zone can still flood.",
   planExample: "This map uses an example corner, not yours.",
   planSetStart: "Set your start",
   planWalk: "The walk",
@@ -158,11 +158,11 @@ const es: Copy = {
   found: (schools, k, of, dry) => `No es solo esta escuela. Revisé una esquina al azar cerca de cada una de ${schools} escuelas al azar en Estados Unidos que tienen una esquina a media milla o menos a pie. Donde pude saberlo, ${k} de ${of} caminos (${((100 * k) / of).toFixed(1)}%) cruzan una zona de alto riesgo de inundación, y ${dry} de esos ${k} ${dry === 1 ? "tiene" : "tienen"} otro camino que queda fuera.`,
   foundLink: "Ver el conteo",
   near: "de las escuelas públicas de Estados Unidos en el mapa de FEMA tienen una zona de alto riesgo de inundación a 800 m o menos, en línea recta.",
-  nearIn: (pct) => `Solo ${pct}% está dentro de una.`,
+  nearIn: (pct) => `Solo el ${pct}% está dentro de una.`,
   nearWalks: (schools, k, of, none) => `Una línea recta no es un camino, así que dibujé un camino cerca de cada una de ${schools} escuelas al azar que tienen una esquina a media milla o menos a pie. Donde pude saberlo, ${k} de ${of} (${((100 * k) / of).toFixed(1)}%) cruzan una zona de alto riesgo de inundación, y para ${none} de esos ${k} el mapa no muestra ninguno que evite la zona. Por eso el plan empieza con quién recoge a su hijo o hija.`,
   nearNone: "Ver un caso donde ningún camino evita la zona",
-  nearExample: "El camino de arriba es real, desde una esquina que elegí porque su camino cruza la zona y hay otro que no la cruza. El regreso a casa es por las mismas calles, al revés.",
-  trySchool: "Busque su escuela",
+  nearExample: "El camino de arriba es real, desde una esquina que elegí porque su camino cruza la zona y hay otro que no la cruza. El regreso a casa es por las mismas calles, en sentido contrario.",
+  trySchool: "Busque la escuela de su hijo",
   makePlan: "Hacer mi plan familiar",
   writeSchool: "Escribir a la escuela",
   tapAgain: "Este es el punto de partida que eligió. Toque el mapa para moverlo.",
@@ -203,7 +203,7 @@ const es: Copy = {
     unknown: "Algo falló al preparar este mapa. Intente de nuevo en un minuto.",
   },
   tryAgain: "Intentar de nuevo",
-  safety: "Para planear antes de una inundación, no para guiarse durante una. Nunca camine ni maneje a través de aguas de inundación. Siga las instrucciones de las autoridades. Los mapas de FEMA no muestran las inundaciones repentinas ni las de calles.",
+  safety: "Para planear antes de una inundación, no para guiarse durante una. Nunca camine ni maneje a través de aguas de inundación. Siga las instrucciones de las autoridades. Los mapas de FEMA dejan fuera gran parte de las inundaciones repentinas, y las calles fuera de la zona también se pueden inundar.",
   streetByStreet: "Calle por calle",
   unnamed: "camino sin nombre",
   offPath: "línea recta hasta la calle más cercana, sin camino en el mapa",
@@ -211,7 +211,7 @@ const es: Copy = {
   corners: (x, n) => `Desde ${x} de las ${n} esquinas de calles a media milla o menos a pie, el camino más corto a la escuela cruza la zona.`,
   around: (k, of) => (k ? `Desde ${k} de esas ${of}, otro camino queda fuera.` : "No puedo confirmar cómo rodearla desde ninguna de ellas."),
   noWay: "No planee ir a pie si hay una inundación. Planee que alguien recoja a los niños, o que ellos esperen con el personal de la escuela hasta que las autoridades digan que las calles están abiertas.",
-  notAll: "Quedar fuera de la zona no es una garantía. Los mapas de FEMA no muestran las inundaciones repentinas ni las de calles.",
+  notAll: "Quedar fuera de la zona no es una garantía. Los mapas de FEMA dejan fuera gran parte de las inundaciones repentinas, y las calles fuera de la zona también se pueden inundar.",
   planExample: "Este mapa usa una esquina de ejemplo, no la suya.",
   planSetStart: "Marcar su punto de partida",
   planWalk: "El camino",
@@ -219,7 +219,7 @@ const es: Copy = {
   stay: "Si las calles están inundadas, espere con el personal de la escuela hasta que llegue esta persona",
   stayWhy: "Dé este nombre también a la oficina de la escuela. Pregunte quién está autorizado para recoger a su hijo o hija.",
   meet: "Si la escuela cierra temprano, nos vemos en",
-  second: "Si no podemos llegar, vamos a",
+  second: "Si no podemos llegar ahí, vamos a",
   pick: "Elija un lugar",
   other: "Otro lugar",
   otherLabel: "Nombre del lugar",
@@ -246,7 +246,7 @@ const es: Copy = {
     "Nunca camine ni maneje a través de aguas de inundación, aunque parezcan poco profundas.",
     "Si hay agua en la calle, dé la vuelta, regrese a donde está el personal de la escuela o a nuestro lugar de encuentro, y llame.",
     "Si alguien está en peligro, llame al 911.",
-    "Haga lo que digan las autoridades, los maestros y los guardias de cruce. Active las alertas de emergencia en su teléfono.",
+    "Haga lo que digan las autoridades, los maestros y los guardias escolares de cruce. Active las alertas de emergencia en su teléfono.",
   ],
   print: "Imprimir este plan",
   share: "Compartir como texto",
@@ -260,7 +260,7 @@ const es: Copy = {
   notFound: "Esa página no existe. Busque su escuela.",
   crashed: "Algo falló en esta página. Lo que escribió sigue guardado en este dispositivo.",
   backToWalk: "Volver al camino",
-  madeWith: (fema) => `Hecho con Dry Way Home con datos de FEMA y OpenStreetMap leídos el ${fema}.`,
+  madeWith: (fema) => `Hecho con Dry Way Home, con datos de FEMA y OpenStreetMap leídos el ${fema}.`,
   letterTitle: "Pídale a la escuela el plan que tiene para inundaciones",
   letterLabel: "Su carta. Cambie lo que quiera.",
   copy: "Copiar la carta",
@@ -268,7 +268,7 @@ const es: Copy = {
   letterNote: "Agregue usted la dirección de la escuela. Este sitio no envía nada.",
   place: {
     library: "biblioteca", community_centre: "centro comunitario", fire_station: "estación de bomberos", place_of_worship: "lugar de culto",
-    school: "escuela", park: "parque", townhall: "ayuntamiento",
+    school: "escuela", park: "parque", townhall: "municipalidad",
   },
 };
 
@@ -293,7 +293,7 @@ const REASONS: Record<Lang, Record<Reason, string>> = {
     unmapped: "Parte del camino está en terreno sin mapa de FEMA. Sin mapa no quiere decir sin riesgo.",
     "bridge-and-unmapped": "La única forma de rodear la zona es por un puente que pasa sobre ella y por terreno sin mapa de FEMA.",
     "no-path-near-start": "Desde ese punto de partida no encontré calle ni camino cercano en el mapa al que se llegue sin cruzar agua, una autopista o vías de tren. Toque más cerca de una calle.",
-    "no-path-near-school": "No hay calle ni camino en el mapa cerca del punto de esta escuela.",
+    "no-path-near-school": "No hay calle ni camino cerca de esta escuela en el mapa.",
     "not-connected": "Las calles del mapa no conectan este punto de partida con la escuela.",
     "outside-map": "Ese punto de partida está fuera del mapa. Toque a menos de una milla de la escuela.",
   },
@@ -347,7 +347,7 @@ export function letter(o: { school: string; inZone: 0 | 1 | 2 | 3; total: number
 
 Estimado personal de la oficina de ${o.school}:
 
-Mi familia va y viene de la escuela a pie. ${fact}${
+Mis hijos van y vuelven de la escuela a pie. ${fact}${
       o.crossing && o.inZone !== 1 ? ` ${o.inZone === 3 ? "Desde" : "Pero desde"} ${o.crossing} de las ${o.total} esquinas de calles a media milla o menos a pie, el camino más corto a la escuela cruza esa zona.` : ""
     }${streets ? ` Las calles cercanas con tramos en la zona incluyen: ${streets}.` : ""}
 

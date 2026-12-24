@@ -26,7 +26,7 @@ Plain code, no AI. The same start always gives the same answer.
 | No way around found | None on the streets in this map |
 | Can't tell | The only way round uses a bridge over a zone, or ground FEMA has not mapped |
 
-FEMA's zones leave out most flash and street flooding, so a walk outside the zone can still be under water.
+FEMA maps largely leave out flash floods, and streets outside the zone can still flood. So a walk outside the zone can still be under water.
 
 ## Results
 From one random street corner near each of 300 random US public schools (seed 20261223, 48 states and DC):
@@ -68,7 +68,7 @@ npx playwright install chromium
 npm run build
 npm run e2e
 ```
-`npm run e2e` starts the site by itself on port 3150 and a copy with every outside server blocked on port 3151, to prove the ready-made schools still open. Nothing else should be running on those two ports. The "fetch failed" lines it prints come from that copy and are expected; look for "130 passed" at the end.
+`npm run e2e` starts the site by itself on port 3150 and a copy with every outside server blocked on port 3151, to prove the ready-made schools still open. Nothing else should be running on those two ports. The "fetch failed" lines it prints come from that copy and are expected; look for "156 passed" at the end.
 
 No keys are needed.
 

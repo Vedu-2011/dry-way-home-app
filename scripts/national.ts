@@ -18,10 +18,12 @@ writeFileSync("data/national.json", JSON.stringify({ schools, unmapped, mapped, 
 
 const f = JSON.parse(readFileSync(src.replace("headline", "proof"), "utf8"));
 if (f.complete !== true) throw new Error("The real-flood check is not finished.");
-const { marks, mapped: spots, outsideOver30m: far, outsideOver30mPct: farPct } = f.allSites;
+const { marks, mapped: spots, outside: past, outsidePct: pastPct, outsideOver30m: far, outsideOver30mPct: farPct } = f.allSites;
+type Sites = { mapped: number; outside: number; outsideOver30m: number };
+const sum = (k: keyof Sites) => f.events.reduce((t: number, e: { sites: Sites }) => t + e.sites[k], 0);
 const starts = f.events.map((e: { start: string }) => Number(e.start.slice(0, 4)));
-if (f.events.reduce((sum: number, e: { sites: { outsideOver30m: number } }) => sum + e.sites.outsideOver30m, 0) !== far || Math.round((far / spots) * 1000) / 10 !== farPct) throw new Error("The flood numbers don't add up.");
-writeFileSync("data/floods.json", JSON.stringify({ floods: f.events.length, from: Math.min(...starts), to: Math.max(...starts), offMap: marks - spots, spots, far, farPct }, null, 1) + "\n");
+if (sum("mapped") !== spots || sum("outside") !== past || sum("outsideOver30m") !== far || Math.round((past / spots) * 1000) / 10 !== pastPct || Math.round((far / spots) * 1000) / 10 !== farPct) throw new Error("The flood numbers don't add up.");
+writeFileSync("data/floods.json", JSON.stringify({ floods: f.events.length, from: Math.min(...starts), to: Math.max(...starts), offMap: marks - spots, spots, outside: past, outsidePct: pastPct, far, farPct }, null, 1) + "\n");
 
 // Schools and walks near surveyed flood water. Every total is added up again from its rows before it is copied.
 const near = JSON.parse(readFileSync(src.replace("headline", "flood-check"), "utf8"));

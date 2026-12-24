@@ -44,7 +44,7 @@ The school or the start sitting in the zone is reported as its own reason.
 ## Limits built into the wording
 - For planning before a flood. Never live directions.
 - "None found" means none found inside this map square, on paths OpenStreetMap knows about.
-- FEMA zones leave out most street and flash flooding.
+- FEMA maps largely leave out flash floods, and streets outside the zone can still flood.
 
 ## Pages
 - `/`: the headline and one button. `data/sample-area.json` ships inside the page, so nothing loads after the tap. The headline number is worked out from that file. Below the first screen, `Below.tsx` shows the national number once. It covers a smaller square, so a start tapped here opens `/school/[id]`, where the map is full size.
