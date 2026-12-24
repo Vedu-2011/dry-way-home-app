@@ -24,3 +24,27 @@
 **What it can't say.** It moves a line on a map. It doesn't know water depth, drains, bridge height, cost or how many children walk. It doesn't say what to build, and an opened way can still flood.
 
 Scored once. Whatever comes out is written below.
+
+---
+
+# Result (Dec 24, 2026, counted once)
+
+**Target hit, narrowly.** The five stretches together open 101 of 466 stuck walks (21.7%, target 20%) near 7 schools (target 5).
+
+| Place | Length | Stuck walks opened | Schools |
+|---|---|---|---|
+| Martin Drive, by Creekside | 8 m | 34 | Creekside 34 of 40 |
+| 19th Street, by Crest View | 100 m | 21 | Crest View |
+| Ithaca Drive | 63 m | 17 | Bear Creek 11, Community Montessori 6 |
+| 19th Street, further south | 141 m | 15 | Crest View 12, Centennial 3 |
+| Gilpin Drive | 142 m | 14 | Boulder Community 7, High Peaks 7 |
+
+Counts are extra: each row adds to the ones above it.
+
+**The check agrees.** `scripts/crossings_check.py` got 466 stuck and 101 opened, with no school different. It uses the same maps, so it tests the code, not the maps.
+
+**What to know**
+- Boulder Community and High Peaks share one campus, so Gilpin Drive is 7 real corners counted for two schools. Counting that campus once: 94 of 439 (21.4%) near 6 campuses.
+- The other 365 stuck walks (78%) stay stuck. For most corners there is no single short place.
+- None of the five is a mapped bridge. 1,375 stretches, 1,050 of at most 150 m, 75 that open any walk alone.
+- The 8 m on Martin Drive is where a narrow strip of zone goes over the street. A line on a flood map may not be that exact, so it needs somebody to look.

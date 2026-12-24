@@ -1,0 +1,7 @@
+﻿Order,Street,Feet in the high-risk zone,Latitude,Longitude,Corners that would get another way that stays out,Near these schools
+1,Martin Drive,26,39.991644,-105.249949,34,Creekside Elementary School at Martin Park (34)
+2,19th Street,328,40.052659,-105.272756,21,Crest View Elementary School (21)
+3,Ithaca Drive,207,39.980736,-105.257206,17,Bear Creek Elementary School (11); Community Montessori School (6)
+4,19th Street,463,40.049076,-105.272763,15,Crest View Elementary School (12); Centennial Middle School (3)
+5,Gilpin Drive,466,40.000799,-105.243486,14,Boulder Community School/Integrated Studies (7); High Peaks Elementary School (7)
+"A list of places to go and look at. It does not say what to build. A corner near two schools counts twice. Each count adds to the ones above it. An opened way can still flood. Data: NCES 2024-25, FEMA, © OpenStreetMap contributors (ODbL)"
