@@ -286,7 +286,7 @@ test("a line that goes silent during a search says so, and Try again works", asy
   await expect(page.getByRole("link", { name: /Bel Aire Park/ })).toBeVisible();
 });
 
-for (const [w, h] of [[375, 812], [375, 667], [393, 659], [360, 640]])
+for (const [w, h] of [[375, 812], [375, 667], [393, 659], [384, 640], [360, 640], [320, 568]])
   for (const lang of ["es", "en"] as const)
     test(`the headline never covers the start label: ${w}x${h} ${lang}`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });

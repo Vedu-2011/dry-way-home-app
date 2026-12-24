@@ -257,7 +257,7 @@ const es: Copy = {
   forget: "Borrar lo que escribí",
   forgot: "Borrado.",
   shareFor: (school) => `Plan para inundaciones de ${school}`,
-  notFound: "Esa página no existe. Busque su escuela.",
+  notFound: "Esa página no existe. Busque la escuela de su hijo.",
   crashed: "Algo falló en esta página. Lo que escribió sigue guardado en este dispositivo.",
   backToWalk: "Volver al camino",
   madeWith: (fema) => `Hecho con Dry Way Home, con datos de FEMA y OpenStreetMap leídos el ${fema}.`,

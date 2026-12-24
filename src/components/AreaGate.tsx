@@ -9,7 +9,7 @@ type Problem = keyof (typeof COPY)["en"]["areaError"];
 const loaded = new Map<string, Area>();
 
 // A line that goes silent never fails by itself, so the page has to stop waiting. The words on screen promise a minute,
-// which is also the server's own limit. A ready-made file needs no other server, so it gets less.
+// close to the server's own limit for one try. A second try shares that minute. A ready-made file needs no other server, so it gets less.
 const FILE_WAIT = 30_000;
 const WAIT = 60_000;
 
