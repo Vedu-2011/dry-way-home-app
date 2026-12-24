@@ -62,6 +62,8 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
               <source media="(min-width: 640px)" srcSet="/model/steps.webp" width={2400} height={1152} />
               <img src="/model/steps-phone.webp" width={1000} height={727} loading="lazy" alt={h.steps.alt(STEPS_SCHOOL)} className="block h-auto w-full sm:rounded-[22px] sm:shadow-[0_24px_50px_rgb(92_62_14/0.28)]" />
             </picture>
+            {/* A pale road in a corner would melt into the page, so the edge is a little darker. */}
+            <span aria-hidden className="absolute inset-0 rounded-[22px] shadow-[inset_0_0_44px_rgb(110_70_14/0.5)] max-sm:hidden" />
             {SPOTS.map((s, i) => (["wide", "near"] as const).map((k) => (
               <span key={k + i} aria-hidden style={{ left: `${s[k][0]}%`, top: `${s[k][1]}%` }} className={`pin absolute -translate-1/2 ${PINS[i]} ${k === "wide" ? "max-sm:hidden" : "sm:hidden"}`}>{i + 1}</span>
             )))}
@@ -90,7 +92,7 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
         </div>
       </section>
 
-      <section className="relative bg-[#e9c283] lg:aspect-[2400/1420]">
+      <section className="relative flex flex-col bg-[#e9c283] lg:block lg:aspect-[2400/1420]">
         <div className="relative lg:absolute lg:inset-0 max-lg:order-2">
           <picture>
             <source media="(min-width: 1024px)" srcSet="/model/aerial.webp" width={2400} height={1420} />

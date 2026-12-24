@@ -47,7 +47,7 @@ const en = {
       text: (stuck: number, open: number) => `From ${stuck} corners near Creekside Elementary, I can’t confirm a way around the zone. For ${open} of them, what blocks it on the map is one short piece of Martin Drive. Does the water really cover it in a flood? That is a question for the city’s flood staff, not a fix.`,
       link: "See the five places to look first",
       piece: (feet: number) => `Martin Drive, ${feet} feet`,
-      keys: ["Gets a way around", "Still doesn’t"],
+      keys: ["Would get a way around", "Still wouldn’t"],
       alt: (open: number) => `A model of the streets near Creekside Elementary. The walks from ${open} corners are green, and all of them go over one short piece of Martin Drive.`,
     },
     limits: {
@@ -261,7 +261,7 @@ const es: Copy = {
       text: (stuck, open) => `Desde ${stuck} esquinas cerca de Creekside Elementary no puedo confirmar otro camino que evite la zona. Para ${open} de ellas, lo que lo impide en el mapa es un tramo corto de Martin Drive. ¿De verdad lo cubre el agua en una inundación? Es una pregunta para el personal de inundaciones de la ciudad, no una solución.`,
       link: "Ver los cinco lugares",
       piece: (feet) => `Martin Drive, ${feet} pies`,
-      keys: ["Gana otro camino", "Sigue sin otro"],
+      keys: ["Tendría otro camino", "Seguiría sin otro"],
       alt: (open) => `Un modelo de las calles cerca de Creekside Elementary. Los caminos desde ${open} esquinas son verdes, y todos pasan por un tramo corto de Martin Drive.`,
     },
     limits: {

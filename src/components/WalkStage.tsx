@@ -208,8 +208,10 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
               {corners.total > 0 && !corners.crossing && <p className="mt-3">{t.corners(corners.crossing, corners.total)}</p>}
             </details>
           )}
-          <Link href={`/letter/${id}`} className="link w-fit">{t.writeSchool}</Link>
-          <Link href="/method" className="link w-fit">{t.methodLink}</Link>
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link href={`/letter/${id}`} className="link">{t.writeSchool}</Link>
+            <Link href="/method" className="link">{t.methodLink}</Link>
+          </div>
 
           {corners.crossing > 0 && (
             <div className="grid gap-2">
