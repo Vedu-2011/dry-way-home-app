@@ -19,7 +19,7 @@ export function CityList({ city, state, schools, missing }: { city: string; stat
   return (
     <main className="mx-auto grid max-w-5xl gap-10 px-5 pt-24 pb-20 sm:px-8 lg:pt-32">
       <div className="grid gap-5">
-        <h1 className="max-w-[16ch] font-display text-[clamp(2.6rem,7vw,5.2rem)] leading-[0.95] font-black tracking-tight text-balance">{t.title(some.length, schools.length, city)}</h1>
+        <h1 className="max-w-[19ch] font-display text-[clamp(2.6rem,7vw,5.2rem)] leading-[0.95] font-black tracking-tight text-balance">{t.title(some.length, schools.length, city)}</h1>
         <p className="max-w-[56ch] text-lg">{t.lead(outside, some.length)}</p>
         <a className="button second w-fit" href="/city.csv" download={`dry-way-home-${city.toLowerCase()}-${state.toLowerCase()}.csv`}>{t.download}</a>
       </div>

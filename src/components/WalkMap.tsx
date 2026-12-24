@@ -139,7 +139,7 @@ export function WalkMap(props: {
     };
   }, [area]);
 
-  const model = area.school.id === MODEL && !props.flat;
+  const model = area.school.id === MODEL;
   const lit = !props.flat;
   const layers = useMemo(
     () => (

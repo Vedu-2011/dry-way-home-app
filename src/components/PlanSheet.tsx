@@ -83,20 +83,20 @@ export function PlanSheet({ area }: { area: Area }) {
     save({ contacts: plan.contacts.map((c, j) => (i === j ? { ...c, ...change } : c)) });
 
   return (
-    <main className="sheet mx-auto grid max-w-3xl gap-7 px-5 pt-24 pb-16 sm:px-8">
-      <div>
-        <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] leading-[0.95] font-black tracking-tight print:text-[26pt]">{t.planTitle}</h1>
+    <main className="sheet mx-auto grid max-w-3xl gap-7 px-5 pt-24 pb-16 sm:px-8 lg:max-w-6xl lg:grid-cols-[1.1fr_1fr] lg:gap-x-14 lg:pt-28">
+      <div className="lg:col-span-2">
+        <h1 className="font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.92] font-black tracking-[-0.035em] print:text-[26pt]">{t.planTitle}</h1>
         <p className="mt-2 text-lg font-semibold print:mt-1 print:text-[12pt]">{school}, {cityName(area.school)}</p>
       </div>
 
-      <div className="no-print flex flex-wrap gap-3">
+      <div className="no-print flex flex-wrap gap-3 lg:col-span-2">
         <button type="button" className="button" onClick={() => window.print()}>{t.print}</button>
         <button type="button" className="button second" onClick={share}>{t.share}</button>
         <p role="status" className="w-full empty:hidden">{note}</p>
         <p role="status" className="w-full font-semibold empty:hidden" data-testid="offline">{kept && t.offlineReady}</p>
       </div>
 
-      <section>
+      <section className="lg:col-start-2">
         <label className="grid gap-2 print:gap-0">
           <span className="heading">{t.stay}</span>
           <input className="field" autoComplete="off" placeholder={t.who} value={plan.pickup} onChange={(e) => save({ pickup: e.target.value })} />
@@ -104,15 +104,15 @@ export function PlanSheet({ area }: { area: Area }) {
         <p className="mt-2 text-[15px] print:mt-0 print:text-[9.5pt]">{t.stayWhy}</p>
       </section>
 
-      <section className="grid gap-5 sm:grid-cols-2 print:grid-cols-2 print:gap-4">
+      <section className="grid gap-5 lg:col-start-2 print:grid-cols-2 print:gap-4">
         <Place label={t.meet} value={meet} spots={spots} onChange={(meet) => save({ meet })} />
         <Place label={t.second} value={second} spots={spots} onChange={(second) => save({ second })} />
-        <p className="text-[15px] sm:col-span-2 print:col-span-2 print:text-[9.5pt]">{suggested > 0 && `${t.suggested(suggested)} `}{!spots.length ? t.spotsNone : !indoor.length && !meet && !second ? t.spotsWet : t.askFirst}</p>
+        <p className="text-[15px] print:col-span-2 print:text-[9.5pt]">{suggested > 0 && `${t.suggested(suggested)} `}{!spots.length ? t.spotsNone : !indoor.length && !meet && !second ? t.spotsWet : t.askFirst}</p>
       </section>
 
-      <section className="grid gap-5 sm:grid-cols-[3fr_2fr] print:grid-cols-2 print:gap-4">
+      <section className="grid content-start gap-5 sm:grid-cols-[3fr_2fr] lg:col-start-1 lg:row-span-6 lg:row-start-3 lg:grid-cols-1 print:grid-cols-2 print:gap-4">
         <div className="grid content-start gap-2 print:gap-1">
-          <WalkMap className="aspect-[5/4] w-full rounded-xl bg-land print:h-[74mm]" area={area} start={start} answer={result} view={view} clock={Infinity} lang={lang} flat />
+          <WalkMap className="aspect-[5/4] w-full lg:aspect-square rounded-xl bg-land print:h-[74mm]" area={area} start={start} answer={result} view={view} clock={Infinity} lang={lang} flat />
           <ZoneKey area={area} lang={lang} className="text-[15px] print:text-[9.5pt]" />
         </div>
         <div className="grid content-start gap-4 print:gap-2">
@@ -136,7 +136,7 @@ export function PlanSheet({ area }: { area: Area }) {
         </div>
       </section>
 
-      <section>
+      <section className="lg:col-start-2">
         <h2 className="heading">{t.call}</h2>
         <div className="mt-2 grid gap-3 print:gap-1">
           <label className="grid items-center gap-1 sm:grid-cols-[1fr_1fr] sm:gap-3 print:grid-cols-2">
@@ -156,17 +156,17 @@ export function PlanSheet({ area }: { area: Area }) {
         </p>
       </section>
 
-      <section>
+      <section className="lg:col-start-2">
         <h2 className="heading">{t.rules}</h2>
         <ol className="mt-1 grid list-decimal gap-1 pl-6 print:gap-0">{t.rule.map((r) => <li key={r}>{r}</li>)}</ol>
       </section>
 
-      <div className="grid gap-2 text-[15px] print:gap-1 print:text-[8.5pt]">
+      <div className="grid gap-2 text-[15px] lg:col-start-2 print:gap-1 print:text-[8.5pt]">
         <p data-testid="safety">{t.safety}</p>
         <p>{t.madeWith(day(area.builtAt, lang))} © OpenStreetMap</p>
       </div>
 
-      <div className="no-print flex flex-wrap gap-x-6 gap-y-2">
+      <div className="no-print flex flex-wrap gap-x-6 gap-y-2 lg:col-start-2">
         <Link href={`/letter/${area.school.id}`} className="link">{t.writeSchool}</Link>
         <Link href={`/school/${area.school.id}`} className="link">{t.backToWalk}</Link>
         <Link href="/method" className="link">{t.methodLink}</Link>

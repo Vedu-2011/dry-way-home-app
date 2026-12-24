@@ -32,7 +32,7 @@ const en = {
   nearExample: "The walk above is real, from a corner I picked because it crosses the zone and another way doesn’t. The walk home is the same streets in reverse.",
   cityLink: "See every school in Boulder",
   city: {
-    title: (k: number, n: number, city: string) => `${k} of ${n} ${city} schools have walks that cross`,
+    title: (k: number, n: number, city: string) => `${k} of ${n} ${city} schools have walks through a flood zone`,
     lead: (out: number, of: number) => `Each bar is one public school. Red is the share of street corners within a half-mile walk whose shortest way to school crosses a FEMA high-risk flood zone. ${out} of these ${of} schools are outside the zone themselves.`,
     download: "Download the list",
     row: (k: number, n: number) => `${k} of ${n} corners cross.`,
@@ -192,7 +192,7 @@ const es: Copy = {
   nearExample: "El camino de arriba es real, desde una esquina que elegí porque su camino cruza la zona y hay otro que no la cruza. El regreso a casa es por las mismas calles, en sentido contrario.",
   cityLink: "Ver todas las escuelas de Boulder",
   city: {
-    title: (k, n, city) => `${k} de ${n} escuelas de ${city} tienen caminos que cruzan`,
+    title: (k, n, city) => `${k} de ${n} escuelas de ${city} tienen caminos que cruzan una zona de inundación`,
     lead: (out, of) => `Cada barra es una escuela pública. El rojo es la parte de las esquinas a media milla o menos a pie cuyo camino más corto a la escuela cruza una zona de alto riesgo de inundación de FEMA. ${out} de estas ${of} escuelas están fuera de la zona.`,
     download: "Descargar la lista",
     row: (k, n) => `${k} de ${n} esquinas cruzan.`,

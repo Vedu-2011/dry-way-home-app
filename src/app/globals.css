@@ -94,7 +94,7 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
   @page { size: letter; margin: 11mm 13mm; }
   html, body { background: #fff; }
   body { font-size: 11pt; line-height: 1.32; }
-  .no-print { display: none !important; }
+  .no-print, .model { display: none !important; }
   .print-only { display: block; }
   .heading { font-size: 12.5pt; }
   .sheet { padding: 0 !important; max-width: none !important; gap: 7pt !important; }

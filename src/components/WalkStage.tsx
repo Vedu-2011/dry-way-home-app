@@ -234,8 +234,8 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
 function Count({ step, meters, dry }: ReturnType<typeof progress> & { dry?: boolean }) {
   const [lang] = useLang();
   return (
-    <div aria-hidden className={step === "wet" ? "text-wet" : dry ? "text-dry" : undefined}>
-      <p className="font-display text-[clamp(3.6rem,6vw,7rem)] leading-none font-black tracking-tight tabular-nums">{distance(meters, lang)}</p>
+    <div aria-hidden className={`grid content-end rounded-xl p-5 text-paper transition-colors duration-300 lg:min-h-[calc(100svh-11rem)] ${step === "wet" ? "bg-wet" : dry ? "bg-dry" : "bg-ink"}`}>
+      <p className="font-display text-[clamp(3.6rem,5.4vw,7rem)] leading-none font-black tracking-tight tabular-nums">{distance(meters, lang)}</p>
       <p className="mt-1 text-lg font-semibold">{COPY[lang].step[step]}</p>
     </div>
   );

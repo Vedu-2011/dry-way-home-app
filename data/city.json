@@ -1,9 +1,7 @@
 {
  "city": "Boulder",
  "state": "CO",
- "missing": [
-  "Nevin Platt Middle School"
- ],
+ "missing": [],
  "schools": [
   {
    "id": "080249000101",
@@ -164,6 +162,15 @@
    "inZone": 0,
    "corners": 97,
    "cross": 12,
+   "around": 0,
+   "read": "2026-12-24"
+  },
+  {
+   "id": "080249000132",
+   "name": "Nevin Platt Middle School",
+   "inZone": 0,
+   "corners": 12,
+   "cross": 1,
    "around": 0,
    "read": "2026-12-24"
   },
