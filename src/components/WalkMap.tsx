@@ -233,6 +233,13 @@ export function WalkMap(props: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [usual, otherPts, answer, start, view, size, u, big, lang, quiet, under, words.other, words.doubt, !onStart]);
 
+  /** A street name that the edge of the picture would cut is left out. */
+  const fits = ({ name, at, angle }: { name: string; at: Pt; angle: number }) => {
+    const half = name.length * 2.9 * u * big;
+    const turn = (angle * Math.PI) / 180;
+    return Math.abs(at[0] - view.x) + half * Math.abs(Math.cos(turn)) < (size.w * u) / 2 && Math.abs(at[1] - view.y) + half * Math.abs(Math.sin(turn)) < (size.h * u) / 2;
+  };
+
   // --- tap, drag, keys ---
   const drag = useRef<{ id: number; x: number; y: number; view: View; moved: boolean } | null>(null);
   const toMap = (cx: number, cy: number): Pt => {
@@ -306,7 +313,7 @@ export function WalkMap(props: {
       {!quiet && (
         <g aria-hidden className="map-type" fill="var(--ink)" fontSize={10.5 * u * big} fillOpacity={0.72}>
           {base.labels.slice(0, 26).map((l) =>
-            l.len / u > l.name.length * 5.6 * big ? (
+            l.len / u > l.name.length * 5.6 * big && fits(l) ? (
               <text key={l.name} transform={`translate(${X(l.at)} ${Y(l.at)}) rotate(${l.angle.toFixed(1)})`} textAnchor="middle" dy="0.35em" stroke="var(--street)" strokeWidth={3 * u * big} paintOrder="stroke">
                 {l.name}
               </text>

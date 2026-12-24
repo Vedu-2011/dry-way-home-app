@@ -49,11 +49,15 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
     const pts: Pt[] = [[0, 0]];
     if (!Number.isNaN(sx)) pts.push([sx, sy]);
     for (const r of [result?.usual, result?.dry, result?.maybe]) for (const p of r?.pieces ?? []) pts.push(...p.pts);
-    if (!waiting) return keep(frame(pts), area);
+    if (!waiting) {
+      // The front page's own walk: a little to the right, so a phone has room for the red sign beside the walk.
+      const v = frame(pts);
+      return keep(headline !== undefined ? { ...v, x: v.x - v.span * 0.07 } : v, area);
+    }
     // 24 m to the left, so the phone's picture of the model reaches both edges of the screen.
     const open = frame(pts, 1.58, 0.055);
     return keep({ ...open, x: open.x - 24 }, area);
-  }, [result, sx, sy, area, waiting]);
+  }, [result, sx, sy, area, waiting, headline]);
   const view = moved ?? fit;
 
   useEffect(() => {
@@ -105,6 +109,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
   const own = mine ?? saved;
   const words = result && verdict(result, lang);
   const id = area.school.id;
+  const stays = result?.kind === "usual-dry" || result?.kind === "dry-found";
 
   return (
     <div className={waiting ? "hero relative flex min-h-svh flex-col overflow-hidden lg:min-h-[clamp(600px,100svh,1000px)]" : "stage"} data-done={done || undefined}>
@@ -123,6 +128,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
           corners={showing ? marks : undefined}
           under={70}
         />
+        {waiting && <ZoneKey area={area} lang={lang} className="absolute bottom-3 left-3 rounded bg-paper px-2 py-1 text-[13px] font-semibold sm:text-[15px] lg:bottom-6 lg:left-6" />}
         {!waiting && (
           <>
             <div className="absolute right-3 bottom-3 grid gap-2">
@@ -168,7 +174,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
                 <h2 ref={heading} tabIndex={-1} className={`font-display text-[2.6rem] leading-[0.98] font-black tracking-tight text-balance ${TONE[result!.kind]}`}>{words.title}</h2>
                 <p className="text-lg">{words.body}</p>
                 {(result!.kind === "none" || (result!.kind === "unknown" && !!result!.usual?.wetLength)) && <p className="text-lg font-semibold">{t.noWay}</p>}
-                {(result!.kind === "usual-dry" || result!.kind === "dry-found") && <p><strong>{t.notAll.slice(0, t.notAll.indexOf(".") + 1)}</strong>{t.notAll.slice(t.notAll.indexOf(".") + 1)}</p>}
+                {stays && <p><strong>{t.notAll.slice(0, t.notAll.indexOf(".") + 1)}</strong>{t.notAll.slice(t.notAll.indexOf(".") + 1)}</p>}
               </div>
             ) : null}
           </div>
@@ -191,7 +197,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
             <p className="text-[15px]">{t.tapPrivate}</p>
           </div>
 
-          <p className="text-[15px]" data-testid="safety">{t.safety}</p>
+          <p className="text-[15px]" data-testid="safety">{stays ? t.safetyShort : t.safety}</p>
 
           {result?.usual && (
             <details>

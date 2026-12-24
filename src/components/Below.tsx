@@ -35,6 +35,7 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
   const [lang] = useLang();
   const t = COPY[lang];
   const h = t.home;
+  const keys = h.city.keys(city.open, city.stuck - city.open).map((k, i) => <li key={k} className="flex items-center gap-2"><span aria-hidden className={`h-4 w-4 rounded-full ${i ? "bg-wet" : "bg-dry"}`} />{k}</li>);
   const pages = lang === "es" ? ["es", "en"] : ["en", "es"];
   return (
     <>
@@ -49,6 +50,7 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
           <div className="plan-pages relative lg:col-span-6 lg:col-start-7">
             <img src={`/plan-${pages[1]}.webp`} width={1428} height={1848} loading="lazy" alt="" className="back sheet-picture absolute top-0 right-[3%] w-[84%] rotate-[4.5deg]" />
             <img src={`/plan-${pages[0]}.webp`} width={1428} height={1848} loading="lazy" alt={h.plan.alt} className="front sheet-picture relative mt-8 w-[91%] -rotate-[1.5deg]" />
+            <span aria-hidden className="tag absolute top-[12.5%] right-0 !text-[18px] sm:right-[2%] sm:!px-5 sm:!py-3 sm:!text-[22px]">{h.plan.pickup}</span>
           </div>
         </div>
       </section>
@@ -96,18 +98,17 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
             <img src="/model/aerial-phone.webp" width={1000} height={1120} loading="lazy" alt={h.city.alt(city.open)} className="block h-auto w-full" />
           </picture>
           <div aria-hidden className="absolute inset-0 max-lg:hidden" style={{ background: "radial-gradient(ellipse 56% 82% at 17% 32%, #efcb8f 58%, transparent)" }} />
-          <span aria-hidden className="absolute top-[50.24%] left-[68.15%] h-11 w-11 -translate-1/2 rounded-full border-4 border-white shadow-[0_0_0_4px_var(--ink)] lg:top-[69.63%] lg:left-[85.41%]" />
+          <span aria-hidden className="pin absolute top-[50.24%] left-[68.15%] -translate-1/2 bg-ink lg:top-[69.63%] lg:left-[85.41%]">?</span>
           <span aria-hidden className="tag absolute top-[50.24%] left-[68.15%] -translate-x-1/2 -translate-y-[calc(100%+36px)] lg:top-[69.63%] lg:left-[85.41%]">{h.city.piece(city.feet)}</span>
           <span aria-hidden className="tag absolute top-[72%] left-[61%] -translate-x-1/2 lg:top-[92%] lg:left-[80.4%]">{t.school}</span>
+          <ul className="absolute bottom-3 left-5 flex gap-x-4 rounded-[7px] bg-paper px-3 py-1.5 text-[15px] font-semibold lg:hidden">{keys}</ul>
         </div>
         <div className="wrap columns relative max-lg:py-16 lg:pt-[clamp(64px,8vw,116px)]" style={{ fontSize: "clamp(18px, 1.4vw, 20px)" }}>
           <div className="grid gap-6 lg:col-span-5">
-            <h2 className="big">{h.city.title.map((s) => <span key={s}>{s}</span>)}</h2>
-            <p>{h.city.text(city.stuck, city.feet, city.open)}</p>
+            <h2 className="big">{h.city.title(city.feet).map((s) => <span key={s}>{s}</span>)}</h2>
+            <p>{h.city.text(city.stuck, city.open)}</p>
             <Link href="/city#look-first" className="button w-fit">{h.city.link}</Link>
-            <ul className="small flex w-fit flex-wrap gap-x-6 gap-y-1 font-semibold max-lg:order-first max-lg:-mt-6 lg:rounded-[7px] lg:bg-paper lg:px-4 lg:py-2">
-              {h.city.keys.map((k, i) => <li key={k} className="flex items-center gap-2"><span aria-hidden className={`h-4 w-4 rounded-full ${i ? "bg-wet" : "bg-dry"}`} />{k}</li>)}
-            </ul>
+            <ul className="small flex w-fit flex-wrap gap-x-6 gap-y-1 rounded-[7px] bg-paper px-4 py-2 font-semibold max-lg:hidden">{keys}</ul>
           </div>
         </div>
       </section>
@@ -115,8 +116,9 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
       <section className="band">
         <div className="wrap columns !gap-y-10 lg:grid-rows-[auto_auto_1fr]">
           <h2 className="big lg:col-span-5">{h.limits.title.map((s) => <span key={s}>{s}</span>)}</h2>
-          <div className="grid content-start gap-3 lg:col-span-5 lg:col-start-1">
-            <h3 className="mid">{h.limits.near.title}</h3>
+          <div className="limit lg:col-span-5 lg:col-start-1">
+            <Scene />
+            <h3 className="mid self-center">{h.limits.near.title}</h3>
             <p>{h.limits.near.text(schools, crosses.k, crosses.n)}</p>
           </div>
           {/* The walks from the sample that crossed, one small person each. The dark ones have a way around. */}
@@ -130,8 +132,9 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
               <Link href={`/school/${NO_WAY}`} className="link w-fit text-balance">{t.nearNone}</Link>
             </figcaption>
           </figure>
-          <div className="grid content-start gap-3 lg:col-span-5 lg:col-start-1">
-            <h3 className="mid">{h.limits.out.title}</h3>
+          <div className="limit lg:col-span-5 lg:col-start-1">
+            <Scene flooded />
+            <h3 className="mid self-center">{h.limits.out.title}</h3>
             <p>{h.limits.out.text}</p>
           </div>
         </div>
@@ -159,6 +162,33 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
         <Link href="/method" className="link">{t.methodLink}</Link>
       </footer>
     </>
+  );
+}
+
+/** A corner of a made-up map: a walk beside the zone, or water on a street the zone doesn't reach. */
+function Scene({ flooded }: { flooded?: boolean }) {
+  const roads = "M34-4V100M-4 62H100";
+  return (
+    <svg viewBox="0 0 96 96" aria-hidden className="w-full rounded-2xl shadow-[0_10px_22px_rgb(92_62_14/0.25)]">
+      <path d="M0 0H96V96H0Z" fill="var(--land)" />
+      <path d={flooded ? "M74-2C68 8 82 16 98 20V-2Z" : "M66-2C58 22 78 38 68 58S76 84 72 98H98V-2Z"} fill="var(--zone)" stroke="var(--bank)" strokeWidth={2} />
+      <path d={roads} fill="none" stroke="var(--shade)" strokeWidth={13} transform="translate(1.5 2)" />
+      <path d={roads} fill="none" stroke="var(--street)" strokeWidth={13} />
+      {[[8, 10], [8, 32], [50, 12], [50, 34], [8, 76], [50, 76]].map(([x, y]) => (
+        <g key={`${x} ${y}`}><path d={`M${x + 2} ${y + 3}h14v12h-14z`} fill="var(--shade)" /><path d={`M${x} ${y}h14v12h-14z`} fill="var(--paper)" /></g>
+      ))}
+      {flooded ? (
+        <>
+          <path d="M14 63C16 53 30 57 38 54S62 52 72 58 82 70 68 71 44 69 34 72 12 72 14 63Z" fill="#62b8ea" stroke="#fff" strokeWidth={2.5} />
+          <path d="M24 63q4-4 8 0t8 0M48 63q4-4 8 0t8 0" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <path d="M8 62H34V10" fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M8 62H34V10" fill="none" stroke="var(--ink)" strokeWidth={5.5} strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      )}
+    </svg>
   );
 }
 
@@ -207,7 +237,7 @@ function Circles({ near, inside }: { near: number; inside: number }) {
         ))}
       </svg>
       <figcaption className="small flex flex-wrap items-center gap-x-6 gap-y-1.5 font-semibold max-sm:flex-col max-sm:items-start">
-        <span className="sm:basis-full">{w.note}:</span>
+        <span className="sm:basis-full">{w.note(inZone + close)}:</span>
         {[inZone, close, 100 - inZone - close].map((n, i) => (
           <span key={i} className="flex items-center gap-2"><svg viewBox="-26 -26 52 52" className="h-6 w-6" aria-hidden><circle r={25} fill={colors[i]} /><House kind={i} /></svg>{n} {w.key[i]}</span>
         ))}

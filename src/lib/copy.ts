@@ -24,6 +24,7 @@ const en = {
       title: ["You leave with", "one page for the fridge."],
       text: "Who picks your child up, where you meet and who to call. In English or Spanish.",
       open: "Open this plan",
+      pickup: "Aunt Rosa picks up",
       note: "The names and phone numbers are made up. What you write stays on your device.",
       alt: "A printed family flood plan for Creekside Elementary: who picks the child up, where to meet, a map of the walk, phone numbers and four rules. The Spanish one is behind it.",
     },
@@ -40,14 +41,14 @@ const en = {
     why: {
       chart: (none: number, near: number, inside: number) => `100 schools as circles: ${inside} in a high-risk zone, ${near} with one within 800 m, ${none} with none that close.`,
       key: ["in a zone", "near one", "neither"],
-      note: "If there were 100 schools",
+      note: (n: number) => `Out of 100 schools, ${n} have a zone that close`,
     },
     city: {
-      title: ["A city could", "look here first."],
-      text: (stuck: number, feet: number, open: number) => `From ${stuck} corners near Creekside Elementary, I can’t confirm a way around. If ${feet} feet of Martin Drive were outside the zone, ${open} of them would have one. It’s a question for the city’s flood staff, not a fix.`,
+      title: (feet: number) => ["For your city:", `check these ${feet} feet.`],
+      text: (stuck: number, open: number) => `From ${stuck} corners near Creekside Elementary, I can’t confirm a way around the zone. If this one piece of Martin Drive were outside it, ${open} of those corners would have a way around. It’s a question for the city’s flood staff, not a fix.`,
       link: "See the five places to look first",
       piece: (feet: number) => `Martin Drive, ${feet} feet`,
-      keys: ["Gets a way around", "Still without one"],
+      keys: (open: number, left: number) => [`${open} get a way around`, `${left} still don’t`],
       alt: (open: number) => `A model of the streets near Creekside Elementary. The walks from ${open} corners are green, and all of them go over one short piece of Martin Drive.`,
     },
     limits: {
@@ -143,6 +144,8 @@ const en = {
   },
   tryAgain: "Try again",
   safety: "For planning before a flood, not directions during one. Never walk or drive through flood water. Follow officials. FEMA maps largely leave out flash floods, and streets outside the zone can still flood.",
+  /** The same words without the last sentence, for a screen that has just said it in `notAll`. */
+  safetyShort: "For planning before a flood, not directions during one. Never walk or drive through flood water. Follow officials.",
   streetByStreet: "Street by street",
   unnamed: "unnamed path",
   offPath: "straight across to the nearest street, with no path on the map",
@@ -236,6 +239,7 @@ const es: Copy = {
       title: ["Al final tiene", "una hoja para el refrigerador."],
       text: "Quién recoge a su hijo o hija, dónde se encuentran y a quién llamar. En inglés o en español.",
       open: "Abrir este plan",
+      pickup: "Recoge la tía Rosa",
       note: "Los nombres y los teléfonos son inventados. Lo que usted escribe se queda en su dispositivo.",
       alt: "Un plan familiar impreso para Creekside Elementary: quién recoge al niño, dónde encontrarse, un mapa del camino, teléfonos y cuatro reglas. Detrás está el plan en inglés.",
     },
@@ -252,14 +256,14 @@ const es: Copy = {
     why: {
       chart: (none, near, inside) => `100 escuelas como círculos: ${inside} dentro de una zona de alto riesgo, ${near} con una a 800 m o menos, ${none} sin ninguna tan cerca.`,
       key: ["en una zona", "cerca de una", "ninguna"],
-      note: "Si hubiera 100 escuelas",
+      note: (n) => `De cada 100 escuelas, ${n} tienen una zona así de cerca`,
     },
     city: {
-      title: ["Una ciudad podría", "empezar aquí."],
-      text: (stuck, feet, open) => `Desde ${stuck} esquinas cerca de Creekside Elementary no puedo confirmar otro camino. Si ${feet} pies de Martin Drive estuvieran fuera de la zona, ${open} de ellas tendrían uno. Es una pregunta para el personal de inundaciones de la ciudad, no una solución.`,
+      title: (feet) => ["Para su ciudad:", `revisar estos ${feet} pies.`],
+      text: (stuck, open) => `Desde ${stuck} esquinas cerca de Creekside Elementary no puedo confirmar otro camino que evite la zona. Si este tramo de Martin Drive estuviera fuera de ella, ${open} de esas esquinas tendrían otro camino. Es una pregunta para el personal de inundaciones de la ciudad, no una solución.`,
       link: "Ver los cinco lugares",
       piece: (feet) => `Martin Drive, ${feet} pies`,
-      keys: ["Gana otro camino", "Sigue sin otro"],
+      keys: (open, left) => [`${open} ganan otro camino`, `${left} siguen sin otro`],
       alt: (open) => `Un modelo de las calles cerca de Creekside Elementary. Los caminos desde ${open} esquinas son verdes, y todos pasan por un tramo corto de Martin Drive.`,
     },
     limits: {
@@ -355,6 +359,8 @@ const es: Copy = {
   },
   tryAgain: "Intentar de nuevo",
   safety: "Para planear antes de una inundación, no para guiarse durante una. Nunca camine ni maneje a través de aguas de inundación. Siga las instrucciones de las autoridades. Los mapas de FEMA dejan fuera gran parte de las inundaciones repentinas, y las calles fuera de la zona también se pueden inundar.",
+  /** The same words without the last sentence, for a screen that has just said it in `notAll`. */
+  safetyShort: "Para planear antes de una inundación, no para guiarse durante una. Nunca camine ni maneje a través de aguas de inundación. Siga las instrucciones de las autoridades.",
   streetByStreet: "Calle por calle",
   unnamed: "camino sin nombre",
   offPath: "línea recta hasta la calle más cercana, sin camino en el mapa",

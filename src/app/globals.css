@@ -93,6 +93,9 @@ input[type="search"].field { padding-left: 2.6em; background: #fff url("data:ima
 .walkers { display: grid; grid-template-columns: repeat(13, 1fr); gap: 12px 4px; }
 .walkers svg { display: block; width: 100%; }
 .tally { font-family: var(--font-display); font-weight: 900; font-size: clamp(4.4rem, 9vw, 8rem); line-height: 0.85; letter-spacing: -0.05em; white-space: nowrap; }
+.limit { display: grid; grid-template-columns: 84px 1fr; gap: 12px 20px; align-content: start; }
+.limit p { grid-column: 1 / -1; }
+@media (min-width: 640px) { .limit { grid-template-columns: 104px 1fr; } .limit svg { grid-row: 1 / 3; } .limit p { grid-column: 2; } }
 .circles use { fill: var(--c); }
 .sheet-picture { display: block; border-radius: 3px; box-shadow: 0 2px 5px rgb(92 62 14 / 0.25), 0 30px 60px rgb(92 62 14 / 0.34); }
 @layer components {
