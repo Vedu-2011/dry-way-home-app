@@ -1,7 +1,7 @@
 /**
  * The second town, for the three steps: Bel Aire Park Elementary in Napa, a ready-made school whose usual walk crosses
  * the zone and another way doesn't. Writes the building outlines for render.py and the two walks for the page.
- *   npx tsx scripts/hero/steps.ts <osm.json>      then render.py public/areas/062664004012.json <osm.json> … and steps.py
+ *   npx tsx scripts/hero/steps.ts <osm.json>      air.sh runs it and then draws the picture
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { answer, cornerMarks, prepare } from "../../src/lib/engine/route";

@@ -10,6 +10,8 @@ All application code in this repo was written new for this project, starting Dec
 - Streets, paths and public places: OpenStreetMap contributors, ODbL 1.0, read through the Overpass API.
 
 - The model on the front page (`public/model`) is a picture I made from data in this repo and OpenStreetMap, in Blender 5.3, with `scripts/hero`. Streets, water and the zone come from `data/sample-area.json`. Building outlines, trees and fields are © OpenStreetMap contributors, ODbL 1.0, read December 24, 2026 at 08:26 UTC. Roof shapes are made up, and so are heights unless OpenStreetMap has them. The ground is flat in the model. No picture was made by an image AI.
+- The three low pictures on the front page (the city, the steps, the last one) are made the same way, with `scripts/hero/air.sh`. They show the streets near Creekside Elementary in Boulder, Bel Aire Park Elementary in Napa and Washington Elementary in Boise. Building outlines, trees and fields are © OpenStreetMap contributors, read in December 2026. The flood zones in them are FEMA's.
+- The two family plans on the front page are photos of the site's own printed page (`scripts/plan-picture.mjs`), with made-up names and phone numbers.
 
 - The saved maps in `answer-key/inputs` come from the same OpenStreetMap and FEMA sources.
 - Terms for each source: [LICENSE-DATA.md](../LICENSE-DATA.md).
