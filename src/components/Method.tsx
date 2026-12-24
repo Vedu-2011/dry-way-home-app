@@ -112,6 +112,7 @@ const en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods
     {
       h: "What it can miss",
       p: [
+        "“High-risk zone” here means FEMA’s 1% a year flood zone (A and V zones). Some land behind levees counts as outside it, and so do the areas FEMA gives a 0.2% chance a year (the 500-year flood). If a levee fails, the land behind it can flood.",
         "FEMA maps largely leave out flash floods, and streets outside the zone can still flood. A walk outside the zone can still be under water.",
         "The school is one point from the federal list, and that point can sit away from the door. Some paths, gates and sidewalks aren’t on the street map.",
         "Between your start and the nearest street it draws a straight line. That line never crosses mapped water, freeways or train tracks, but it can’t see fences or private yards.",
@@ -189,6 +190,7 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
     {
       h: "Qué se le puede escapar",
       p: [
+        "Aquí, “zona de alto riesgo” quiere decir la zona de FEMA con 1% de probabilidad de inundación al año (zonas A y V). Algunos terrenos protegidos por diques cuentan como fuera de ella, y también las áreas a las que FEMA da 0.2% de probabilidad al año (la inundación de 500 años). Si un dique falla, el terreno que protege se puede inundar.",
         "Los mapas de FEMA dejan fuera gran parte de las inundaciones repentinas, y las calles fuera de la zona también se pueden inundar. Un camino fuera de la zona también puede quedar bajo el agua.",
         "La escuela es un solo punto de la lista federal, y ese punto puede estar lejos de la puerta. Faltan algunos senderos, portones y aceras en el mapa.",
         "Entre su punto de partida y la calle más cercana dibuja una línea recta. Esa línea nunca cruza agua, autopistas ni vías de tren del mapa, pero no puede ver cercas ni patios privados.",
