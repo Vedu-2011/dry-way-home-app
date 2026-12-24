@@ -6,6 +6,7 @@ import { COPY } from "@/lib/copy";
 import { day, schoolName } from "@/lib/format";
 import { useLang } from "@/lib/store";
 import { SchoolSearch } from "./SchoolSearch";
+import { LookFirst, type Crossings } from "./LookFirst";
 import { useTab } from "./useTab";
 import picture from "../../data/city-map.json";
 
@@ -26,7 +27,7 @@ const FIRST = 6;
 interface Row { id: string; name: string; inZone: number; corners: number; cross: number; around: number; read: string }
 
 /** One city's schools, most crossings first, so the people who run them know which walks to go and look at. */
-export function CityList({ city, state, schools, missing }: { city: string; state: string; schools: Row[]; missing: string[] }) {
+export function CityList({ city, state, schools, missing, crossings }: { city: string; state: string; schools: Row[]; missing: string[]; crossings: Crossings }) {
   const [lang] = useLang();
   const t = COPY[lang].city;
   useTab(t.tab(city));
@@ -51,7 +52,10 @@ export function CityList({ city, state, schools, missing }: { city: string; stat
       <div className="grid gap-5">
         <h1 className="max-w-[19ch] font-display text-[clamp(2.6rem,5.4vw,4.9rem)] leading-[0.95] font-black tracking-tight text-balance">{t.title(some.length, schools.length, city)}</h1>
         <p className="max-w-[56ch] text-lg">{t.lead(outside, some.length)}</p>
-        <a className="button second w-fit" href="/city.csv" download={`dry-way-home-${city.toLowerCase()}-${state.toLowerCase()}.csv`}>{t.download}</a>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a className="button" href="#look-first">{t.look.jump}</a>
+          <a className="link" href="/city.csv" download={`dry-way-home-${city.toLowerCase()}-${state.toLowerCase()}.csv`}>{t.download}</a>
+        </div>
       </div>
       <figure className="grid gap-2">
         <div className="relative">
@@ -67,6 +71,8 @@ export function CityList({ city, state, schools, missing }: { city: string; stat
         <figcaption className="text-[15px]">{t.mapNote} © OpenStreetMap</figcaption>
       </figure>
       </div>
+
+      <LookFirst {...crossings} />
 
       <section className="grid gap-3 rounded-xl bg-peach p-5 sm:p-8 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14">
         <h2 className="font-display text-2xl leading-tight font-extrabold tracking-tight lg:text-[1.9rem]">{t.next}</h2>

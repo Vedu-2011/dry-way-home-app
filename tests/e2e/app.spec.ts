@@ -3,6 +3,7 @@ import type { AddressInfo } from "node:net";
 import AxeBuilder from "@axe-core/playwright";
 import answerKey from "../../data/answer-key.json" with { type: "json" };
 import city from "../../data/city.json" with { type: "json" };
+import crossings from "../../data/crossings.json" with { type: "json" };
 import near from "../../data/flood-check.json" with { type: "json" };
 import national from "../../data/national.json" with { type: "json" };
 import walks from "../../data/walks.json" with { type: "json" };
@@ -592,12 +593,13 @@ test("the tab name follows the language, also when the page is opened from a lin
 test("the Boulder list opens a school with no wait on a map server, and its numbers match the map", async ({ page }) => {
   await page.goto("/city");
   const top = city.schools[0];
-  await expect(page.locator("ol > li")).toHaveCount(city.schools.filter((s) => s.cross + s.around > 0).length);
-  await expect(page.locator("ol > li").first()).toContainText(`${top.cross + top.around} of ${top.corners} corners cross the zone.`);
+  const rows = page.locator("ol > li:has(a[href^='/school/'])");
+  await expect(rows).toHaveCount(city.schools.filter((s) => s.cross + s.around > 0).length);
+  await expect(rows.first()).toContainText(`${top.cross + top.around} of ${top.corners} corners cross the zone.`);
   // Six show first. The button uncovers the rest, moves the keyboard to them and goes away.
-  await expect(page.locator("ol > li:visible")).toHaveCount(6);
+  await expect(rows.filter({ visible: true })).toHaveCount(6);
   await page.getByRole("button", { name: /^Show all/ }).click();
-  await expect(page.locator("ol > li").nth(6).getByRole("link")).toBeFocused();
+  await expect(rows.nth(6).getByRole("link")).toBeFocused();
   await page.getByRole("button", { name: "Español" }).click();
   await expect(page).toHaveTitle("Todas las escuelas públicas de Boulder | Dry Way Home");
   await page.getByRole("button", { name: "English" }).click();
@@ -605,8 +607,28 @@ test("the Boulder list opens a school with no wait on a map server, and its numb
   expect((await csv.text()).trim().split("\n")).toHaveLength(city.schools.length + 2);
   const asked: string[] = [];
   page.on("request", (r) => asked.push(r.url()));
-  await page.locator("ol > li a").first().click();
+  await rows.first().getByRole("link").click();
   await expect(page).toHaveURL(new RegExp(`/school/${top.id}$`));
   await expect(page.getByText(COPY.en.corners(top.cross + top.around, top.corners))).toBeVisible();
   expect(asked.filter((u) => u.includes("/api/"))).toEqual([]);
+});
+
+test("the five places match the count, open on a street map and download", async ({ page }) => {
+  await page.goto("/city");
+  await page.getByRole("link", { name: COPY.en.city.look.jump }).click();
+  const box = page.locator("#look-first");
+  await expect(box.getByRole("heading", { level: 2 })).toBeInViewport();
+  await expect(box.getByText(COPY.en.city.look.lead(crossings.stuck, crossings.stuckSchools, crossings.opened, crossings.schools))).toBeVisible();
+  await expect(box.locator("ol > li")).toHaveCount(crossings.picks.length);
+  for (const [i, p] of crossings.picks.entries()) {
+    const row = box.locator("ol > li").nth(i);
+    await expect(row).toContainText(`${p.walks} `);
+    await expect(row.getByRole("link")).toHaveAttribute("href", new RegExp(`mlat=${p.lat}&mlon=${p.lon}`));
+  }
+  await expect(box.getByText("can still flood")).toBeVisible();
+  // The parts add up, and never to more than the city list's own count of walks with no way around.
+  expect(crossings.picks.reduce((n, p) => n + p.walks, 0)).toBe(crossings.opened);
+  expect(city.schools.reduce((n, s) => n + s.cross, 0)).toBe(crossings.stuck);
+  const csv = (await (await page.request.get("/crossings.csv")).text()).trim().split("\n");
+  expect(csv).toHaveLength(crossings.picks.length + 2);
 });
