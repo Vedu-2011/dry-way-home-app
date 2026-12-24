@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
 import { COPY, verdict } from "@/lib/copy";
-import { answer, exampleStart, gapsNearby, meetingSpots, prepare, streetsToAvoid, type Spot } from "@/lib/engine/route";
+import { answer, exampleStart, gapsNearby, planSpots, prepare, streetsToAvoid, type Spot } from "@/lib/engine/route";
 import { cityName, day, distance, schoolName } from "@/lib/format";
 import { forgetOffline, keepOffline } from "@/lib/offline";
 import { forgetPlan, rememberPlan, useLang, usePlan } from "@/lib/store";
@@ -33,20 +33,19 @@ export function PlanSheet({ area }: { area: Area }) {
   const start = plan.start ?? exampleStart(net)?.at ?? null;
   const [sx, sy] = start ?? [NaN, NaN];
   const result = useMemo(() => (Number.isNaN(sx) ? null : answer(net, [sx, sy])), [net, sx, sy]);
-  const spots = useMemo(() => {
-    const seen = new Set<string>();
-    return meetingSpots(net).filter((s) => !seen.has(s.name) && seen.add(s.name)).slice(0, 12);
-  }, [net]);
-  // A first plan, ready to print: indoor places outside the zone with a dry walk from school. Open-to-all places first, then nearest.
+  const spots = useMemo(() => planSpots(net), [net]);
+  // A first plan, ready to print: indoor places whose shortest walk from school stays out of the zone. Open-to-all places first, then nearest.
   const open = (s: Spot) => ["library", "community_centre", "townhall"].includes(s.kind);
-  const indoor = spots.filter((s) => s.walk !== null && s.kind !== "park").sort((a, b) => +open(b) - +open(a));
+  const indoor = spots.filter((s) => s.walk !== null && s.usual === "usual-dry" && s.kind !== "park").sort((a, b) => +open(b) - +open(a));
   const meet = plan.meet ?? indoor[0]?.name ?? "";
   const second = plan.second ?? indoor.find((s) => s.name !== meet)?.name ?? "";
   const suggested = +(plan.meet === null && !!meet) + +(plan.second === null && !!second);
   const wetStreets = useMemo(() => streetsToAvoid(net, result?.usual ?? null), [net, result]);
   const gaps = useMemo(() => gapsNearby(net), [net]);
-  const avoid = wetStreets.slice(0, SHOWN);
-  const shared = avoid.filter((s) => result?.kind === "dry-found" && result.dry!.pieces.some((p) => p.name === s));
+  // A street the green way also uses comes first, so the short list never leaves it out.
+  const onGreen = (s: string) => result?.kind === "dry-found" && result.dry!.pieces.some((p) => p.name === s);
+  const avoid = [...wetStreets].sort((a, b) => +onGreen(b) - +onGreen(a)).slice(0, SHOWN);
+  const shared = avoid.filter(onGreen);
   const more = wetStreets.length - avoid.length;
   const view = useMemo(() => {
     const routes = [result?.usual, result?.dry, result?.maybe];
@@ -175,7 +174,7 @@ export function PlanSheet({ area }: { area: Area }) {
   );
 }
 
-function Place({ label, value, spots, onChange }: { label: string; value: string; spots: Spot[]; onChange: (v: string) => void }) {
+function Place({ label, value, spots, onChange }: { label: string; value: string; spots: ReturnType<typeof planSpots>; onChange: (v: string) => void }) {
   const [lang] = useLang();
   const t = COPY[lang];
   const id = useId();
@@ -196,7 +195,7 @@ function Place({ label, value, spots, onChange }: { label: string; value: string
         <input id={spots.length ? undefined : id} aria-label={spots.length ? `${label}: ${t.otherLabel}` : undefined} className="field no-print" placeholder={t.otherLabel} value={said(value)} onChange={(e) => onChange(OWN + e.target.value)} />
       )}
       <p className="print-only written">{said(value)}</p>
-      {spot && <p className="text-[15px] first-letter:uppercase print:text-[9.5pt]">{t.place[spot.kind]}, {spot.walk === null ? t.spotFar : t.spotWalk(distance(spot.walk, lang))}</p>}
+      {spot && <p className="text-[15px] first-letter:uppercase print:text-[9.5pt]">{t.place[spot.kind]}, {spot.walk === null ? t.spotFar : (spot.usual === "usual-dry" ? t.spotWalk : t.spotAround)(distance(spot.walk, lang))}</p>}
     </div>
   );
 }

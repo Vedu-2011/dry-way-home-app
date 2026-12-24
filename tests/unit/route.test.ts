@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cornerMarks, cornersNearby, exampleStart, gapsNearby, meetingSpots, prepare, streetsToAvoid } from "@/lib/engine/route";
+import { cornerMarks, cornersNearby, exampleStart, gapsNearby, meetingSpots, planSpots, prepare, streetsToAvoid } from "@/lib/engine/route";
 import type { Answer, Pt } from "@/lib/types";
 import { ask, fema, rect, street, thing, world } from "./world";
 
@@ -252,6 +252,16 @@ describe("the plan helpers", () => {
     const spots = meetingSpots(prepare(world([main, north], { zones: [creek], nodes })));
     expect(spots.map((s) => s.name)).toEqual(["Near Park", "Far Library"]);
     near(spots[0].walk!, 215); // 200 up, 10 across, 5 off the street
+  });
+  it("39b. a place reached dry only by the way round is marked, so the plan never fills it in", () => {
+    const nodes = [
+      { at: [780, 5] as Pt, tags: { amenity: "library", name: "Past The Creek" } },
+      { at: [200, 5] as Pt, tags: { amenity: "library", name: "This Side" } },
+    ];
+    const spots = planSpots(prepare(world([main, north], { zones: [creek], nodes })));
+    expect(spots.find((s) => s.name === "Past The Creek")).toMatchObject({ usual: "dry-found" });
+    expect(spots.find((s) => s.name === "Past The Creek")!.walk).not.toBeNull();
+    expect(spots.find((s) => s.name === "This Side")).toMatchObject({ usual: "usual-dry" });
   });
   it("40. a place that no dry walk reaches has no walking distance", () => {
     const nodes = [{ at: [700, 10] as Pt, tags: { amenity: "library", name: "Other Side" } }];
