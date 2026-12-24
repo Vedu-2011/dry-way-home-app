@@ -96,16 +96,16 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
             <img src="/model/aerial-phone.webp" width={1000} height={1120} loading="lazy" alt={h.city.alt(city.open)} className="block h-auto w-full" />
           </picture>
           <div aria-hidden className="absolute inset-0 max-lg:hidden" style={{ background: "radial-gradient(ellipse 56% 82% at 17% 32%, #efcb8f 58%, transparent)" }} />
-          <span aria-hidden className="absolute top-[50.24%] left-[68.15%] h-11 w-11 -translate-1/2 rounded-full border-4 border-white shadow-[0_0_0_4px_var(--wet)] lg:top-[69.63%] lg:left-[85.41%]" />
-          <span aria-hidden className="tag absolute top-[50.24%] left-[68.15%] -translate-x-1/2 -translate-y-[calc(100%+36px)] bg-wet lg:top-[69.63%] lg:left-[85.41%]">{h.city.piece(city.feet)}</span>
+          <span aria-hidden className="absolute top-[50.24%] left-[68.15%] h-11 w-11 -translate-1/2 rounded-full border-4 border-white shadow-[0_0_0_4px_var(--ink)] lg:top-[69.63%] lg:left-[85.41%]" />
+          <span aria-hidden className="tag absolute top-[50.24%] left-[68.15%] -translate-x-1/2 -translate-y-[calc(100%+36px)] lg:top-[69.63%] lg:left-[85.41%]">{h.city.piece(city.feet)}</span>
           <span aria-hidden className="tag absolute top-[72%] left-[61%] -translate-x-1/2 lg:top-[92%] lg:left-[80.4%]">{t.school}</span>
         </div>
         <div className="wrap columns relative max-lg:py-16 lg:pt-[clamp(64px,8vw,116px)]" style={{ fontSize: "clamp(18px, 1.4vw, 20px)" }}>
           <div className="grid gap-6 lg:col-span-5">
-            <h2 className="big">{h.city.title(city.feet, city.open).map((s) => <span key={s}>{s}</span>)}</h2>
-            <p>{h.city.text(city.stuck, city.open)}</p>
+            <h2 className="big">{h.city.title.map((s) => <span key={s}>{s}</span>)}</h2>
+            <p>{h.city.text(city.stuck, city.feet, city.open)}</p>
             <Link href="/city#look-first" className="button w-fit">{h.city.link}</Link>
-            <ul className="small flex w-fit flex-wrap gap-x-6 gap-y-1 font-semibold lg:rounded-[7px] lg:bg-paper lg:px-4 lg:py-2">
+            <ul className="small flex w-fit flex-wrap gap-x-6 gap-y-1 font-semibold max-lg:order-first max-lg:-mt-6 lg:rounded-[7px] lg:bg-paper lg:px-4 lg:py-2">
               {h.city.keys.map((k, i) => <li key={k} className="flex items-center gap-2"><span aria-hidden className={`h-4 w-4 rounded-full ${i ? "bg-wet" : "bg-dry"}`} />{k}</li>)}
             </ul>
           </div>
@@ -113,28 +113,24 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
       </section>
 
       <section className="band">
-        <div className="wrap columns gap-y-12">
-          <h2 className="big lg:col-span-12">{h.limits.title.map((s) => <span key={s}>{s}</span>)}</h2>
-          {/* The walks from the sample that crossed: two rows on a phone, one row on the grid. The bar is as long as the red ones. */}
-          <figure className="my-3 lg:col-span-12 lg:my-6">
-            <div aria-hidden className="walkers">
-              {Array.from({ length: crosses.k }, (_, i) => <svg key={i} viewBox="-13 -22 28 41" className={i < none ? "text-wet" : "text-ink"}><Walker /></svg>)}
-            </div>
-            <div aria-hidden className="mt-4 h-1.5 rounded-full bg-wet max-lg:hidden" style={{ width: `${(100 * none) / crosses.k - 0.6}%` }} />
-            <figcaption className="mt-4 font-semibold">{h.limits.walks(none, crosses.k)}</figcaption>
-          </figure>
-          <div className="grid content-start gap-3 lg:col-span-4 lg:row-span-2 lg:grid-rows-subgrid">
+        <div className="wrap columns !gap-y-10 lg:grid-rows-[auto_auto_1fr]">
+          <h2 className="big lg:col-span-5">{h.limits.title.map((s) => <span key={s}>{s}</span>)}</h2>
+          <div className="grid content-start gap-3 lg:col-span-5 lg:col-start-1">
             <h3 className="mid">{h.limits.near.title}</h3>
             <p>{h.limits.near.text(schools, crosses.k, crosses.n)}</p>
           </div>
-          <div className="grid content-start gap-3 lg:col-span-4 lg:row-span-2 lg:grid-rows-subgrid">
-            <h3 className="mid">{h.limits.none.title}</h3>
-            <div className="grid gap-3">
-            <p>{h.limits.none.text(none, crosses.k)}</p>
-            <Link href={`/school/${NO_WAY}`} className="link w-fit text-balance">{t.nearNone}</Link>
+          {/* The walks from the sample that crossed, one small person each. The dark ones have a way around. */}
+          <figure className="grid content-center gap-7 rounded-[22px] bg-wet p-6 text-paper shadow-[0_24px_50px_rgb(92_30_10/0.3)] sm:p-12 lg:col-span-6 lg:col-start-7 lg:row-span-3 lg:row-start-1">
+            <p className="tally pt-2">{h.limits.count(none, crosses.k)} <span className="mid mt-5 block whitespace-normal">{h.limits.none.title}</span></p>
+            <div aria-hidden className="walkers">
+              {Array.from({ length: crosses.k }, (_, i) => <svg key={i} viewBox="-13 -22 28 41" className={i < none ? "text-paper" : "text-[#7c1403]"}><Walker /></svg>)}
             </div>
-          </div>
-          <div className="grid content-start gap-3 lg:col-span-4 lg:row-span-2 lg:grid-rows-subgrid">
+            <figcaption className="grid gap-3">
+              <span className="text-balance">{h.limits.none.text}</span>
+              <Link href={`/school/${NO_WAY}`} className="link w-fit text-balance">{t.nearNone}</Link>
+            </figcaption>
+          </figure>
+          <div className="grid content-start gap-3 lg:col-span-5 lg:col-start-1">
             <h3 className="mid">{h.limits.out.title}</h3>
             <p>{h.limits.out.text}</p>
           </div>
@@ -147,6 +143,7 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
             <source media="(min-width: 1024px)" srcSet="/model/try.webp" width={2400} height={1120} />
             <img src="/model/try-phone.webp" width={1000} height={680} loading="lazy" alt="" className="block h-auto w-full" />
           </picture>
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-b from-transparent to-[#e9c283] lg:hidden" />
           <span aria-hidden className="tag absolute top-[66.5%] left-[50.95%] -translate-x-1/2 lg:top-[58%] lg:left-[75.8%]">{TRY_SCHOOL}</span>
         </div>
         <div className="wrap columns relative max-lg:-mt-9 max-lg:pb-16 lg:h-full lg:items-center" style={{ fontSize: "clamp(18px, 1.4vw, 20px)" }}>

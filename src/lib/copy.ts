@@ -28,7 +28,7 @@ const en = {
       alt: "A printed family flood plan for Creekside Elementary: who picks the child up, where to meet, a map of the walk, phone numbers and four rules. The Spanish one is behind it.",
     },
     steps: {
-      title: "Three steps for your own school",
+      title: "Three steps for your own school.",
       list: (feet: string, way: string) => [
         ["Pick your corner", "Type the school’s name, then tap the map where the walk starts."],
         ["See the part in the zone", `Red is inside FEMA’s high-risk flood zone. Here it is ${feet} of the walk.`],
@@ -43,8 +43,8 @@ const en = {
       note: "If there were 100 schools",
     },
     city: {
-      title: (feet: number, open: number) => [`${feet} feet of street`, `could open ${open} walks.`],
-      text: (stuck: number, open: number) => `From ${stuck} corners near Creekside Elementary, I can’t confirm a way around. If this one short piece of Martin Drive were outside the zone, ${open} of them would have one. It’s a question for the city’s flood staff, not a fix.`,
+      title: ["A city could", "look here first."],
+      text: (stuck: number, feet: number, open: number) => `From ${stuck} corners near Creekside Elementary, I can’t confirm a way around. If ${feet} feet of Martin Drive were outside the zone, ${open} of them would have one. It’s a question for the city’s flood staff, not a fix.`,
       link: "See the five places to look first",
       piece: (feet: number) => `Martin Drive, ${feet} feet`,
       keys: ["Gets a way around", "Still without one"],
@@ -52,14 +52,14 @@ const en = {
     },
     limits: {
       title: ["What the map", "can’t tell you."],
-      walks: (none: number, k: number) => `The ${k} walks that crossed. Red: the map shows no way around for these ${none}.`,
+      count: (none: number, k: number) => `${none} of ${k}`,
       near: { title: "Near isn’t the same as crossing", text: (schools: number, k: number, of: number) => `I drew one walk near each of ${schools} random schools that have a street corner within a half-mile walk. Where I could tell, ${k} of ${of} (${((100 * k) / of).toFixed(1)}%) cross a zone.` },
-      none: { title: "Often there’s no way around", text: (none: number, k: number) => `For ${none} of those ${k}, the map shows none. That is why the plan starts with who picks your child up.` },
+      none: { title: "walks that crossed have no way around on the map.", text: "That is why the plan starts with who picks your child up." },
       out: { title: "Other streets can flood too", text: "FEMA maps largely leave out flash floods, and streets outside the zone can still flood. This is for planning, not directions." },
     },
     try: { title: "Now try your school.", label: "Which school is it?", note: "Any US public school. Your start point stays on this device.", data: "Flood zones from FEMA. Schools from the federal list." },
   },
-  near: "of US public schools on FEMA’s flood map have a high-risk zone within 800 m, straight line.",
+  near: "of US public schools on FEMA’s flood map have a high-risk zone within 800 m, straight line (about half a mile).",
   nearIn: (pct: number) => `Only ${pct}% sit in one.`,
   nearNone: "See a walk with no way around",
   city: {
@@ -240,7 +240,7 @@ const es: Copy = {
       alt: "Un plan familiar impreso para Creekside Elementary: quién recoge al niño, dónde encontrarse, un mapa del camino, teléfonos y cuatro reglas. Detrás está el plan en inglés.",
     },
     steps: {
-      title: "Tres pasos para su propia escuela",
+      title: "Tres pasos para su propia escuela.",
       list: (feet, way) => [
         ["Elija su esquina", "Escriba el nombre de la escuela y toque el mapa donde empieza el camino."],
         ["Vea la parte en la zona", `Lo rojo está dentro de la zona de alto riesgo de inundación de FEMA. Aquí son ${feet} del camino.`],
@@ -255,8 +255,8 @@ const es: Copy = {
       note: "Si hubiera 100 escuelas",
     },
     city: {
-      title: (feet, open) => [`${feet} pies de calle`, `podrían abrir ${open} caminos.`],
-      text: (stuck, open) => `Desde ${stuck} esquinas cerca de Creekside Elementary no puedo confirmar otro camino. Si este tramo corto de Martin Drive estuviera fuera de la zona, ${open} de ellas tendrían uno. Es una pregunta para el personal de inundaciones de la ciudad, no una solución.`,
+      title: ["Una ciudad podría", "empezar aquí."],
+      text: (stuck, feet, open) => `Desde ${stuck} esquinas cerca de Creekside Elementary no puedo confirmar otro camino. Si ${feet} pies de Martin Drive estuvieran fuera de la zona, ${open} de ellas tendrían uno. Es una pregunta para el personal de inundaciones de la ciudad, no una solución.`,
       link: "Ver los cinco lugares",
       piece: (feet) => `Martin Drive, ${feet} pies`,
       keys: ["Gana otro camino", "Sigue sin otro"],
@@ -264,14 +264,14 @@ const es: Copy = {
     },
     limits: {
       title: ["Lo que el mapa", "no puede decirle."],
-      walks: (none, k) => `Los ${k} caminos que cruzaron. En rojo: ${none} para los que el mapa no muestra otro.`,
+      count: (none, k) => `${none} de ${k}`,
       near: { title: "Estar cerca no es cruzar", text: (schools, k, of) => `Dibujé un camino cerca de cada una de ${schools} escuelas al azar que tienen una esquina a media milla o menos a pie. Donde pude saberlo, ${k} de ${of} (${((100 * k) / of).toFixed(1)}%) cruzan una zona de alto riesgo de inundación.` },
-      none: { title: "Muchas veces no hay otro camino", text: (none, k) => `Para ${none} de esos ${k}, el mapa no muestra ninguno que evite la zona. Por eso el plan empieza con quién recoge a su hijo o hija.` },
+      none: { title: "caminos que cruzaron no tienen otro en el mapa que evite la zona.", text: "Por eso el plan empieza con quién recoge a su hijo o hija." },
       out: { title: "Otras calles también se inundan", text: "Los mapas de FEMA casi no incluyen las inundaciones repentinas, y las calles fuera de la zona también se pueden inundar. Esto es para planear, no para guiarse." },
     },
     try: { title: "Ahora, su escuela.", label: "¿Qué escuela es?", note: "Cualquier escuela pública de Estados Unidos. Su punto de inicio se queda en este dispositivo.", data: "Zonas de inundación de FEMA. Escuelas de la lista federal." },
   },
-  near: "de las escuelas públicas de Estados Unidos en el mapa de FEMA tienen una zona de alto riesgo de inundación a 800 m o menos, en línea recta.",
+  near: "de las escuelas públicas de Estados Unidos en el mapa de FEMA tienen una zona de alto riesgo de inundación a 800 m o menos, en línea recta (cerca de media milla).",
   nearIn: (pct) => `Solo el ${pct}% está dentro de una.`,
   nearNone: "Ver un caso donde ningún camino evita la zona",
   city: {

@@ -66,10 +66,19 @@ test("a tap before the page's code has loaded still starts the walk", async ({ p
   await expect(result(page)).toBeVisible({ timeout: 10_000 });
 });
 
-test("only the walk line moves: no page has an animation of its own, and the answer does not wait for the line", async ({ page }) => {
+test("only the walk line moves: the first screen arrives once, nothing else moves by itself, and the answer does not wait for the line", async ({ page }) => {
   for (const path of ["/", "/method", "/city", "/plan/080249000128", "/letter/080249000128", "/school/317122002477"]) {
     await page.goto(path);
     await expect(page.locator("h1").first()).toBeVisible();
+    if (path === "/") {
+      // The entrance is short and plays once.
+      const moves = await page.evaluate(() => document.getAnimations().map((m) => m.effect!.getComputedTiming()).map((m) => [Number(m.endTime), m.iterations]));
+      for (const [end, times] of moves) {
+        expect(end).toBeLessThanOrEqual(700);
+        expect(times).toBe(1);
+      }
+      await page.waitForTimeout(800);
+    }
     expect(await page.evaluate(() => document.getAnimations().length), path).toBe(0);
   }
   await page.goto("/");
@@ -89,6 +98,8 @@ test("only the walk line moves: no page has an animation of its own, and the ans
 test("reduced motion shows the end at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await expect(page.locator("h1")).toBeVisible();
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   await page.getByRole("button", { name: "Show the way around" }).click();
   await expect(result(page)).toBeVisible({ timeout: 700 });
 });

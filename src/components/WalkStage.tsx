@@ -146,7 +146,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
           <p className="mt-3 max-w-[34ch] text-[min(18px,2.5svh)] leading-snug sm:text-[20px] lg:mt-6 lg:leading-normal">{t.lead}</p>
           {lost && <p role="alert" className="mt-4 max-w-md font-semibold">{t.areaError.offline}</p>}
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-6 lg:mt-7">
-            <button type="button" className="button" onClick={draw}>{t.walkButton}</button>
+            <button type="button" className="button lg:text-[20px]" onClick={draw}>{t.walkButton}</button>
             {/* A tap that lands before the page's code has loaded is remembered, not lost. */}
             <script dangerouslySetInnerHTML={{ __html: "document.currentScript.previousElementSibling.addEventListener('click',function(){window.earlyTap=true},{once:true})" }} />
             <button type="button" className="link" aria-expanded={searching} onClick={() => setSearching(!searching)}>{t.trySchool}</button>
@@ -155,7 +155,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
           <p className="mt-2 text-[15px] text-balance max-sm:max-[350px]:text-[14px] sm:mt-5 sm:text-[16px]">{t.before}</p>
         </div>
       ) : (
-        <div className="panel grid min-h-[48svh] lg:order-first content-start gap-5 p-5 pb-12 lg:overflow-y-auto lg:px-8 lg:pt-24">
+        <div className="panel grid min-h-[48svh] lg:order-first content-start gap-5 p-5 pb-12 lg:overflow-y-auto lg:pt-28">
           <ZoneKey area={area} lang={lang} className="-mb-2 text-[15px] font-semibold lg:hidden" />
           <div>
             <h1 className="font-semibold">{schoolName(area.school.name)}</h1>
@@ -168,14 +168,14 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
                 <h2 ref={heading} tabIndex={-1} className={`font-display text-[2.6rem] leading-[0.98] font-black tracking-tight text-balance ${TONE[result!.kind]}`}>{words.title}</h2>
                 <p className="text-lg">{words.body}</p>
                 {(result!.kind === "none" || (result!.kind === "unknown" && !!result!.usual?.wetLength)) && <p className="text-lg font-semibold">{t.noWay}</p>}
-                {(result!.kind === "usual-dry" || result!.kind === "dry-found") && <p className="font-semibold">{t.notAll}</p>}
+                {(result!.kind === "usual-dry" || result!.kind === "dry-found") && <p><strong>{t.notAll.slice(0, t.notAll.indexOf(".") + 1)}</strong>{t.notAll.slice(t.notAll.indexOf(".") + 1)}</p>}
               </div>
             ) : null}
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link href={`/plan/${id}`} className="button">{t.makePlan}</Link>
-            <button type="button" className="button second" aria-expanded={searching} onClick={() => setSearching(!searching)}>{t.trySchool}</button>
+            <button type="button" className="link" aria-expanded={searching} onClick={() => setSearching(!searching)}>{t.trySchool}</button>
           </div>
           {searching && <SchoolSearch autoFocus />}
 
