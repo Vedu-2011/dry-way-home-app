@@ -19,7 +19,7 @@ const ROUGH = 100;
 const TONE = { "usual-dry": "text-ink", "dry-found": "text-dry", none: "text-wet", unknown: "text-ink" };
 
 /** The map, the drawing and the answer. With `headline`, it waits behind the headline for one tap. */
-export function WalkStage({ area, headline, found }: { area: Area; headline?: number; found?: { schools: number; k: number; n: number; dry: number } | null }) {
+export function WalkStage({ area, headline }: { area: Area; headline?: number }) {
   const [lang] = useLang();
   const t = COPY[lang];
   const { plan, save } = usePlan(area.school.id);
@@ -141,7 +141,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
           <p className="mt-4 text-[15px]">{t.before}</p>
         </div>
       ) : (
-        <div className="grid content-start gap-5 p-5 pb-12 lg:overflow-y-auto lg:px-8 lg:pt-24 xl:pt-10">
+        <div className="panel grid min-h-[48svh] content-start gap-5 p-5 pb-12 lg:overflow-y-auto lg:px-8 lg:pt-24 xl:pt-10">
           <ZoneKey area={area} lang={lang} className="-mb-2 text-[15px] font-semibold lg:hidden" />
           <div>
             <h1 className="font-semibold">{schoolName(area.school.name)}</h1>
@@ -153,6 +153,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
               <>
                 <p className="sr-only">{t.drawing}</p>
                 <Count {...progress(result, clock)} answer={result} />
+                <p className="mt-5 text-[15px]">{t.safety}</p>
               </>
             ) : words ? (
               <div className="grid gap-2" data-testid="result" data-kind={result!.kind}>
@@ -184,6 +185,8 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
                 <p className="text-[15px]">{t.tapPrivate}</p>
               </div>
 
+              <p className="text-[15px]" data-testid="safety">{t.safety}</p>
+
               {corners.crossing > 0 && (
                 <div className="grid gap-2">
                   <p>{t.corners(corners.crossing, corners.total)} {(corners.around > 0 || result!.kind !== "dry-found") && t.around(corners.around, corners.crossing)}</p>
@@ -203,14 +206,6 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
                   <button type="button" className="link w-fit" aria-pressed={showing} onClick={showAll}>{showing ? t.hideCorners : t.showCorners}</button>
                 </div>
               )}
-              {found && (
-                <p>
-                  {t.found(found.schools, found.k, found.n, found.dry)} <Link href="/method" className="link">{t.foundLink}</Link>
-                </p>
-              )}
-
-              <p className="text-[15px]" data-testid="safety">{t.safety}</p>
-
               {result?.usual && (
                 <details>
                   <summary className="link w-fit cursor-pointer">{t.streetByStreet}</summary>

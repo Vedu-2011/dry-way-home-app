@@ -542,7 +542,7 @@ test("the Boulder list opens a school with no wait on a map server, and its numb
   await page.goto("/city");
   const top = city.schools[0];
   await expect(page.locator("ol > li")).toHaveCount(city.schools.filter((s) => s.cross + s.around > 0).length);
-  await expect(page.locator("ol > li").first()).toContainText(`${top.cross + top.around} of ${top.corners} corners cross.`);
+  await expect(page.locator("ol > li").first()).toContainText(`${top.cross + top.around} of ${top.corners} corners cross the zone.`);
   const csv = await page.request.get("/city.csv");
   expect((await csv.text()).trim().split("\n")).toHaveLength(city.schools.length + 2);
   const asked: string[] = [];

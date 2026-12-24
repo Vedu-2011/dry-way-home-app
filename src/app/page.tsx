@@ -13,7 +13,7 @@ export default function Home() {
   const wet = answer(net, exampleStart(net)!.at).usual!.wetLength;
   return (
     <main>
-      <WalkStage area={area} headline={feet(wet)} found={walks && { schools: walks.read - walks.noCorner, ...walks.crosses, dry: walks.dryFound.k }} />
+      <WalkStage area={area} headline={feet(wet)} />
       {national && walks && <Below near={national.zoneNearPct} inside={national.inZonePct} crosses={walks.crosses} none={walks.noneFound} schools={walks.read - walks.noCorner} />}
     </main>
   );

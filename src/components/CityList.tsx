@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useState } from "react";
 import { COPY } from "@/lib/copy";
 import { day, schoolName } from "@/lib/format";
 import { useLang } from "@/lib/store";
@@ -18,12 +19,15 @@ function marks(ids: string[]) {
   return placed;
 }
 
+/** How many a phone shows before "Show all". */
+const FIRST = 6;
 interface Row { id: string; name: string; inZone: number; corners: number; cross: number; around: number; read: string }
 
 /** One city's schools, most crossings first, so the people who run them know which walks to go and look at. */
 export function CityList({ city, state, schools, missing }: { city: string; state: string; schools: Row[]; missing: string[] }) {
   const [lang] = useLang();
   const t = COPY[lang].city;
+  const [all, setAll] = useState(false);
   const listed = schools.filter((s) => s.corners > 0);
   const some = listed.filter((s) => s.cross + s.around > 0);
   const none = listed.filter((s) => s.cross + s.around === 0);
@@ -49,11 +53,16 @@ export function CityList({ city, state, schools, missing }: { city: string; stat
       </figure>
       </div>
 
+      <section className="grid gap-3 rounded-xl bg-peach p-5 sm:p-8 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14">
+        <h2 className="font-display text-2xl leading-tight font-extrabold tracking-tight lg:text-[1.9rem]">{t.next}</h2>
+        <SchoolSearch />
+      </section>
+
       <ol className="grid gap-x-14 gap-y-6 md:grid-cols-2">
         {some.map((s, i) => {
           const crossing = s.cross + s.around;
           return (
-            <li key={s.id}>
+            <li key={s.id} className={!all && i >= FIRST ? "max-md:hidden" : undefined}>
               <Link href={`/school/${s.id}`} className="grid gap-1.5 rounded-lg p-2 -m-2 hover:bg-peach">
                 <span className="flex items-start gap-2.5 font-semibold"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-wet text-[14px] font-bold text-paper tabular-nums">{i + 1}</span><span className="pt-0.5 underline decoration-2 underline-offset-3">{schoolName(s.name)}</span></span>
                 <span aria-hidden className="block h-4 overflow-hidden rounded-[4px] bg-land">
@@ -65,6 +74,7 @@ export function CityList({ city, state, schools, missing }: { city: string; stat
           );
         })}
       </ol>
+      {!all && some.length > FIRST && <div className="-mt-4 md:hidden"><button type="button" className="button second" onClick={() => setAll(true)}>{t.all(some.length)}</button></div>}
 
       <section className="grid gap-3">
         <h2 className="font-display text-2xl font-extrabold tracking-tight">{t.noneTitle(none.length)}</h2>
@@ -79,10 +89,6 @@ export function CityList({ city, state, schools, missing }: { city: string; stat
         <h2 className="font-display text-2xl font-extrabold tracking-tight">{t.readTitle}</h2>
         {t.read(day(schools[0].read, lang)).map((p) => <p key={p}>{p}</p>)}
         <Link href="/method" className="link w-fit">{COPY[lang].methodLink}</Link>
-      </section>
-      <section className="grid max-w-2xl gap-3 rounded-xl bg-peach p-5">
-        <h2 className="font-display text-2xl font-extrabold tracking-tight">{t.next}</h2>
-        <SchoolSearch />
       </section>
     </main>
   );

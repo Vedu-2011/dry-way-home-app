@@ -158,7 +158,7 @@ export function WalkMap(props: {
         <g clipPath={lit ? "url(#cut)" : undefined}>
           <g transform={lit ? "translate(4 5)" : undefined}>
             {lit && base.zones.map((d, i) => <path key={i} d={d} fill="var(--zone)" fillRule="evenodd" />)}
-            {base.zones.map((d, i) => <path key={i} d={d} fill="url(#waves)" fillRule="evenodd" />)}
+            {base.zones.map((d, i) => <path key={i} d={d} fill={lit ? "url(#glints)" : "url(#waves)"} fillRule="evenodd" />)}
           </g>
         </g>
         <g fill="none" stroke="var(--street)" strokeLinecap="round" strokeLinejoin="round">
@@ -175,16 +175,19 @@ export function WalkMap(props: {
         </g>
         {houses && (
           <g>
-            <path d={houses.houses + houses.school} fill="rgb(70 42 4 / 0.34)" transform="translate(4 5)" />
+            <path d={houses.houses + houses.school} fill="rgb(70 42 4 / 0.16)" transform="translate(7.5 9)" />
+            <path d={houses.houses + houses.school} fill="rgb(70 42 4 / 0.3)" transform="translate(4 5)" />
             <path d={houses.houses} fill="#c3a679" />
-            <path d={houses.houses} fill="#fbf0da" transform="translate(-1.4 -2.6)" />
+            <path d={houses.houses} fill="#fbf0da" stroke="#fffaf0" strokeWidth={0.5} transform="translate(-1.4 -2.6)" />
             <path d={houses.school} fill="#a85a0c" />
             <path d={houses.school} fill="#ec9a34" transform="translate(-1.8 -3.4)" />
           </g>
         )}
+        {/* The lamp stands at the top left, as it does for the model. */}
+        {lit && !model && <path d={base.gap} fill="url(#lamp)" />}
       </>
     ),
-    [base, lit, houses],
+    [base, lit, houses, model],
   );
 
   const usual = useMemo(() => (answer?.usual ? pointsOf(answer.usual) : null), [answer]);
@@ -284,6 +287,14 @@ export function WalkMap(props: {
         <pattern id="waves" width={44} height={30} patternUnits="userSpaceOnUse">
           <path d="M4 9q5-4 10 0t10 0M26 24q5-4 10 0t6 1" fill="none" stroke="var(--zone-line)" strokeWidth={1.5} strokeLinecap="round" strokeOpacity={0.75} />
         </pattern>
+        <pattern id="glints" width={37} height={31} patternUnits="userSpaceOnUse">
+          <path d="M3 5h2.6M17 2h1.6M29 9h3M9 15h1.8M22 18h2.8M33 24h1.5M5 26h2.2M16 28h1.4" stroke="#a9d6ee" strokeWidth={0.9} strokeLinecap="round" strokeOpacity={0.8} />
+        </pattern>
+        <radialGradient id="lamp" cx="0.36" cy="0.34" r="0.62">
+          <stop offset="0" stopColor="#ffe9b8" stopOpacity={0.3} />
+          <stop offset="0.45" stopColor="#ffe9b8" stopOpacity={0} />
+          <stop offset="1" stopColor="#5c3a08" stopOpacity={0.3} />
+        </radialGradient>
         <pattern id="dots" width={18} height={18} patternUnits="userSpaceOnUse">
           <circle cx={9} cy={9} r={2} fill="var(--ink)" fillOpacity={0.35} />
         </pattern>
