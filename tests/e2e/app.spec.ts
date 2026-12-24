@@ -48,7 +48,7 @@ test("the national number shows once, below the first screen, and the first scre
   await page.goto("/");
   const box = page.getByTestId("national");
   await expect(page.getByText(`${national.zoneNearPct}%`)).toHaveCount(1);
-  await expect(box).toContainText("within 800 m, straight line");
+  await expect(box).toContainText("within about half a mile (800 m, straight line)");
   await expect(box).not.toBeInViewport();
   await expect(page.locator("h1")).toContainText("feet of this walk to school is in a flood zone.");
   await box.scrollIntoViewIfNeeded();

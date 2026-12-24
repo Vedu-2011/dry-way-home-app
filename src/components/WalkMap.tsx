@@ -189,6 +189,8 @@ export function WalkMap(props: {
   const big = Math.min(1.45, Math.max(quiet ? 1.15 : 1, Math.min(size.w, size.h) / 750));
   const w = 5 * u * big;
   /** The walk stands a little above the ground, so it throws a shadow too. */
+  // Around the red part the outline is the zone's light blue, not white, so the red reads as lying in the zone.
+  const shore = (width: number) => answer?.usual?.pieces.map((p, i) => p.cls === WET && <path key={i} d={line(p.pts)} stroke="var(--zone-line)" strokeWidth={width} strokeLinecap="butt" />);
   const cast = { stroke: props.flat ? "none" : "rgb(70 42 4 / 0.34)", strokeWidth: w * 2.3, transform: `translate(${w * 0.55} ${w * 0.75})` };
   const pin = (p: Pt) => `translate(${X(p)} ${Y(p)}) scale(${u * big})`;
   const tip = !usual || clock === Infinity || clock <= 0 ? null : detour > 0 && otherPts ? upTo(otherPts, pathLength(otherPts) * detour).at(-1)! : upTo(usual, walked).at(-1)!;
@@ -311,9 +313,9 @@ export function WalkMap(props: {
         : { role: "img", "aria-label": t.usualWalk })}
     >
       {!quiet && (
-        <g aria-hidden className="map-type" fill="var(--ink)" fontSize={10.5 * u * big} fillOpacity={0.72}>
+        <g aria-hidden className="map-type" fill="var(--ink)" fontSize={12 * u * big} fillOpacity={0.72}>
           {base.labels.slice(0, 26).map((l) =>
-            l.len / u > l.name.length * 5.6 * big && fits(l) ? (
+            l.len / u > l.name.length * 6.4 * big && fits(l) ? (
               <text key={l.name} transform={`translate(${X(l.at)} ${Y(l.at)}) rotate(${l.angle.toFixed(1)})`} textAnchor="middle" dy="0.35em" stroke="var(--street)" strokeWidth={3 * u * big} paintOrder="stroke">
                 {l.name}
               </text>
@@ -326,6 +328,7 @@ export function WalkMap(props: {
         <g fill="none" strokeLinecap="round" strokeLinejoin="round">
           <path d={line(usual)} {...cast} />
           <path d={line(usual)} stroke="#fff" strokeWidth={w * 2.3} />
+          {shore(w * 2.3)}
           {answer!.usual!.pieces.map((p, i) => <path key={i} d={line(p.pts)} stroke={p.cls === WET ? "var(--wet)" : "var(--ink)"} strokeWidth={w * 1.3} />)}
         </g>
       )}
@@ -335,6 +338,7 @@ export function WalkMap(props: {
           {!plain && (
             <g>
               <path d={line(usual)} stroke="#fff" strokeWidth={w * 1.9} />
+              {shore(w * 1.9)}
               {answer!.usual!.pieces.map((p, i) => (
                 <path key={i} d={line(p.pts)} stroke={p.cls === WET ? "var(--wet)" : "var(--ink)"} strokeWidth={p.cls === WET ? w * 1.7 : w * 0.7} strokeDasharray={p.cls === WET ? `${w * 1.1} ${w * 1.9}` : `${w * 0.1} ${w * 1.6}`} />
               ))}

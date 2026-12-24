@@ -128,7 +128,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
           corners={showing ? marks : undefined}
           under={70}
         />
-        {waiting && <ZoneKey area={area} lang={lang} className="absolute bottom-3 left-3 rounded bg-paper px-2 py-1 text-[13px] font-semibold sm:text-[15px] lg:bottom-6 lg:left-6" />}
+        {waiting && <ZoneKey area={area} lang={lang} className="absolute rounded bg-paper px-2 py-1 text-[13px] font-semibold max-lg:top-3 max-lg:right-3 sm:text-[15px] lg:bottom-6 lg:left-6" />}
         {!waiting && (
           <>
             <div className="absolute right-3 bottom-3 grid gap-2">
@@ -137,7 +137,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
             </div>
             <div className="absolute bottom-3 left-3 grid justify-items-start gap-1.5">
               <ZoneKey area={area} lang={lang} className="max-lg:hidden rounded bg-paper px-2 py-1 text-[13px] font-semibold" />
-              <a className="rounded bg-paper px-2 py-1 text-xs" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+              <a className="rounded bg-paper px-2 py-1 text-[13px]" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
             </div>
           </>
         )}
@@ -161,7 +161,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
           <p className="mt-2 text-[15px] text-balance max-sm:max-[350px]:text-[14px] sm:mt-5 sm:text-[16px]">{t.before}</p>
         </div>
       ) : (
-        <div className="panel grid min-h-[48svh] lg:order-first content-start gap-5 p-5 pb-12 lg:overflow-y-auto lg:pt-28">
+        <div className="panel grid min-h-[48svh] lg:order-first content-start gap-4 p-5 pb-12 lg:overflow-y-auto lg:pt-28">
           <ZoneKey area={area} lang={lang} className="-mb-2 text-[15px] font-semibold lg:hidden" />
           <div>
             <h1 className="font-semibold">{schoolName(area.school.name)}</h1>

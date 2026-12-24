@@ -90,6 +90,8 @@ input[type="search"].field { padding-left: 2.6em; background: #fff url("data:ima
 .mid { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 1.85vw, 1.65rem); line-height: 1.15; letter-spacing: -0.012em; text-wrap: balance; }
 .small { font-size: 16px; line-height: 1.45; }
 .count { font-family: var(--font-display); font-weight: 900; font-size: clamp(7.2rem, 15vw, 13.6rem); line-height: 0.8; letter-spacing: -0.06em; margin-left: -0.05em; }
+/* The blue band is a map at night: the same streets as the picture under it, with light where the schools are. */
+.night::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 85% at 76% 46%, rgb(38 126 178 / 0.62), transparent 72%), linear-gradient(rgb(12 70 107 / 0.86), rgb(9 52 82 / 0.86)), url("/model/steps.webp") center / cover; }
 .walkers { display: grid; grid-template-columns: repeat(13, 1fr); gap: 12px 4px; }
 .walkers svg { display: block; width: 100%; }
 .tally { font-family: var(--font-display); font-weight: 900; font-size: clamp(4.4rem, 9vw, 8rem); line-height: 0.85; letter-spacing: -0.05em; white-space: nowrap; }

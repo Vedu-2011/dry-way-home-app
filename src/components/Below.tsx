@@ -35,7 +35,7 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
   const [lang] = useLang();
   const t = COPY[lang];
   const h = t.home;
-  const keys = h.city.keys(city.open, city.stuck - city.open).map((k, i) => <li key={k} className="flex items-center gap-2"><span aria-hidden className={`h-4 w-4 rounded-full ${i ? "bg-wet" : "bg-dry"}`} />{k}</li>);
+  const keys = h.city.keys.map((k, i) => <li key={k} className="flex items-center gap-2"><span aria-hidden className={`h-4 w-4 rounded-full ${i ? "bg-wet" : "bg-dry"}`} />{k}</li>);
   const pages = lang === "es" ? ["es", "en"] : ["en", "es"];
   return (
     <>
@@ -50,7 +50,6 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
           <div className="plan-pages relative lg:col-span-6 lg:col-start-7">
             <img src={`/plan-${pages[1]}.webp`} width={1428} height={1848} loading="lazy" alt="" className="back sheet-picture absolute top-0 right-[3%] w-[84%] rotate-[4.5deg]" />
             <img src={`/plan-${pages[0]}.webp`} width={1428} height={1848} loading="lazy" alt={h.plan.alt} className="front sheet-picture relative mt-8 w-[91%] -rotate-[1.5deg]" />
-            <span aria-hidden className="tag absolute top-[12.5%] right-0 !text-[18px] sm:right-[2%] sm:!px-5 sm:!py-3 sm:!text-[22px]">{h.plan.pickup}</span>
           </div>
         </div>
       </section>
@@ -81,8 +80,8 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
         </div>
       </section>
 
-      <section data-testid="national" className="band bg-deep text-paper">
-        <div className="wrap columns items-center gap-y-12">
+      <section data-testid="national" className="band night overflow-hidden bg-deep text-paper">
+        <div className="wrap columns relative items-center gap-y-12">
           <h2 className="lg:col-span-6">
             <span className="count block">{near}%</span>{" "}
             <span className="mid mt-8 block max-w-[30ch]">{t.near} {t.nearIn(inside)}</span>
@@ -122,8 +121,9 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
             <p>{h.limits.near.text(schools, crosses.k, crosses.n)}</p>
           </div>
           {/* The walks from the sample that crossed, one small person each. The dark ones have a way around. */}
-          <figure className="grid content-center gap-7 rounded-[22px] bg-wet p-6 text-paper shadow-[0_24px_50px_rgb(92_30_10/0.3)] sm:p-12 lg:col-span-6 lg:col-start-7 lg:row-span-3 lg:row-start-1">
-            <p className="tally pt-2">{h.limits.count(none, crosses.k)} <span className="mid mt-5 block whitespace-normal">{h.limits.none.title}</span></p>
+          <figure className="grid content-center gap-7 rounded-[22px] bg-wet p-6 text-paper shadow-[0_24px_50px_rgb(92_30_10/0.3)] max-lg:order-last sm:p-12 lg:col-span-6 lg:col-start-7 lg:row-span-3 lg:row-start-1">
+            <h3 className="mid">{h.limits.none.title}</h3>
+            <p className="tally pt-2">{h.limits.count(none, crosses.k)} <span className="mid mt-5 block whitespace-normal">{h.limits.none.count}</span></p>
             <div aria-hidden className="walkers">
               {Array.from({ length: crosses.k }, (_, i) => <svg key={i} viewBox="-13 -22 28 41" className={i < none ? "text-paper" : "text-[#7c1403]"}><Walker /></svg>)}
             </div>
