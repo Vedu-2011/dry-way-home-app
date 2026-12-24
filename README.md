@@ -1,6 +1,6 @@
 # Dry Way Home
 
-A school can sit outside the flood zone while the walk to it goes straight through one. Pick a school, watch the walk draw, and see where a FEMA high-risk flood zone cuts it. If there is a walk that stays out the whole way, it draws that too. Then leave with a one-page family plan.
+A school can sit outside the flood zone while the walk to it goes straight through one. Pick a school and see where a FEMA high-risk flood zone cuts the walk. If there is a walk that stays out the whole way, the app draws it. Then leave with a one-page family plan.
 
 Try it: https://dry-way-home.vercel.app
 

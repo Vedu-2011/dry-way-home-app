@@ -209,7 +209,7 @@ const es: Copy = {
     next: "Ahora revise su escuela",
     all: (n) => `Ver las ${n}`,
   },
-  trySchool: "Busque la escuela de su hijo",
+  trySchool: "Busque su escuela",
   makePlan: "Hacer mi plan familiar",
   writeSchool: "Escribir a la escuela",
   tapAgain: "Este es el punto de partida que eligió. Toque el mapa para moverlo.",

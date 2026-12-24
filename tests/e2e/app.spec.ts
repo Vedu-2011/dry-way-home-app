@@ -9,7 +9,7 @@ import walks from "../../data/walks.json" with { type: "json" };
 import results from "../../data/results.json" with { type: "json" };
 import SAMPLE_AREA from "../../data/sample-area.json" with { type: "json" };
 import { COPY } from "../../src/lib/copy";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const SAMPLE = "080249000128";
 /** Five real schools in five states, one per kind of answer worth seeing. */
@@ -311,16 +311,34 @@ test("a line that goes silent during a search says so, and Try again works", asy
 
 for (const [w, h] of [[375, 812], [375, 667], [393, 659], [384, 640], [360, 640], [320, 568]])
   for (const lang of ["es", "en"] as const)
-    test(`the headline never covers the start label: ${w}x${h} ${lang}`, async ({ page }) => {
+    test(`the first screen reads in order, and no words cover the walk: ${w}x${h} ${lang}`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await page.goto("/");
       if (lang === "es") await page.getByRole("button", { name: "Español" }).click();
-      await expect(page.locator("h1")).toContainText(COPY[lang].headline("")[1]);
-      const label = page.locator("svg text").filter({ hasText: new RegExp(`^${COPY[lang].start}$`) }).first();
-      const bottom = await label.evaluate((e) => e.getBoundingClientRect().bottom);
-      // Polled, because the words slide in.
-      await expect.poll(() => page.locator("h1").evaluate((e) => e.getBoundingClientRect().top)).toBeGreaterThan(bottom);
+      const c = COPY[lang];
+      await expect(page.locator("h1")).toContainText(c.headline("")[1]);
+      const box = async (l: Locator) => (await l.boundingBox())!;
+      const sign = (text: string) => page.locator("svg text").filter({ hasText: new RegExp(`^${text}$`) }).first();
+      const below = [page.getByRole("navigation"), page.locator("h1"), page.getByText(c.lead), page.getByRole("button", { name: c.walkButton }), page.getByText(c.before, { exact: true })];
+      for (let i = 1; i < below.length; i++) {
+        const [above, next] = [await box(below[i - 1]), await box(below[i])];
+        expect(next.y).toBeGreaterThanOrEqual(above.y + above.height - 1);
+      }
+      const button = await box(page.getByRole("button", { name: c.walkButton }));
+      expect(button.y + button.height).toBeLessThan(h);
+      const last = await box(below.at(-1)!);
+      for (const text of [c.school, c.start]) expect((await box(sign(text))).y).toBeGreaterThan(last.y + last.height);
     });
+
+test("Draw it again brings the map back into view on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Show the way around" }).click();
+  const again = page.getByRole("button", { name: "Draw it again" });
+  await again.scrollIntoViewIfNeeded();
+  await again.click();
+  await expect(page.getByRole("application")).toBeInViewport({ ratio: 0.95 });
+});
 
 test("one dropped request is tried again without asking", async ({ page }) => {
   let asked = 0;

@@ -16,6 +16,9 @@ import { drawTime, frame, keep, MARK, WalkMap, ZoneKey, type View } from "./Walk
 /** A location that could be off by more than this many meters is not good enough to start a walk from. */
 const ROUGH = 100;
 
+/** On a phone the map is above the words, so a change to it is brought back into view, with no glide. */
+const toMap = () => document.querySelector("[role=application]")?.scrollIntoView({ block: "nearest" });
+
 const TONE = { "usual-dry": "text-ink", "dry-found": "text-dry", none: "text-wet", unknown: "text-ink" };
 
 /** The map, the drawing and the answer. With `headline`, it waits behind the headline for one tap. */
@@ -62,7 +65,9 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
   // The button goes away when the answer takes its place, so the keyboard and a screen reader move on to the answer.
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    if (headline !== undefined && running) heading.current?.focus({ preventScroll: true });
+    if (headline === undefined || !running) return;
+    heading.current?.focus({ preventScroll: true });
+    toMap();
   }, [headline, running]);
 
   const router = useRouter();
@@ -73,6 +78,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
     setMine(p);
     setMoved(null);
     draw();
+    toMap();
   };
   const locate = () => {
     if (!navigator.geolocation) return setLocating("no");
@@ -94,16 +100,15 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
     setShowing(!showing);
     if (showing) return setMoved(null);
     setMoved(keep(frame([[0, 0], ...marks.map((m) => m.at)], 1.2), area));
-    // On a phone the map is above the words.
-    document.querySelector("[role=application]")?.scrollIntoView({ block: "nearest" });
+    toMap();
   };
   const own = mine ?? saved;
   const words = result && verdict(result, lang);
   const id = area.school.id;
 
   return (
-    <div className={waiting ? "hero relative flex min-h-svh flex-col overflow-hidden lg:min-h-[max(100svh,560px)]" : "stage"} data-done={done || undefined}>
-      <div className={waiting ? "relative min-h-[270px] flex-1 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[47%]" : "relative h-[52svh] min-h-[300px] bg-land lg:h-svh"}>
+    <div className={waiting ? "relative flex min-h-svh flex-col overflow-hidden lg:min-h-[max(100svh,560px)]" : "stage"} data-done={done || undefined}>
+      <div className={waiting ? "relative min-h-[250px] flex-1 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[47%]" : "relative h-[52svh] min-h-[300px] bg-land lg:h-svh"}>
         <WalkMap
           className={waiting ? "town-fill" : "h-full w-full bg-land"}
           area={area}
@@ -133,21 +138,21 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
       </div>
 
       {waiting ? (
-        <div className="relative order-first grid px-5 pt-20 pb-5 sm:px-10 sm:pt-24 sm:pb-8 lg:order-none lg:min-h-svh lg:w-[47%] lg:content-center lg:py-20 lg:pr-6 lg:pl-16">
+        <div className="relative order-first grid px-5 pt-[4.75rem] pb-4 sm:px-10 sm:pt-24 sm:pb-8 lg:order-none lg:min-h-svh lg:w-[47%] lg:content-center lg:py-20 lg:pr-6 lg:pl-16">
           {/* On a short phone screen the words shrink with the height, so the map still shows. */}
-          <h1 className={`font-display ${lang === "es" ? "max-w-[15ch] text-[min(2.3rem,10vw,5svh)] sm:text-[3.4rem] lg:text-[min(4.6vw,9svh)]" : "max-w-[16ch] text-[min(2.6rem,11vw,5.6svh)] sm:text-[4rem] lg:max-w-[13ch] lg:text-[min(5.4vw,10.5svh)]"} leading-[0.98] font-black tracking-[-0.035em] text-balance`}>
+          <h1 className={`font-display ${lang === "es" ? "max-w-[15ch] text-[min(2.3rem,10vw,4.6svh)] sm:text-[3.4rem] lg:text-[min(4.6vw,9svh)]" : "max-w-[16ch] text-[min(2.6rem,11vw,5.2svh)] sm:text-[4rem] lg:max-w-[13ch] lg:text-[min(5.4vw,10.5svh)]"} leading-[0.98] font-black tracking-[-0.035em] text-balance`}>
             {t.headline(headline.toLocaleString("en-US")).map((s, i) => <span key={s} className={`block ${i ? "text-dry" : ""}`}>{s}</span>)}
           </h1>
-          <p className="mt-4 max-w-[34ch] text-[17px] leading-snug sm:text-xl lg:mt-6">{t.lead}</p>
+          <p className="mt-3 max-w-[34ch] text-[min(17px,2.5svh)] leading-snug sm:text-xl lg:mt-6">{t.lead}</p>
           {lost && <p role="alert" className="mt-4 max-w-md font-semibold">{t.areaError.offline}</p>}
-          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-6 lg:mt-7">
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-6 lg:mt-7">
             <button type="button" className="button" onClick={draw}>{t.walkButton}</button>
             {/* A tap that lands before the page's code has loaded is remembered, not lost. */}
             <script dangerouslySetInnerHTML={{ __html: "document.currentScript.previousElementSibling.addEventListener('click',function(){window.earlyTap=true},{once:true})" }} />
             <button type="button" className="link" aria-expanded={searching} onClick={() => setSearching(!searching)}>{t.trySchool}</button>
           </div>
           {searching && <div className="mt-4 max-w-md"><SchoolSearch autoFocus /></div>}
-          <p className="mt-3 text-[14px] sm:mt-4 sm:text-[15px]">{t.before}</p>
+          <p className="mt-2 text-[14px] text-balance sm:mt-4 sm:text-[15px]">{t.before}</p>
         </div>
       ) : (
         <div className="panel grid min-h-[48svh] lg:order-first content-start gap-5 p-5 pb-12 lg:overflow-y-auto lg:px-8 lg:pt-24 xl:pt-10">
@@ -157,7 +162,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
             <p>{cityName(area.school)}</p>
           </div>
 
-          <div aria-live="polite">
+          <div aria-live="polite" aria-atomic="true">
             {words ? (
               <div className="grid gap-2" data-testid="result" data-kind={result!.kind}>
                 <h2 ref={heading} tabIndex={-1} className={`font-display text-[2.6rem] leading-[0.98] font-black tracking-tight text-balance ${TONE[result!.kind]}`}>{words.title}</h2>
@@ -178,7 +183,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
             <p>{own ? t.tapAgain : example ? t.example[example.picked] : ""}</p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <button type="button" className="link" onClick={locate} disabled={locating === "busy"}>{locating === "busy" ? t.locating : t.useLocation}</button>
-              {result && drawTime(result) > 0 && <button type="button" className="link" onClick={draw}>{t.again}</button>}
+              {result && drawTime(result) > 0 && <button type="button" className="link motion-reduce:hidden" onClick={() => (draw(), toMap())}>{t.again}</button>}
             </div>
             <p aria-live="polite" className={locating && locating !== "busy" ? "font-semibold" : "sr-only"}>
               {locating === "no" ? t.locationNo : locating === "far" ? t.locationFar : locating === "rough" ? t.locationRough : ""}
