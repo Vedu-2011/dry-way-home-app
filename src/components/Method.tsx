@@ -23,6 +23,7 @@ export interface Walks {
   crosses: Share;
   dryFound: Share;
   noneFound: number;
+  noneInside: number;
   crossCannotTell: number;
   schoolOutside: Share;
   /** Median: how much longer the dry walk is than the usual one. */
@@ -69,7 +70,7 @@ const en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods
       h: "What I found on real walks",
       p: [
         `I took ${w.read} US public schools at random, in ${w.states} states${w.dc ? " and DC" : ""}. Near ${w.read - w.noCorner} of them there is a street corner within a half-mile walk, and I took one at random for each. From ${w.crosses.k} of ${w.crosses.n} corners (${w.crosses.pct}%), the shortest walk goes through a high-risk zone. With a sample this size, the true share is likely between ${w.crosses.low}% and ${w.crosses.high}%.`,
-        `For ${w.dryFound.k} of those ${w.crosses.k} walks (${w.dryFound.pct}%, likely ${w.dryFound.low}% to ${w.dryFound.high}%), there is another walk that stays out the whole way${w.extraMeters === null ? "" : `, and half of them are at least ${distance(w.extraMeters, "en")} longer`}. For ${w.noneFound} there is none on the map, and for ${w.crossCannotTell} I can’t tell.`,
+        `For ${w.dryFound.k} of those ${w.crosses.k} walks (${w.dryFound.pct}%, likely ${w.dryFound.low}% to ${w.dryFound.high}%), there is another walk that stays out the whole way${w.extraMeters === null ? "" : `, and half of them are at least ${distance(w.extraMeters, "en")} longer`}. For ${w.noneFound} there is none on the map, and for ${w.crossCannotTell} I can’t tell. In ${w.noneInside} of the ${w.noneFound} with no way around, the start or the school is in the zone itself.`,
         `Looking up only the school would miss ${w.schoolOutside.k} of the ${w.crosses.k}: there the school’s own point is outside the zone.`,
         `Left out of the first share: ${w.noCorner} schools with no street corner that close, and ${w.cannotTell} walks I can’t tell about: a bridge, ground FEMA hasn’t mapped, or no path the app could use. ${w.asked > w.read ? `${w.asked - w.read} more schools were picked, but their maps would not download. ` : ""}The schools and the rules were fixed before any walk was worked out. Afterwards I fixed two mistakes in the route code and ran it all again after each. The first fix let 5 more schools in; before it, the count was 25 of 251. The second changed none of these counts.`,
       ],
@@ -117,7 +118,7 @@ const en = ({ engine, answerKey: key, crosscheck, walks: w, national: us, floods
         "The school is one point from the federal list, and that point can sit away from the door. Some paths, gates and sidewalks aren’t on the street map.",
         "Between your start and the nearest street it draws a straight line. That line never crosses mapped water, freeways or train tracks, but it can’t see fences or private yards.",
         "The first school you see is drawn as a small model. The streets, the zone and the shape of each building are from the maps. The roofs, and most of the heights, are made up. The ground is drawn flat, and it isn’t. The answer comes from the maps, never from the picture.",
-        "“Usual walk” means the shortest one on the map. Your family may walk another way. The walk home is the same streets in reverse.",
+        "“Usual walk” means the shortest one on the map. Your family may walk another way. On a dry day, the walk home is the same streets in reverse.",
       ],
     },
     {
@@ -148,7 +149,7 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
       h: "Qué encontré en caminos reales",
       p: [
         `Elegí al azar ${w.read} escuelas públicas de Estados Unidos, en ${w.states} estados${w.dc ? " y DC" : ""}. Hay una esquina a media milla o menos a pie de ${w.read - w.noCorner} de ellas, y tomé una al azar para cada una. Desde ${w.crosses.k} de ${w.crosses.n} esquinas (${w.crosses.pct}%), el camino más corto pasa por una zona de alto riesgo de inundación. Con una muestra de este tamaño, la proporción real está probablemente entre ${w.crosses.low}% y ${w.crosses.high}%.`,
-        `Para ${w.dryFound.k} de esos ${w.crosses.k} caminos (${w.dryFound.pct}%, probablemente de ${w.dryFound.low}% a ${w.dryFound.high}%), hay otro que queda fuera de la zona en todo el recorrido${w.extraMeters === null ? "" : `, y la mitad son al menos ${distance(w.extraMeters, "es")} más largos`}. Para ${w.noneFound} no hay ninguno en el mapa, y para ${w.crossCannotTell} no se puede saber.`,
+        `Para ${w.dryFound.k} de esos ${w.crosses.k} caminos (${w.dryFound.pct}%, probablemente de ${w.dryFound.low}% a ${w.dryFound.high}%), hay otro que queda fuera de la zona en todo el recorrido${w.extraMeters === null ? "" : `, y la mitad son al menos ${distance(w.extraMeters, "es")} más largos`}. Para ${w.noneFound} no hay ninguno en el mapa, y para ${w.crossCannotTell} no se puede saber. En ${w.noneInside} de los ${w.noneFound} sin otro camino, el punto de partida o la escuela misma está en la zona.`,
         `Revisar solo la escuela dejaría escapar ${w.schoolOutside.k} de los ${w.crosses.k}: ahí el punto de la escuela está fuera de la zona.`,
         `No cuentan en la primera proporción: ${w.noCorner} escuelas sin una esquina tan cerca, y ${w.cannotTell} caminos sobre los que no puedo dar una respuesta, porque hay un puente o terreno sin mapa de FEMA, o porque no hay ninguna calle ni sendero que la aplicación pudiera usar. ${w.asked > w.read ? `Otras ${w.asked - w.read} escuelas salieron elegidas, pero sus mapas no se pudieron descargar. ` : ""}Las escuelas y las reglas se fijaron antes de calcular ningún camino. Después corregí dos errores en el código y lo calculé todo otra vez tras cada uno. Con el primer arreglo entraron 5 escuelas más; antes eran 25 de 251. El segundo no cambió ninguno de estos conteos.`,
       ],
@@ -191,12 +192,12 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
     {
       h: "Qué se le puede escapar",
       p: [
-        "Aquí, “zona de alto riesgo” quiere decir la zona de FEMA con 1% de probabilidad de inundación al año (zonas A y V). Algunos terrenos protegidos por diques cuentan como fuera de ella, y también las áreas a las que FEMA da 0.2% de probabilidad al año (la inundación de 500 años). Si un dique falla, el terreno que protege se puede inundar.",
+        "Aquí, “zona de alto riesgo” quiere decir la zona de FEMA con 1% de probabilidad de inundación al año (zonas A y V). Algunos terrenos detrás de diques cuentan como fuera de ella, y también las áreas a las que FEMA da 0.2% de probabilidad al año (la inundación de 500 años). Si un dique falla, el terreno que protege se puede inundar.",
         "Los mapas de FEMA dejan fuera gran parte de las inundaciones repentinas, y las calles fuera de la zona también se pueden inundar. Un camino fuera de la zona también puede quedar bajo el agua.",
         "La escuela es un solo punto de la lista federal, y ese punto puede estar lejos de la puerta. Faltan algunos senderos, portones y aceras en el mapa.",
         "Entre su punto de partida y la calle más cercana dibuja una línea recta. Esa línea nunca cruza agua, autopistas ni vías de tren del mapa, pero no puede ver cercas ni patios privados.",
         "La primera escuela que ve está dibujada como una maqueta. Las calles, la zona y la forma de cada edificio vienen de los mapas. Los techos, y casi todas las alturas, son inventados. El suelo se ve plano, y no lo es. La respuesta sale de los mapas, nunca del dibujo.",
-        "“Camino usual” es el más corto del mapa. Su familia puede usar otro. El regreso a casa es por las mismas calles, en sentido contrario.",
+        "“Camino usual” es el más corto del mapa. Su familia puede usar otro. En un día seco, el regreso a casa es por las mismas calles, en sentido contrario.",
       ],
     },
     {

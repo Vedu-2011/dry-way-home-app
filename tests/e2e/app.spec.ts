@@ -132,10 +132,10 @@ test("a rough location is not used as a start", async ({ page, context }) => {
   await context.setGeolocation({ latitude: lat + 0.004, longitude: lon, accuracy: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(`/school/${SAMPLE}`);
-  await page.getByRole("button", { name: "Start from where I am" }).click();
+  await page.getByRole("button", { name: COPY.en.useLocation }).click();
   await expect(page.getByText("Your device only knows roughly where you are.")).toBeVisible();
   await context.setGeolocation({ latitude: lat + 0.004, longitude: lon, accuracy: 10 });
-  await page.getByRole("button", { name: "Start from where I am" }).click();
+  await page.getByRole("button", { name: COPY.en.useLocation }).click();
   await expect(page.getByText("This is the start you picked.")).toBeVisible();
 });
 
@@ -228,7 +228,7 @@ test("a stranger gets from a school name to a one-page plan", async ({ page }) =
   await page.getByRole("link", { name: /Bel Aire Park/ }).click();
   await expect(result(page)).toBeVisible();
   await page.getByRole("link", { name: "Make my family plan" }).click();
-  for (const label of ["If the school closes early, we meet at", "If we can’t get there, go to"]) {
+  for (const label of [COPY.en.meet, COPY.en.second]) {
     const box = page.getByLabel(label);
     if ((await box.evaluate((e) => e.tagName)) === "SELECT") await box.selectOption({ index: 1 });
     else await box.fill("The library");
@@ -243,7 +243,7 @@ for (const lang of ["en", "es"])
       await page.addInitScript((l) => localStorage.setItem("dwh:lang", l), lang);
       await page.goto(`/plan/${id}`);
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
-      await expect(page.locator("h1")).toBeVisible();
+      await expect(page.locator(".sheet h1")).toBeVisible(); // the loading screen has an h1 too
       const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
       expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
     });
@@ -409,7 +409,7 @@ test("the letter keeps the start point out and opens in a mail app with no addre
 
 test("the plan opens with places filled in, and a family's own choice wins", async ({ page }) => {
   await page.goto(`/plan/${SAMPLE}`);
-  const meet = page.getByLabel("If the school closes early, we meet at");
+  const meet = page.getByLabel(COPY.en.meet);
   await expect(meet).not.toHaveValue("");
   await expect(page.getByText("I filled in two indoor places outside the zone")).toBeVisible();
   await meet.selectOption("");
@@ -417,12 +417,49 @@ test("the plan opens with places filled in, and a family's own choice wins", asy
   await expect(meet).toHaveValue("");
 });
 
+for (const lang of ["en", "es"] as const)
+  test(`a picked place whose shortest walk crosses says so on the page, on paper and in the shared text: ${lang}`, async ({ page }) => {
+    await page.addInitScript((l) => {
+      localStorage.setItem("dwh:lang", l);
+      Object.defineProperty(navigator, "share", { value: async (d: { text: string }) => void ((window as unknown as { sent: string }).sent = d.text) });
+    }, lang);
+    await page.goto(`/plan/${SAMPLE}`);
+    const meet = page.getByLabel(COPY[lang].meet);
+    await expect(meet).not.toHaveValue("");
+    await expect(meet).not.toHaveValue("Boulder Mennonite Church"); // the nearest one on foot outside the zone, but its shortest walk crosses
+    const warning = COPY[lang].spotWet("930 " + (lang === "es" ? "pies" : "ft"));
+    await expect(page.getByText(warning)).toHaveCount(0);
+    await meet.selectOption("Boulder Mennonite Church");
+    await expect(page.getByText(warning)).toBeVisible();
+    await neverSafe(page);
+    await page.getByRole("button", { name: COPY[lang].share }).click();
+    const sent = await page.evaluate(() => (window as unknown as { sent: string }).sent);
+    expect(sent).toContain(`${COPY[lang].meet}: Boulder Mennonite Church (`);
+    expect(sent).toContain(warning);
+    await meet.selectOption("other:");
+    await page.getByLabel(`${COPY[lang].meet}: ${COPY[lang].otherLabel}`).fill("Grandma");
+    await expect(page.getByText(COPY[lang].spotOwn)).toBeVisible();
+    const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+    expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+    await fits(page);
+  });
+
+test("when only one place can be filled in, the plan asks the family to pick the other", async ({ page }) => {
+  await page.goto("/plan/040034303003");
+  await expect(page.getByLabel(COPY.en.meet)).toHaveValue("Naylor Middle School");
+  await expect(page.getByLabel(COPY.en.second)).toHaveValue("");
+  await expect(page.getByText(COPY.en.spotsOne)).toBeVisible();
+});
+
 test("the plan says a place was left empty only while both are empty", async ({ page }) => {
-  await page.goto("/plan/120201203140"); // no indoor place with a dry walk here
+  await page.goto("/plan/120201203140"); // no indoor place whose shortest walk stays out here
   const empty = page.getByText("so I left these empty");
   await expect(empty).toBeVisible();
   await page.getByLabel(COPY.en.second).selectOption({ index: 1 });
   await expect(empty).toHaveCount(0);
+  // The picked place crosses the zone, so nothing may hint that it is the one that stays out.
+  await expect(page.getByText(COPY.en.spotsPick)).toBeVisible();
+  await expect(page.getByText(COPY.en.spotsOne)).toHaveCount(0);
   await expect(page.getByText(COPY.en.askFirst)).toBeVisible();
 });
 

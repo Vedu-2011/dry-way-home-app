@@ -130,17 +130,17 @@ input[type="search"].field { padding-left: 2.6em; background: #fff url("data:ima
 
 .print-only { display: none; }
 @media print {
-  @page { size: letter; margin: 11mm 13mm; }
+  @page { size: letter; margin: 8mm 13mm; }
   html, body { background: #fff; }
-  body { font-size: 11pt; line-height: 1.32; }
+  body { font-size: 11pt; line-height: 1.24; }
   .no-print, .model { display: none !important; }
   .print-only { display: block; }
   .heading { font-size: 12.5pt; }
-  .sheet { padding: 0 !important; max-width: none !important; gap: 7pt !important; }
+  .sheet { padding: 0 !important; max-width: none !important; gap: 5pt !important; }
   .sheet .field { box-shadow: none; border-bottom: 1.2pt solid #000; border-radius: 0; padding: 1pt 0; font-size: 11pt; appearance: none; background: none; }
   .sheet .field::placeholder { color: transparent; }
   .sheet .role::placeholder { color: #444; }
-  .written { min-height: 1.6em; border-bottom: 1.2pt solid #000; font-weight: 650; }
-  .sheet .field:not(.no-print) { padding-block: 3pt; }
+  .written { min-height: 1.45em; border-bottom: 1.2pt solid #000; font-weight: 650; }
+  .sheet .field:not(.no-print) { padding-block: 1.5pt; }
   .sheet svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

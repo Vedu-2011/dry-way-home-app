@@ -1,0 +1,56 @@
+{
+  before: {
+    schools: 50,
+    withPlace: 36,
+    placesFilled: 71,
+    schoolsCrossing: 9,
+    placesCrossing: 12,
+    empty: 14,
+    schoolsWithStreetMissing: 19
+  },
+  after: {
+    schools: 50,
+    withPlace: 32,
+    placesFilled: 63,
+    schoolsCrossing: 0,
+    placesCrossing: 0,
+    empty: 18,
+    schoolsWithStreetMissing: 0
+  },
+  slowestMs: 1635,
+  mostShown: 8
+}
+040034303003 Future Investment Middle School | Eckstrom-Columbus Branch Library [dry-found 55 ft] + Naylor Middle School => Naylor Middle School | missing - => 0 | shown 3 more 0
+060327000246 Sierra Vista Elementary | empty => empty | missing - => 0 | shown 6 more 33
+080249000099 Bear Creek Elementary School | Mesa Memorial Baptist Church [dry-found 1233 ft] + Mount Calvary Lutheran Church [dry-found 2765 ft] => empty | missing Wildwood Road => 0 | shown 6 more 5
+080249000101 Boulder High School | empty => empty | missing Pleasant Street, University Avenue => 0 | shown 6 more 30
+080249000104 Manhattan Middle School of the Arts and Academics | empty => empty | missing - => 0 | shown 6 more 30
+080249000106 Casey Middle School | Carnegie Library + Boulder Public Library Carnegie Branch of Local History => Carnegie Library + Boulder Public Library Carnegie Branch of Local History | missing 9th Street, 8th Street, North Street => 0 | shown 8 more 19
+080249000108 Centennial Middle School | Victory Apostolic Church + Calvary Bible Evangelical Church [dry-found 2486 ft] => Victory Apostolic Church + Jarrow Montessori School | missing Norwood Avenue, Kalmia Avenue, 19th Street Path => 0 | shown 6 more 18
+080249000109 Columbine Elementary School | Bethel United Methodist Church + Homeopathy School of Colorado => Bethel United Methodist Church + Homeopathy School of Colorado | missing Goose Creek Greenway, Forest Avenue, 22nd Street => 0 | shown 6 more 36
+080249000110 Crest View Elementary School | empty => empty | missing - => 0 | shown 6 more 18
+080249000112 Eisenhower Elementary School | Unitarian Universalist Church of Boulder [dry-found 145 ft] => empty | missing - => 0 | shown 6 more 37
+080249000115 Flatirons Elementary School | University Memorial Center + Grace Lutheran Church => University Memorial Center + Grace Lutheran Church | missing 7th Street, Cascade Avenue, 8th Street, College Avenue => 0 | shown 6 more 14
+080249000116 Foothill Elementary School | empty => empty | missing Forest Avenue => 0 | shown 6 more 20
+080249000118 Heatherwood Elementary School | empty => empty | missing - => 0 | shown 0 more 0
+080249000128 Creekside Elementary School at Martin Park | Boulder Mennonite Church [dry-found 930 ft] + The Church of Jesus Christ of Latter-day Saints => The Church of Jesus Christ of Latter-day Saints + Summit Middle Charter School | missing Martin Drive => 0 | shown 6 more 8
+080249000132 Nevin Platt Middle School | Boulder Jewish Community Center (JCC) [dry-found 282 ft] + Seventh Day Baptist => Seventh Day Baptist + Boulder Technical Education Center | missing - => 0 | shown 6 more 1
+080249000139 Whittier Elementary School | September School + First Methodist Episcopal Church => September School + First Methodist Episcopal Church | missing 23rd Street, 21st Street => 0 | shown 6 more 22
+080249001227 Community Montessori School | Boulder Fire / Rescue Department Station 4 + Culinary School of the Rockies => Boulder Fire / Rescue Department Station 4 + Culinary School of the Rockies | missing Broadway Path => 0 | shown 6 more 8
+080249001243 High Peaks Elementary School | empty => empty | missing 33rd Street => 0 | shown 6 more 19
+080249001630 Boulder Community School/Integrated Studies | empty => empty | missing 33rd Street => 0 | shown 6 more 19
+080249001631 Boulder Prep Charter High School | Boulder Fire / Rescue Department Station 6 + Boulder Country Day School => Boulder Fire / Rescue Department Station 6 + Boulder Country Day School | missing 63rd Street => 0 | shown 1 more 0
+080249006199 Horizons K-8 School | Mountain View United Methodist Church + Atonement Lutheran Church => Mountain View United Methodist Church + Atonement Lutheran Church | missing Mohawk Drive, Sioux Drive => 0 | shown 6 more 20
+080249006571 Mapleton Early Childhood Center | Boulder Public Library Carnegie Branch of Local History + Carnegie Library => Boulder Public Library Carnegie Branch of Local History + Carnegie Library | missing Mapleton Avenue, Walnut Street => 0 | shown 6 more 16
+120087002183 ANDERSON ELEMENTARY SCHOOL | Bayshore Church of God + Holy Trinity => Bayshore Church of God + Holy Trinity | missing West Fair Oaks Avenue => 0 | shown 6 more 23
+120201203140 A.D. HENDERSON UNIVERSITY SCHOOL & FAU HIGH SCHOOL | empty => empty | missing - => 0 | shown 6 more 13
+172364002587 Lovejoy Technology Academy | empty => empty | missing - => 0 | shown 0 more 0
+220174001337 Bourg Elementary School | empty => empty | missing - => 0 | shown 6 more 20
+240042001551 Bellows Spring Elementary | The Elkridge Christian Community Church [dry-found 69 ft] + Saint Stephens Methodist Church [dry-found 69 ft] => empty | missing Meadowridge Road => 0 | shown 2 more 0
+290837002842 EMGE ELEM. | Middendorf Kredell Branch Library [dry-found 95 ft] + Lifepoint Church => Lifepoint Church + Lea Ridge School | missing - => 0 | shown 1 more 0
+301029000284 Fairview High School | Fairview Alliance Church + Fairview Fire Department => Fairview Alliance Church + Fairview Fire Department | missing Western Avenue => 0 | shown 6 more 5
+350006000063 HIGHLAND HIGH | Hiland Senior Activity Center + National Dance Institute of New Mexico => Hiland Senior Activity Center + National Dance Institute of New Mexico | missing Acoma Road Southeast, Madeira Drive Southeast => 0 | shown 6 more 29
+362367003300 LAWRENCE AVENUE ELEMENTARY SCHOOL | empty => empty | missing - => 0 | shown 0 more 0
+482364002385 ALCOTT EL | empty => empty | missing - => 0 | shown 6 more 13
+482364002388 ANDERSON EL | Disciples United Methodist Church [dry-found 1087 ft] + Meyer Park Charter [dry-found 309 ft] => empty | missing - => 0 | shown 6 more 17
+500042500423 Bristol Elementary School | empty => empty | missing - => 0 | shown 0 more 0

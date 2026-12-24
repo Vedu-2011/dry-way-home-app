@@ -411,15 +411,6 @@ export function meetingSpots(net: Net): Spot[] {
     .sort((a, b) => (a.walk ?? 1e6 + dist(a.at, [0, 0])) - (b.walk ?? 1e6 + dist(b.at, [0, 0])));
 }
 
-/** The places the plan offers. `usual` is what the shortest walk from there to school does: only "usual-dry" stays out of the zone. */
-export function planSpots(net: Net, max = 12): (Spot & { usual: Answer["kind"] })[] {
-  const seen = new Set<string>();
-  return meetingSpots(net)
-    .filter((s) => !seen.has(s.name) && seen.add(s.name))
-    .slice(0, max)
-    .map((s) => ({ ...s, usual: answer(net, s.at).kind }));
-}
-
 /** Is any mapped street within a half mile on ground FEMA has not mapped? Then a list of zone streets is not complete. */
 export function gapsNearby(net: Net) {
   const { nodes, edges } = net.area;

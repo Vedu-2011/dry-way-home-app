@@ -37,6 +37,10 @@ From the start to the nearest street the line is straight. It may not cross mapp
 - A start within 5 meters of a street is on it and follows it. It never cuts across to another street.
 - If the paths nearest the school or the start join nothing (footpaths inside a campus), every street within the limit is tried, not only those close to the nearest path.
 A meeting place is offered only if its whole outline is outside every zone (25 meters clear when it is a single point), and never the school itself.
+- The plan fills in a place only if it is indoors and its own shortest walk stays outside the zone the whole way (`src/lib/engine/plan.ts`). A way around does not count, because a child will take the short way. If there is none, the space stays empty and the page says so.
+- A place a person picks is never hidden, but if its shortest walk goes into the zone the plan says how many feet, on screen, on paper and in the shared text. A bridge, unmapped ground and a written-in place each get their own words.
+- The plan lists every street a drawn walk uses that has a part in the zone anywhere on the map, even if the walk uses only a part outside it.
+- `npx tsx scripts/plan-table.ts` compares the old rule and this one on the 50 ready-made schools. Results: `docs/checks/plan-table.json`.
 
 A bridge is never counted as dry. The flood map does not say whether the deck stays above the water.
 The school or the start sitting in the zone is reported as its own reason.

@@ -21,6 +21,8 @@ export function LookFirst({ stuck, stuckSchools, opened, schools, picks }: Cross
   const t = COPY[lang].city.look;
   const [top, ...rest] = picks;
   const list = new Intl.ListFormat(lang, { type: "conjunction" });
+  // Spanish turns "y" into "e" before an "i" sound. "High" is read in English, so it keeps "y".
+  const names = (all: string[]) => list.format(all).replace(" e High", " y High");
   const street = (p: Crossings["picks"][number]) => (
     <a className="link w-fit" href={`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=18/${p.lat}/${p.lon}`} target="_blank" rel="noreferrer" aria-label={`${t.map}: ${p.name}, ${schoolName(p.schools[0].name)}`}>{t.map}</a>
   );
@@ -51,7 +53,7 @@ export function LookFirst({ stuck, stuckSchools, opened, schools, picks }: Cross
         {rest.map((p, i) => (
           <li key={`${p.lat}`} className="grid gap-0.5">
             <h3 className="text-lg font-bold">{i + 2}. {t.row(feet(p.meters), p.name)}</h3>
-            <p className="max-w-[56ch]">{t.opens(p.walks, list.format(p.schools.map((s) => schoolName(s.name))))} {p.schools.every((s) => SHARED.includes(s.id)) && t.campus}</p>
+            <p className="max-w-[56ch]">{t.opens(p.walks, names(p.schools.map((s) => schoolName(s.name))))} {p.schools.every((s) => SHARED.includes(s.id)) && t.campus}</p>
             {street(p)}
           </li>
         ))}

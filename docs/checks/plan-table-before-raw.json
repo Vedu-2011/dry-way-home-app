@@ -1,0 +1,1950 @@
+{
+ "before": {
+  "schools": 50,
+  "withPlace": 36,
+  "placesFilled": 71,
+  "schoolsCrossing": 9,
+  "placesCrossing": 12,
+  "empty": 14,
+  "schoolsWithStreetMissing": 19
+ },
+ "after": {
+  "schools": 50,
+  "withPlace": 36,
+  "placesFilled": 71,
+  "schoolsCrossing": 9,
+  "placesCrossing": 12,
+  "empty": 14,
+  "schoolsWithStreetMissing": 19
+ },
+ "rows": [
+  {
+   "id": "040034303003",
+   "name": "Future Investment Middle School",
+   "state": "AZ",
+   "ms": 27,
+   "before": {
+    "filled": [
+     {
+      "name": "Eckstrom-Columbus Branch Library",
+      "kind": "dry-found",
+      "wetFeet": 55,
+      "crossing": true
+     },
+     {
+      "name": "Naylor Middle School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Eckstrom-Columbus Branch Library",
+      "kind": "dry-found",
+      "wetFeet": 55,
+      "crossing": true
+     },
+     {
+      "name": "Naylor Middle School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 3,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 6
+  },
+  {
+   "id": "060327000246",
+   "name": "Sierra Vista Elementary",
+   "state": "CA",
+   "ms": 0,
+   "before": {
+    "filled": [],
+    "missing": []
+   },
+   "after": {
+    "filled": [],
+    "missing": [],
+    "shown": 6,
+    "more": 33
+   },
+   "menuCrossing": 0,
+   "menu": 0
+  },
+  {
+   "id": "062664004012",
+   "name": "Bel Aire Park Elementary",
+   "state": "CA",
+   "ms": 73,
+   "before": {
+    "filled": [
+     {
+      "name": "Innovations Community Center",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "St Apollinaris Parish Office",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Innovations Community Center",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "St Apollinaris Parish Office",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 6,
+    "more": 11
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000099",
+   "name": "Bear Creek Elementary School",
+   "state": "CO",
+   "ms": 57,
+   "before": {
+    "filled": [
+     {
+      "name": "Mesa Memorial Baptist Church",
+      "kind": "dry-found",
+      "wetFeet": 1233,
+      "crossing": true
+     },
+     {
+      "name": "Mount Calvary Lutheran Church",
+      "kind": "dry-found",
+      "wetFeet": 2765,
+      "crossing": true
+     }
+    ],
+    "missing": [
+     "Wildwood Road"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Mesa Memorial Baptist Church",
+      "kind": "dry-found",
+      "wetFeet": 1233,
+      "crossing": true
+     },
+     {
+      "name": "Mount Calvary Lutheran Church",
+      "kind": "dry-found",
+      "wetFeet": 2765,
+      "crossing": true
+     }
+    ],
+    "missing": [
+     "Wildwood Road"
+    ],
+    "shown": 6,
+    "more": 5
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000101",
+   "name": "Boulder High School",
+   "state": "CO",
+   "ms": 485,
+   "before": {
+    "filled": [],
+    "missing": [
+     "Pleasant Street",
+     "University Avenue"
+    ]
+   },
+   "after": {
+    "filled": [],
+    "missing": [
+     "Pleasant Street",
+     "University Avenue"
+    ],
+    "shown": 6,
+    "more": 28
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000104",
+   "name": "Manhattan Middle School of the Arts and Academics",
+   "state": "CO",
+   "ms": 91,
+   "before": {
+    "filled": [],
+    "missing": []
+   },
+   "after": {
+    "filled": [],
+    "missing": [],
+    "shown": 6,
+    "more": 30
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000106",
+   "name": "Casey Middle School",
+   "state": "CO",
+   "ms": 159,
+   "before": {
+    "filled": [
+     {
+      "name": "Carnegie Library",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Boulder Public Library Carnegie Branch of Local History",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "9th Street",
+     "8th Street",
+     "North Street"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Carnegie Library",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Boulder Public Library Carnegie Branch of Local History",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "9th Street",
+     "8th Street",
+     "North Street"
+    ],
+    "shown": 6,
+    "more": 20
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000108",
+   "name": "Centennial Middle School",
+   "state": "CO",
+   "ms": 70,
+   "before": {
+    "filled": [
+     {
+      "name": "Victory Apostolic Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Calvary Bible Evangelical Church",
+      "kind": "dry-found",
+      "wetFeet": 2486,
+      "crossing": true
+     }
+    ],
+    "missing": [
+     "Norwood Avenue",
+     "Kalmia Avenue",
+     "19th Street Path"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Victory Apostolic Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Calvary Bible Evangelical Church",
+      "kind": "dry-found",
+      "wetFeet": 2486,
+      "crossing": true
+     }
+    ],
+    "missing": [
+     "Norwood Avenue",
+     "Kalmia Avenue",
+     "19th Street Path"
+    ],
+    "shown": 6,
+    "more": 17
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000109",
+   "name": "Columbine Elementary School",
+   "state": "CO",
+   "ms": 187,
+   "before": {
+    "filled": [
+     {
+      "name": "Bethel United Methodist Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Homeopathy School of Colorado",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "Goose Creek Greenway",
+     "Forest Avenue",
+     "22nd Street"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Bethel United Methodist Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Homeopathy School of Colorado",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "Goose Creek Greenway",
+     "Forest Avenue",
+     "22nd Street"
+    ],
+    "shown": 6,
+    "more": 36
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000110",
+   "name": "Crest View Elementary School",
+   "state": "CO",
+   "ms": 16,
+   "before": {
+    "filled": [],
+    "missing": []
+   },
+   "after": {
+    "filled": [],
+    "missing": [],
+    "shown": 6,
+    "more": 18
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000111",
+   "name": "Douglass Elementary School",
+   "state": "CO",
+   "ms": 3,
+   "before": {
+    "filled": [
+     {
+      "name": "East Boulder Baptist Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Mountain View Fire Rescue Station 2",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "East Boulder Baptist Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Mountain View Fire Rescue Station 2",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 1,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 7
+  },
+  {
+   "id": "080249000112",
+   "name": "Eisenhower Elementary School",
+   "state": "CO",
+   "ms": 48,
+   "before": {
+    "filled": [
+     {
+      "name": "Unitarian Universalist Church of Boulder",
+      "kind": "dry-found",
+      "wetFeet": 145,
+      "crossing": true
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Unitarian Universalist Church of Boulder",
+      "kind": "dry-found",
+      "wetFeet": 145,
+      "crossing": true
+     }
+    ],
+    "missing": [],
+    "shown": 6,
+    "more": 37
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000114",
+   "name": "Fairview High School",
+   "state": "CO",
+   "ms": 91,
+   "before": {
+    "filled": [
+     {
+      "name": "Mount Hope Lutheran Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Saint Paul's United Methodist Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Mount Hope Lutheran Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Saint Paul's United Methodist Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 0,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000115",
+   "name": "Flatirons Elementary School",
+   "state": "CO",
+   "ms": 229,
+   "before": {
+    "filled": [
+     {
+      "name": "University Memorial Center",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Grace Lutheran Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "7th Street",
+     "Cascade Avenue",
+     "8th Street",
+     "College Avenue"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "University Memorial Center",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Grace Lutheran Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "7th Street",
+     "Cascade Avenue",
+     "8th Street",
+     "College Avenue"
+    ],
+    "shown": 6,
+    "more": 14
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000116",
+   "name": "Foothill Elementary School",
+   "state": "CO",
+   "ms": 21,
+   "before": {
+    "filled": [],
+    "missing": [
+     "Forest Avenue"
+    ]
+   },
+   "after": {
+    "filled": [],
+    "missing": [
+     "Forest Avenue"
+    ],
+    "shown": 6,
+    "more": 20
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000118",
+   "name": "Heatherwood Elementary School",
+   "state": "CO",
+   "ms": 7,
+   "before": {
+    "filled": [],
+    "missing": []
+   },
+   "after": {
+    "filled": [],
+    "missing": [],
+    "shown": 0,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 3
+  },
+  {
+   "id": "080249000128",
+   "name": "Creekside Elementary School at Martin Park",
+   "state": "CO",
+   "ms": 121,
+   "before": {
+    "filled": [
+     {
+      "name": "Boulder Mennonite Church",
+      "kind": "dry-found",
+      "wetFeet": 930,
+      "crossing": true
+     },
+     {
+      "name": "The Church of Jesus Christ of Latter-day Saints",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "Martin Drive"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Boulder Mennonite Church",
+      "kind": "dry-found",
+      "wetFeet": 930,
+      "crossing": true
+     },
+     {
+      "name": "The Church of Jesus Christ of Latter-day Saints",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "Martin Drive"
+    ],
+    "shown": 6,
+    "more": 8
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000129",
+   "name": "Mesa Elementary School",
+   "state": "CO",
+   "ms": 72,
+   "before": {
+    "filled": [
+     {
+      "name": "Boulder Montessori School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Saint Paul's United Methodist Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Boulder Montessori School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Saint Paul's United Methodist Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 2,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000132",
+   "name": "Nevin Platt Middle School",
+   "state": "CO",
+   "ms": 7,
+   "before": {
+    "filled": [
+     {
+      "name": "Boulder Jewish Community Center (JCC)",
+      "kind": "dry-found",
+      "wetFeet": 282,
+      "crossing": true
+     },
+     {
+      "name": "Seventh Day Baptist",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Boulder Jewish Community Center (JCC)",
+      "kind": "dry-found",
+      "wetFeet": 282,
+      "crossing": true
+     },
+     {
+      "name": "Seventh Day Baptist",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 6,
+    "more": 1
+   },
+   "menuCrossing": 0,
+   "menu": 10
+  },
+  {
+   "id": "080249000134",
+   "name": "Southern Hills Middle School",
+   "state": "CO",
+   "ms": 101,
+   "before": {
+    "filled": [
+     {
+      "name": "Saint Paul's United Methodist Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Mount Hope Lutheran Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Saint Paul's United Methodist Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Mount Hope Lutheran Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 0,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000135",
+   "name": "University Hill Elementary School",
+   "state": "CO",
+   "ms": 187,
+   "before": {
+    "filled": [
+     {
+      "name": "University Memorial Center",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Center for Community (C4C)",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "University Memorial Center",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Center for Community (C4C)",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 6,
+    "more": 6
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000139",
+   "name": "Whittier Elementary School",
+   "state": "CO",
+   "ms": 95,
+   "before": {
+    "filled": [
+     {
+      "name": "September School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "First Methodist Episcopal Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "23rd Street",
+     "21st Street"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "September School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "First Methodist Episcopal Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "23rd Street",
+     "21st Street"
+    ],
+    "shown": 6,
+    "more": 22
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249000465",
+   "name": "New Vista High School",
+   "state": "CO",
+   "ms": 102,
+   "before": {
+    "filled": [
+     {
+      "name": "Center for Community (C4C)",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "University Memorial Center",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Center for Community (C4C)",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "University Memorial Center",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 6,
+    "more": 18
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249001219",
+   "name": "Arapahoe Ridge High School",
+   "state": "CO",
+   "ms": 2,
+   "before": {
+    "filled": [
+     {
+      "name": "Boulder Jewish Community Center (JCC)",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Seventh Day Baptist",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Boulder Jewish Community Center (JCC)",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Seventh Day Baptist",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 0,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 6
+  },
+  {
+   "id": "080249001227",
+   "name": "Community Montessori School",
+   "state": "CO",
+   "ms": 199,
+   "before": {
+    "filled": [
+     {
+      "name": "Boulder Fire / Rescue Department Station 4",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Culinary School of the Rockies",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "Broadway Path"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Boulder Fire / Rescue Department Station 4",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Culinary School of the Rockies",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "Broadway Path"
+    ],
+    "shown": 6,
+    "more": 8
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249001243",
+   "name": "High Peaks Elementary School",
+   "state": "CO",
+   "ms": 40,
+   "before": {
+    "filled": [],
+    "missing": [
+     "33rd Street"
+    ]
+   },
+   "after": {
+    "filled": [],
+    "missing": [
+     "33rd Street"
+    ],
+    "shown": 6,
+    "more": 18
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249001517",
+   "name": "Summit Middle Charter School",
+   "state": "CO",
+   "ms": 230,
+   "before": {
+    "filled": [
+     {
+      "name": "Bixby School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "The Church of Jesus Christ of Latter-day Saints",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Bixby School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "The Church of Jesus Christ of Latter-day Saints",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 6,
+    "more": 4
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249001630",
+   "name": "Boulder Community School/Integrated Studies",
+   "state": "CO",
+   "ms": 31,
+   "before": {
+    "filled": [],
+    "missing": [
+     "33rd Street"
+    ]
+   },
+   "after": {
+    "filled": [],
+    "missing": [
+     "33rd Street"
+    ],
+    "shown": 6,
+    "more": 18
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249001631",
+   "name": "Boulder Prep Charter High School",
+   "state": "CO",
+   "ms": 19,
+   "before": {
+    "filled": [
+     {
+      "name": "Boulder Fire / Rescue Department Station 6",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Boulder Country Day School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "63rd Street"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Boulder Fire / Rescue Department Station 6",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Boulder Country Day School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "63rd Street"
+    ],
+    "shown": 0,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 8
+  },
+  {
+   "id": "080249006199",
+   "name": "Horizons K-8 School",
+   "state": "CO",
+   "ms": 39,
+   "before": {
+    "filled": [
+     {
+      "name": "Mountain View United Methodist Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Atonement Lutheran Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "Mohawk Drive",
+     "Sioux Drive"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Mountain View United Methodist Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Atonement Lutheran Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "Mohawk Drive",
+     "Sioux Drive"
+    ],
+    "shown": 6,
+    "more": 19
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "080249006463",
+   "name": "Boulder Universal",
+   "state": "CO",
+   "ms": 3,
+   "before": {
+    "filled": [
+     {
+      "name": "Boulder Jewish Community Center (JCC)",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Seventh Day Baptist",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Boulder Jewish Community Center (JCC)",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Seventh Day Baptist",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 0,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 6
+  },
+  {
+   "id": "080249006571",
+   "name": "Mapleton Early Childhood Center",
+   "state": "CO",
+   "ms": 64,
+   "before": {
+    "filled": [
+     {
+      "name": "Boulder Public Library Carnegie Branch of Local History",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Carnegie Library",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "Mapleton Avenue",
+     "Walnut Street"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Boulder Public Library Carnegie Branch of Local History",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Carnegie Library",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "Mapleton Avenue",
+     "Walnut Street"
+    ],
+    "shown": 6,
+    "more": 16
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "120087002183",
+   "name": "ANDERSON ELEMENTARY SCHOOL",
+   "state": "FL",
+   "ms": 10,
+   "before": {
+    "filled": [
+     {
+      "name": "Bayshore Church of God",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Holy Trinity",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "West Fair Oaks Avenue"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Bayshore Church of God",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Holy Trinity",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "West Fair Oaks Avenue"
+    ],
+    "shown": 6,
+    "more": 23
+   },
+   "menuCrossing": 0,
+   "menu": 9
+  },
+  {
+   "id": "120201203140",
+   "name": "A.D. HENDERSON UNIVERSITY SCHOOL & FAU HIGH SCHOOL",
+   "state": "FL",
+   "ms": 83,
+   "before": {
+    "filled": [],
+    "missing": []
+   },
+   "after": {
+    "filled": [],
+    "missing": [],
+    "shown": 6,
+    "more": 13
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "172364002587",
+   "name": "Lovejoy Technology Academy",
+   "state": "IL",
+   "ms": 0,
+   "before": {
+    "filled": [],
+    "missing": []
+   },
+   "after": {
+    "filled": [],
+    "missing": [],
+    "shown": 0,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 0
+  },
+  {
+   "id": "190354000056",
+   "name": "Meeker Elementary School",
+   "state": "IA",
+   "ms": 146,
+   "before": {
+    "filled": [
+     {
+      "name": "Ames Fire Department Station 1",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Ames Community Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Ames Fire Department Station 1",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Ames Community Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 0,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "210299000784",
+   "name": "Carter Traditional Elementary",
+   "state": "KY",
+   "ms": 42,
+   "before": {
+    "filled": [
+     {
+      "name": "DuValle Education Center",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Brown Temple African Methodist Episcopal Zion Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "DuValle Education Center",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Brown Temple African Methodist Episcopal Zion Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 0,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "220174001337",
+   "name": "Bourg Elementary School",
+   "state": "LA",
+   "ms": 0,
+   "before": {
+    "filled": [],
+    "missing": []
+   },
+   "after": {
+    "filled": [],
+    "missing": [],
+    "shown": 6,
+    "more": 20
+   },
+   "menuCrossing": 0,
+   "menu": 0
+  },
+  {
+   "id": "240042001551",
+   "name": "Bellows Spring Elementary",
+   "state": "MD",
+   "ms": 70,
+   "before": {
+    "filled": [
+     {
+      "name": "The Elkridge Christian Community Church",
+      "kind": "dry-found",
+      "wetFeet": 69,
+      "crossing": true
+     },
+     {
+      "name": "Saint Stephens Methodist Church",
+      "kind": "dry-found",
+      "wetFeet": 69,
+      "crossing": true
+     }
+    ],
+    "missing": [
+     "Meadowridge Road"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "The Elkridge Christian Community Church",
+      "kind": "dry-found",
+      "wetFeet": 69,
+      "crossing": true
+     },
+     {
+      "name": "Saint Stephens Methodist Church",
+      "kind": "dry-found",
+      "wetFeet": 69,
+      "crossing": true
+     }
+    ],
+    "missing": [
+     "Meadowridge Road"
+    ],
+    "shown": 1,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 8
+  },
+  {
+   "id": "290837002842",
+   "name": "EMGE ELEM.",
+   "state": "MO",
+   "ms": 32,
+   "before": {
+    "filled": [
+     {
+      "name": "Middendorf Kredell Branch Library",
+      "kind": "dry-found",
+      "wetFeet": 95,
+      "crossing": true
+     },
+     {
+      "name": "Lifepoint Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Middendorf Kredell Branch Library",
+      "kind": "dry-found",
+      "wetFeet": 95,
+      "crossing": true
+     },
+     {
+      "name": "Lifepoint Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 1,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 6
+  },
+  {
+   "id": "301029000284",
+   "name": "Fairview High School",
+   "state": "MT",
+   "ms": 1,
+   "before": {
+    "filled": [
+     {
+      "name": "Fairview Alliance Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Fairview Fire Department",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "Western Avenue"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Fairview Alliance Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Fairview Fire Department",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "Western Avenue"
+    ],
+    "shown": 6,
+    "more": 5
+   },
+   "menuCrossing": 0,
+   "menu": 5
+  },
+  {
+   "id": "317122002477",
+   "name": "CEDAR HOLLOW ELEMENTARY",
+   "state": "NE",
+   "ms": 203,
+   "before": {
+    "filled": [
+     {
+      "name": "Upchurch Elementary",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Palisades Elementary School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Upchurch Elementary",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Palisades Elementary School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 1,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "341776005784",
+   "name": "Wilson Elementary School",
+   "state": "NJ",
+   "ms": 102,
+   "before": {
+    "filled": [
+     {
+      "name": "Westfield Memorial Library",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Sharing Library",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Westfield Memorial Library",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Sharing Library",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 0,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "350006000063",
+   "name": "HIGHLAND HIGH",
+   "state": "NM",
+   "ms": 229,
+   "before": {
+    "filled": [
+     {
+      "name": "Hiland Senior Activity Center",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "National Dance Institute of New Mexico",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "Acoma Road Southeast",
+     "Madeira Drive Southeast"
+    ]
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Hiland Senior Activity Center",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "National Dance Institute of New Mexico",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [
+     "Acoma Road Southeast",
+     "Madeira Drive Southeast"
+    ],
+    "shown": 6,
+    "more": 29
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "362367003300",
+   "name": "LAWRENCE AVENUE ELEMENTARY SCHOOL",
+   "state": "NY",
+   "ms": 0,
+   "before": {
+    "filled": [],
+    "missing": []
+   },
+   "after": {
+    "filled": [],
+    "missing": [],
+    "shown": 0,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 0
+  },
+  {
+   "id": "370297002811",
+   "name": "Mallard Creek High School",
+   "state": "NC",
+   "ms": 28,
+   "before": {
+    "filled": [
+     {
+      "name": "Corvian Community Middle School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Corvian Community High School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Corvian Community Middle School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "Corvian Community High School",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 0,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 9
+  },
+  {
+   "id": "420090407681",
+   "name": "Catalyst Academy CS",
+   "state": "PA",
+   "ms": 69,
+   "before": {
+    "filled": [
+     {
+      "name": "Pittsburgh Bureau of Fire | 15 Engine",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "New Grace Missionary Baptist Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Pittsburgh Bureau of Fire | 15 Engine",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     },
+     {
+      "name": "New Grace Missionary Baptist Church",
+      "kind": "usual-dry",
+      "wetFeet": 0,
+      "crossing": false
+     }
+    ],
+    "missing": [],
+    "shown": 0,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "482364002385",
+   "name": "ALCOTT EL",
+   "state": "TX",
+   "ms": 37,
+   "before": {
+    "filled": [],
+    "missing": []
+   },
+   "after": {
+    "filled": [],
+    "missing": [],
+    "shown": 6,
+    "more": 13
+   },
+   "menuCrossing": 0,
+   "menu": 12
+  },
+  {
+   "id": "482364002388",
+   "name": "ANDERSON EL",
+   "state": "TX",
+   "ms": 34,
+   "before": {
+    "filled": [
+     {
+      "name": "Disciples United Methodist Church",
+      "kind": "dry-found",
+      "wetFeet": 1087,
+      "crossing": true
+     },
+     {
+      "name": "Meyer Park Charter",
+      "kind": "dry-found",
+      "wetFeet": 309,
+      "crossing": true
+     }
+    ],
+    "missing": []
+   },
+   "after": {
+    "filled": [
+     {
+      "name": "Disciples United Methodist Church",
+      "kind": "dry-found",
+      "wetFeet": 1087,
+      "crossing": true
+     },
+     {
+      "name": "Meyer Park Charter",
+      "kind": "dry-found",
+      "wetFeet": 309,
+      "crossing": true
+     }
+    ],
+    "missing": [],
+    "shown": 6,
+    "more": 17
+   },
+   "menuCrossing": 0,
+   "menu": 11
+  },
+  {
+   "id": "500042500423",
+   "name": "Bristol Elementary School",
+   "state": "VT",
+   "ms": 0,
+   "before": {
+    "filled": [],
+    "missing": []
+   },
+   "after": {
+    "filled": [],
+    "missing": [],
+    "shown": 0,
+    "more": 0
+   },
+   "menuCrossing": 0,
+   "menu": 0
+  }
+ ]
+}

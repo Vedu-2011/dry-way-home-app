@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
-import { COPY, verdict } from "@/lib/copy";
-import { answer, exampleStart, gapsNearby, planSpots, prepare, streetsToAvoid, type Spot } from "@/lib/engine/route";
-import { cityName, day, distance, schoolName } from "@/lib/format";
+import { COPY, placeNote, verdict } from "@/lib/copy";
+import { planPlaces, planStreets, suggested, type PlanPlace } from "@/lib/engine/plan";
+import { answer, exampleStart, gapsNearby, prepare } from "@/lib/engine/route";
+import { cityName, day, schoolName } from "@/lib/format";
 import { forgetOffline, keepOffline } from "@/lib/offline";
 import { forgetPlan, rememberPlan, useLang, usePlan } from "@/lib/store";
 import type { Area } from "@/lib/types";
@@ -11,8 +12,6 @@ import { frame, keep, WalkMap, ZoneKey } from "./WalkMap";
 
 /** A chosen place is stored by name. A written-in place starts with this mark. */
 const OWN = "other:";
-/** As many streets as fit on one printed page. The rest are counted, never dropped in silence. */
-const SHOWN = 6;
 const said = (v: string) => (v.startsWith(OWN) ? v.slice(OWN.length) : v);
 
 export function PlanSheet({ area }: { area: Area }) {
@@ -33,20 +32,16 @@ export function PlanSheet({ area }: { area: Area }) {
   const start = plan.start ?? exampleStart(net)?.at ?? null;
   const [sx, sy] = start ?? [NaN, NaN];
   const result = useMemo(() => (Number.isNaN(sx) ? null : answer(net, [sx, sy])), [net, sx, sy]);
-  const spots = useMemo(() => planSpots(net), [net]);
-  // A first plan, ready to print: indoor places whose shortest walk from school stays out of the zone. Open-to-all places first, then nearest.
-  const open = (s: Spot) => ["library", "community_centre", "townhall"].includes(s.kind);
-  const indoor = spots.filter((s) => s.walk !== null && s.usual === "usual-dry" && s.kind !== "park").sort((a, b) => +open(b) - +open(a));
-  const meet = plan.meet ?? indoor[0]?.name ?? "";
+  const spots = useMemo(() => planPlaces(net), [net]);
+  // A first plan, ready to print. A place is filled in only if its own shortest walk stays outside the zone.
+  const indoor = useMemo(() => suggested(spots), [spots]);
+  const meet = plan.meet ?? indoor.find((s) => s.name !== plan.second)?.name ?? "";
   const second = plan.second ?? indoor.find((s) => s.name !== meet)?.name ?? "";
-  const suggested = +(plan.meet === null && !!meet) + +(plan.second === null && !!second);
-  const wetStreets = useMemo(() => streetsToAvoid(net, result?.usual ?? null), [net, result]);
+  const filled = +(plan.meet === null && !!meet) + +(plan.second === null && !!second);
+  const lacking = (plan.meet === null && !meet) || (plan.second === null && !second);
+  const streets = useMemo(() => planStreets(net, result), [net, result]);
   const gaps = useMemo(() => gapsNearby(net), [net]);
-  // A street the green way also uses comes first, so the short list never leaves it out.
-  const onGreen = (s: string) => result?.kind === "dry-found" && result.dry!.pieces.some((p) => p.name === s);
-  const avoid = [...wetStreets].sort((a, b) => +onGreen(b) - +onGreen(a)).slice(0, SHOWN);
-  const shared = avoid.filter(onGreen);
-  const more = wetStreets.length - avoid.length;
+  const shared = streets.shared.length > 0 && t.avoidShared(streets.shared.join(", "), result?.kind === "usual-dry");
   const view = useMemo(() => {
     const routes = [result?.usual, result?.dry, result?.maybe];
     return keep(frame([[0, 0], ...(start ? [start] : []), ...routes.flatMap((r) => r?.pieces.flatMap((p) => p.pts) ?? [])], 1.45, -0.03), area);
@@ -56,12 +51,18 @@ export function PlanSheet({ area }: { area: Area }) {
 
   const share = async () => {
     const contacts = plan.contacts.filter((c) => c.who || c.phone).map((c) => `${c.who} ${c.phone}`.trim());
+    // A place whose shortest walk crosses, or that I can't check, never leaves this page without saying so.
+    const named = (v: string) => {
+      const spot = spots.find((s) => s.name === v);
+      return !said(v) ? "____" : spot?.clear ? v : `${said(v)} (${spot ? placeNote(spot, lang) : t.spotOwn})`;
+    };
     const text = [
       t.shareFor(school),
       `${t.stay}: ${plan.pickup || "____"}`,
-      `${t.meet}: ${said(meet) || "____"}`,
-      `${t.second}: ${said(second) || "____"}`,
-      ...(wetStreets.length ? [`${t.avoid}: ${wetStreets.join(", ")}`] : gaps ? [] : [t.avoidNone]),
+      `${t.meet}: ${named(meet)}`,
+      `${t.second}: ${named(second)}`,
+      ...(streets.all.length ? [`${t.avoid}: ${streets.all.join(", ")}`] : gaps ? [] : [t.avoidNone]),
+      ...(shared ? [shared] : []),
       ...(gaps ? [t.avoidGaps] : []),
       ...(plan.office ? [`${t.office}: ${plan.office}`] : []),
       ...contacts,
@@ -106,13 +107,14 @@ export function PlanSheet({ area }: { area: Area }) {
       <section className="grid gap-5 lg:col-start-2 print:grid-cols-2 print:gap-4">
         <Place label={t.meet} value={meet} spots={spots} onChange={(meet) => save({ meet })} />
         <Place label={t.second} value={second} spots={spots} onChange={(second) => save({ second })} />
-        <p className="text-[15px] print:col-span-2 print:text-[9.5pt]">{suggested > 0 && `${t.suggested(suggested)} `}{!spots.length ? t.spotsNone : !indoor.length && !meet && !second ? t.spotsWet : t.askFirst}</p>
+        <p className="text-[15px] print:col-span-2 print:text-[9.5pt]">{filled > 0 && `${t.suggested(filled)} `}{!spots.length ? t.spotsNone : lacking && !meet && !second ? t.spotsWet : `${lacking ? `${indoor.length ? t.spotsOne : t.spotsPick} ` : ""}${t.askFirst}`}</p>
       </section>
 
       <section className="grid content-start gap-5 sm:grid-cols-[3fr_2fr] lg:col-start-1 lg:row-span-6 lg:row-start-3 lg:grid-cols-1 print:grid-cols-2 print:gap-4">
         <div className="grid content-start gap-2 print:gap-1">
-          <WalkMap className="aspect-[5/4] w-full lg:aspect-square rounded-xl bg-land print:h-[74mm]" area={area} start={start} answer={result} view={view} clock={Infinity} lang={lang} flat />
+          <WalkMap className="aspect-[5/4] w-full lg:aspect-square rounded-xl bg-land print:h-[68mm]" area={area} start={start} answer={result} view={view} clock={Infinity} lang={lang} flat />
           <ZoneKey area={area} lang={lang} className="text-[15px] print:text-[9.5pt]" />
+          <p className="text-[15px] font-semibold print:text-[9.5pt]">{t.notRoute}</p>
         </div>
         <div className="grid content-start gap-4 print:gap-2">
           <div>
@@ -127,9 +129,9 @@ export function PlanSheet({ area }: { area: Area }) {
           </div>
           <div>
             <h2 className="heading">{t.avoid}</h2>
-            {avoid.length ? <p className="font-semibold">{avoid.join(", ")}</p> : !gaps && <p>{t.avoidNone}</p>}
-            {more > 0 && <p>{t.avoidMore(more)}</p>}
-            {shared.length > 0 && <p>{t.avoidShared(shared.join(", "))}</p>}
+            {streets.shown.length ? <p className="font-semibold">{streets.shown.join(", ")}</p> : !gaps && <p>{t.avoidNone}</p>}
+            {streets.more > 0 && <p>{t.avoidMore(streets.more)}</p>}
+            {shared && <p>{shared}</p>}
             {gaps && <p>{t.avoidGaps}</p>}
           </div>
         </div>
@@ -174,7 +176,7 @@ export function PlanSheet({ area }: { area: Area }) {
   );
 }
 
-function Place({ label, value, spots, onChange }: { label: string; value: string; spots: ReturnType<typeof planSpots>; onChange: (v: string) => void }) {
+function Place({ label, value, spots, onChange }: { label: string; value: string; spots: PlanPlace[]; onChange: (v: string) => void }) {
   const [lang] = useLang();
   const t = COPY[lang];
   const id = useId();
@@ -195,7 +197,7 @@ function Place({ label, value, spots, onChange }: { label: string; value: string
         <input id={spots.length ? undefined : id} aria-label={spots.length ? `${label}: ${t.otherLabel}` : undefined} className="field no-print" placeholder={t.otherLabel} value={said(value)} onChange={(e) => onChange(OWN + e.target.value)} />
       )}
       <p className="print-only written">{said(value)}</p>
-      {spot && <p className="text-[15px] first-letter:uppercase print:text-[9.5pt]">{t.place[spot.kind]}, {spot.walk === null ? t.spotFar : (spot.usual === "usual-dry" ? t.spotWalk : t.spotAround)(distance(spot.walk, lang))}</p>}
+      {said(value) && <p className={`text-[15px] first-letter:uppercase print:text-[9.5pt] ${spot && !spot.clear ? "font-semibold" : ""}`}>{spot ? placeNote(spot, lang) : t.spotOwn}</p>}
     </div>
   );
 }
