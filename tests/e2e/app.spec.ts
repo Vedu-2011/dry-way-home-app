@@ -330,6 +330,16 @@ for (const [w, h] of [[375, 812], [375, 667], [393, 659], [384, 640], [360, 640]
       for (const text of [c.school, c.start]) expect((await box(sign(text))).y).toBeGreaterThan(last.y + last.height);
     });
 
+test("the big far-out picture waits until the map shows past the near one", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator(".model-wide")).toHaveCount(0);
+  await page.getByRole("button", { name: "Show the way around" }).click();
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: COPY.en.zoomOut }).click();
+  await expect(page.locator(".model-wide")).toHaveCount(1);
+});
+
 test("Draw it again brings the map back into view on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto("/");

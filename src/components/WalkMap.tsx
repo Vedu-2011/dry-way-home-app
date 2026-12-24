@@ -276,7 +276,7 @@ export function WalkMap(props: {
       </defs>
       {layers}
     </svg>
-    {model && <Model />}
+    {model && <Model view={view} />}
     </div>
     <svg
       ref={svg}
@@ -394,24 +394,33 @@ export function WalkMap(props: {
 const MODEL = "080249000128";
 
 /** Pictures of the model, laid on the map to the meter. */
-function Model() {
-  // The land farther out is a big file and mostly off the screen, so it waits until the page has loaded.
+function Model({ view }: { view: View }) {
+  // The land farther out is a big file, so it waits for the page to load and for the map to show an edge of the near picture.
   const [wide, setWide] = useState(false);
+  const near = useRef<HTMLImageElement>(null);
   useEffect(() => {
-    const show = () => setWide(true);
-    if (document.readyState === "complete") {
-      const t = setTimeout(show);
-      return () => clearTimeout(t);
-    }
-    addEventListener("load", show, { once: true });
-    return () => removeEventListener("load", show);
-  }, []);
+    if (wide) return;
+    const look = () => {
+      const pic = near.current?.getBoundingClientRect();
+      const box = near.current?.closest(".town")?.getBoundingClientRect();
+      if (!pic || !box || document.readyState !== "complete") return;
+      if (pic.left > box.left + 1 || pic.top > box.top + 1 || pic.right < box.right - 1 || pic.bottom < box.bottom - 1) setWide(true);
+    };
+    const t = setTimeout(look);
+    addEventListener("load", look);
+    addEventListener("resize", look);
+    return () => {
+      clearTimeout(t);
+      removeEventListener("load", look);
+      removeEventListener("resize", look);
+    };
+  }, [wide, view]);
   return (
     <>
       {wide && <img src="/model/wide.webp" alt="" draggable={false} className="model model-wide" />}
       <picture>
         <source media="(min-width: 1024px)" srcSet="/model/desk.webp" />
-        <img src="/model/phone.webp" alt="" draggable={false} fetchPriority="high" className="model" />
+        <img ref={near} src="/model/phone.webp" alt="" draggable={false} fetchPriority="high" className="model" />
       </picture>
     </>
   );
