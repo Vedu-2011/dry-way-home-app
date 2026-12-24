@@ -32,6 +32,7 @@
 html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
 body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.bg-deep :focus-visible { outline-color: var(--paper); }
 .map-type { font-family: "Hanken Grotesk Variable", sans-serif; pointer-events: none; user-select: none; }
 
 /* The map is a scale model. Its pictures are placed in meters, so they stay under the drawing at every zoom. */
@@ -63,7 +64,7 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
   .hero { background: radial-gradient(60% 90% at 0% 100%, #ffdf98, transparent 75%), var(--paper); }
   .hero .ground { mask-image: linear-gradient(90deg, transparent, #000 30%); }
   /* The panel scrolls by itself, so its last line fades out and is never cut through. */
-  .panel::after { content: ""; position: sticky; bottom: -3rem; height: 5rem; margin-top: -3rem; background: linear-gradient(transparent, var(--paper) 72%); pointer-events: none; }
+  .panel::after { content: ""; position: sticky; bottom: -3rem; height: 2.5rem; background: linear-gradient(transparent, var(--paper) 72%); pointer-events: none; }
   .stage { display: grid; grid-template-columns: 1fr minmax(400px, 30vw); height: 100svh; }
 }
 

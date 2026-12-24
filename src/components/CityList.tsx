@@ -1,10 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { COPY } from "@/lib/copy";
 import { day, schoolName } from "@/lib/format";
 import { useLang } from "@/lib/store";
 import { SchoolSearch } from "./SchoolSearch";
+import { useTab } from "./useTab";
 import picture from "../../data/city-map.json";
 
 const SPOTS = picture.spots as unknown as Record<string, [number, number]>;
@@ -13,13 +15,13 @@ function marks(ids: string[]) {
   const placed: [number, number][] = [];
   for (const id of ids) {
     let [x, y] = SPOTS[id];
-    while (placed.some(([a, b]) => Math.hypot(a - x, b - y) < 4.6)) x += 1;
+    while (placed.some(([a, b]) => Math.hypot(a - x, b - y) < 6.5)) x += 1;
     placed.push([x, y]);
   }
   return placed;
 }
 
-/** How many a phone shows before "Show all". */
+/** How many show before "Show all". */
 const FIRST = 6;
 interface Row { id: string; name: string; inZone: number; corners: number; cross: number; around: number; read: string }
 
@@ -27,7 +29,16 @@ interface Row { id: string; name: string; inZone: number; corners: number; cross
 export function CityList({ city, state, schools, missing }: { city: string; state: string; schools: Row[]; missing: string[] }) {
   const [lang] = useLang();
   const t = COPY[lang].city;
+  useTab(t.tab(city));
   const [all, setAll] = useState(false);
+  const list = useRef<HTMLOListElement>(null);
+  // The button goes away once it is pressed, so the keyboard moves on to the first school it uncovered.
+  const showAll = () => {
+    flushSync(() => setAll(true));
+    list.current?.querySelectorAll("a")[FIRST]?.focus({ preventScroll: true });
+  };
+  const dates = schools.map((s) => s.read).sort();
+  const days = [...new Set([dates[0], dates[dates.length - 1]])].map((d) => day(d, lang));
   const listed = schools.filter((s) => s.corners > 0);
   const some = listed.filter((s) => s.cross + s.around > 0);
   const none = listed.filter((s) => s.cross + s.around === 0);
@@ -49,6 +60,10 @@ export function CityList({ city, state, schools, missing }: { city: string; stat
             <span key={s.id} aria-hidden style={{ left: `${spots[i][0]}%`, top: `${spots[i][1]}%` }} className={`absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full font-bold tabular-nums ${i < some.length ? "h-5 w-5 bg-wet text-[11px] text-paper ring-2 ring-[#fff] sm:h-7 sm:w-7 sm:text-[14px]" : "h-3 w-3 bg-ink ring-2 ring-[#fff] sm:h-4 sm:w-4"}`}>{i < some.length ? i + 1 : ""}</span>
           ))}
         </div>
+        <ul className="mt-1 flex flex-wrap gap-x-6 gap-y-1 text-[15px] font-semibold">
+          <li className="flex items-center gap-2"><span aria-hidden className="h-4 w-4 rounded-full bg-wet" />{t.key[0]}</li>
+          <li className="flex items-center gap-2"><span aria-hidden className="h-4 w-4 rounded-full bg-ink" />{t.key[1]}</li>
+        </ul>
         <figcaption className="text-[15px]">{t.mapNote} © OpenStreetMap</figcaption>
       </figure>
       </div>
@@ -58,11 +73,11 @@ export function CityList({ city, state, schools, missing }: { city: string; stat
         <SchoolSearch />
       </section>
 
-      <ol className="grid gap-x-14 gap-y-6 md:grid-cols-2">
+      <ol ref={list} className="grid gap-x-14 gap-y-6 md:grid-cols-2">
         {some.map((s, i) => {
           const crossing = s.cross + s.around;
           return (
-            <li key={s.id} className={!all && i >= FIRST ? "max-md:hidden" : undefined}>
+            <li key={s.id} className={!all && i >= FIRST ? "hidden" : undefined}>
               <Link href={`/school/${s.id}`} className="grid gap-1.5 rounded-lg p-2 -m-2 hover:bg-peach">
                 <span className="flex items-start gap-2.5 font-semibold"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-wet text-[14px] font-bold text-paper tabular-nums">{i + 1}</span><span className="pt-0.5 underline decoration-2 underline-offset-3">{schoolName(s.name)}</span></span>
                 <span aria-hidden className="block h-4 overflow-hidden rounded-[4px] bg-land">
@@ -74,7 +89,7 @@ export function CityList({ city, state, schools, missing }: { city: string; stat
           );
         })}
       </ol>
-      {!all && some.length > FIRST && <div className="-mt-4 md:hidden"><button type="button" className="button second" onClick={() => setAll(true)}>{t.all(some.length)}</button></div>}
+      {!all && some.length > FIRST && <div className="-mt-4"><button type="button" className="button second" onClick={showAll}>{t.all(some.length)}</button></div>}
 
       <section className="grid gap-3">
         <h2 className="font-display text-2xl font-extrabold tracking-tight">{t.noneTitle(none.length)}</h2>
@@ -87,7 +102,7 @@ export function CityList({ city, state, schools, missing }: { city: string; stat
 
       <section className="grid max-w-[62ch] gap-3">
         <h2 className="font-display text-2xl font-extrabold tracking-tight">{t.readTitle}</h2>
-        {t.read(day(schools[0].read, lang)).map((p) => <p key={p}>{p}</p>)}
+        {t.read(days).map((p) => <p key={p}>{p}</p>)}
         <Link href="/method" className="link w-fit">{COPY[lang].methodLink}</Link>
       </section>
     </main>

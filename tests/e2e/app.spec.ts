@@ -543,6 +543,13 @@ test("the Boulder list opens a school with no wait on a map server, and its numb
   const top = city.schools[0];
   await expect(page.locator("ol > li")).toHaveCount(city.schools.filter((s) => s.cross + s.around > 0).length);
   await expect(page.locator("ol > li").first()).toContainText(`${top.cross + top.around} of ${top.corners} corners cross the zone.`);
+  // Six show first. The button uncovers the rest, moves the keyboard to them and goes away.
+  await expect(page.locator("ol > li:visible")).toHaveCount(6);
+  await page.getByRole("button", { name: /^Show all/ }).click();
+  await expect(page.locator("ol > li").nth(6).getByRole("link")).toBeFocused();
+  await page.getByRole("button", { name: "Español" }).click();
+  await expect(page).toHaveTitle("Todas las escuelas públicas de Boulder | Dry Way Home");
+  await page.getByRole("button", { name: "English" }).click();
   const csv = await page.request.get("/city.csv");
   expect((await csv.text()).trim().split("\n")).toHaveLength(city.schools.length + 2);
   const asked: string[] = [];

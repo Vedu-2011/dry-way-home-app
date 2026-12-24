@@ -1,9 +1,9 @@
 "use client";
-import { useLayoutEffect } from "react";
 import { COPY } from "@/lib/copy";
 import { distance } from "@/lib/format";
 import { useLang } from "@/lib/store";
 import { SchoolSearch } from "./SchoolSearch";
+import { useTab } from "./useTab";
 import { WalkDots } from "./WalkDots";
 
 interface Share {
@@ -222,31 +222,21 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
 });
 
 /** On a laptop each heading sits beside its text and stays there while you read. */
-const ROW = "grid items-start gap-3 lg:grid-cols-[1fr_1.7fr] lg:gap-14";
+const ROW = "grid items-start gap-3 lg:grid-cols-[1fr_1.7fr] lg:gap-x-14 lg:gap-y-5";
 const HEAD = "font-display text-2xl leading-tight font-extrabold tracking-tight text-balance lg:sticky lg:top-24 lg:text-[1.9rem]";
 
 export function Method(props: Props) {
   const [lang] = useLang();
   const t = (lang === "es" ? es : en)(props);
-  // The server names the tab in English, sometimes a moment after this page opens. It does not know the language.
-  useLayoutEffect(() => {
-    const name = `${COPY[lang].methodLink} | Dry Way Home`;
-    const set = () => {
-      if (document.title !== name) document.title = name;
-    };
-    set();
-    const late = new MutationObserver(set);
-    late.observe(document.head, { childList: true, subtree: true, characterData: true });
-    return () => late.disconnect();
-  }, [lang]);
+  useTab(COPY[lang].methodLink);
   return (
     <main className="mx-auto grid max-w-6xl gap-14 px-5 pt-24 pb-20 sm:px-8 lg:gap-20 lg:pt-32">
       <h1 className="max-w-[17ch] font-display text-[clamp(2.6rem,7vw,5.6rem)] leading-[0.92] font-black tracking-tight text-balance">{t.title}</h1>
       {t.parts.map((s, i) => (
         <section key={s.h} className={ROW} data-testid={"id" in s ? s.id : undefined}>
-          <h2 className={HEAD}>{s.h}</h2>
-          <div className="grid max-w-[62ch] gap-3">
-            {i === 0 && props.walks && <WalkDots walks={props.walks} words={t.dots} />}
+          <h2 className={i ? HEAD : `${HEAD} lg:static lg:col-span-2`}>{s.h}</h2>
+          {i === 0 && props.walks && <div className="mb-3 lg:col-span-2 lg:mb-6"><WalkDots walks={props.walks} words={t.dots} /></div>}
+          <div className="grid max-w-[62ch] gap-3 lg:col-start-2">
             {s.p.map((p) => <p key={p}>{p}</p>)}
           </div>
         </section>

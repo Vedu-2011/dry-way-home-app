@@ -30,9 +30,11 @@ const en = {
   nearExample: "The walk above is real, from a corner I picked because it crosses the zone and another way doesn’t. The walk home is the same streets in reverse.",
   cityLink: "See every school in Boulder",
   city: {
+    tab: (city: string) => `Every public school in ${city}`,
     title: (k: number, n: number, city: string) => `${k} of ${n} ${city} schools have walks through a flood zone`,
     lead: (out: number, of: number) => `Each bar is one public school. Red is the share of street corners within a half-mile walk whose shortest way to school crosses a FEMA high-risk flood zone. ${out} of these ${of} schools are outside the zone themselves. Where I don’t mention another way, I couldn’t confirm one.`,
     map: "Map of Boulder with each school’s number. Red means some walks cross.",
+    key: ["Some walks cross a zone", "No crossing found"],
     mapNote: "Streets and zones are drawn within about a mile of each school. The numbers match the list. Marks that would overlap are moved apart.",
     download: "Download the list",
     row: (k: number, n: number) => `${k} of ${n} corners cross the zone.`,
@@ -42,10 +44,10 @@ const en = {
     noCorner: (names: string) => `No street corner close enough to count: ${names}.`,
     missing: (names: string) => `The map servers didn’t answer for: ${names}.`,
     readTitle: "How to read this",
-    read: (date: string) => [
+    read: (days: string[]) => [
       "Use it to pick which walks to go and look at first. It counts corners, not children, and nobody has walked these routes to check them.",
       "No crossing found is not a promise. Streets outside the zone can still flood, and some walks go over a bridge or ground the map can’t speak for.",
-      `The schools come from the federal list for 2024-25. The streets and the zones were read on ${date}.`,
+      `The schools come from the federal list for 2024-25. Closed and fully online schools are left out. The streets and the zones were read on ${days.join(" and ")}.`,
     ],
     next: "Now check your school",
     all: (n: number) => `Show all ${n}`,
@@ -191,9 +193,11 @@ const es: Copy = {
   nearExample: "El camino de arriba es real, desde una esquina que elegí porque su camino cruza la zona y hay otro que no la cruza. El regreso a casa es por las mismas calles, en sentido contrario.",
   cityLink: "Ver todas las escuelas de Boulder",
   city: {
+    tab: (city) => `Todas las escuelas públicas de ${city}`,
     title: (k, n, city) => `${k} de ${n} escuelas de ${city} tienen caminos que cruzan una zona de inundación`,
     lead: (out, of) => `Cada barra es una escuela pública. El rojo es la parte de las esquinas a media milla o menos a pie cuyo camino más corto a la escuela cruza una zona de alto riesgo de inundación de FEMA. ${out} de estas ${of} escuelas están fuera de la zona. Donde no menciono otro camino, no pude confirmar ninguno.`,
     map: "Mapa de Boulder con el número de cada escuela. Rojo quiere decir que algunos caminos cruzan.",
+    key: ["Algunos caminos cruzan una zona", "No encontré ningún cruce"],
     mapNote: "Las calles y las zonas se dibujan a una milla más o menos de cada escuela. Los números son los de la lista. Las marcas que quedarían encimadas están separadas.",
     download: "Descargar la lista",
     row: (k, n) => `${k} de ${n} esquinas cruzan la zona.`,
@@ -203,10 +207,10 @@ const es: Copy = {
     noCorner: (names) => `Sin una esquina lo bastante cerca para contar: ${names}.`,
     missing: (names) => `Los servidores de mapas no respondieron para: ${names}.`,
     readTitle: "Cómo leer esto",
-    read: (date) => [
+    read: (days) => [
       "Sirve para decidir qué caminos ir a ver primero. Cuenta esquinas, no niños, y nadie ha recorrido estos caminos para revisarlos.",
       "No encontrar un cruce no es una promesa. Las calles fuera de la zona también se pueden inundar, y algunos caminos pasan por un puente o por terreno que el mapa no aclara.",
-      `Las escuelas vienen de la lista federal de 2024-25. Las calles y las zonas se leyeron el ${date}.`,
+      `Las escuelas vienen de la lista federal de 2024-25. No cuento las escuelas cerradas ni las que son solo en línea. Las calles y las zonas se leyeron el ${days.join(" y el ")}.`,
     ],
     next: "Ahora revise su escuela",
     all: (n) => `Ver las ${n}`,

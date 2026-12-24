@@ -1,9 +1,9 @@
 /**
  * Every public school in one city: how many street corners near it have a walk that crosses a flood zone.
- *   npx tsx scripts/city.ts
+ *   DRYWAY_DATA=<folder> npx tsx scripts/city.ts
  * Asks the federal school list, FEMA and the street servers once per school and keeps the answers in .cache/raw.
  * Writes public/areas/<id>.json for each school, data/city.json and public/city.csv. Safe to stop and start again.
- * Schools that are fully online or closed are left out when DRYWAY_DATA names the folder with the federal list of those.
+ * Schools that are fully online or closed are left out. DRYWAY_DATA names the folder with the federal list of those.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { buildArea } from "../src/lib/engine/build";
@@ -20,12 +20,11 @@ async function kept<T>(file: string, get: () => Promise<T>): Promise<T> {
   return read(file);
 }
 type Admin = { NCESSCH: string; SY_STATUS_TEXT: string; VIRTUAL: string };
-const out = process.env.DRYWAY_DATA
-  ? new Set((read(`${process.env.DRYWAY_DATA}/raw/admin.json`).rows as Admin[]).filter((a) => ["Closed", "Inactive", "Future"].includes(a.SY_STATUS_TEXT) || a.VIRTUAL === "Full Virtual").map((a) => a.NCESSCH))
-  : null;
+if (!process.env.DRYWAY_DATA) throw new Error("Set DRYWAY_DATA, or closed and fully online schools would be counted.");
+const out = new Set((read(`${process.env.DRYWAY_DATA}/raw/admin.json`).rows as Admin[]).filter((a) => ["Closed", "Inactive", "Future"].includes(a.SY_STATUS_TEXT) || a.VIRTUAL === "Full Virtual").map((a) => a.NCESSCH));
 const listed = await kept(`.cache/raw/city-${CITY}.json`, () => citySchools(CITY, STATE));
-const schools = listed.filter((s) => !out?.has(s.id));
-console.log(listed.length, "listed,", schools.length, "kept", listed.filter((s) => out?.has(s.id)).map((s) => s.name));
+const schools = listed.filter((s) => !out.has(s.id));
+console.log(listed.length, "listed,", schools.length, "kept", listed.filter((s) => out.has(s.id)).map((s) => s.name));
 
 const failed: School[] = [];
 const todo = [...schools];

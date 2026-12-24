@@ -187,6 +187,18 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
 
               <p className="text-[15px]" data-testid="safety">{t.safety}</p>
 
+              {result?.usual && (
+                <details>
+                  <summary className="link w-fit cursor-pointer">{t.streetByStreet}</summary>
+                  <Steps title={t.usualWalk} route={result.usual} />
+                  {result.kind === "dry-found" && <Steps title={t.dryWay} route={result.dry!} />}
+                  {result.maybe && <Steps title={t.maybeWay} route={result.maybe} />}
+                  {corners.total > 0 && !corners.crossing && <p className="mt-3">{t.corners(corners.crossing, corners.total)}</p>}
+                </details>
+              )}
+              <Link href={`/letter/${id}`} className="link w-fit">{t.writeSchool}</Link>
+              <Link href="/method" className="link w-fit">{t.methodLink}</Link>
+
               {corners.crossing > 0 && (
                 <div className="grid gap-2">
                   <p>{t.corners(corners.crossing, corners.total)} {(corners.around > 0 || result!.kind !== "dry-found") && t.around(corners.around, corners.crossing)}</p>
@@ -206,17 +218,6 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
                   <button type="button" className="link w-fit" aria-pressed={showing} onClick={showAll}>{showing ? t.hideCorners : t.showCorners}</button>
                 </div>
               )}
-              {result?.usual && (
-                <details>
-                  <summary className="link w-fit cursor-pointer">{t.streetByStreet}</summary>
-                  <Steps title={t.usualWalk} route={result.usual} />
-                  {result.kind === "dry-found" && <Steps title={t.dryWay} route={result.dry!} />}
-                  {result.maybe && <Steps title={t.maybeWay} route={result.maybe} />}
-                  {corners.total > 0 && !corners.crossing && <p className="mt-3">{t.corners(corners.crossing, corners.total)}</p>}
-                </details>
-              )}
-              <Link href={`/letter/${id}`} className="link w-fit">{t.writeSchool}</Link>
-              <Link href="/method" className="link w-fit">{t.methodLink}</Link>
             </>
           )}
         </div>
@@ -234,7 +235,8 @@ function Count({ step, meters, dry, answer }: ReturnType<typeof progress> & { dr
     <div aria-hidden className={`grid content-start rounded-xl p-5 text-paper transition-colors duration-300 lg:p-6 ${step === "wet" ? "bg-wet" : dry ? "bg-dry" : "bg-ink"}`}>
       <p className="font-display text-[clamp(3.6rem,5.4vw,7rem)] leading-none font-black tracking-tight tabular-nums">{distance(meters, lang)}</p>
       <p className="mt-1 text-lg font-semibold">{t.step[step]}</p>
-      <ol className="mt-7 grid gap-1 text-[17px] font-semibold max-lg:hidden">
+      <Strip answer={answer} step={step} meters={meters} />
+      <ol className="mt-5 grid gap-1 text-[17px] font-semibold max-lg:hidden">
         {rows.map((r, i) => (
           <li key={i} className={`street -mx-2.5 flex justify-between gap-4 rounded-md px-2.5 py-1.5 ${r.wet ? "bg-paper text-wet" : ""}`}>
             <span>{r.name ?? t.unnamed}</span>
@@ -243,6 +245,19 @@ function Count({ step, meters, dry, answer }: ReturnType<typeof progress> & { dr
         ))}
       </ol>
     </div>
+  );
+}
+
+/** The whole walk as one line, filling as it is drawn. In the zone step only the stretches inside the zone stay lit. */
+function Strip({ answer, step, meters }: { answer: Answer; step: ReturnType<typeof progress>["step"]; meters: number }) {
+  const route = step === "detour" ? (answer.dry ?? answer.maybe) : answer.usual;
+  if (!route?.length) return null;
+  const spans = route.pieces.map((p, i) => ({ cls: p.cls, length: p.length, from: route.pieces.slice(0, i).reduce((sum, q) => sum + q.length, 0) }));
+  return (
+    <svg viewBox={`0 0 ${route.length} 10`} preserveAspectRatio="none" className="mt-5 h-2.5 w-full rounded-[3px]">
+      <rect width={route.length} height="10" fill="var(--paper)" fillOpacity="0.24" />
+      {step === "wet" ? spans.filter((s) => s.cls === 1).map((s) => <rect key={s.from} x={s.from} width={s.length} height="10" fill="var(--paper)" />) : <rect width={Math.min(meters, route.length)} height="10" fill="var(--paper)" />}
+    </svg>
   );
 }
 
