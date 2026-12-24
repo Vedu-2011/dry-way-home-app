@@ -40,7 +40,7 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 .ground { position: absolute; inset: 0; }
 .town.town-fill { position: absolute; inset: 0; }
 .model {
-  --x0: -420; --y1: 330; --w: 900; --h: 1050; --m: calc(100cqmin / var(--span));
+  --x0: -420; --y1: 450; --w: 990; --h: 1200; --m: calc(100cqmin / var(--span));
   position: absolute; max-width: none; pointer-events: none; user-select: none;
   left: calc(50cqw + (var(--x0) - var(--vx)) * var(--m)); top: calc(50cqh + (var(--vy) - var(--y1)) * var(--m));
   width: calc(var(--w) * var(--m)); height: calc(var(--h) * var(--m));

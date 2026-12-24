@@ -429,9 +429,20 @@ function Model({ filling }: { filling?: boolean }) {
       <img src={`/model/phone${dry}.webp`} alt="" draggable={false} fetchPriority="high" className={className} />
     </picture>
   );
+  // The land farther out is a big file and mostly off the screen, so it waits until the page has loaded.
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const show = () => setWide(true);
+    if (document.readyState === "complete") {
+      const t = setTimeout(show);
+      return () => clearTimeout(t);
+    }
+    addEventListener("load", show, { once: true });
+    return () => removeEventListener("load", show);
+  }, []);
   return (
     <>
-      <img src="/model/wide.webp" alt="" draggable={false} className="model model-wide" />
+      {wide && <img src="/model/wide.webp" alt="" draggable={false} className="model model-wide" />}
       {near("", "model")}
       {filling && near("-dry", "model model-dry")}
     </>

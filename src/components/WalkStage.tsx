@@ -46,7 +46,10 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
     const pts: Pt[] = [[0, 0]];
     if (!Number.isNaN(sx)) pts.push([sx, sy]);
     for (const r of [result?.usual, result?.dry, result?.maybe]) for (const p of r?.pieces ?? []) pts.push(...p.pts);
-    return keep(waiting ? frame(pts, 1.62, 0.055) : frame(pts), area);
+    if (!waiting) return keep(frame(pts), area);
+    // 24 m to the left, so the phone's picture of the model reaches both edges of the screen.
+    const open = frame(pts, 1.62, 0.055);
+    return keep({ ...open, x: open.x - 24 }, area);
   }, [result, sx, sy, area, waiting]);
   const view = moved ?? fit;
 
