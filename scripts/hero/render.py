@@ -6,7 +6,8 @@ Not real: roof shapes, and heights unless OpenStreetMap has them. The model is f
 The camera is orthographic and tilted, and the picture is stretched back by 1/cos(tilt). So the ground is a true
 plan (x east, y north, in meters) that the app can draw on, and only things with height lean up.
 
-usage: python -I render.py area.json osm.json out.png wet|dry x0 y0 x1 y1 pixels_per_meter samples
+usage: python -I render.py area.json osm.json out.png wet|dry x0 y0 x1 y1 pixels_per_meter samples [aerial.json]
+With aerial.json (from ways.ts plus a camera) it is a photo from low in the air, with the walks laid on the streets.
 """
 import bpy, json, math, shapely, sys
 from mathutils import Vector
@@ -17,6 +18,7 @@ from shapely.affinity import translate
 A, O, OUT, MODE = sys.argv[1:5]
 X0, Y0, X1, Y1, PPM = map(float, sys.argv[5:10])
 SAMPLES = int(sys.argv[10])
+AIR = json.load(open(sys.argv[11])) if len(sys.argv) > 11 else None
 TILT = math.radians(38)
 area, osm = json.load(open(A)), json.load(open(O))
 R = 6371008.8
@@ -100,13 +102,25 @@ roads = {k: unary_union([l.buffer(W[k], quad_segs=4) for l in v]).intersection(f
 street = roads["street"]
 small = unary_union([roads["service"], roads["path"]]).difference(street)
 
-GROUND, STREET, CLAY, ROOF = mat("ground", "#EBC583", 0.95, 0.35, 0.35), mat("street", "#FFF3DB", 0.9), mat("clay", "#F3E0C2", 0.8), mat("roof", "#FBF0DC", 0.85)
+GROUND, STREET, CLAY = mat("ground", "#E9BE78", 0.95, 0.35, 0.35), mat("street", "#FFF6E4", 0.9), mat("clay", "#F6E6CB", 0.8)
+# Roof colors are made up, like the roof shapes. No red or green: those two are the walk.
+ROOFS = [mat("roof%d" % i, c, 0.85) for i, c in enumerate(("#FFF6E6", "#F3DDB6", "#D9B27C", "#B98A5A", "#94755C", "#CFC4B4"))]
 BED, BEDST = mat("bed", "#5FA9A6", 0.9, 0.3), mat("bedstreet", "#A8D6CE", 0.9)
 LAWN, TREE, SCHOOL = mat("lawn", "#B4C06B", 0.95, 0.5, 0.5), mat("tree", "#3F7F54", 0.9, 0.6, 1.2), mat("school", "#E8920C", 0.6)
 if MODE == "dry":
     BED, BEDST = mat("bed", "#E2BE82", 0.95, 0.35), mat("bedstreet", "#F8E8C8", 0.9)
-D = 3.4  # how deep the zone is cut into the board
-board("ground", frame.difference(zones), -9, 0, GROUND)
+def mottle(m, a, b, scale):
+    """Two tones in slow patches, so open ground is not one flat color."""
+    n, l = m.node_tree.nodes, m.node_tree.links
+    t = n.new("ShaderNodeTexNoise"); t.inputs["Scale"].default_value = scale; t.inputs["Detail"].default_value = 7
+    g = n.new("ShaderNodeNewGeometry"); c = n.new("ShaderNodeValToRGB")
+    c.color_ramp.elements[0].position, c.color_ramp.elements[1].position = 0.38, 0.64
+    c.color_ramp.elements[0].color, c.color_ramp.elements[1].color = rgb(a), rgb(b)
+    l.new(g.outputs["Position"], t.inputs["Vector"]); l.new(t.outputs["Fac"], c.inputs["Fac"]); l.new(c.outputs["Color"], n["Principled BSDF"].inputs["Base Color"])
+mottle(GROUND, "#E3B46E", "#F0CB8C", 0.012)
+mottle(LAWN, "#93AE55", "#BCC673", 0.03)
+D = 5.0  # how deep the zone is cut into the board
+board("ground", (box(-3500, -1200, 2500, 4000) if AIR else frame).difference(zones), -9, 0, GROUND)  # past the map there is only bare ground
 board("bed", frame, -14, -D, BED)
 for n, g, h in (("street", street, 0.55), ("small", small, 0.4)):
     board(n, g.difference(zones.buffer(0.3)), -1, h, STREET)
@@ -129,6 +143,7 @@ vs, fs, ms = [], [], []
 def face(pts, m):
     fs.append(tuple(range(len(vs), len(vs) + len(pts)))); vs.extend(pts); ms.append(m)
 flat = {}
+PICK = (0, 1, 0, 2, 1, 3, 0, 5, 2, 1, 0, 4)
 for p, t in houses:
     p = max(polys(p), key=lambda q: q.area, default=None)
     if p is None or p.area < 9 or not frame.contains(p.centroid): continue
@@ -149,12 +164,14 @@ for p, t in houses:
         up = min(3.2, math.dist(b, d) * 0.32)
         m1 = ((b[0] + d[0]) / 2, (b[1] + d[1]) / 2, z + h + up); m0 = ((a[0] + e[0]) / 2, (a[1] + e[1]) / 2, z + h + up)
         a, b, d, e = [(*v, z + h) for v in (a, b, d, e)]
-        face([a, b, m1, m0], 0); face([d, e, m0, m1], 0); face([b, d, m1], 1); face([e, a, m0], 1); face([a, e, d, b], 1)
+        k = PICK[int(abs(p.centroid.x) * 7.3 + abs(p.centroid.y) * 3.1) % len(PICK)] + 1
+        face([a, b, m1, m0], k); face([d, e, m0, m1], k); face([b, d, m1], 0); face([e, a, m0], 0); face([a, e, d, b], 0)
     else:
         flat.setdefault((z, h, "school" if school else "flat"), []).append(p.simplify(0.4))
 for (z, h, k), ps in flat.items():
     slab("b", unary_union(ps), z - 1, z + h, {"school": SCHOOL, "flat": CLAY, "house": CLAY}[k], 0 if k == "house" else 0.25)
-me = bpy.data.meshes.new("roofs"); me.from_pydata(vs, [], fs); me.materials.append(ROOF); me.materials.append(CLAY)
+me = bpy.data.meshes.new("roofs"); me.from_pydata(vs, [], fs); me.materials.append(CLAY)
+for m in ROOFS: me.materials.append(m)
 me.polygons.foreach_set("material_index", ms); me.validate()
 ro = bpy.data.objects.new("roofs", me); S.collection.objects.link(ro)
 
@@ -177,6 +194,21 @@ if MODE == "wet":
     l.new(tr.outputs[0], mix.inputs[1]); l.new(pr.outputs[0], mix.inputs[2]); l.new(mix.outputs[0], out.inputs[0])
     board("water", zones.buffer(0.4), -D + 1.4, -D + 1.6, m)
 
+if AIR and "usual" in AIR:
+    WAY, CASE, RED, INK = mat("way", "#007A45", 0.9), mat("case", "#FFFFFF", 0.7), mat("red", "#D9290B", 0.6), mat("ink", "#14302B", 0.7)
+    wet = unary_union([LineString(p["pts"]) for p in AIR["usual"] if p["wet"]]); allp = unary_union([LineString(p["pts"]) for p in AIR["usual"]]); dry = LineString(AIR["dry"])
+    board("case", unary_union([dry, allp]).buffer(8), 0.2, 1.7, CASE)
+    board("way", dry.buffer(5.4), 1.0, 2.6, WAY); board("usual", allp.difference(wet.buffer(1)).difference(dry.buffer(5.4)).buffer(5, cap_style=2), 1.0, 2.8, INK); board("wet", wet.buffer(5.4), 1.0, 3.2, RED)
+elif AIR:
+    lines = unary_union([LineString(w) for w in AIR["ways"]])
+    WAY, CASE, RED = mat("way", "#007A45", 0.9), mat("case", "#FFFFFF", 0.7), mat("red", "#D9290B", 0.5)
+    board("case", lines.buffer(8), 0.2, 1.7, CASE); board("way", lines.buffer(5.4), 1.0, 2.6, WAY)
+    piece = unary_union([LineString(p) for p in AIR["piece"]])
+    board("piece", piece.buffer(7, cap_style=2), 1.0, 3.6, RED)
+    for pts, m in ((sorted({tuple(w[0]) for w in AIR["ways"]}), WAY), ([tuple(p) for p in AIR["left"]], RED)):
+        # One shape for all of them, because some corners are close enough to touch.
+        board("dotw", unary_union([Point(q).buffer(11.5) for q in pts]), 0, 3.4, CASE); board("dot", unary_union([Point(q).buffer(8.4) for q in pts]), 1, 5.0, m)
+
 # ---- light: one big warm lamp low on the left, soft sky ----
 sun = bpy.data.lights.new("sun", "SUN"); sun.energy, sun.angle, sun.color = 3.45, math.radians(3), (1, 0.85, 0.64)
 so = bpy.data.objects.new("sun", sun); so.rotation_euler = Vector((0.86, -0.34, -0.50)).to_track_quat("-Z", "Y").to_euler(); S.collection.objects.link(so)
@@ -190,10 +222,22 @@ cx, cy = (X0 + X1) / 2, (Y0 + Y1) / 2
 co.rotation_euler = (TILT, 0, 0)
 co.location = (cx, cy - math.sin(TILT) * 2000, math.cos(TILT) * 2000)
 cam.type, cam.clip_end = "ORTHO", 6000
+if AIR:
+    cam.type, cam.lens = "PERSP", AIR["lens"]
+    co.location = AIR["cam"]; co.rotation_euler = (Vector(AIR["look"]) - Vector(AIR["cam"])).to_track_quat("-Z", "Y").to_euler()
 rw, rh = round(wm * PPM), round(hm * PPM)
 S.render.resolution_x, S.render.resolution_y = rw, rh
 cam.sensor_fit = "HORIZONTAL"; cam.ortho_scale = wm
 S.render.resolution_y = round(rh * math.cos(TILT))  # stretched back to a true plan by finish.py
+if AIR:
+    S.render.resolution_x, S.render.resolution_y = AIR["size"]
+    from bpy_extras.object_utils import world_to_camera_view as see
+    bpy.context.view_layer.update()
+    spot = lambda x, y, z=4: [round(100 * v, 2) for v in (lambda c: (c.x, 1 - c.y))(see(S, co, Vector((x, y, z))))]
+    marks = {k: spot(*v) for k, v in AIR.get("marks", {}).items()}
+    if "piece" in AIR:
+        mid = unary_union([LineString(p) for p in AIR["piece"]]).centroid; marks["piece"] = spot(mid.x, mid.y)
+    print("SPOTS", json.dumps({**marks, "school": spot(0, 0, 10)}))
 
 S.render.engine = "CYCLES"
 p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "METAL"; p.get_devices()
