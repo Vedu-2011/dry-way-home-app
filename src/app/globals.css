@@ -32,7 +32,7 @@
 html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
 body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.bg-deep :focus-visible { outline-color: var(--paper); }
+.bg-deep :focus-visible, .bg-wet :focus-visible { outline-color: var(--paper); }
 .map-type { font-family: "Hanken Grotesk Variable", sans-serif; pointer-events: none; user-select: none; }
 
 /* The map is a scale model. Its pictures are placed in meters, so they stay under the drawing at every zoom. */
@@ -45,7 +45,7 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
   left: calc(50cqw + (var(--x0) - var(--vx)) * var(--m)); top: calc(50cqh + (var(--vy) - var(--y1)) * var(--m));
   width: calc(var(--w) * var(--m)); height: calc(var(--h) * var(--m));
 }
-@media (min-width: 1024px) { .model { --x0: -950; --y1: 450; --w: 1600; --h: 1200; } }
+@media (min-width: 640px) { .model { --x0: -950; --y1: 450; --w: 1600; --h: 1200; } }
 .model-wide { --x0: -1060; --y1: 1060; --w: 2120; --h: 2120; }
 @media (min-width: 1024px) {
   /* The panel scrolls by itself, so its last line fades out and is never cut through. */
@@ -84,7 +84,7 @@ input[type="search"].field { padding-left: 2.6em; background: #fff url("data:ima
 /* The front page: one 1200 grid, five type sizes, one gap between sections and one inside them. */
 .wrap { width: 100%; max-width: 1248px; margin-inline: auto; padding-inline: 20px; }
 .band { position: relative; padding-block: clamp(64px, 8vw, 116px); font-size: clamp(18px, 1.4vw, 20px); }
-.columns { display: grid; gap: 24px; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .big { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
 .big span { display: block; }
 .mid { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 1.85vw, 1.65rem); line-height: 1.15; letter-spacing: -0.012em; text-wrap: balance; }
@@ -94,7 +94,8 @@ input[type="search"].field { padding-left: 2.6em; background: #fff url("data:ima
 .night::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 85% at 76% 46%, rgb(38 126 178 / 0.62), transparent 72%), linear-gradient(rgb(12 70 107 / 0.86), rgb(9 52 82 / 0.86)), url("/model/steps.webp") center / cover; }
 .walkers { display: grid; grid-template-columns: repeat(13, 1fr); gap: 12px 4px; }
 .walkers svg { display: block; width: 100%; }
-.tally { font-family: var(--font-display); font-weight: 900; font-size: clamp(4.4rem, 9vw, 8rem); line-height: 0.85; letter-spacing: -0.05em; white-space: nowrap; }
+.tally { font-family: var(--font-display); font-weight: 900; font-size: clamp(3.4rem, 19vw, 4.4rem); line-height: 0.85; letter-spacing: -0.05em; white-space: nowrap; }
+@media (min-width: 640px) { .tally { font-size: clamp(4.4rem, 9vw, 8rem); } }
 .limit { display: grid; grid-template-columns: 84px 1fr; gap: 12px 20px; align-content: start; }
 .limit p { grid-column: 1 / -1; }
 @media (min-width: 640px) { .limit { grid-template-columns: 104px 1fr; } .limit svg { grid-row: 1 / 3; } .limit p { grid-column: 2; } }
@@ -137,8 +138,7 @@ input[type="search"].field { padding-left: 2.6em; background: #fff url("data:ima
   .heading { font-size: 12.5pt; }
   .sheet { padding: 0 !important; max-width: none !important; gap: 7pt !important; }
   .sheet .field { box-shadow: none; border-bottom: 1.2pt solid #000; border-radius: 0; padding: 1pt 0; font-size: 11pt; appearance: none; background: none; }
-  .sheet input[type="search"].field { padding-left: 2.6em; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8.5 2.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12ZM13 13l4.5 4.5' fill='none' stroke='%2314302b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left 0.8em center / 1.15em; }
-.field::placeholder { color: transparent; }
+  .sheet .field::placeholder { color: transparent; }
   .sheet .role::placeholder { color: #444; }
   .written { min-height: 1.6em; border-bottom: 1.2pt solid #000; font-weight: 650; }
   .sheet .field:not(.no-print) { padding-block: 3pt; }

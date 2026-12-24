@@ -429,7 +429,7 @@ function Model({ view }: { view: View }) {
     <>
       {wide && <img src="/model/wide.webp" alt="" draggable={false} className="model model-wide" />}
       <picture>
-        <source media="(min-width: 1024px)" srcSet="/model/desk.webp" />
+        <source media="(min-width: 640px)" srcSet="/model/desk.webp" />
         <img ref={near} src="/model/phone.webp" alt="" draggable={false} fetchPriority="high" className="model" />
       </picture>
     </>

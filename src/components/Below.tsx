@@ -35,7 +35,7 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
   const [lang] = useLang();
   const t = COPY[lang];
   const h = t.home;
-  const keys = h.city.keys.map((k, i) => <li key={k} className="flex items-center gap-2"><span aria-hidden className={`h-4 w-4 rounded-full ${i ? "bg-wet" : "bg-dry"}`} />{k}</li>);
+  const keys = h.city.keys.map((k, i) => <li key={k} className="flex items-center gap-2"><span aria-hidden className={`h-4 w-4 shrink-0 rounded-full ${i ? "bg-wet" : "bg-dry"}`} />{k}</li>);
   const pages = lang === "es" ? ["es", "en"] : ["en", "es"];
   return (
     <>
@@ -67,7 +67,7 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
             {SPOTS.map((s, i) => (["wide", "near"] as const).map((k) => (
               <span key={k + i} aria-hidden style={{ left: `${s[k][0]}%`, top: `${s[k][1]}%` }} className={`pin absolute -translate-1/2 ${PINS[i]} ${k === "wide" ? "max-sm:hidden" : "sm:hidden"}`}>{i + 1}</span>
             )))}
-            <span aria-hidden className="tag absolute top-3 right-3 sm:top-[27%] sm:right-auto sm:left-[74.5%]">{STEPS_SCHOOL}</span>
+            <span aria-hidden className="tag absolute top-3 right-3 lg:top-[27%] lg:right-auto lg:left-[74.5%]">{STEPS_SCHOOL}</span>
           </div>
           <ol className="columns gap-y-8">
             {h.steps.list(distance(steps.wet, lang), distance(steps.dry, lang)).map(([title, text], i) => (
@@ -102,7 +102,7 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
           <span aria-hidden className="pin absolute top-[50.24%] left-[68.15%] -translate-1/2 bg-ink lg:top-[69.63%] lg:left-[85.41%]">?</span>
           <span aria-hidden className="tag absolute top-[50.24%] left-[68.15%] -translate-x-1/2 -translate-y-[calc(100%+36px)] lg:top-[69.63%] lg:left-[85.41%]">{h.city.piece(city.feet)}</span>
           <span aria-hidden className="tag absolute top-[72%] left-[61%] -translate-x-1/2 lg:top-[92%] lg:left-[80.4%]">{t.school}</span>
-          <ul className="absolute bottom-3 left-5 flex gap-x-4 rounded-[7px] bg-paper px-3 py-1.5 text-[15px] font-semibold lg:hidden">{keys}</ul>
+          <ul className="absolute bottom-3 left-5 flex gap-x-4 rounded-[7px] bg-paper px-3 py-1.5 text-[15px] font-semibold whitespace-nowrap max-[350px]:left-2 max-[350px]:gap-x-2.5 max-[350px]:px-2 max-[350px]:text-[14px] lg:hidden">{keys}</ul>
         </div>
         <div className="wrap columns relative max-lg:py-16 lg:pt-[clamp(64px,8vw,116px)]" style={{ fontSize: "clamp(18px, 1.4vw, 20px)" }}>
           <div className="grid gap-6 lg:col-span-5">
@@ -122,7 +122,7 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
             <h3 className="mid self-center">{h.limits.near.title}</h3>
             <p>{h.limits.near.text(schools, crosses.k, crosses.n)}</p>
           </div>
-          {/* The walks from the sample that crossed, one small person each. The dark ones have a way around. */}
+          {/* The walks from the sample that crossed, one small person each. The dark ones have a way around, or the map can’t tell. */}
           <figure className="grid content-center gap-7 rounded-[22px] bg-wet p-6 text-paper shadow-[0_24px_50px_rgb(92_30_10/0.3)] max-lg:order-last sm:p-12 lg:col-span-6 lg:col-start-7 lg:row-span-3 lg:row-start-1">
             <h3 className="mid">{h.limits.none.title}</h3>
             <p className="tally pt-2">{h.limits.count(none, crosses.k)} <span className="mid mt-5 block whitespace-normal">{h.limits.none.count}</span></p>
@@ -219,7 +219,7 @@ function Circles({ near, inside }: { near: number; inside: number }) {
         el.removeAttribute("data-wait");
         eye.disconnect();
       } else el.setAttribute("data-wait", "");
-    }, { threshold: 0.35 });
+    }, { threshold: 0.15 });
     eye.observe(el);
     return () => eye.disconnect();
   }, []);

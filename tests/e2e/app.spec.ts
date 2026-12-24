@@ -66,6 +66,17 @@ test("a tap before the page's code has loaded still starts the walk", async ({ p
   await expect(result(page)).toBeVisible({ timeout: 10_000 });
 });
 
+for (const lang of ["en", "es"])
+  test(`the pages fit from the smallest phone to a small laptop, ${lang}`, async ({ page }) => {
+    await page.addInitScript((l) => localStorage.setItem("dwh:lang", l), lang);
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    for (const width of [320, 340, 390, 640, 768, 820, 1024]) {
+      await page.setViewportSize({ width, height: 800 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width}`).toBeLessThanOrEqual(0);
+    }
+  });
+
 test("only the walk line moves: the first screen arrives once, nothing else moves by itself, and the answer does not wait for the line", async ({ page }) => {
   for (const path of ["/", "/method", "/city", "/plan/080249000128", "/letter/080249000128", "/school/317122002477"]) {
     await page.goto(path);

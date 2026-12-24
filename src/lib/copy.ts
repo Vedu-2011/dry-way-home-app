@@ -23,8 +23,8 @@ const en = {
     plan: {
       title: ["You leave with", "one page for the fridge."],
       text: "Who picks your child up, where you meet and who to call. In English or Spanish.",
-      open: "Open this plan",
-      note: "The names and phone numbers are made up. What you write stays on your device.",
+      open: "Fill in this plan",
+      note: "The people and phone numbers are made up. What you write stays on your device.",
       alt: "A printed family flood plan for Creekside Elementary: who picks the child up, where to meet, a map of the walk, phone numbers and four rules. The Spanish one is behind it.",
     },
     steps: {
@@ -237,8 +237,8 @@ const es: Copy = {
     plan: {
       title: ["Al final tiene", "una hoja para el refrigerador."],
       text: "Quién recoge a su hijo o hija, dónde se encuentran y a quién llamar. En inglés o en español.",
-      open: "Abrir este plan",
-      note: "Los nombres y los teléfonos son inventados. Lo que usted escribe se queda en su dispositivo.",
+      open: "Llenar este plan",
+      note: "Las personas y los teléfonos son inventados. Lo que usted escribe se queda en su dispositivo.",
       alt: "Un plan familiar impreso para Creekside Elementary: quién recoge al niño, dónde encontrarse, un mapa del camino, teléfonos y cuatro reglas. Detrás está el plan en inglés.",
     },
     steps: {
