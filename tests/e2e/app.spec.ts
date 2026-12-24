@@ -366,14 +366,17 @@ for (const lang of ["en", "es"] as const)
     await fits(page);
   });
 
-test("the front page answer gives the same share of walks, in both languages", async ({ page }) => {
+test("after the answer, the front page still gives the same share of walks, once, in both languages", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.getByRole("button", { name: "Walk to school" }).click();
   const { k, n, pct } = walks.crosses!;
-  await expect(page.getByText(`within a half-mile walk. Where I could tell, ${k} of ${n} walks (${pct}%) cross a zone`)).toBeVisible();
+  // Said once, in the blue band. The answer panel does not repeat it.
+  const en = page.getByText(`within a half-mile walk. Where I could tell, ${k} of ${n} (${pct}%) cross a zone`);
+  await expect(en).toBeVisible();
+  await expect(en).toHaveCount(1);
   await page.getByRole("button", { name: "Español" }).click();
-  await expect(page.getByText(`a media milla o menos a pie. Donde pude saberlo, ${k} de ${n} caminos (${pct}%) cruzan una zona de alto riesgo de inundación`)).toBeVisible();
+  await expect(page.getByText(`a media milla o menos a pie. Donde pude saberlo, ${k} de ${n} (${pct}%) cruzan una zona de alto riesgo de inundación`)).toBeVisible();
   await fits(page);
 });
 
