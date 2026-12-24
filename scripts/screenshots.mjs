@@ -8,7 +8,7 @@ await Promise.all([375, 1440, 1920].map(async (width) => {
   const p = await (await b.newContext({ viewport: { width, height: { 375: 812, 1440: 900, 1920: 1080 }[width] }, reducedMotion: "reduce" })).newPage();
   for (const [name, path] of Object.entries(pages)) {
     await p.goto(base + (path === "tap" ? "/" : path));
-    if (path === "tap") await p.getByRole("button", { name: "Walk to school" }).click();
+    if (path === "tap") await p.getByRole("button", { name: "Show the way around" }).click();
     await p.waitForTimeout(700);
     await p.screenshot({ path: `${out}${name}-${width}.png`, fullPage: name !== "home" });
   }

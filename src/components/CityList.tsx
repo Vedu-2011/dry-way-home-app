@@ -55,7 +55,7 @@ export function CityList({ city, state, schools, missing }: { city: string; stat
       </div>
       <figure className="grid gap-2">
         <div className="relative">
-          <img src="/city-map.webp" width={picture.width} height={picture.height} alt={t.map} className="block w-full rounded-lg shadow-[0_22px_44px_-14px_rgb(92_62_14/0.42)]" />
+          <img src="/city-map.webp" width={picture.width} height={picture.height} alt={t.map} className="block w-full rounded-lg" />
           {[...some, ...none].map((s, i) => (
             <span key={s.id} aria-hidden style={{ left: `${spots[i][0]}%`, top: `${spots[i][1]}%` }} className={`absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full font-bold tabular-nums ${i < some.length ? "h-5 w-5 bg-wet text-[11px] text-paper ring-2 ring-[#fff] sm:h-7 sm:w-7 sm:text-[14px]" : "h-3 w-3 bg-ink ring-2 ring-[#fff] sm:h-4 sm:w-4"}`}>{i < some.length ? i + 1 : ""}</span>
           ))}

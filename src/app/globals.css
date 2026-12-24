@@ -27,7 +27,7 @@
   --color-dry: var(--dry);
   --font-display: "Overpass Variable", "Trebuchet MS", sans-serif;
   --font-sans: "Hanken Grotesk Variable", "Trebuchet MS", sans-serif;
-  --shadow-nav: 0 6px 24px rgb(92 62 14 / 0.2);
+  --shadow-nav: 0 2px 8px rgb(92 62 14 / 0.18);
 }
 html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
 body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
@@ -47,20 +47,11 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 }
 @media (min-width: 1024px) { .model { --x0: -950; --y1: 450; --w: 1600; --h: 1200; } }
 .model-wide { --x0: -1060; --y1: 1060; --w: 2120; --h: 2120; }
-/* The map is the one thing that moves. The opening: the empty zone is wiped away from the bottom up, the way this creek runs, and the walk comes in after it. */
-.model-dry { mask: linear-gradient(0deg, transparent 46%, #000 54%) 0 0 / 100% 230%; animation: fill 1150ms cubic-bezier(0.65, 0, 0.35, 1) 250ms both; }
-@keyframes fill { from { mask-position: 0 0; } to { mask-position: 0 100%; } }
-.hint { animation: hint 420ms cubic-bezier(0.23, 1, 0.32, 1) 1150ms backwards; }
-@keyframes hint { from { opacity: 0; } }
-
-
-/* The paper the headline sits on, with the model running out from under it. */
-.hero .ground { mask-image: linear-gradient(180deg, #000 82%, transparent); }
 @media (min-width: 1024px) {
-  .hero .ground { mask-image: linear-gradient(90deg, transparent, #000 30%); }
   /* The panel scrolls by itself, so its last line fades out and is never cut through. */
   .panel::after { content: ""; position: sticky; bottom: -3rem; height: 2.5rem; background: linear-gradient(transparent, var(--paper) 72%); pointer-events: none; }
-  .stage { display: grid; grid-template-columns: 1fr minmax(400px, 30vw); height: 100svh; }
+  /* The words stay on the left and the map on the right, before the tap and after it. */
+  .stage { display: grid; grid-template-columns: minmax(400px, 30vw) 1fr; height: 100svh; }
 }
 
 @media (min-width: 1800px) {
@@ -70,24 +61,20 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 
 .button {
   display: inline-block; border-radius: 9px; background: var(--ink); color: var(--paper); padding: 0.75em 1.1em;
-  font-weight: 700; line-height: 1.2; box-shadow: 0 1px 0 rgb(255 255 255 / 0.22) inset, 0 5px 14px -3px rgb(70 42 4 / 0.38); transition: transform 130ms cubic-bezier(0.23, 1, 0.32, 1), background-color 130ms; cursor: pointer;
+  font-weight: 700; line-height: 1.2; cursor: pointer;
 }
 .button:hover { background: #23483f; }
-.button:active { transform: scale(0.97); }
-.button.second { background: #fffaf0; color: var(--ink); }
-.button.second:hover { background: #fff; }
+.button.second { background: var(--peach); color: var(--ink); }
+.button.second:hover { background: #efd6a6; }
 .link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; font-weight: 650; padding-block: 4px; cursor: pointer; }
 .square { width: 44px; height: 44px; border-radius: 8px; background: var(--paper); font-size: 24px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-nav); }
 .field { width: 100%; border-radius: 8px; background: #fff; color: var(--ink); padding: 0.7em 0.8em; font-size: max(16px, 1em); box-shadow: inset 0 0 0 2px #857142, inset 0 3px 5px rgb(92 62 14 / 0.12); }
 select.field { appearance: none; text-overflow: ellipsis; padding-right: 2.6em; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%2314302b' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 0.95em center / 0.85em; }
-/* The letter is a sheet of paper on the desk. */
-.letter { background: #fffdf7; border-radius: 3px; box-shadow: 0 1px 2px rgb(92 62 14 / 0.25), 0 22px 44px -14px rgb(92 62 14 / 0.42); }
+/* The letter is a sheet of paper. */
+.letter { background: #fffdf7; border-radius: 3px; box-shadow: 0 1px 4px rgb(92 62 14 / 0.25); }
 .letter textarea { display: block; width: 100%; background: none; padding: clamp(1.4rem, 5vw, 3.6rem); font-size: max(16px, 1.06em); line-height: 1.65; resize: none; }
 .field::placeholder { color: #56665f; }
 .heading { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
-.waiting { animation: breathe 1.6s ease-in-out infinite alternate; }
-@keyframes breathe { from { opacity: 0.75; } }
-@media (prefers-reduced-motion: reduce) { .waiting, .hint { animation: none; } .model-dry { display: none; } .button { transition: none; } }
 
 .print-only { display: none; }
 @media print {

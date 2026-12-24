@@ -12,7 +12,7 @@ test("the block is real: a school that is not ready-made can't be fetched", asyn
 
 test("the front page walk works", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Walk to school" }).click();
+  await page.getByRole("button", { name: "Show the way around" }).click();
   await expect(page.getByTestId("result")).toHaveAttribute("data-kind", "dry-found", { timeout: 10_000 });
 });
 
@@ -34,7 +34,7 @@ for (const s of ready)
 test("search says the list is down, and still finds the ready-made schools", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("button", { name: "Walk to school" }).click();
+  await page.getByRole("button", { name: "Show the way around" }).click();
   await page.getByRole("button", { name: "Try your school" }).click();
   await page.getByLabel("School name and city").fill("Bel Aire Napa");
   await expect(page.getByText("The federal school list isn’t answering")).toBeVisible();
@@ -57,7 +57,7 @@ for (const [typed, shown] of [["Alcott Elementary Houston", /Alcott Elementary/]
 test("with the list down, a school that isn’t saved is never passed off as a match", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("button", { name: "Walk to school" }).click();
+  await page.getByRole("button", { name: "Show the way around" }).click();
   await page.getByRole("button", { name: "Try your school" }).click();
   await page.getByLabel("School name and city").fill("Kolter Elementary Houston");
   await expect(page.getByText("None of the schools saved on this site match what you typed")).toBeVisible();

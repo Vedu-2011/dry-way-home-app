@@ -32,7 +32,7 @@ test("one tap: the finished walk is on screen within 10 seconds of page load", a
   await page.goto("/", { waitUntil: "commit" });
   const t0 = Date.now();
   const feet = (await page.locator("h1").innerText()).match(/[\d,]+(?= feet| ft)/i)![0];
-  await page.getByRole("button", { name: "Walk to school" }).click();
+  await page.getByRole("button", { name: "Show the way around" }).click();
   await expect(result(page)).toHaveAttribute("data-kind", "dry-found", { timeout: 10_000 });
   expect(Date.now() - t0).toBeLessThan(10_000);
   const map = page.getByRole("application");
@@ -61,21 +61,41 @@ test("a tap before the page's code has loaded still starts the walk", async ({ p
     await r.continue();
   });
   await page.goto("/", { waitUntil: "commit" });
-  await page.getByRole("button", { name: "Walk to school" }).click();
+  await page.getByRole("button", { name: "Show the way around" }).click();
   await expect(result(page)).toBeVisible({ timeout: 10_000 });
+});
+
+test("only the walk line moves: no page has an animation of its own, and the answer does not wait for the line", async ({ page }) => {
+  for (const path of ["/", "/method", "/city", "/plan/080249000128", "/letter/080249000128", "/school/317122002477"]) {
+    await page.goto(path);
+    await expect(page.locator("h1").first()).toBeVisible();
+    expect(await page.evaluate(() => document.getAnimations().length), path).toBe(0);
+  }
+  await page.goto("/");
+  await expect(page.locator("main button.button")).toHaveCount(1);
+  await page.getByRole("button", { name: "Show the way around" }).click();
+  await expect(result(page)).toBeVisible({ timeout: 1500 });
+  await expect(result(page).getByRole("heading")).toBeFocused();
+  const map = page.getByRole("application");
+  await expect(map.getByText(/In the flood zone: /)).toBeVisible();
+  await expect(page.locator("[data-done]")).toHaveCount(1);
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  const still = await map.innerHTML();
+  await page.waitForTimeout(500);
+  expect(await map.innerHTML()).toBe(still);
 });
 
 test("reduced motion shows the end at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("button", { name: "Walk to school" }).click();
+  await page.getByRole("button", { name: "Show the way around" }).click();
   await expect(result(page)).toBeVisible({ timeout: 700 });
 });
 
 test("a start tapped on the front page opens the full map with that start", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("button", { name: "Walk to school" }).click();
+  await page.getByRole("button", { name: "Show the way around" }).click();
   await expect(result(page)).toBeVisible();
   await page.getByRole("application").click({ position: { x: 120, y: 260 } });
   await page.waitForURL(`**/school/${SAMPLE}`);
@@ -179,7 +199,7 @@ test("a stranger gets from a school name to a one-page plan", async ({ page }) =
   await page.route("**/api/schools?*", (r) => r.fulfill({ json: { schools: [{ id: "062664004012", name: "Bel Aire Park Elementary", city: "Napa", state: "CA", lat: 38.3, lon: -122.3 }] } }));
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("button", { name: "Walk to school" }).click();
+  await page.getByRole("button", { name: "Show the way around" }).click();
   await page.getByRole("button", { name: "Try your school" }).click();
   await page.getByLabel("School name and city").fill("Bel Aire Napa");
   await page.getByRole("link", { name: /Bel Aire Park/ }).click();
@@ -369,7 +389,7 @@ for (const lang of ["en", "es"] as const)
 test("after the answer, the front page still gives the same share of walks, once, in both languages", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("button", { name: "Walk to school" }).click();
+  await page.getByRole("button", { name: "Show the way around" }).click();
   const { k, n, pct } = walks.crosses!;
   // Said once, in the blue band. The answer panel does not repeat it.
   const en = page.getByText(`within a half-mile walk. Where I could tell, ${k} of ${n} (${pct}%) cross a zone`);

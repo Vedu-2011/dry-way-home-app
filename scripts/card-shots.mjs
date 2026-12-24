@@ -8,7 +8,7 @@ const open = async (width, height, deviceScaleFactor = 1) => (await b.newContext
 const save = (p, name) => p.screenshot({ path: `${out}/${name}.png` });
 const tap = async (p) => {
   await p.goto(base);
-  await p.getByRole("button", { name: "Walk to school" }).click();
+  await p.getByRole("button", { name: "Show the way around" }).click();
   await p.getByRole("link", { name: "Make my family plan" }).waitFor();
   await p.waitForTimeout(800);
 };

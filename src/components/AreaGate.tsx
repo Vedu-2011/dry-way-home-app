@@ -89,7 +89,7 @@ export function AreaGate({ id, children }: { id: string; children: (area: Area) 
               <path d="M-9 68H310M72-9V140M190-9V68M136 68V140" stroke="var(--street)" />
             </g>
             <path d="M30 68H262" stroke="#fff" strokeWidth="11" strokeLinecap="round" />
-            <path d="M30 68H262" className="waiting" stroke="var(--ink)" strokeWidth="6" strokeLinecap="round" strokeDasharray="0 13" />
+            <path d="M30 68H262" stroke="var(--ink)" strokeWidth="6" strokeLinecap="round" strokeDasharray="0 13" />
             <circle cx="30" cy="68" r="9" fill="#fff" stroke="var(--ink)" strokeWidth="5" />
             <path d="M260 68V34h20l-5 7 5 7h-17V68z" fill="var(--ink)" stroke="#fff" strokeWidth="2" paintOrder="stroke" />
           </svg>

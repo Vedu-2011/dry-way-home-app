@@ -221,9 +221,9 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
   dots: { label: "Una marca por cada escuela", out: "el camino queda fuera de la zona", none: "el camino cruza la zona, y no encontré uno que la evite", unsure: "el camino cruza la zona, y no puedo saber si otro la evita", around: "el camino cruza la zona, y otro queda fuera", left: "no se puede saber, o no hay esquina cerca" },
 });
 
-/** On a laptop each heading sits beside its text and stays there while you read. */
+/** On a laptop each heading sits beside its text. */
 const ROW = "grid items-start gap-3 lg:grid-cols-[1fr_1.7fr] lg:gap-x-14 lg:gap-y-5";
-const HEAD = "font-display text-2xl leading-tight font-extrabold tracking-tight text-balance lg:sticky lg:top-24 lg:text-[1.9rem]";
+const HEAD = "font-display text-2xl leading-tight font-extrabold tracking-tight text-balance lg:text-[1.9rem]";
 
 export function Method(props: Props) {
   const [lang] = useLang();
@@ -234,7 +234,7 @@ export function Method(props: Props) {
       <h1 className="max-w-[17ch] font-display text-[clamp(2.6rem,7vw,5.6rem)] leading-[0.92] font-black tracking-tight text-balance">{t.title}</h1>
       {t.parts.map((s, i) => (
         <section key={s.h} className={ROW} data-testid={"id" in s ? s.id : undefined}>
-          <h2 className={i ? HEAD : `${HEAD} lg:static lg:col-span-2`}>{s.h}</h2>
+          <h2 className={i ? HEAD : `${HEAD} lg:col-span-2`}>{s.h}</h2>
           {i === 0 && props.walks && <div className="mb-3 lg:col-span-2 lg:mb-6"><WalkDots walks={props.walks} words={t.dots} /></div>}
           <div className="grid max-w-[62ch] gap-3 lg:col-start-2">
             {s.p.map((p) => <p key={p}>{p}</p>)}

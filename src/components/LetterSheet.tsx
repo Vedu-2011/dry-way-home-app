@@ -30,7 +30,7 @@ export function LetterSheet({ area }: { area: Area }) {
   };
   return (
     <main className="mx-auto grid max-w-3xl gap-6 lg:max-w-6xl lg:grid-cols-[1fr_1.5fr] lg:gap-x-16 lg:pt-32 px-5 pt-24 pb-16 sm:px-8">
-      <div className="grid content-start gap-6 lg:sticky lg:top-32 lg:self-start">
+      <div className="grid content-start gap-6">
       <h1 className="font-display text-[clamp(2.6rem,6.5vw,5rem)] leading-[0.95] font-black tracking-tight text-balance">{t.letterTitle}</h1>
       <div className="flex flex-wrap gap-3">
         <button type="button" className="button" onClick={copy}>{t.copy}</button>

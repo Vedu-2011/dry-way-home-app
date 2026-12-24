@@ -46,26 +46,12 @@ export function frame(pts: Pt[], pad = 1.5, drop = 0.07): View {
   return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 + span * drop, span };
 }
 
-/** What the drawing has reached at a given time, for the big number beside the map. */
-export function progress(a: Answer, clock: number) {
-  const total = a.usual?.length ?? 0;
-  if (a.kind === "usual-dry") return { step: "walk" as const, meters: total * ease(clock / WALK) };
-  // A walk that only meets a bridge or unmapped ground never counts feet in the zone.
-  const wet = a.usual?.wetLength ?? 0;
-  const way = a.dry ?? a.maybe;
-  if (clock < WALK + PAUSE || (!wet && (!way || clock < WALK + PAUSE + WETTING))) return { step: "walk" as const, meters: stopOf(a) * ease(clock / WALK) };
-  if ((clock < WALK + PAUSE + WETTING + 300 && wet) || !way) return { step: "wet" as const, meters: wet * ease((clock - WALK - PAUSE) / WETTING) };
-  return { step: "detour" as const, dry: !!a.dry, meters: way.length * ease((clock - WALK - PAUSE - WETTING) / DETOUR) };
-}
 // Stop where the zone cuts the walk. A bridge or a gap in the map stops it too.
 const stopOf = (a: Answer) => (a.usual ? (a.usual.cut?.along ?? firstDoubt(a.usual)) : 0);
 
-/** Times in ms. The whole drawing is over in under six seconds. */
-const WALK = 2100;
-const PAUSE = 500;
-const WETTING = 500;
-const DETOUR = 1900;
-export const drawTime = (a: Answer) => (!a.usual ? 0 : a.kind === "usual-dry" ? WALK : WALK + PAUSE + WETTING + (a.dry || a.maybe ? DETOUR : 0));
+/** The one thing that moves: the line, along the walk that stays out of the zone. Everything else is there from the start. */
+const DRAW = 1800;
+export const drawTime = (a: Answer) => (a.kind === "usual-dry" || a.dry || a.maybe ? DRAW : 0);
 const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
 /** Longest straight-ish stretch of each big street, for its label. */
@@ -183,11 +169,9 @@ export function WalkMap(props: {
             <path d={houses.school} fill="#ec9a34" transform="translate(-1.8 -3.4)" />
           </g>
         )}
-        {/* The lamp stands at the top left, as it does for the model. */}
-        {lit && !model && <path d={base.gap} fill="url(#lamp)" />}
       </>
     ),
-    [base, lit, houses, model],
+    [base, lit, houses],
   );
 
   const usual = useMemo(() => (answer?.usual ? pointsOf(answer.usual) : null), [answer]);
@@ -197,10 +181,9 @@ export function WalkMap(props: {
   const plain = answer?.kind === "usual-dry";
   const total = answer?.usual?.length ?? 0;
   const stopAt = answer ? stopOf(answer) : 0;
-  const walked = plain ? total * ease(clock / WALK) : stopAt * ease(clock / WALK);
-  const stopped = !plain && clock >= WALK * 0.95;
-  const wet = ease((clock - WALK - PAUSE) / WETTING);
-  const detour = ease((clock - WALK - PAUSE - WETTING) / DETOUR);
+  const drawn = ease(clock / DRAW);
+  const walked = plain ? total * drawn : stopAt;
+  const detour = plain ? 0 : drawn;
 
   // Lines and signs grow on a projector.
   const big = Math.min(1.45, Math.max(1, Math.min(size.w, size.h) / 750));
@@ -213,7 +196,7 @@ export function WalkMap(props: {
   const doubt = answer?.usual?.pieces.filter((p) => p.cls === BRIDGE || p.cls === UNMAPPED) ?? [];
 
   const words = {
-    zone: cutAt && answer ? (wet >= 1 ? t.inZone(distance(answer.usual!.wetLength, lang)) : t.zoneStarts) : "",
+    zone: cutAt && answer ? t.inZone(distance(answer.usual!.wetLength, lang)) : "",
     other: other ? (answer!.dry ? `${t.dryWay}: ${distance(other.length, lang)}` : t.maybeWay) : "",
     doubt: !cutAt && doubt.length ? t.cls[doubt[0].cls] : "",
   };
@@ -246,9 +229,6 @@ export function WalkMap(props: {
       taken,
       edge,
     );
-    // "Flood zone starts here" shows before the last three, so only what is drawn by then is in its way.
-    const soFar = cutAt && usual ? along(upTo(usual, answer!.usual!.cut!.along), Array.from({ length: 80 }, (_, i) => i / 79)) : [];
-    placed.push(cutAt && !quiet ? placeSigns([{ at: [[0, 0]], width: wide(t.school) }, start ? { at: [at(start)], width: wide(t.start) } : null, { at: [at(cutAt)], width: wide(t.zoneStarts) }], soFar, taken, edge)[2] : null);
     return placed.map((p): Pt | null => p && [p[0] * s, -p[1] * s]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [usual, otherPts, answer, start, view, size, u, big, lang, quiet, under, words.other, words.doubt, !onStart]);
@@ -290,18 +270,13 @@ export function WalkMap(props: {
         <pattern id="glints" width={37} height={31} patternUnits="userSpaceOnUse">
           <path d="M3 5h2.6M17 2h1.6M29 9h3M9 15h1.8M22 18h2.8M33 24h1.5M5 26h2.2M16 28h1.4" stroke="#a9d6ee" strokeWidth={0.9} strokeLinecap="round" strokeOpacity={0.8} />
         </pattern>
-        <radialGradient id="lamp" cx="0.36" cy="0.34" r="0.62">
-          <stop offset="0" stopColor="#ffe9b8" stopOpacity={0.3} />
-          <stop offset="0.45" stopColor="#ffe9b8" stopOpacity={0} />
-          <stop offset="1" stopColor="#5c3a08" stopOpacity={0.3} />
-        </radialGradient>
         <pattern id="dots" width={18} height={18} patternUnits="userSpaceOnUse">
           <circle cx={9} cy={9} r={2} fill="var(--ink)" fillOpacity={0.35} />
         </pattern>
       </defs>
       {layers}
     </svg>
-    {model && <Model filling={quiet} />}
+    {model && <Model />}
     </div>
     <svg
       ref={svg}
@@ -341,7 +316,7 @@ export function WalkMap(props: {
       )}
 
       {quiet && usual && (
-        <g fill="none" strokeLinecap="round" strokeLinejoin="round" className="hint">
+        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
           <path d={line(usual)} {...cast} />
           <path d={line(usual)} stroke="#fff" strokeWidth={w * 2.3} />
           {answer!.usual!.pieces.map((p, i) => <path key={i} d={line(p.pts)} stroke={p.cls === WET ? "var(--wet)" : "var(--ink)"} strokeWidth={w * 1.3} />)}
@@ -350,8 +325,8 @@ export function WalkMap(props: {
 
       {usual && !quiet && (
         <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-          {wet > 0 && (
-            <g opacity={wet}>
+          {!plain && (
+            <g>
               <path d={line(usual)} stroke="#fff" strokeWidth={w * 1.9} />
               {answer!.usual!.pieces.map((p, i) => (
                 <path key={i} d={line(p.pts)} stroke={p.cls === WET ? "var(--wet)" : "var(--ink)"} strokeWidth={p.cls === WET ? w * 1.7 : w * 0.7} strokeDasharray={p.cls === WET ? `${w * 1.1} ${w * 1.9}` : `${w * 0.1} ${w * 1.6}`} />
@@ -400,7 +375,7 @@ export function WalkMap(props: {
             </g>
           )}
           {tip && <circle transform={pin(tip)} r={8} fill={detour > 0 && answer?.dry ? "var(--dry)" : "var(--ink)"} stroke="#fff" strokeWidth={3.5} />}
-          {stopped && cutAt && (
+          {!quiet && cutAt && (
             <g transform={pin(upTo(usual!, Math.max(0, stopAt - 11 * u * big)).at(-1)!)}>
               <path d="M-7-7L7 7M7-7L-7 7" stroke="#fff" strokeWidth={9} strokeLinecap="round" />
               <path d="M-7-7L7 7M7-7L-7 7" stroke="var(--wet)" strokeWidth={5} strokeLinecap="round" />
@@ -409,9 +384,9 @@ export function WalkMap(props: {
           {signs[0] && <g transform={pin(signs[0])}><Tag text={t.school} /></g>}
           {signs[1] && <g transform={pin(signs[1])}><Tag text={t.start} /></g>}
           {quiet && signs[2] && <g transform={pin(signs[2])}><Tag text={t.zone} tone="var(--deep)" /></g>}
-          {stopped && signs[wet >= 1 ? 2 : 5] && <g transform={pin(signs[wet >= 1 ? 2 : 5]!)}><Tag text={words.zone} tone="var(--wet)" /></g>}
+          {!quiet && signs[2] && <g transform={pin(signs[2])}><Tag text={words.zone} tone="var(--wet)" /></g>}
           {detour >= 1 && signs[3] && <g transform={pin(signs[3])}><Tag text={words.other} tone={answer!.dry ? "var(--dry)" : "var(--ink)"} /></g>}
-          {stopped && signs[4] && <g transform={pin(signs[4])}><Tag text={words.doubt} /></g>}
+          {!quiet && signs[4] && <g transform={pin(signs[4])}><Tag text={words.doubt} /></g>}
         </g>
     </svg>
     </div>
@@ -421,14 +396,8 @@ export function WalkMap(props: {
 /** The example school, whose neighborhood is also a scale model: public/model, made by scripts/hero. */
 const MODEL = "080249000128";
 
-/** Pictures of the model, laid on the map to the meter. While `filling`, the zone starts empty and the water comes in. */
-function Model({ filling }: { filling?: boolean }) {
-  const near = (dry: string, className: string) => (
-    <picture>
-      <source media="(min-width: 1024px)" srcSet={`/model/desk${dry}.webp`} />
-      <img src={`/model/phone${dry}.webp`} alt="" draggable={false} fetchPriority="high" className={className} />
-    </picture>
-  );
+/** Pictures of the model, laid on the map to the meter. */
+function Model() {
   // The land farther out is a big file and mostly off the screen, so it waits until the page has loaded.
   const [wide, setWide] = useState(false);
   useEffect(() => {
@@ -443,8 +412,10 @@ function Model({ filling }: { filling?: boolean }) {
   return (
     <>
       {wide && <img src="/model/wide.webp" alt="" draggable={false} className="model model-wide" />}
-      {near("", "model")}
-      {filling && near("-dry", "model model-dry")}
+      <picture>
+        <source media="(min-width: 1024px)" srcSet="/model/desk.webp" />
+        <img src="/model/phone.webp" alt="" draggable={false} fetchPriority="high" className="model" />
+      </picture>
     </>
   );
 }
