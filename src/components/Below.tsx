@@ -11,7 +11,7 @@ export function Below({ near, inside, schools, crosses, none }: Record<"near" | 
   const [lang] = useLang();
   const t = COPY[lang];
   return (
-    <section data-testid="national" className="grid gap-8 bg-zone px-5 py-16 sm:px-10 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16 lg:px-16 lg:py-24">
+    <section data-testid="national" className="grid gap-8 bg-deep px-5 text-paper py-16 sm:px-10 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16 lg:px-16 lg:py-24">
       <h2>
         <span className="block font-display text-[clamp(6rem,21vw,19rem)] leading-[0.8] font-black tracking-[-0.05em]">{near}%</span>{" "}
         <span className="mt-6 block max-w-[24ch] font-display text-[clamp(1.6rem,3vw,3rem)] leading-[1.05] font-extrabold tracking-tight text-balance">{t.near} {t.nearIn(inside)}</span>

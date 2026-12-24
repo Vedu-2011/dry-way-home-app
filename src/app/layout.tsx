@@ -1,4 +1,4 @@
-import "@fontsource-variable/gabarito";
+import "@fontsource-variable/overpass";
 import "@fontsource-variable/hanken-grotesk";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "See if the walk to school crosses a flood zone, look for a way around it, and print a family plan.",
   robots: { index: false },
 };
-export const viewport: Viewport = { themeColor: "#ffdcc0" };
+export const viewport: Viewport = { themeColor: "#fdf5e4" };
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (

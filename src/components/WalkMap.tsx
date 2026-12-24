@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { Lang } from "@/lib/format";
 import { distance } from "@/lib/format";
 import { COPY } from "@/lib/copy";
@@ -97,6 +97,8 @@ export function WalkMap(props: {
   lang: Lang;
   /** the walk is only hinted at, with no signs or street names on it (behind the headline) */
   quiet?: boolean;
+  /** Plain colors only. Paper gets this one. */
+  flat?: boolean;
   /** height in pixels at the top that the menu covers */
   under?: number;
   className?: string;
@@ -133,6 +135,8 @@ export function WalkMap(props: {
     };
   }, [area]);
 
+  const model = area.school.id === MODEL && !props.flat;
+  const lit = !props.flat;
   const layers = useMemo(
     () => (
       <>
@@ -141,16 +145,31 @@ export function WalkMap(props: {
         {base.covered.map((d, i) => <path key={i} d={d} fill="var(--land)" stroke="var(--land)" strokeWidth={2} fillRule="evenodd" />)}
         <path d={base.water} fill="var(--water)" />
         <path d={base.creeks} fill="none" stroke="var(--water)" strokeWidth={5} strokeLinejoin="round" />
-        {base.zones.map((d, i) => <path key={i} d={d} fill="var(--zone)" fillRule="evenodd" />)}
-        {base.zones.map((d, i) => <path key={i} d={d} fill="url(#waves)" fillRule="evenodd" />)}
+        {/* The zone is cut into the ground: a dark bank on the side the light comes from, a lit lip on the other. */}
+        {lit && <g transform="translate(1.6 2.4)">{base.zones.map((d, i) => <path key={i} d={d} fill="var(--lip)" fillRule="evenodd" />)}</g>}
+        {base.zones.map((d, i) => <path key={i} d={d} fill={lit ? "var(--bank)" : "var(--zone)"} fillRule="evenodd" />)}
+        {lit && <clipPath id="cut">{base.zones.map((d, i) => <path key={i} d={d} clipRule="evenodd" />)}</clipPath>}
+        <g clipPath={lit ? "url(#cut)" : undefined}>
+          <g transform={lit ? "translate(4 5)" : undefined}>
+            {lit && base.zones.map((d, i) => <path key={i} d={d} fill="var(--zone)" fillRule="evenodd" />)}
+            {base.zones.map((d, i) => <path key={i} d={d} fill="url(#waves)" fillRule="evenodd" />)}
+          </g>
+        </g>
         <g fill="none" stroke="var(--street)" strokeLinecap="round" strokeLinejoin="round">
-          <path d={base.path} strokeWidth={2.4} strokeOpacity={0.75} />
-          <path d={base.service} strokeWidth={4} strokeOpacity={0.75} />
-          <path d={base.street} strokeWidth={9} />
+          {lit && (
+            <g stroke="var(--shade)" transform="translate(1.7 2.3)">
+              <path d={base.path} strokeWidth={2.4} />
+              <path d={base.service} strokeWidth={4} />
+              <path d={base.street} strokeWidth={10} />
+            </g>
+          )}
+          <path d={base.path} strokeWidth={2.4} strokeOpacity={lit ? 1 : 0.75} />
+          <path d={base.service} strokeWidth={4} strokeOpacity={lit ? 1 : 0.75} />
+          <path d={base.street} strokeWidth={lit ? 10 : 9} />
         </g>
       </>
     ),
-    [base],
+    [base, lit],
   );
 
   const usual = useMemo(() => (answer?.usual ? pointsOf(answer.usual) : null), [answer]);
@@ -168,6 +187,8 @@ export function WalkMap(props: {
   // Lines and signs grow on a projector.
   const big = Math.min(1.45, Math.max(1, Math.min(size.w, size.h) / 750));
   const w = 5 * u * big;
+  /** The walk stands a little above the ground, so it throws a shadow too. */
+  const cast = { stroke: props.flat ? "none" : "rgb(70 42 4 / 0.34)", strokeWidth: w * 2.3, transform: `translate(${w * 0.55} ${w * 0.75})` };
   const pin = (p: Pt) => `translate(${X(p)} ${Y(p)}) scale(${u * big})`;
   const tip = !usual || clock === Infinity || clock <= 0 ? null : detour > 0 && otherPts ? upTo(otherPts, pathLength(otherPts) * detour).at(-1)! : upTo(usual, walked).at(-1)!;
   const cutAt = answer?.usual?.cut?.at ?? null;
@@ -239,11 +260,25 @@ export function WalkMap(props: {
     if (d && !d.moved) onStart?.(toMap(e.clientX, e.clientY));
   };
 
+  const viewBox = `${view.x - view.span / 2} ${-view.y - view.span / 2} ${view.span} ${view.span}`;
   return (
+    <div className={`town ${props.className ?? ""}`} style={{ "--vx": view.x, "--vy": view.y, "--span": view.span } as CSSProperties}>
+    <svg aria-hidden className="absolute inset-0 h-full w-full" viewBox={viewBox} preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <pattern id="waves" width={26} height={14} patternUnits="userSpaceOnUse">
+          <path d="M0 7q6.5-5 13 0t13 0" fill="none" stroke="var(--zone-line)" strokeWidth={1.6} />
+        </pattern>
+        <pattern id="dots" width={18} height={18} patternUnits="userSpaceOnUse">
+          <circle cx={9} cy={9} r={2} fill="var(--ink)" fillOpacity={0.35} />
+        </pattern>
+      </defs>
+      {layers}
+    </svg>
+    {model && <Model filling={quiet} />}
     <svg
       ref={svg}
-      className={props.className}
-      viewBox={`${view.x - view.span / 2} ${-view.y - view.span / 2} ${view.span} ${view.span}`}
+      className="absolute inset-0 h-full w-full"
+      viewBox={viewBox}
       preserveAspectRatio="xMidYMid meet"
       {...(onStart
         ? {
@@ -265,16 +300,6 @@ export function WalkMap(props: {
           }
         : { role: "img", "aria-label": t.usualWalk })}
     >
-      <defs>
-        <pattern id="waves" width={26} height={14} patternUnits="userSpaceOnUse">
-          <path d="M0 7q6.5-5 13 0t13 0" fill="none" stroke="var(--zone-line)" strokeWidth={1.6} />
-        </pattern>
-        <pattern id="dots" width={18} height={18} patternUnits="userSpaceOnUse">
-          <circle cx={9} cy={9} r={2} fill="var(--ink)" fillOpacity={0.35} />
-        </pattern>
-      </defs>
-      {layers}
-
       {!quiet && (
         <g aria-hidden className="map-type" fill="var(--ink)" fontSize={10.5 * u * big} fillOpacity={0.72}>
           {base.labels.slice(0, 26).map((l) =>
@@ -287,27 +312,34 @@ export function WalkMap(props: {
         </g>
       )}
 
-      {quiet && answer?.usual?.pieces.map((p, i) => (
-        <path key={i} d={line(p.pts)} fill="none" strokeLinecap="round" stroke={p.cls === WET ? "var(--wet)" : "var(--ink)"} strokeWidth={p.cls === WET ? w * 1.7 : w * 0.8} strokeDasharray={p.cls === WET ? `${w * 1.1} ${w * 2.4}` : `0 ${w * 2}`} />
-      ))}
+      {quiet && usual && (
+        <g fill="none" strokeLinecap="round" strokeLinejoin="round" className="hint">
+          <path d={line(usual)} {...cast} />
+          <path d={line(usual)} stroke="#fff" strokeWidth={w * 2.3} />
+          {answer!.usual!.pieces.map((p, i) => <path key={i} d={line(p.pts)} stroke={p.cls === WET ? "var(--wet)" : "var(--ink)"} strokeWidth={w * 1.3} />)}
+        </g>
+      )}
 
       {usual && !quiet && (
         <g fill="none" strokeLinecap="round" strokeLinejoin="round">
           {wet > 0 && (
             <g opacity={wet}>
+              <path d={line(usual)} stroke="#fff" strokeWidth={w * 1.9} />
               {answer!.usual!.pieces.map((p, i) => (
-                <path key={i} d={line(p.pts)} stroke={p.cls === WET ? "var(--wet)" : "var(--ink)"} strokeWidth={p.cls === WET ? w * 1.7 : w * 0.7} strokeDasharray={p.cls === WET ? `${w * 1.1} ${w * 2}` : `${w * 0.3} ${w * 1.8}`} />
+                <path key={i} d={line(p.pts)} stroke={p.cls === WET ? "var(--wet)" : "var(--ink)"} strokeWidth={p.cls === WET ? w * 1.7 : w * 0.7} strokeDasharray={p.cls === WET ? `${w * 1.1} ${w * 1.9}` : `${w * 0.1} ${w * 1.6}`} />
               ))}
             </g>
           )}
           {otherPts && detour > 0 && (
             <>
+              <path d={line(upTo(otherPts, pathLength(otherPts) * detour))} {...cast} />
               <path d={line(upTo(otherPts, pathLength(otherPts) * detour))} stroke="#fff" strokeWidth={w * 2.2} />
               <path d={line(upTo(otherPts, pathLength(otherPts) * detour))} stroke={answer!.dry ? "var(--dry)" : "var(--ink)"} strokeWidth={w * 1.3} strokeDasharray={answer!.dry ? undefined : `${w * 2} ${w * 2}`} />
             </>
           )}
           {walked > 0 && (
             <>
+              <path d={line(upTo(usual, walked))} {...cast} />
               <path d={line(upTo(usual, walked))} stroke="#fff" strokeWidth={w * 2.2} />
               <path d={line(upTo(usual, walked))} stroke={plain ? "var(--dry)" : "var(--ink)"} strokeWidth={w * 1.3} />
             </>
@@ -339,6 +371,27 @@ export function WalkMap(props: {
           {stopped && signs[4] && <g transform={pin(signs[4])}><Tag text={words.doubt} /></g>}
         </g>
     </svg>
+    </div>
+  );
+}
+
+/** The example school, whose neighborhood is also a scale model: public/model, made by scripts/hero. */
+const MODEL = "080249000128";
+
+/** Pictures of the model, laid on the map to the meter. While `filling`, the zone starts empty and the water comes in. */
+function Model({ filling }: { filling?: boolean }) {
+  const near = (dry: string, className: string) => (
+    <picture>
+      <source media="(min-width: 1024px)" srcSet={`/model/desk${dry}.webp`} />
+      <img src={`/model/phone${dry}.webp`} alt="" draggable={false} fetchPriority="high" className={className} />
+    </picture>
+  );
+  return (
+    <>
+      <img src="/model/wide.webp" alt="" draggable={false} className="model model-wide" />
+      {near("", "model")}
+      {filling && near("-dry", "model model-dry")}
+    </>
   );
 }
 

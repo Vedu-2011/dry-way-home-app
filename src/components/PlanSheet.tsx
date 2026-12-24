@@ -112,7 +112,7 @@ export function PlanSheet({ area }: { area: Area }) {
 
       <section className="grid gap-5 sm:grid-cols-[3fr_2fr] print:grid-cols-2 print:gap-4">
         <div className="grid content-start gap-2 print:gap-1">
-          <WalkMap className="aspect-[5/4] w-full rounded-xl bg-land print:h-[74mm]" area={area} start={start} answer={result} view={view} clock={Infinity} lang={lang} />
+          <WalkMap className="aspect-[5/4] w-full rounded-xl bg-land print:h-[74mm]" area={area} start={start} answer={result} view={view} clock={Infinity} lang={lang} flat />
           <ZoneKey area={area} lang={lang} className="text-[15px] print:text-[9.5pt]" />
         </div>
         <div className="grid content-start gap-4 print:gap-2">

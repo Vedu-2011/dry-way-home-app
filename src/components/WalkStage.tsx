@@ -43,7 +43,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
     const pts: Pt[] = [[0, 0]];
     if (!Number.isNaN(sx)) pts.push([sx, sy]);
     for (const r of [result?.usual, result?.dry, result?.maybe]) for (const p of r?.pieces ?? []) pts.push(...p.pts);
-    return keep(waiting ? frame(pts, 1.6, 0.01) : frame(pts), area);
+    return keep(waiting ? frame(pts, 1.62, 0.055) : frame(pts), area);
   }, [result, sx, sy, area, waiting]);
   const view = moved ?? fit;
 
@@ -83,10 +83,10 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
   const id = area.school.id;
 
   return (
-    <div className={waiting ? "relative h-svh min-h-[560px] overflow-hidden" : "stage"} data-done={done || undefined}>
-      <div className={waiting ? "absolute inset-x-0 top-0 h-[50%] lg:left-[50%] lg:h-full" : "relative h-[52svh] min-h-[300px] bg-land lg:h-svh"}>
+    <div className={waiting ? "hero relative flex min-h-svh flex-col overflow-hidden lg:min-h-[max(100svh,560px)]" : "stage"} data-done={done || undefined}>
+      <div className={waiting ? "relative min-h-[270px] flex-1 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[36%]" : "relative h-[52svh] min-h-[300px] bg-land lg:h-svh"}>
         <WalkMap
-          className="block h-full w-full bg-land"
+          className={waiting ? "town-fill" : "h-full w-full bg-land"}
           area={area}
           start={start}
           answer={result}
@@ -113,20 +113,24 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
       </div>
 
       {waiting ? (
-        <div className="hero absolute inset-0 grid content-end p-5 pb-9 sm:p-10 lg:content-center lg:p-16">
+        <div className="relative -mt-2 grid content-end p-5 pt-0 pb-7 sm:p-10 sm:pt-0 lg:mt-0 lg:min-h-svh lg:w-[52%] lg:content-center lg:p-16">
           {/* On a short phone screen the words shrink with the height, so they never cover the "Start" label on the map. */}
-          <h1 className={`max-w-[14ch] font-display ${lang === "es" ? "text-[clamp(min(2.9rem,6.2svh),7vw,8.2rem)] max-[340px]:text-[min(2.9rem,5.2svh)]" : "text-[clamp(3.1rem,8.6vw,10rem)] max-[392px]:text-[min(3.1rem,6.2svh)]"} leading-[0.92] font-black tracking-[-0.035em] text-balance`}>
-            {t.headline(headline.toLocaleString("en-US")).map((s) => <span key={s} className="block rise">{s}</span>)}
+          <h1 className={`font-display ${lang === "es" ? "max-w-[15ch] text-[min(2.3rem,10vw,5svh)] sm:text-[3.4rem] lg:text-[min(5.1vw,10svh)]" : "max-w-[16ch] text-[min(2.6rem,11vw,5.6svh)] sm:text-[4rem] lg:max-w-[13ch] lg:text-[min(6vw,11svh)]"} leading-[0.98] font-black tracking-[-0.035em] text-balance`}>
+            {t.headline(headline.toLocaleString("en-US")).map((s, i) => <span key={s} className={`block rise ${i ? "text-dry" : ""}`}>{s}</span>)}
           </h1>
+          <p className="mt-4 max-w-[34ch] text-[17px] leading-snug sm:text-xl lg:mt-6">{t.lead}</p>
           {lost && <p role="alert" className="mt-4 max-w-md font-semibold">{t.areaError.offline}</p>}
-          <div className="mt-7">
-            <button type="button" className="button text-[clamp(1.3rem,1.9vw,2.2rem)]" onClick={draw}>{t.walkButton}</button>
+          <div className="mt-5 flex flex-wrap gap-3 lg:mt-7">
+            <button type="button" className="button" onClick={draw}>{t.walkButton}</button>
             {/* A tap that lands before the page's code has loaded is remembered, not lost. */}
             <script dangerouslySetInnerHTML={{ __html: "document.currentScript.previousElementSibling.addEventListener('click',function(){window.earlyTap=true},{once:true})" }} />
+            <button type="button" className="button second" aria-expanded={searching} onClick={() => setSearching(!searching)}>{t.trySchool}</button>
           </div>
+          {searching && <div className="mt-4 max-w-md"><SchoolSearch autoFocus /></div>}
+          <p className="mt-4 text-[15px]">{t.before}</p>
         </div>
       ) : (
-        <div className="grid content-start gap-5 p-5 pb-12 lg:overflow-y-auto lg:px-8 lg:pt-24">
+        <div className="grid content-start gap-5 p-5 pb-12 lg:overflow-y-auto lg:px-8 lg:pt-24 xl:pt-10">
           <ZoneKey area={area} lang={lang} className="-mb-2 text-[15px] font-semibold lg:hidden" />
           <div>
             <h1 className="font-semibold">{schoolName(area.school.name)}</h1>
@@ -141,11 +145,10 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
               </>
             ) : words ? (
               <div className="grid gap-2" data-testid="result" data-kind={result!.kind}>
-                <h2 className={`font-display text-[2.4rem] leading-none font-black tracking-tight text-balance ${MARK[result!.kind]}`}>{words.title}</h2>
+                <h2 className={`font-display text-[2.6rem] leading-[0.98] font-black tracking-tight text-balance ${MARK[result!.kind]}`}>{words.title}</h2>
                 <p className="text-lg">{words.body}</p>
                 {(result!.kind === "none" || (result!.kind === "unknown" && !!result!.usual?.wetLength)) && <p className="text-lg font-semibold">{t.noWay}</p>}
-                {(result!.kind === "usual-dry" || result!.kind === "dry-found") && <p className="text-lg font-semibold">{t.notAll}</p>}
-                {corners.crossing > 0 && <p>{t.corners(corners.crossing, corners.total)} {(corners.around > 0 || result!.kind !== "dry-found") && t.around(corners.around, corners.crossing)}</p>}
+                {(result!.kind === "usual-dry" || result!.kind === "dry-found") && <p className="font-semibold">{t.notAll}</p>}
               </div>
             ) : null}
           </div>
@@ -158,7 +161,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
               </div>
               {searching && <SchoolSearch autoFocus />}
 
-              <div className="grid gap-2 rounded-xl bg-peach p-4">
+              <div className="grid gap-2 rounded-xl bg-peach p-4 text-[16px]">
                 <p>{own ? t.tapAgain : example ? t.example[example.picked] : ""}</p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                   <button type="button" className="link" onClick={locate} disabled={locating === "busy"}>{locating === "busy" ? t.locating : t.useLocation}</button>
@@ -170,6 +173,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
                 <p className="text-[15px]">{t.tapPrivate}</p>
               </div>
 
+              {corners.crossing > 0 && <p>{t.corners(corners.crossing, corners.total)} {(corners.around > 0 || result!.kind !== "dry-found") && t.around(corners.around, corners.crossing)}</p>}
               {found && (
                 <p>
                   {t.found(found.schools, found.k, found.n, found.dry)} <Link href="/method" className="link">{t.foundLink}</Link>

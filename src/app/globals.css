@@ -1,16 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #0b2b33;
-  --paper: #fff8f1;
-  --peach: #ffe3cc;
-  --land: #ffdcc0;
-  --street: #fffaf5;
-  --zone: #7fcbdd;
-  --zone-line: #3f9fb7;
-  --water: #4aa9c2;
-  --wet: #c0260a;
-  --dry: #08613f;
+  --ink: #14302b;
+  --paper: #fdf5e4;
+  --peach: #f6e3bd;
+  --land: #e6c181;
+  --street: #fbeed4;
+  --zone: #1c8d95;
+  --zone-line: #4fb3b6;
+  --bank: #0c565f;
+  --lip: #f8dfae;
+  --shade: #b98f4e;
+  --water: #2b8f9c;
+  --deep: #0b5a64;
+  --wet: #c4260b;
+  --dry: #0a5c3c;
 }
 @theme inline {
   --color-ink: var(--ink);
@@ -18,21 +22,41 @@
   --color-peach: var(--peach);
   --color-land: var(--land);
   --color-zone: var(--zone);
+  --color-deep: var(--deep);
   --color-wet: var(--wet);
   --color-dry: var(--dry);
-  --font-display: "Gabarito Variable", "Trebuchet MS", sans-serif;
+  --font-display: "Overpass Variable", "Trebuchet MS", sans-serif;
   --font-sans: "Hanken Grotesk Variable", "Trebuchet MS", sans-serif;
-  --shadow-nav: 0 6px 24px rgb(120 60 20 / 0.16);
+  --shadow-nav: 0 6px 24px rgb(92 62 14 / 0.2);
 }
 html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
 body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .map-type { font-family: "Hanken Grotesk Variable", sans-serif; pointer-events: none; user-select: none; }
 
-/* The headline sits on the land color, and the town shows through on the other side. */
-.hero { background: linear-gradient(0deg, var(--land) 50%, rgb(255 220 192 / 0) 57%); box-shadow: inset 0 0 120px rgb(255 160 100 / 0.45); }
+/* The map is a scale model. Its pictures are placed in meters, so they stay under the drawing at every zoom. */
+.town { position: relative; overflow: hidden; container-type: size; }
+.town.town-fill { position: absolute; inset: 0; }
+.model {
+  --x0: -420; --y1: 330; --w: 900; --h: 1050; --m: calc(100cqmin / var(--span));
+  position: absolute; max-width: none; pointer-events: none; user-select: none;
+  left: calc(50cqw + (var(--x0) - var(--vx)) * var(--m)); top: calc(50cqh + (var(--vy) - var(--y1)) * var(--m));
+  width: calc(var(--w) * var(--m)); height: calc(var(--h) * var(--m));
+}
+@media (min-width: 1024px) { .model { --x0: -950; --y1: 450; --w: 1600; --h: 1200; } }
+.model-wide { --x0: -1060; --y1: 1060; --w: 2120; --h: 2120; }
+/* The opening: the empty zone is wiped away from the bottom up, the way this creek runs, and the walk comes in after it. */
+.model-dry { mask: linear-gradient(0deg, transparent 46%, #000 54%) 0 0 / 100% 230%; animation: fill 1150ms cubic-bezier(0.65, 0, 0.35, 1) 250ms both; }
+@keyframes fill { from { mask-position: 0 0; } to { mask-position: 0 100%; } }
+.hint { animation: hint 420ms cubic-bezier(0.23, 1, 0.32, 1) 1150ms backwards; }
+@keyframes hint { from { opacity: 0; } }
+
+/* The paper the headline sits on, with the model running out from under it. */
+.hero { background: radial-gradient(120% 60% at 0% 100%, #ffe2a0, transparent 70%), var(--paper); }
+.hero .town { mask-image: linear-gradient(180deg, #000 82%, transparent); }
 @media (min-width: 1024px) {
-  .hero { background: linear-gradient(90deg, var(--land) 51%, rgb(255 220 192 / 0) 66%); }
+  .hero { background: radial-gradient(60% 90% at 0% 100%, #ffdf98, transparent 75%), var(--paper); }
+  .hero .town { mask-image: linear-gradient(90deg, transparent, #000 34%); }
   .stage { display: grid; grid-template-columns: 1fr minmax(400px, 30vw); height: 100svh; }
 }
 
@@ -46,20 +70,20 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 
 .button {
   display: inline-block; border-radius: 9px; background: var(--ink); color: var(--paper); padding: 0.75em 1.25em;
-  font-weight: 700; line-height: 1.2; transition: transform 130ms cubic-bezier(0.23, 1, 0.32, 1), background-color 130ms; cursor: pointer;
+  font-weight: 700; line-height: 1.2; box-shadow: 0 1px 0 rgb(255 255 255 / 0.22) inset, 0 5px 14px -3px rgb(70 42 4 / 0.38); transition: transform 130ms cubic-bezier(0.23, 1, 0.32, 1), background-color 130ms; cursor: pointer;
 }
-.button:hover { background: #164552; }
+.button:hover { background: #23483f; }
 .button:active { transform: scale(0.97); }
-.button.second { background: var(--peach); color: var(--ink); }
-.button.second:hover { background: #ffd2ae; }
+.button.second { background: #fffaf0; color: var(--ink); }
+.button.second:hover { background: #fff; }
 .link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; font-weight: 650; padding-block: 4px; cursor: pointer; }
 .square { width: 44px; height: 44px; border-radius: 8px; background: var(--paper); font-size: 24px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-nav); }
 .field { width: 100%; border-radius: 8px; background: #fff; color: var(--ink); padding: 0.7em 0.8em; font-size: max(16px, 1em); box-shadow: inset 0 0 0 2px var(--ink); }
-.field::placeholder { color: #55696e; }
+.field::placeholder { color: #56665f; }
 .heading { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
 .waiting { animation: breathe 1.6s ease-in-out infinite alternate; }
 @keyframes breathe { from { opacity: 0.75; } }
-@media (prefers-reduced-motion: reduce) { .waiting, .rise { animation: none; } .button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .waiting, .rise, .hint { animation: none; } .model-dry { display: none; } .button { transition: none; } }
 
 .print-only { display: none; }
 @media print {
