@@ -347,7 +347,7 @@ export function letter(o: { school: string; inZone: 0 | 1 | 2 | 3; total: number
 
 Estimado personal de la oficina de ${o.school}:
 
-Mis hijos van y vuelven de la escuela a pie. ${fact}${
+Mi familia va y vuelve de la escuela a pie. ${fact}${
       o.crossing && o.inZone !== 1 ? ` ${o.inZone === 3 ? "Desde" : "Pero desde"} ${o.crossing} de las ${o.total} esquinas de calles a media milla o menos a pie, el camino más corto a la escuela cruza esa zona.` : ""
     }${streets ? ` Las calles cercanas con tramos en la zona incluyen: ${streets}.` : ""}
 
