@@ -51,8 +51,10 @@ const subscribe = (fn: () => void) => {
 };
 const useStored = (key: string) => useSyncExternalStore(subscribe, () => read(key), () => null);
 
+/** The language the family picked, or else the one the browser is set to. */
+const readLang = (): Lang => ((read("dwh:lang") ?? navigator.language ?? "").startsWith("es") ? "es" : "en");
 export function useLang(): [Lang, (l: Lang) => void] {
-  const lang = useStored("dwh:lang") === "es" ? "es" : "en";
+  const lang = useSyncExternalStore<Lang>(subscribe, readLang, () => "en");
   return [lang, (l) => write("dwh:lang", l)];
 }
 

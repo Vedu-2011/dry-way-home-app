@@ -1,4 +1,6 @@
 "use client";
+import { useLayoutEffect } from "react";
+import { COPY } from "@/lib/copy";
 import { distance } from "@/lib/format";
 import { useLang } from "@/lib/store";
 import { SchoolSearch } from "./SchoolSearch";
@@ -218,6 +220,17 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
 export function Method(props: Props) {
   const [lang] = useLang();
   const t = (lang === "es" ? es : en)(props);
+  // The server names the tab in English, sometimes a moment after this page opens. It does not know the language.
+  useLayoutEffect(() => {
+    const name = `${COPY[lang].methodLink} | Dry Way Home`;
+    const set = () => {
+      if (document.title !== name) document.title = name;
+    };
+    set();
+    const late = new MutationObserver(set);
+    late.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => late.disconnect();
+  }, [lang]);
   return (
     <main className="mx-auto grid max-w-2xl gap-9 px-5 pt-24 pb-20 sm:px-8 lg:pt-32">
       <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] leading-[0.95] font-black tracking-tight text-balance">{t.title}</h1>

@@ -499,3 +499,38 @@ test("the site can be installed", async ({ request }) => {
   expect(m.display).toBe("standalone");
   for (const i of m.icons) expect((await request.get(i.src)).ok()).toBe(true);
 });
+
+test("a phone set to Spanish opens in Spanish, until the family picks English", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ locale: "es-MX", baseURL });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(page.locator("h1")).toContainText(COPY.es.headline("")[1]);
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.reload();
+  await expect(page.locator("h1")).toContainText(COPY.en.headline("")[1]);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await context.close();
+});
+
+test("the tab name follows the language, also when the page is opened from a link", async ({ page }) => {
+  const es = `${COPY.es.methodLink} | Dry Way Home`;
+  await page.goto("/method");
+  await expect(page).toHaveTitle("How this works | Dry Way Home");
+  await page.getByRole("button", { name: "Español" }).click();
+  await expect(page).toHaveTitle(es);
+  await page.reload();
+  await expect(page).toHaveTitle(es);
+  await page.getByRole("navigation").getByRole("link", { name: "Dry Way Home" }).click();
+  await expect(page.locator("h1")).toContainText(COPY.es.headline("")[1]);
+  await page.waitForTimeout(1500);
+  await expect(page).toHaveTitle("Dry Way Home");
+  await page.getByRole("link", { name: COPY.es.methodLink }).first().click();
+  await expect(page).toHaveTitle(es);
+  // A title that arrives late must not put the English one back.
+  await page.waitForTimeout(1500);
+  await expect(page).toHaveTitle(es);
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page).toHaveTitle("How this works | Dry Way Home");
+});
