@@ -53,6 +53,8 @@ The school or the start sitting in the zone is reported as its own reason.
 
 ## Files made by scripts
 - `npx tsx scripts/city.ts`: the Boulder list (`data/city.json`, `public/city.csv`) and an area file for each of its schools. Every number comes from `src/lib/engine`.
+- `npx tsx scripts/crossings.ts`: the five places on `/city` (`data/crossings.json`, `public/crossings.csv`), counted with `src/lib/engine`. `python3 scripts/crossings_check.py` counts them again without the app's code. Plan, target and result: `docs/CROSSINGS-METHOD.md`.
+- `npx tsx scripts/crossings-map.ts`: the picture of the first place (`public/crossing.webp`, `data/crossing-map.json`).
 - `npx tsx scripts/houses.ts`: building outlines for drawing only (`public/houses`). No answer reads them.
 - `npx tsx scripts/city-map.ts`: the picture on `/city` (`public/city-map.webp`) and where each school's mark goes.
 - `npx tsx scripts/build-areas.ts`: prebuilt schools in `public/areas` (safe to rerun: raw downloads are kept in `.cache/raw`, so only missing ones are fetched).

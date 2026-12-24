@@ -1,7 +1,8 @@
 import { defineConfig } from "@playwright/test";
 
 const url = process.env.BASE_URL ?? "http://localhost:3150";
-const blocked = "http://localhost:3151";
+const blockedPort = process.env.OUTAGE_PORT ?? "3151";
+const blocked = `http://localhost:${blockedPort}`;
 const outage = /blocked\.spec/;
 export default defineConfig({
   testDir: "tests/e2e",
@@ -20,7 +21,7 @@ export default defineConfig({
     : {
         webServer: [
           { command: "npm start", url, reuseExistingServer: true },
-          { command: "npx next start -p 3151", url: blocked, env: { NODE_OPTIONS: "--import ./tests/e2e/block-maps.mjs" }, reuseExistingServer: false },
+          { command: `npx next start -p ${blockedPort}`, url: blocked, env: { NODE_OPTIONS: "--import ./tests/e2e/block-maps.mjs" }, reuseExistingServer: false },
         ],
       }),
 });

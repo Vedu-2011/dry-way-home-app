@@ -48,3 +48,4 @@ Counts are extra: each row adds to the ones above it.
 - The other 365 stuck walks (78%) stay stuck. For most corners there is no single short place.
 - None of the five is a mapped bridge. 1,375 stretches, 1,050 of at most 150 m, 75 that open any walk alone.
 - The 8 m on Martin Drive is where a narrow strip of zone goes over the street. A line on a flood map may not be that exact, so it needs somebody to look.
+- OpenStreetMap has Bear Creek in a tunnel (way 104087993, `tunnel=yes`, about 20 m long) that passes under Martin Drive within a few metres of that spot. FEMA's zone goes over the street there. The map can't say whether a big flood stays in the tunnel.

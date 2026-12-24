@@ -52,6 +52,9 @@ I fixed the route code after seeing that result, then ran the same walks again o
 - Small made-up towns, each simple enough to solve by hand: see `tests/unit` and `data/results.json`.
 - How the sample of real walks was drawn, written before any walk was computed: [docs/WALKS-METHOD.md](docs/WALKS-METHOD.md).
 
+### For a city: five places to look at first
+Around 20 Boulder schools, 466 walks (one corner, one school) cross the zone with no way around I can confirm. If five short pieces of street were outside the zone, 101 of those walks (21.7%) would get one. The first is 26 feet of Martin Drive, for 34 of Creekside Elementary's 40. I set the target (20% and 5 schools) before counting, and it passed narrowly. The other 365 stay as they are. It says where to go and look, not what to build. See `/city`, [the CSV](public/crossings.csv) and [the method](docs/CROSSINGS-METHOD.md).
+
 ## Privacy
 The start point, names and phone numbers stay in your browser. The site's security policy blocks requests to anywhere else. The school you search for goes to this site's server, and from there to the public school, flood and street map services.
 
@@ -68,7 +71,7 @@ npx playwright install chromium
 npm run build
 npm run e2e
 ```
-`npm run e2e` starts the site by itself on port 3150 and a copy with every outside server blocked on port 3151, to prove the ready-made schools still open. Nothing else should be running on those two ports. The "fetch failed" lines it prints come from that copy and are expected; look for "172 passed" at the end.
+`npm run e2e` starts the site by itself on port 3150 and a copy with every outside server blocked on port 3151, to prove the ready-made schools still open. Nothing else should be running on those two ports (set `OUTAGE_PORT` to move the second one). The "fetch failed" lines it prints come from that copy and are expected; look for "180 passed" at the end.
 
 No keys are needed.
 
