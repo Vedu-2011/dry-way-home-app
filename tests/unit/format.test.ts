@@ -17,7 +17,7 @@ test("El in a Spanish name is not short for Elementary", () => {
 test("El that is short for Elementary is still written out", () => {
   shown([
     ["ALCOTT EL", "Alcott Elementary"], ["EL #37", "Elementary #37"], ["EL DAEP", "Elementary DAEP"], ["EL MAGNET AT MILAM EL", "Elementary Magnet At Milam Elementary"],
-    ["EL EARLY CHILDHOOD/PK", "Elementary Early Childhood/Pk"], ["BARBERS HILL EL NORTH", "Barbers Hill Elementary North"], ["NEW EL 131", "New Elementary 131"],
+    ["EL EARLY CHILDHOOD/PK", "Elementary Early Childhood/Pk"], ["BARBERS HILL EL NORTH", "Barbers Hill Elementary North"], ["NEW EL 131", "New Elementary 131"], ["ALVARADO EL-NORTH", "Alvarado Elementary-North"], ["LUEDERS-AVOCA EL/J H", "Lueders-Avoca Elementary/J H"],
     ["T SANCHEZ EL / H OCHOA EL", "T Sanchez Elementary / H Ochoa Elementary"], ["EL DORADO SPRINGS ELEM.", "El Dorado Springs Elementary"],
   ]);
 });
@@ -33,7 +33,7 @@ test("names in capitals get the capitals people write", () => {
     ["PHILIP O'BRIEN ELEMENTARY SCHOOL", "Philip O'Brien Elementary School"], ["LOUIS L'AMOUR ELEMENTARY SCHOOL", "Louis L'Amour Elementary School"],
     ["ST. MARY'S ELEMENTARY", "St. Mary's Elementary"], // made up
     ["PS 372 CHILDREN'S SCHOOL (THE)", "PS 372 Children's School (The)"], ["MCDONALD MIDDLE", "McDonald Middle"], ["MCRAE EL", "McRae Elementary"],
-    ["PS 108 PHILIP J ABINANTI", "PS 108 Philip J Abinanti"], ["PS/IS 208", "PS/IS 208"], ["JHS 131 ALBERT EINSTEIN", "JHS 131 Albert Einstein"], ["IS THE ALTERNATIVE PROGRAM (TAP)", "Is The Alternative Program (Tap)"],
+    ["PS 108 PHILIP J ABINANTI", "PS 108 Philip J Abinanti"], ["PS/IS 208", "PS/IS 208"], ["SOUTH RICHMOND HIGH SCHOOL IS/PS 25", "South Richmond High School IS/PS 25"], ["JHS 131 ALBERT EINSTEIN", "JHS 131 Albert Einstein"], ["IS THE ALTERNATIVE PROGRAM (TAP)", "Is The Alternative Program (Tap)"],
     ["ASPEN CREEK ES", "Aspen Creek Elementary School"], ["WARD ES EAST", "Ward Elementary School East"],
     ["SOUTH BRONX CLASSICAL CHARTER SCHOOL IV", "South Bronx Classical Charter School IV"], ["EAST CARTER CO. R-II ELEM.", "East Carter Co. R-II Elementary"],
     ["Lincoln Elementary", "Lincoln Elementary"],
@@ -47,5 +47,5 @@ test("the letter says the same thing about the family in both languages", () => 
   const facts = { school: "Alcott Elementary", inZone: 2 as const, total: 10, crossing: 0, avoid: [], date: "x" };
   expect(letter(facts, "en")).toContain("My family walks to and from school.");
   // Not "Mis hijos": a parent may have one child.
-  expect(letter(facts, "es")).toContain("Mi familia va a la escuela y regresa a pie.");
+  expect(letter(facts, "es")).toContain("Mi familia va y vuelve de la escuela a pie.");
 });

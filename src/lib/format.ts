@@ -20,13 +20,13 @@ const capitals = (text: string) =>
 const SHORT: [RegExp, string | ((s: string) => string)][] = [
   [/\bEl(em)?\b\.?$/, "Elementary"],
   // In front of a name, "El" is mostly Spanish: El Campo, El Dorado. New York and Texas also have it further in.
-  [/([^\w'])El (?!(Paso|Hajj|Shabazz)\b)/g, "$1Elementary "],
+  [/([^\w'])El(?=[ \-/])(?! (Paso|Hajj|Shabazz)\b)/g, "$1Elementary"],
   [/^El (?=#|\d|(Daep|Magnet|Early|Alter)\b)/, "Elementary "],
   [/\bEs\b/, "Elementary School"],
-  [/\bH ?s\b(?! Thompson)/i, "High School"], // H. S. Thompson was a person
+  [/\bH ?s\b(?! Thompson)/i, "High School"], // initials of a name
   [/^Ms(?= School\b)/, "MS"], // Mississippi
   [/\bM ?s\b(?! School\b)/i, "Middle School"],
-  [/\b(Ps|Jhs|Is(?=[ /]\d)|Ii|Iii|Iv|Vi|Vii|Viii|Stem|Steam|Kipp|Daep|Jjaep)\b|\/Is\b/g, (s) => s.toUpperCase()],
+  [/\b(Ps|Jhs|Is(?=[ /]\d|\/Ps)|Ii|Iii|Iv|Vi|Vii|Viii|Stem|Steam|Kipp|Daep|Jjaep)\b|\/Is\b/g, (s) => s.toUpperCase()],
 ];
 
 /** The federal file has many names in capitals and short forms. */
