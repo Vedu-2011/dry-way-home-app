@@ -199,7 +199,7 @@ if AIR and "usual" in AIR:
     wet = unary_union([LineString(p["pts"]) for p in AIR["usual"] if p["wet"]]); allp = unary_union([LineString(p["pts"]) for p in AIR["usual"]]); dry = LineString(AIR["dry"])
     board("case", unary_union([dry, allp]).buffer(8), 0.2, 1.7, CASE)
     board("way", dry.buffer(5.4), 1.0, 2.6, WAY); board("usual", allp.difference(wet.buffer(1)).difference(dry.buffer(5.4)).buffer(5, cap_style=2), 1.0, 2.8, INK); board("wet", wet.buffer(5.4), 1.0, 3.2, RED)
-elif AIR:
+elif AIR and AIR["ways"]:
     lines = unary_union([LineString(w) for w in AIR["ways"]])
     WAY, CASE, RED = mat("way", "#007A45", 0.9), mat("case", "#FFFFFF", 0.7), mat("red", "#D9290B", 0.5)
     board("case", lines.buffer(8), 0.2, 1.7, CASE); board("way", lines.buffer(5.4), 1.0, 2.6, WAY)

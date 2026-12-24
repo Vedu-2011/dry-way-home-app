@@ -185,8 +185,8 @@ export function WalkMap(props: {
   const walked = plain ? total * drawn : stopAt;
   const detour = plain ? 0 : drawn;
 
-  // Lines and signs grow on a projector.
-  const big = Math.min(1.45, Math.max(1, Math.min(size.w, size.h) / 750));
+  // Lines and signs grow on a projector. The first screen has fewer signs, so its signs can be bigger on a phone.
+  const big = Math.min(1.45, Math.max(quiet ? 1.15 : 1, Math.min(size.w, size.h) / 750));
   const w = 5 * u * big;
   /** The walk stands a little above the ground, so it throws a shadow too. */
   const cast = { stroke: props.flat ? "none" : "rgb(70 42 4 / 0.34)", strokeWidth: w * 2.3, transform: `translate(${w * 0.55} ${w * 0.75})` };
@@ -216,12 +216,12 @@ export function WalkMap(props: {
         ...(onStart ? [[cx + w - 68 / big, cy + h - 130 / big, cx + w, cy + h], [cx - w, cy + h - 40 / big, cx - w + 150 / big, cy + h]] as [number, number, number, number][] : []),
         ...(start ? [[at(start)[0] - 12, at(start)[1] - 12, at(start)[0] + 12, at(start)[1] + 12] as [number, number, number, number]] : []),
       ];
-    const edge: [number, number, number, number] = [cx - w + 4, cy - h + 4 + under / big, cx + w - 4, cy + h - 4];
+    const edge: [number, number, number, number] = [cx - w + 12, cy - h + 4 + under / big, cx + w - 12, cy + h - 4];
     const placed = placeSigns(
       [
         { at: [[0, 0]], width: wide(t.school) },
         start ? { at: [at(start)], width: wide(t.start) } : null,
-        cutAt && quiet ? { at: wetPiece ? along(wetPiece.pts, [0.5, 0.4, 0.6, 0.25, 0.75]) : [at(cutAt)], width: wide(t.zone) } : cutAt ? { at: [...(wetPiece ? along(wetPiece.pts, [0.5, 0.4, 0.6, 0.25, 0.75]) : [at(cutAt)])], ...sized(zoneSign) } : null,
+        cutAt ? { at: [...(wetPiece ? along(wetPiece.pts, [0.5, 0.4, 0.6, 0.25, 0.75]) : [at(cutAt)])], ...sized(zoneSign) } : null,
         otherPts && !quiet ? { at: along(otherPts, [0.5, 0.4, 0.6, 0.3, 0.7]), ...sized(words.other) } : null,
         words.doubt && !quiet ? { at: along(doubt[0].pts, [0.5, 0, 1]), width: wide(words.doubt) } : null,
       ],
@@ -380,8 +380,7 @@ export function WalkMap(props: {
           )}
           {signs[0] && <g transform={pin(signs[0])}><Tag text={t.school} /></g>}
           {signs[1] && <g transform={pin(signs[1])}><Tag text={t.start} /></g>}
-          {quiet && signs[2] && <g transform={pin(signs[2])}><Tag text={t.zone} tone="var(--deep)" /></g>}
-          {!quiet && signs[2] && <g transform={pin(signs[2])}><Tag text={words.zone} tone="var(--wet)" /></g>}
+          {signs[2] && <g transform={pin(signs[2])}><Tag text={words.zone} tone="var(--wet)" /></g>}
           {detour >= 1 && signs[3] && <g transform={pin(signs[3])}><Tag text={words.other} tone={answer!.dry ? "var(--dry)" : "var(--ink)"} /></g>}
           {!quiet && signs[4] && <g transform={pin(signs[4])}><Tag text={words.doubt} /></g>}
         </g>

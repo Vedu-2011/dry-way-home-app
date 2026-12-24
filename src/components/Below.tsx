@@ -10,6 +10,8 @@ import { SchoolSearch } from "./SchoolSearch";
 const NO_WAY = "317122002477";
 /** The school in the picture of the steps, from data/steps-walk.json. */
 const STEPS_SCHOOL = "Bel Aire Park Elementary, Napa";
+/** The school in the last picture, the same one the search box gives as its example. */
+const TRY_SCHOOL = "Washington Elementary, Boise";
 const PINS = ["bg-ink", "bg-wet", "bg-dry"];
 /** Where each step is in its picture, in percent: the phone's picture is a closer crop. Made with scripts/hero/render.py. */
 const SPOTS = [
@@ -45,8 +47,8 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
             <p className="small">{h.plan.note}</p>
           </div>
           <div className="plan-pages relative lg:col-span-6 lg:col-start-7">
-            <img src={`/plan-${pages[1]}.webp`} width={1428} height={1848} loading="lazy" alt="" className="back sheet-picture absolute top-0 right-0 w-[86%] rotate-[5deg]" />
-            <img src={`/plan-${pages[0]}.webp`} width={1428} height={1848} loading="lazy" alt={h.plan.alt} className="front sheet-picture relative mt-8 w-[93%] -rotate-[1.5deg]" />
+            <img src={`/plan-${pages[1]}.webp`} width={1428} height={1848} loading="lazy" alt="" className="back sheet-picture absolute top-0 right-[3%] w-[84%] rotate-[4.5deg]" />
+            <img src={`/plan-${pages[0]}.webp`} width={1428} height={1848} loading="lazy" alt={h.plan.alt} className="front sheet-picture relative mt-8 w-[91%] -rotate-[1.5deg]" />
           </div>
         </div>
       </section>
@@ -57,7 +59,7 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
           <div className="relative max-sm:-mx-5">
             <picture>
               <source media="(min-width: 640px)" srcSet="/model/steps.webp" width={2400} height={1152} />
-              <img src="/model/steps-phone.webp" width={1000} height={727} loading="lazy" alt={h.steps.alt(STEPS_SCHOOL)} className="block h-auto w-full shadow-[0_24px_50px_rgb(92_62_14/0.28)] sm:rounded-[22px]" />
+              <img src="/model/steps-phone.webp" width={1000} height={727} loading="lazy" alt={h.steps.alt(STEPS_SCHOOL)} className="block h-auto w-full sm:rounded-[22px] sm:shadow-[0_24px_50px_rgb(92_62_14/0.28)]" />
             </picture>
             {SPOTS.map((s, i) => (["wide", "near"] as const).map((k) => (
               <span key={k + i} aria-hidden style={{ left: `${s[k][0]}%`, top: `${s[k][1]}%` }} className={`pin absolute -translate-1/2 ${PINS[i]} ${k === "wide" ? "max-sm:hidden" : "sm:hidden"}`}>{i + 1}</span>
@@ -66,7 +68,7 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
           </div>
           <ol className="columns gap-y-8">
             {h.steps.list(distance(steps.wet, lang), distance(steps.dry, lang)).map(([title, text], i) => (
-              <li key={title} className="grid grid-cols-[44px_1fr] items-start gap-x-4 gap-y-2 lg:col-span-4">
+              <li key={title} className="grid grid-cols-[44px_1fr] content-start items-start gap-x-4 gap-y-1.5 lg:col-span-4">
                 <span aria-hidden className={`pin ${PINS[i]}`}>{i + 1}</span>
                 <h3 className="mid self-center">{title}</h3>
                 <p className="col-start-2">{text}</p>
@@ -93,7 +95,7 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
             <source media="(min-width: 1024px)" srcSet="/model/aerial.webp" width={2400} height={1420} />
             <img src="/model/aerial-phone.webp" width={1000} height={1120} loading="lazy" alt={h.city.alt(city.open)} className="block h-auto w-full" />
           </picture>
-          <div aria-hidden className="absolute inset-0 max-lg:hidden" style={{ background: "radial-gradient(ellipse 58% 74% at 18% 28%, #efcb8f 56%, transparent)" }} />
+          <div aria-hidden className="absolute inset-0 max-lg:hidden" style={{ background: "radial-gradient(ellipse 56% 82% at 17% 32%, #efcb8f 58%, transparent)" }} />
           <span aria-hidden className="absolute top-[50.24%] left-[68.15%] h-11 w-11 -translate-1/2 rounded-full border-4 border-white shadow-[0_0_0_4px_var(--wet)] lg:top-[69.63%] lg:left-[85.41%]" />
           <span aria-hidden className="tag absolute top-[50.24%] left-[68.15%] -translate-x-1/2 -translate-y-[calc(100%+36px)] bg-wet lg:top-[69.63%] lg:left-[85.41%]">{h.city.piece(city.feet)}</span>
           <span aria-hidden className="tag absolute top-[72%] left-[61%] -translate-x-1/2 lg:top-[92%] lg:left-[80.4%]">{t.school}</span>
@@ -112,37 +114,43 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
 
       <section className="band">
         <div className="wrap columns gap-y-12">
-          <h2 className="big lg:col-span-6">{h.limits.title.map((s) => <span key={s}>{s}</span>)}</h2>
-          <figure className="grid content-end gap-4 lg:col-span-6">
-            <svg viewBox="0 0 588 92" className="w-full" aria-hidden>
-              {Array.from({ length: crosses.k }, (_, i) => (
-                <g key={i} transform={`translate(${(i % 13) * 45.6 + 20} ${Math.floor(i / 13) * 48 + 22})`} fill={i < none ? "var(--wet)" : "var(--ink)"} stroke={i < none ? "var(--wet)" : "var(--ink)"}>
-                  <Walker />
-                </g>
-              ))}
-            </svg>
-            <figcaption className="small font-semibold">{h.limits.walks(none, crosses.k)}</figcaption>
+          <h2 className="big lg:col-span-12">{h.limits.title.map((s) => <span key={s}>{s}</span>)}</h2>
+          {/* The walks from the sample that crossed: two rows on a phone, one row on the grid. The bar is as long as the red ones. */}
+          <figure className="my-3 lg:col-span-12 lg:my-6">
+            <div aria-hidden className="walkers">
+              {Array.from({ length: crosses.k }, (_, i) => <svg key={i} viewBox="-13 -22 28 41" className={i < none ? "text-wet" : "text-ink"}><Walker /></svg>)}
+            </div>
+            <div aria-hidden className="mt-4 h-1.5 rounded-full bg-wet max-lg:hidden" style={{ width: `${(100 * none) / crosses.k - 0.6}%` }} />
+            <figcaption className="mt-4 font-semibold">{h.limits.walks(none, crosses.k)}</figcaption>
           </figure>
-          <div className="grid content-start gap-3 lg:col-span-4">
+          <div className="grid content-start gap-3 lg:col-span-4 lg:row-span-2 lg:grid-rows-subgrid">
             <h3 className="mid">{h.limits.near.title}</h3>
             <p>{h.limits.near.text(schools, crosses.k, crosses.n)}</p>
           </div>
-          <div className="grid content-start gap-3 lg:col-span-4">
+          <div className="grid content-start gap-3 lg:col-span-4 lg:row-span-2 lg:grid-rows-subgrid">
             <h3 className="mid">{h.limits.none.title}</h3>
+            <div className="grid gap-3">
             <p>{h.limits.none.text(none, crosses.k)}</p>
-            <Link href={`/school/${NO_WAY}`} className="link w-fit">{t.nearNone}</Link>
+            <Link href={`/school/${NO_WAY}`} className="link w-fit text-balance">{t.nearNone}</Link>
+            </div>
           </div>
-          <div className="grid content-start gap-3 lg:col-span-4">
+          <div className="grid content-start gap-3 lg:col-span-4 lg:row-span-2 lg:grid-rows-subgrid">
             <h3 className="mid">{h.limits.out.title}</h3>
             <p>{h.limits.out.text}</p>
           </div>
         </div>
       </section>
 
-      <section className="band overflow-hidden bg-land">
-        <img src="/model/wide.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[70%_72%]" />
-        <div className="wrap columns relative">
-          <div className="grid gap-6 rounded-[22px] bg-paper p-6 shadow-[0_30px_60px_rgb(60_38_4/0.4)] sm:p-12 lg:col-span-7">
+      <section className="relative overflow-hidden bg-[#e9c283] lg:aspect-[2400/1120]">
+        <div className="relative lg:absolute lg:inset-0">
+          <picture>
+            <source media="(min-width: 1024px)" srcSet="/model/try.webp" width={2400} height={1120} />
+            <img src="/model/try-phone.webp" width={1000} height={680} loading="lazy" alt="" className="block h-auto w-full" />
+          </picture>
+          <span aria-hidden className="tag absolute top-[66.5%] left-[50.95%] -translate-x-1/2 lg:top-[58%] lg:left-[75.8%]">{TRY_SCHOOL}</span>
+        </div>
+        <div className="wrap columns relative max-lg:-mt-9 max-lg:pb-16 lg:h-full lg:items-center" style={{ fontSize: "clamp(18px, 1.4vw, 20px)" }}>
+          <div className="grid gap-6 rounded-[22px] bg-paper p-6 shadow-[0_30px_60px_rgb(60_38_4/0.4)] sm:p-12 lg:col-span-6">
             <h2 className="big">{h.try.title}</h2>
             <SchoolSearch label={h.try.label} />
             <p className="small">{h.try.note}</p>
@@ -161,11 +169,14 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
 function Walker() {
   return (
     <>
-      <circle cx={2} cy={-15} r={4.6} stroke="none" />
-      <path d="M1-7 0 3 6 9 7 17M0 3-4 10-10 16M1-6-6-3-8 3M1-6 6-1 12 0" fill="none" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={2} cy={-15} r={4.6} fill="currentColor" />
+      <path d="M1-7 0 3 6 9 7 17M0 3-4 10-10 16M1-6-6-3-8 3M1-6 6-1 12 0" fill="none" stroke="currentColor" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
     </>
   );
 }
+
+/** A small house on a circle. The dark circles get a pale one, so they can be told from the ground. */
+const House = ({ kind }: { kind: number }) => <path d="M-10 9V-2L0-11 10-2V9H3V2H-3V9Z" fill={kind === 2 ? "#7fb0cc" : "#0c466b"} />;
 
 /** 100 schools, colored once when they are first seen. */
 function Circles({ near, inside }: { near: number; inside: number }) {
@@ -194,14 +205,14 @@ function Circles({ near, inside }: { near: number; inside: number }) {
         {Array.from({ length: 100 }, (_, i) => (
           <g key={i} transform={`translate(${(i % 10) * 59 + 28} ${Math.floor(i / 10) * 59 + 28})`}>
             <use href="#spot" style={{ "--c": colors[kind(i)], "--i": i } as CSSProperties} />
-            <path d="M-10 9V-2L0-11 10-2V9H3V2H-3V9Z" fill={kind(i) === 2 ? "#7fb0cc" : "#0c466b"} />
+            <House kind={kind(i)} />
           </g>
         ))}
       </svg>
-      <figcaption className="small flex flex-wrap items-center gap-x-5 gap-y-1 font-semibold">
-        <span className="basis-full">{w.note}:</span>
+      <figcaption className="small flex flex-wrap items-center gap-x-6 gap-y-1.5 font-semibold max-sm:flex-col max-sm:items-start">
+        <span className="sm:basis-full">{w.note}:</span>
         {[inZone, close, 100 - inZone - close].map((n, i) => (
-          <span key={i} className="flex items-center gap-2"><span aria-hidden className="h-4 w-4 rounded-full" style={{ background: colors[i] }} />{n} {w.key[i]}</span>
+          <span key={i} className="flex items-center gap-2"><svg viewBox="-26 -26 52 52" className="h-6 w-6" aria-hidden><circle r={25} fill={colors[i]} /><House kind={i} /></svg>{n} {w.key[i]}</span>
         ))}
       </figcaption>
     </figure>

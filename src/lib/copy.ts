@@ -17,7 +17,6 @@ const en = {
   dryWay: "Outside the zone",
   usualWalk: "Usual walk",
   maybeWay: "Can’t tell",
-  zone: "Flood zone",
   highZone: "FEMA high-risk flood zone",
   notMapped: "Not mapped by FEMA",
   home: {
@@ -230,7 +229,6 @@ const es: Copy = {
   dryWay: "Fuera de la zona",
   usualWalk: "Camino usual",
   maybeWay: "No se puede saber",
-  zone: "Zona de inundación",
   highZone: "Zona de alto riesgo de inundación (FEMA)",
   notMapped: "Sin mapa de FEMA",
   home: {

@@ -108,7 +108,7 @@ export function WalkStage({ area, headline }: { area: Area; headline?: number })
 
   return (
     <div className={waiting ? "hero relative flex min-h-svh flex-col overflow-hidden lg:min-h-[clamp(600px,100svh,1000px)]" : "stage"} data-done={done || undefined}>
-      <div className={waiting ? "hero-map relative min-h-[250px] flex-1 overflow-hidden max-lg:rounded-t-[22px] lg:absolute lg:inset-y-4 lg:right-4 lg:left-[calc(50%+12px)] lg:rounded-[28px]" : "relative h-[52svh] min-h-[300px] bg-land lg:h-svh"}>
+      <div className={waiting ? "hero-map relative min-h-[250px] flex-1 overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:left-[calc(50%+12px)] lg:rounded-l-[28px]" : "relative h-[52svh] min-h-[300px] bg-land lg:h-svh"}>
         <WalkMap
           className={waiting ? "town-fill" : "h-full w-full bg-land"}
           area={area}
