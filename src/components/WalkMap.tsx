@@ -380,7 +380,7 @@ export function WalkMap(props: {
           {props.corners.map((c, i) => (
             <g key={i} transform={pin(c.at)}>
               {/* They come in the way the walk would reach them, nearest the school first. */}
-              <g className="corner" style={{ animationDelay: `${Math.round(c.walk * 0.8)}ms` }}>
+              <g>
                 <circle r={10} fill="#fffaf0" />
                 <g transform="scale(1.25)"><Mark kind={MARK[c.kind]} x={0} y={0} /></g>
               </g>
