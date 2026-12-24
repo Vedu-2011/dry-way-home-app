@@ -6,6 +6,7 @@ import { COPY } from "@/lib/copy";
 import { dist, lerp, pathLength } from "@/lib/engine/geometry";
 import type { Corner } from "@/lib/engine/route";
 import { placeSigns } from "@/lib/labels";
+import HOUSES from "../../data/houses.json";
 import { Mark } from "./WalkDots";
 import { BRIDGE, UNMAPPED, WET, type Answer, type Area, type Pt, type Ring, type Route } from "@/lib/types";
 
@@ -141,6 +142,7 @@ export function WalkMap(props: {
 
   const model = area.school.id === MODEL;
   const lit = !props.flat;
+  const houses = useHouses(lit && !model ? area.school.id : "");
   const layers = useMemo(
     () => (
       <>
@@ -171,9 +173,18 @@ export function WalkMap(props: {
           <path d={base.service} strokeWidth={4} strokeOpacity={lit ? 1 : 0.75} />
           <path d={base.street} strokeWidth={lit ? 10 : 9} />
         </g>
+        {houses && (
+          <g>
+            <path d={houses.houses + houses.school} fill="rgb(70 42 4 / 0.34)" transform="translate(4 5)" />
+            <path d={houses.houses} fill="#c3a679" />
+            <path d={houses.houses} fill="#fbf0da" transform="translate(-1.4 -2.6)" />
+            <path d={houses.school} fill="#a85a0c" />
+            <path d={houses.school} fill="#ec9a34" transform="translate(-1.8 -3.4)" />
+          </g>
+        )}
       </>
     ),
-    [base, lit],
+    [base, lit, houses],
   );
 
   const usual = useMemo(() => (answer?.usual ? pointsOf(answer.usual) : null), [answer]);
@@ -212,7 +223,7 @@ export function WalkMap(props: {
     const [w, h] = [(size.w * u) / s / 2, (size.h * u) / s / 2];
     const [cx, cy] = at([view.x, view.y]);
     const wetPiece = answer?.usual?.pieces.filter((p) => p.cls === WET).sort((a, b) => b.length - a.length)[0];
-    const zoneWidth = cutAt ? wide(t.inZone(distance(answer!.usual!.wetLength, lang))) : 0;
+    const zoneSign = cutAt ? t.inZone(distance(answer!.usual!.wetLength, lang)) : "";
     const taken: [number, number, number, number][] = [
         [-4, -36, 22, 6],
         // the zoom buttons and the map credit sit on top of the drawing
@@ -224,8 +235,8 @@ export function WalkMap(props: {
       [
         { at: [[0, 0]], width: wide(t.school) },
         start ? { at: [at(start)], width: wide(t.start) } : null,
-        cutAt && quiet ? { at: wetPiece ? along(wetPiece.pts, [0.5, 0.4, 0.6, 0.25, 0.75]) : [at(cutAt)], width: wide(t.zone) } : cutAt ? { at: [...(wetPiece ? along(wetPiece.pts, [0.5, 0.4, 0.6, 0.25, 0.75]) : [at(cutAt)])], width: zoneWidth } : null,
-        otherPts && !quiet ? { at: along(otherPts, [0.5, 0.4, 0.6, 0.3, 0.7]), width: wide(words.other) } : null,
+        cutAt && quiet ? { at: wetPiece ? along(wetPiece.pts, [0.5, 0.4, 0.6, 0.25, 0.75]) : [at(cutAt)], width: wide(t.zone) } : cutAt ? { at: [...(wetPiece ? along(wetPiece.pts, [0.5, 0.4, 0.6, 0.25, 0.75]) : [at(cutAt)])], ...sized(zoneSign) } : null,
+        otherPts && !quiet ? { at: along(otherPts, [0.5, 0.4, 0.6, 0.3, 0.7]), ...sized(words.other) } : null,
         words.doubt && !quiet ? { at: along(doubt[0].pts, [0.5, 0, 1]), width: wide(words.doubt) } : null,
       ],
       walk,
@@ -270,8 +281,8 @@ export function WalkMap(props: {
     <div className="ground">
     <svg aria-hidden className="absolute inset-0 h-full w-full" viewBox={viewBox} preserveAspectRatio="xMidYMid meet">
       <defs>
-        <pattern id="waves" width={26} height={14} patternUnits="userSpaceOnUse">
-          <path d="M0 7q6.5-5 13 0t13 0" fill="none" stroke="var(--zone-line)" strokeWidth={1.6} />
+        <pattern id="waves" width={44} height={30} patternUnits="userSpaceOnUse">
+          <path d="M4 9q5-4 10 0t10 0M26 24q5-4 10 0t6 1" fill="none" stroke="var(--zone-line)" strokeWidth={1.5} strokeLinecap="round" strokeOpacity={0.75} />
         </pattern>
         <pattern id="dots" width={18} height={18} patternUnits="userSpaceOnUse">
           <circle cx={9} cy={9} r={2} fill="var(--ink)" fillOpacity={0.35} />
@@ -379,7 +390,7 @@ export function WalkMap(props: {
           )}
           {tip && <circle transform={pin(tip)} r={8} fill={detour > 0 && answer?.dry ? "var(--dry)" : "var(--ink)"} stroke="#fff" strokeWidth={3.5} />}
           {stopped && cutAt && (
-            <g transform={pin(cutAt)}>
+            <g transform={pin(upTo(usual!, Math.max(0, stopAt - 11 * u * big)).at(-1)!)}>
               <path d="M-7-7L7 7M7-7L-7 7" stroke="#fff" strokeWidth={9} strokeLinecap="round" />
               <path d="M-7-7L7 7M7-7L-7 7" stroke="var(--wet)" strokeWidth={5} strokeLinecap="round" />
             </g>
@@ -434,8 +445,36 @@ export function keep(v: View, area: Area): View {
 /** The same shapes as the count on the "How this works" page. */
 export const MARK = { cross: "none", around: "around", clear: "out" } as const;
 
+/** Real building outlines for the ready-made schools. Only a drawing: no answer reads them, and the map works without them. */
+function useHouses(id: string) {
+  const [got, setGot] = useState<{ id: string; houses: string; school: string } | null>(null);
+  useEffect(() => {
+    if (!HOUSES.includes(id)) return;
+    const stop = new AbortController();
+    fetch(`/houses/${id}.json`, { signal: stop.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && setGot({ id, ...d }))
+      .catch(() => {});
+    return () => stop.abort();
+  }, [id]);
+  return got?.id === id ? got : null;
+}
+
 const wide = (text: string) => text.length * 6.7 + 14;
+/** "What it is: how far" takes two lines, so it hides less of the map on a phone. */
+const parts = (text: string) => text.split(/(?<=: )/);
+const sized = (text: string) => ({ width: Math.max(...parts(text).map((p, i) => (i ? p.length * 10.5 + 18 : wide(p.trim())))), high: parts(text).length > 1 ? 45 : 24 });
 function Tag({ text, tone = "var(--ink)" }: { text: string; tone?: string }) {
+  const [what, far] = parts(text);
+  if (far) {
+    const { width, high } = sized(text);
+    return (
+      <>
+        <rect x={-width / 2} y={-high / 2} width={width} height={high} rx={5} fill={tone} />
+        <text textAnchor="middle" fill="#fff"><tspan x={0} y={-7}>{what}</tspan><tspan x={0} y={14} fontSize={19} fontWeight={850}>{far}</tspan></text>
+      </>
+    );
+  }
   const width = wide(text);
   return (
     <>

@@ -7,7 +7,7 @@ import { projector } from "@/lib/engine/geometry";
 import { answer as solve, cornerMarks, exampleStart, prepare } from "@/lib/engine/route";
 import { cityName, distance, schoolName } from "@/lib/format";
 import { useLang, usePlan } from "@/lib/store";
-import { HALF, type Area, type Pt } from "@/lib/types";
+import { HALF, type Answer, type Area, type Pt } from "@/lib/types";
 import { SchoolSearch } from "./SchoolSearch";
 import { useClock } from "./useClock";
 import { Mark } from "./WalkDots";
@@ -94,7 +94,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
 
   return (
     <div className={waiting ? "hero relative flex min-h-svh flex-col overflow-hidden lg:min-h-[max(100svh,560px)]" : "stage"} data-done={done || undefined}>
-      <div className={waiting ? "relative min-h-[270px] flex-1 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[36%]" : "relative h-[52svh] min-h-[300px] bg-land lg:h-svh"}>
+      <div className={waiting ? "relative min-h-[270px] flex-1 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[40%]" : "relative h-[52svh] min-h-[300px] bg-land lg:h-svh"}>
         <WalkMap
           className={waiting ? "town-fill" : "h-full w-full bg-land"}
           area={area}
@@ -152,7 +152,7 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
             {!done && result?.usual ? (
               <>
                 <p className="sr-only">{t.drawing}</p>
-                <Count {...progress(result, clock)} />
+                <Count {...progress(result, clock)} answer={result} />
               </>
             ) : words ? (
               <div className="grid gap-2" data-testid="result" data-kind={result!.kind}>
@@ -231,14 +231,42 @@ export function WalkStage({ area, headline, found }: { area: Area; headline?: nu
 }
 
 /** The big number that runs while the walk is drawn. */
-function Count({ step, meters, dry }: ReturnType<typeof progress> & { dry?: boolean }) {
+function Count({ step, meters, dry, answer }: ReturnType<typeof progress> & { dry?: boolean; answer: Answer }) {
   const [lang] = useLang();
+  const t = COPY[lang];
+  const rows = streetsSoFar(answer, step, meters);
   return (
-    <div aria-hidden className={`grid content-end rounded-xl p-5 text-paper transition-colors duration-300 lg:min-h-[calc(100svh-11rem)] ${step === "wet" ? "bg-wet" : dry ? "bg-dry" : "bg-ink"}`}>
+    <div aria-hidden className={`grid content-start rounded-xl p-5 text-paper transition-colors duration-300 lg:p-6 ${step === "wet" ? "bg-wet" : dry ? "bg-dry" : "bg-ink"}`}>
       <p className="font-display text-[clamp(3.6rem,5.4vw,7rem)] leading-none font-black tracking-tight tabular-nums">{distance(meters, lang)}</p>
-      <p className="mt-1 text-lg font-semibold">{COPY[lang].step[step]}</p>
+      <p className="mt-1 text-lg font-semibold">{t.step[step]}</p>
+      <ol className="mt-7 grid gap-1 text-[17px] font-semibold max-lg:hidden">
+        {rows.map((r, i) => (
+          <li key={i} className={`street -mx-2.5 flex justify-between gap-4 rounded-md px-2.5 py-1.5 ${r.wet ? "bg-paper text-wet" : ""}`}>
+            <span>{r.name ?? t.unnamed}</span>
+            <span className="whitespace-nowrap tabular-nums">{distance(r.length, lang)}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
+}
+
+/** The streets the drawing has reached, neighbors with one name joined. As many as fit beside the map. */
+function streetsSoFar(a: Answer, step: ReturnType<typeof progress>["step"], meters: number) {
+  const route = step === "detour" ? (a.dry ?? a.maybe) : a.usual;
+  const rows: { name: string | null; wet: boolean; length: number }[] = [];
+  let from = 0;
+  for (const p of route?.pieces ?? []) {
+    if (step !== "wet" && from >= meters) break;
+    const length = step === "wet" ? p.length : Math.min(p.length, meters - from);
+    from += p.length;
+    if (p.off) continue;
+    const wet = step === "wet" && p.cls === 1;
+    const last = rows.at(-1);
+    if (last && last.name === (p.name ?? null) && last.wet === wet) last.length += length;
+    else if (length >= 3) rows.push({ name: p.name ?? null, wet, length });
+  }
+  return rows.slice(0, 9);
 }
 
 function Steps({ title, route }: { title: string; route: NonNullable<ReturnType<typeof solve>["usual"]> }) {

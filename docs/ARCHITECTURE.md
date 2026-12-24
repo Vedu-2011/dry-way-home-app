@@ -52,6 +52,9 @@ The school or the start sitting in the zone is reported as its own reason.
 - `/method`: numbers come only from files in `data/` (`results.json`, `walks.json`, `national.json`, `floods.json`, `flood-check.json`).
 
 ## Files made by scripts
+- `npx tsx scripts/city.ts`: the Boulder list (`data/city.json`, `public/city.csv`) and an area file for each of its schools. Every number comes from `src/lib/engine`.
+- `npx tsx scripts/houses.ts`: building outlines for drawing only (`public/houses`). No answer reads them.
+- `npx tsx scripts/city-map.ts`: the picture on `/city` (`public/city-map.webp`) and where each school's mark goes.
 - `npx tsx scripts/build-areas.ts`: prebuilt schools in `public/areas` (safe to rerun: raw downloads are kept in `.cache/raw`, so only missing ones are fetched).
 - `npx vitest run --reporter=json --outputFile=.cache/vitest.json && npx tsx scripts/results.ts`: `data/results.json`.
 - `npx tsx scripts/national.ts`: `data/national.json`, `data/floods.json` and `data/flood-check.json`, copied from my separate data project (not public) with its sums checked. This one, `scripts/results.ts` and `scripts/walks.ts` read that project's files from the folder named in `DRYWAY_DATA`.

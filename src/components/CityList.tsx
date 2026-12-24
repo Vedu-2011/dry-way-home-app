@@ -4,6 +4,19 @@ import { COPY } from "@/lib/copy";
 import { day, schoolName } from "@/lib/format";
 import { useLang } from "@/lib/store";
 import { SchoolSearch } from "./SchoolSearch";
+import picture from "../../data/city-map.json";
+
+const SPOTS = picture.spots as unknown as Record<string, [number, number]>;
+/** Where each mark sits. Two schools close together would hide each other, so the later mark moves right. */
+function marks(ids: string[]) {
+  const placed: [number, number][] = [];
+  for (const id of ids) {
+    let [x, y] = SPOTS[id];
+    while (placed.some(([a, b]) => Math.hypot(a - x, b - y) < 4.6)) x += 1;
+    placed.push([x, y]);
+  }
+  return placed;
+}
 
 interface Row { id: string; name: string; inZone: number; corners: number; cross: number; around: number; read: string }
 
@@ -16,21 +29,33 @@ export function CityList({ city, state, schools, missing }: { city: string; stat
   const none = listed.filter((s) => s.cross + s.around === 0);
   const noCorner = schools.filter((s) => !s.corners);
   const outside = some.filter((s) => s.inZone === 0).length;
+  const spots = marks([...some, ...none].map((s) => s.id));
   return (
-    <main className="mx-auto grid max-w-5xl gap-10 px-5 pt-24 pb-20 sm:px-8 lg:pt-32">
+    <main className="mx-auto grid max-w-6xl gap-12 px-5 pt-24 pb-20 sm:px-8 lg:pt-32">
+      <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
       <div className="grid gap-5">
-        <h1 className="max-w-[19ch] font-display text-[clamp(2.6rem,7vw,5.2rem)] leading-[0.95] font-black tracking-tight text-balance">{t.title(some.length, schools.length, city)}</h1>
+        <h1 className="max-w-[19ch] font-display text-[clamp(2.6rem,5.4vw,4.9rem)] leading-[0.95] font-black tracking-tight text-balance">{t.title(some.length, schools.length, city)}</h1>
         <p className="max-w-[56ch] text-lg">{t.lead(outside, some.length)}</p>
         <a className="button second w-fit" href="/city.csv" download={`dry-way-home-${city.toLowerCase()}-${state.toLowerCase()}.csv`}>{t.download}</a>
       </div>
+      <figure className="grid gap-2">
+        <div className="relative">
+          <img src="/city-map.webp" width={picture.width} height={picture.height} alt={t.map} className="block w-full rounded-lg shadow-[0_22px_44px_-14px_rgb(92_62_14/0.42)]" />
+          {[...some, ...none].map((s, i) => (
+            <span key={s.id} aria-hidden style={{ left: `${spots[i][0]}%`, top: `${spots[i][1]}%` }} className={`absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full font-bold tabular-nums ${i < some.length ? "h-5 w-5 bg-wet text-[11px] text-paper ring-2 ring-[#fff] sm:h-7 sm:w-7 sm:text-[14px]" : "h-3 w-3 bg-ink ring-2 ring-[#fff] sm:h-4 sm:w-4"}`}>{i < some.length ? i + 1 : ""}</span>
+          ))}
+        </div>
+        <figcaption className="text-[15px]">{t.mapNote} © OpenStreetMap</figcaption>
+      </figure>
+      </div>
 
-      <ol className="grid gap-x-10 gap-y-5 md:grid-cols-2">
-        {some.map((s) => {
+      <ol className="grid gap-x-14 gap-y-6 md:grid-cols-2">
+        {some.map((s, i) => {
           const crossing = s.cross + s.around;
           return (
             <li key={s.id}>
               <Link href={`/school/${s.id}`} className="grid gap-1.5 rounded-lg p-2 -m-2 hover:bg-peach">
-                <span className="font-semibold underline decoration-2 underline-offset-3">{schoolName(s.name)}</span>
+                <span className="flex items-start gap-2.5 font-semibold"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-wet text-[14px] font-bold text-paper tabular-nums">{i + 1}</span><span className="pt-0.5 underline decoration-2 underline-offset-3">{schoolName(s.name)}</span></span>
                 <span aria-hidden className="block h-4 overflow-hidden rounded-[4px] bg-land">
                   <span className="block h-full bg-wet" style={{ width: `${(100 * crossing) / s.corners}%` }} />
                 </span>

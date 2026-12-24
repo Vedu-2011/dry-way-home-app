@@ -52,6 +52,7 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 .hint { animation: hint 420ms cubic-bezier(0.23, 1, 0.32, 1) 1150ms backwards; }
 @keyframes hint { from { opacity: 0; } }
 
+.street { animation: rise 260ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
 .corner { animation: corner 320ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
 @keyframes corner { from { transform: scale(0.4); opacity: 0; } }
 
@@ -60,7 +61,7 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 .hero .ground { mask-image: linear-gradient(180deg, #000 82%, transparent); }
 @media (min-width: 1024px) {
   .hero { background: radial-gradient(60% 90% at 0% 100%, #ffdf98, transparent 75%), var(--paper); }
-  .hero .ground { mask-image: linear-gradient(90deg, transparent, #000 34%); }
+  .hero .ground { mask-image: linear-gradient(90deg, transparent, #000 30%); }
   .stage { display: grid; grid-template-columns: 1fr minmax(400px, 30vw); height: 100svh; }
 }
 
@@ -73,7 +74,7 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 }
 
 .button {
-  display: inline-block; border-radius: 9px; background: var(--ink); color: var(--paper); padding: 0.75em 1.25em;
+  display: inline-block; border-radius: 9px; background: var(--ink); color: var(--paper); padding: 0.75em 1.1em;
   font-weight: 700; line-height: 1.2; box-shadow: 0 1px 0 rgb(255 255 255 / 0.22) inset, 0 5px 14px -3px rgb(70 42 4 / 0.38); transition: transform 130ms cubic-bezier(0.23, 1, 0.32, 1), background-color 130ms; cursor: pointer;
 }
 .button:hover { background: #23483f; }
@@ -82,12 +83,16 @@ body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 .button.second:hover { background: #fff; }
 .link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; font-weight: 650; padding-block: 4px; cursor: pointer; }
 .square { width: 44px; height: 44px; border-radius: 8px; background: var(--paper); font-size: 24px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-nav); }
-.field { width: 100%; border-radius: 8px; background: #fff; color: var(--ink); padding: 0.7em 0.8em; font-size: max(16px, 1em); box-shadow: inset 0 0 0 2px var(--ink); }
+.field { width: 100%; border-radius: 8px; background: #fff; color: var(--ink); padding: 0.7em 0.8em; font-size: max(16px, 1em); box-shadow: inset 0 0 0 2px #857142, inset 0 3px 5px rgb(92 62 14 / 0.12); }
+select.field { appearance: none; text-overflow: ellipsis; padding-right: 2.6em; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%2314302b' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 0.95em center / 0.85em; }
+/* The letter is a sheet of paper on the desk. */
+.letter { background: #fffdf7; border-radius: 3px; box-shadow: 0 1px 2px rgb(92 62 14 / 0.25), 0 22px 44px -14px rgb(92 62 14 / 0.42); }
+.letter textarea { display: block; width: 100%; background: none; padding: clamp(1.4rem, 5vw, 3.6rem); font-size: max(16px, 1.06em); line-height: 1.65; resize: none; }
 .field::placeholder { color: #56665f; }
 .heading { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
 .waiting { animation: breathe 1.6s ease-in-out infinite alternate; }
 @keyframes breathe { from { opacity: 0.75; } }
-@media (prefers-reduced-motion: reduce) { .waiting, .rise, .hint, .corner { animation: none; } .model-dry { display: none; } .button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .waiting, .rise, .hint, .corner, .street { animation: none; } .model-dry { display: none; } .button { transition: none; } }
 
 .print-only { display: none; }
 @media print {

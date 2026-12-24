@@ -29,19 +29,21 @@ export function LetterSheet({ area }: { area: Area }) {
     }
   };
   return (
-    <main className="mx-auto grid max-w-3xl gap-5 px-5 pt-24 pb-16 sm:px-8">
-      <h1 className="font-display text-[clamp(2.4rem,6.5vw,4rem)] leading-[0.95] font-black tracking-tight text-balance">{t.letterTitle}</h1>
+    <main className="mx-auto grid max-w-3xl gap-6 lg:max-w-6xl lg:grid-cols-[1fr_1.5fr] lg:gap-x-16 lg:pt-32 px-5 pt-24 pb-16 sm:px-8">
+      <div className="grid content-start gap-6 lg:sticky lg:top-32 lg:self-start">
+      <h1 className="font-display text-[clamp(2.6rem,6.5vw,5rem)] leading-[0.95] font-black tracking-tight text-balance">{t.letterTitle}</h1>
       <div className="flex flex-wrap gap-3">
         <button type="button" className="button" onClick={copy}>{t.copy}</button>
         <a className="button second" href={`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}>{t.mail}</a>
         <p role="status" className="w-full empty:hidden">{note}</p>
       </div>
+      <p className="text-[15px]">{t.letterNote}</p>
+      </div>
       <label className="grid gap-2">
         <span className="font-semibold">{t.letterLabel}</span>
-        <textarea className="field field-sizing-content min-h-[34rem] leading-relaxed" value={text} onChange={(e) => setEdit({ lang, text: e.target.value })} />
+        <span className="letter"><textarea className="field-sizing-content min-h-[34rem]" value={text} onChange={(e) => setEdit({ lang, text: e.target.value })} /></span>
       </label>
-      <p className="text-[15px]">{t.letterNote}</p>
-      <div className="flex flex-wrap gap-x-6 gap-y-2">
+      <div className="flex flex-wrap gap-x-6 gap-y-2 lg:col-start-2">
         <Link href={`/plan/${area.school.id}`} className="link">{t.makePlan}</Link>
         <Link href={`/school/${area.school.id}`} className="link">{t.backToWalk}</Link>
       </div>

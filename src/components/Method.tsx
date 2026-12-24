@@ -221,6 +221,10 @@ const es: typeof en = ({ engine, answerKey: key, crosscheck, walks: w, national:
   dots: { label: "Una marca por cada escuela", out: "el camino queda fuera de la zona", none: "el camino cruza la zona, y no encontré uno que la evite", unsure: "el camino cruza la zona, y no puedo saber si otro la evita", around: "el camino cruza la zona, y otro queda fuera", left: "no se puede saber, o no hay esquina cerca" },
 });
 
+/** On a laptop each heading sits beside its text and stays there while you read. */
+const ROW = "grid items-start gap-3 lg:grid-cols-[1fr_1.7fr] lg:gap-14";
+const HEAD = "font-display text-2xl leading-tight font-extrabold tracking-tight text-balance lg:sticky lg:top-24 lg:text-[1.9rem]";
+
 export function Method(props: Props) {
   const [lang] = useLang();
   const t = (lang === "es" ? es : en)(props);
@@ -236,21 +240,23 @@ export function Method(props: Props) {
     return () => late.disconnect();
   }, [lang]);
   return (
-    <main className="mx-auto grid max-w-2xl gap-9 px-5 pt-24 pb-20 sm:px-8 lg:pt-32">
-      <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] leading-[0.95] font-black tracking-tight text-balance">{t.title}</h1>
+    <main className="mx-auto grid max-w-6xl gap-14 px-5 pt-24 pb-20 sm:px-8 lg:gap-20 lg:pt-32">
+      <h1 className="max-w-[17ch] font-display text-[clamp(2.6rem,7vw,5.6rem)] leading-[0.92] font-black tracking-tight text-balance">{t.title}</h1>
       {t.parts.map((s, i) => (
-        <section key={s.h} className="grid gap-3" data-testid={"id" in s ? s.id : undefined}>
-          <h2 className="font-display text-2xl font-extrabold tracking-tight">{s.h}</h2>
-          {i === 0 && props.walks && <WalkDots walks={props.walks} words={t.dots} />}
-          {s.p.map((p) => <p key={p}>{p}</p>)}
+        <section key={s.h} className={ROW} data-testid={"id" in s ? s.id : undefined}>
+          <h2 className={HEAD}>{s.h}</h2>
+          <div className="grid max-w-[62ch] gap-3">
+            {i === 0 && props.walks && <WalkDots walks={props.walks} words={t.dots} />}
+            {s.p.map((p) => <p key={p}>{p}</p>)}
+          </div>
         </section>
       ))}
-      <section className="grid gap-3">
-        <h2 className="font-display text-2xl font-extrabold tracking-tight">{t.sources}</h2>
+      <section className={ROW}>
+        <h2 className={HEAD}>{t.sources}</h2>
         <ul className="grid gap-2">{[NCES, FEMA, OSM, USGS].map((u, i) => <li key={u}>{link(u, t.names[i])}</li>)}</ul>
       </section>
-      <section className="grid gap-3 rounded-xl bg-peach p-5">
-        <h2 className="font-display text-2xl font-extrabold tracking-tight">{t.next}</h2>
+      <section className="grid gap-3 rounded-xl bg-peach p-5 sm:p-8 lg:grid-cols-[1fr_1.7fr] lg:items-center lg:gap-14">
+        <h2 className={HEAD}>{t.next}</h2>
         <SchoolSearch />
       </section>
     </main>
