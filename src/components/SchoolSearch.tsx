@@ -14,7 +14,7 @@ const WAIT = 20_000;
 
 type State = { q: string; list: School[]; loose?: boolean; close?: boolean; error?: boolean; slow?: boolean; unfinished?: boolean; matched?: boolean } | null;
 
-export function SchoolSearch({ autoFocus }: { autoFocus?: boolean }) {
+export function SchoolSearch({ autoFocus, label }: { autoFocus?: boolean; label?: string }) {
   const [lang] = useLang();
   const t = COPY[lang];
   const id = useId();
@@ -56,7 +56,7 @@ export function SchoolSearch({ autoFocus }: { autoFocus?: boolean }) {
   const fresh = long && found?.q === q ? found : null;
   return (
     <div className="grid gap-2">
-      <label htmlFor={id} className="font-semibold">{t.searchLabel}</label>
+      <label htmlFor={id} className="font-semibold">{label ?? t.searchLabel}</label>
       <input
         ref={input}
         id={id}
