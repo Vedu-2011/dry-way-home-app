@@ -1,0 +1,201 @@
+case,group,start_pick,id,name,city,state,school_lat,school_lon,start_lat,start_lon,answer,settled,flips,why,usual_m,usual_touches_zone,dry_m,gap_m,bridge_decides,baseline_school_in_zone
+1,plain,plain,172346002575,Butterfield Elem School,Lombard,IL,41.836569,-88.041712,41.8415235,-88.0352119,dry way found,True,,,1019,False,1019,30,False,False
+2,across,across,172994003102,R O W V A Jr and  Sr High School,Oneida,IL,41.074869,-90.220891,41.0655416,-90.2220789,no dry way found on this map,True,,"dry walk is 5220 m, over the limit",1239,True,5220,54,False,False
+3,plain,plain,483999011278,HIGH POINT EAST,HOUSTON,TX,29.841007,-95.185613,29.840341,-95.1788922,dry way found,True,,,1153,False,1153,34,False,False
+4,across,across,230550000270,Ellsworth High School,Ellsworth,ME,44.556088,-68.428207,44.5483802,-68.4422164,can't tell,True,,streets do not connect the start to within 200 m of the school point,,,,,False,False
+5,plain,plain,120153002580,CENTENNIAL ELEMENTARY SCHOOL,DADE CITY,FL,28.303969,-82.17941,28.2996888,-82.1837019,dry way found,True,,,1108,False,1108,61,False,False
+6,across,across,350090000814,CARLOS F. VIGIL MIDDLE,ESPANOLA,NM,36.007659,-106.098776,36.0191054,-106.0911198,can't tell,True,,streets do not connect the start to within 200 m of the school point,,,,,False,False
+7,plain,plain,540015001583,Brooke Primary School South,Wellsburg,WV,40.277821,-80.61009,40.2738426,-80.6085193,no dry way found on this map,True,,school point is in the zone,623,True,,18,False,True
+8,across,across,420867000051,J T Lambert Intermediate Sch,East Stroudsburg,PA,41.021,-75.1719,41.0232058,-75.1896036,no dry way found on this map,True,,every walk touches the zone,2554,True,,49,False,False
+9,plain,plain,250264000164,Beverly High,Beverly,MA,42.564783,-70.8812,42.5611951,-70.8765748,no dry way found on this map,False,any arrival point within 150 m -> dry way found,every walk touches the zone,941,True,,56,False,False
+10,across,across,401899000901,MARIETTA MS,Marietta,OK,33.929221,-97.124561,33.9258874,-97.1322197,dry way found,True,,,1136,False,1136,48,False,False
+11,plain,plain,483039007579,BERRY MIDDLE,MESQUITE,TX,32.740553,-96.566127,32.7428365,-96.5623634,no dry way found on this map,True,,start is in the zone,1799,True,,59,False,False
+12,across,across,261980005637,Jefferson Middle School,MONROE,MI,41.954,-83.3124,41.9472468,-83.3119231,no dry way found on this map,True,,every walk touches the zone,1154,True,,88,True,False
+13,plain,plain,220003000019,Rayne High School,Rayne,LA,30.247821,-92.266294,30.2455645,-92.2636404,dry way found,True,,,830,False,830,50,False,False
+14,across,across,191347000814,Hampton-Dumont Middle School,Hampton,IA,42.751758,-93.198502,42.7386531,-93.2049445,no dry way found on this map,True,,every walk touches the zone,1973,True,,40,True,False
+15,plain,plain,480015808363,ARLINGTON CLASSICS ACADEMY - ARKANSAS CAMPUS,ARLINGTON,TX,32.706241,-97.153413,32.6994854,-97.1560802,can't tell,True,,the only zone-free walks cross land FEMA has not mapped,1279,False,,24,False,False
+16,across,across,262994007575,Hugger Elementary School,ROCHESTER,MI,42.7271,-83.1283,42.7335481,-83.1170793,dry way found,True,,,1626,False,1626,27,False,False
+17,plain,plain,171857002151,Hawthorn Elem School North,Vernon Hills,IL,42.242166,-87.973769,42.2379689,-87.9787931,dry way found,True,,,1087,False,1087,22,False,False
+18,across,across,120135001310,EMMA LOVE HARDEE ELEMENTARY,FERNANDINA BEACH,FL,30.637702,-81.452019,30.6319029,-81.4661063,dry way found,True,,,1857,False,1857,72,False,False
+19,plain,plain,421947004711,Plymouth El Sch,Plymouth Meeting,PA,40.1154,-75.2952,40.1192458,-75.2948802,dry way found,True,,,827,False,827,29,False,False
+20,across,across,120153003775,CHASCO MIDDLE SCHOOL,PORT RICHEY,FL,28.2795,-82.686,28.2725243,-82.6839027,dry way found,True,,,2017,False,2017,28,False,False
+21,plain,plain,291539000700,HURLEY ELEM.,HURLEY,MO,36.932968,-93.503575,36.9293441,-93.4965402,no dry way found on this map,True,,school point is in the zone,903,True,,22,False,True
+22,across,across,080348000452,Miller Middle School,DURANGO,CO,37.2945,-107.8777,37.2943875,-107.8824758,no dry way found on this map,True,,every walk touches the zone,934,True,,4,True,False
+23,plain,plain,060146814198,America's Finest Charter,San Diego,CA,32.712839,-117.098047,32.7101188,-117.0928868,dry way found,True,,,1004,False,1004,19,False,False
+24,across,across,120039000472,NATURAL BRIDGE ELEMENTARY SCHOOL,NORTH MIAMI,FL,25.905457,-80.165454,25.9067295,-80.1590521,no dry way found on this map,True,,every walk touches the zone,774,True,,30,False,False
+25,plain,plain,130246001936,Eastside Elementary School,Cairo,GA,30.8865,-84.1844,30.8828522,-84.1839484,dry way found,True,,,983,False,983,48,False,False
+26,across,across,120039004073,KEYS GATE CHARTER SCHOOL,HOMESTEAD,FL,25.451325,-80.435232,25.4569061,-80.4339945,no dry way found on this map,True,,school point is in the zone,786,True,,34,False,True
+27,plain,plain,263426006975,Boulan Park Middle School,TROY,MI,42.5705,-83.1785,42.5638003,-83.1814088,dry way found,True,,,1084,False,1084,49,False,False
+28,across,across,063432005566,Wangenheim Middle,San Diego,CA,32.90695,-117.125549,32.897677,-117.1198413,no dry way found on this map,False,zone edge in 5 m -> dry way found,every walk touches the zone,1557,True,,20,False,False
+29,plain,plain,400549002796,BROKEN ARROW FRESHMAN ACADEMY,Broken Arrow,OK,36.01638,-95.790326,36.0141841,-95.7953209,dry way found,True,,,1744,False,1744,62,False,False
+30,across,across,540060000402,Hayes Middle School,Saint Albans,WV,38.373258,-81.842,38.3666367,-81.8400159,no dry way found on this map,True,,every walk touches the zone,1842,True,,31,False,False
+31,plain,plain,483294003661,WINDCREST EL,SAN ANTONIO,TX,29.517999,-98.382756,29.5141807,-98.3803843,dry way found,False,limit 2400 m -> no dry way found on this map,,572,True,3167,45,False,False
+32,across,across,482889008394,DECKER EL,AUSTIN,TX,30.311432,-97.616666,30.3131671,-97.6273736,dry way found,True,,,1591,False,1591,35,False,False
+33,plain,plain,483294003660,WILSHIRE EL,SAN ANTONIO,TX,29.487805,-98.424285,29.4913764,-98.4286299,dry way found,True,,,946,False,946,29,False,False
+34,across,across,250462000623,Oliver Ames High,North Easton,MA,42.05522,-71.111386,42.0522558,-71.119948,no dry way found on this map,False,zone edge in 5 m -> dry way found,"dry walk is 4586 m, over the limit",1433,True,4586,31,False,False
+35,plain,plain,401209000565,FOYIL HS,Foyil,OK,36.433735,-95.524926,36.4365291,-95.5187045,dry way found,True,,,823,False,823,29,False,False
+36,across,across,110010000500,Monument Academy PCS,Washington,DC,38.89656,-76.977791,38.8951021,-76.970018,no dry way found on this map,False,zone edge in 5 m -> dry way found,every walk touches the zone,878,True,,24,False,False
+37,plain,plain,172568004736,Meredosia-Chambersburg Elem Sch,Meredosia,IL,39.831555,-90.554653,39.8258074,-90.5545422,no dry way found on this map,True,,start is in the zone,882,True,,15,False,False
+38,across,across,410702001464,Bonanza Elementary School,Bonanza,OR,42.2003,-121.4063,42.1985562,-121.3984547,no dry way found on this map,True,,every walk touches the zone,857,True,,37,True,False
+39,plain,plain,250936001505,West Memorial,Peabody,MA,42.548365,-71.013732,42.5425002,-71.0118732,dry way found,True,,,1278,False,1278,32,False,False
+40,across,across,402484001307,PORUM HS,Porum,OK,35.361579,-95.268616,35.3625255,-95.2757095,no dry way found on this map,True,,every walk touches the zone,807,True,,28,False,False
+41,plain,plain,040880001452,Davis Bilingual Magnet School,TUCSON,AZ,32.2289,-110.9792,32.2224622,-110.9779141,dry way found,True,,,924,True,931,43,False,False
+42,across,across,270810000336,Golden Lake Elementary,CIRCLE PINES,MN,45.132662,-93.150155,45.1278457,-93.1569748,dry way found,True,,,1787,False,1787,41,False,False
+43,plain,plain,170002304730,Treatment & Learning Center-H,Humboldt,IL,39.6065,-88.3172,39.602381,-88.3192189,dry way found,True,,,617,False,617,36,False,False
+44,across,across,120039008908,ASPIRE PREPARATORY ACADEMY,MIAMI GARDENS,FL,25.969501,-80.25806,25.9712436,-80.2649277,no dry way found on this map,True,,school point is in the zone,946,True,,28,False,True
+45,plain,plain,410759001834,Mountain View Academy,Lowell,OR,43.917429,-122.783737,43.9228886,-122.7811971,dry way found,True,,,803,False,803,26,False,False
+46,across,across,272508003444,ORONO INTERMEDIATE ELEMENTARY,LONG LAKE,MN,44.990796,-93.5956,44.9957295,-93.6021413,dry way found,True,,,1705,False,1705,35,False,False
+47,plain,plain,062922006804,Elm Street Elementary,Oxnard,CA,34.182248,-119.173281,34.1801551,-119.1762716,dry way found,True,,,511,False,511,49,False,False
+48,across,across,317884001739,WINSIDE ELEMENTARY SCHOOL,WINSIDE,NE,42.178218,-97.179535,42.1730157,-97.1932432,no dry way found on this map,True,,every walk touches the zone,1929,True,,38,False,False
+49,plain,plain,063531005982,Gerald P. Carr Intermediate,Santa Ana,CA,33.726654,-117.896652,33.7305417,-117.8940235,dry way found,True,,,686,False,686,24,False,False
+50,across,across,210147000297,Daviess County High School,Owensboro,KY,37.729814,-87.084692,37.7433994,-87.0890627,no dry way found on this map,True,,every walk touches the zone,2275,True,,35,False,False
+51,plain,plain,210254000539,Evarts Elementary School,Evarts,KY,36.868773,-83.193249,36.8646293,-83.1917542,no dry way found on this map,True,,school point is in the zone,785,True,,36,False,True
+52,across,across,360294000066,PARK AVENUE SCHOOL,AMITYVILLE,NY,40.676236,-73.418902,40.6800106,-73.4110168,dry way found,True,,,1090,True,2052,20,False,False
+53,plain,plain,062271002951,Dearborn Elementary Charter Academy,Northridge,CA,34.238773,-118.507534,34.2351214,-118.5112874,dry way found,True,,,827,False,827,50,False,False
+54,across,across,361119000887,FONDA-FULTONVILLE SENIOR HIGH SCHOOL,FONDA,NY,42.9592,-74.3668,42.9606719,-74.3763196,no dry way found on this map,False,zone edge in 5 m -> dry way found; limit 4000 m -> dry way found,"dry walk is 3769 m, over the limit",1774,True,3769,24,False,False
+55,plain,plain,470324001397,Robertsville Middle School,Oak Ridge,TN,36.012,-84.2745,36.0081293,-84.2748963,no dry way found on this map,True,,every walk touches the zone,1101,True,,42,False,False
+56,across,across,510342001526,Russell County Voc.,Lebanon,VA,36.901289,-82.056414,36.9056941,-82.0570344,dry way found,True,,,894,False,894,38,False,False
+57,plain,plain,510081000302,Norfolk Highlands Primary,Chesapeake,VA,36.821537,-76.234411,36.818128,-76.2297413,dry way found,True,,,776,False,776,50,False,False
+58,across,across,271422000737,PRAIRIE VIEW ELEMENTARY,EDEN PRAIRIE,MN,44.875943,-93.49704,44.8809593,-93.4904249,dry way found,True,,,1019,False,1019,34,False,False
+59,plain,plain,361263001029,CRAIG HILL ELEMENTARY SCHOOL,ROCHESTER,NY,43.2067,-77.7185,43.2104943,-77.7191369,dry way found,True,,,1029,False,1029,41,False,False
+60,across,across,510126000518,Johnson Middle,Fairfax,VA,38.859763,-77.327421,38.8588904,-77.3185975,dry way found,False,zone edge out 5 m -> no dry way found on this map; limit 2400 m -> no dry way found on this map,,1600,True,2535,55,False,False
+61,plain,plain,390019204716,Great Western Academy,Columbus,OH,39.961181,-83.089643,39.9614609,-83.0850029,dry way found,True,,,745,False,745,33,False,False
+62,across,across,470276000976,J E Woody Elementary,Mt Pleasant,TN,35.544051,-87.205321,35.5392657,-87.1926539,no dry way found on this map,True,,every walk touches the zone,3914,True,,35,False,False
+63,plain,plain,250498002573,Framingham High School,Framingham,MA,42.31844,-71.403535,42.3151791,-71.4066594,dry way found,True,,,1358,False,1358,48,False,False
+64,across,across,360012302743,PS 232 LINDENWOOD,HOWARD BEACH,NY,40.6654,-73.8508,40.6621663,-73.8556203,dry way found,True,,,736,True,752,17,False,False
+65,plain,plain,063570007138,Malibu Elementary,Malibu,CA,34.0127,-118.8022,34.007552,-118.8032682,dry way found,True,,,854,False,854,43,False,False
+66,across,across,450282000753,Chapin Elementary,Chapin,SC,34.138299,-81.344259,34.1417403,-81.350871,dry way found,False,limit 2400 m -> no dry way found on this map,,1440,True,2867,62,False,False
+67,plain,plain,170993005787,Uplift Community High School,Chicago,IL,41.9659,-87.6522,41.9635062,-87.647918,dry way found,True,,,572,False,572,37,False,False
+68,across,across,160264000475,JEFFERSON ELEMENTARY SCHOOL,POCATELLO,ID,42.861717,-112.470029,42.8657609,-112.4619368,no dry way found on this map,True,,every walk touches the zone,1298,True,,27,True,False
+69,plain,plain,510339002804,River Bend Elementary,Elkton,VA,38.398336,-78.655973,38.4040235,-78.6541684,dry way found,True,,,1074,False,1074,31,False,False
+70,across,across,263372006916,Sutton Early Learning Center,ADRIAN,MI,41.9492,-83.9684,41.9588461,-83.9761447,no dry way found on this map,False,limit 4000 m -> dry way found,"dry walk is 3624 m, over the limit",3624,False,3624,22,False,False
+71,plain,plain,130255004212,Discovery High School,Lawrenceville,GA,33.955305,-84.034354,33.9513164,-84.0330929,dry way found,True,,,671,False,671,73,False,False
+72,across,across,341806006062,Winslow Township Elementary School Five,BERLIN,NJ,39.7198,-74.9177,39.727838,-74.9022871,can't tell,True,,streets do not connect the start to within 200 m of the school point,,,,,False,False
+73,plain,plain,421764010038,Northern Lebanon El Sch,Fredericksburg,PA,40.43725,-76.444258,40.4402676,-76.4374709,dry way found,True,,,1162,False,1162,79,False,False
+74,across,across,280396000383,South Delta Middle School,ANGUILLA,MS,32.973203,-90.826391,32.9692474,-90.8304699,dry way found,True,,,980,True,983,45,False,False
+75,plain,plain,180537000952,Maple Crest STEM Elementary School,Kokomo,IN,40.455878,-86.132342,40.4523588,-86.1325149,dry way found,True,,,1515,False,1515,32,False,False
+76,across,across,050039801467,ESTEM JUNIOR HIGH PUBLIC CHARTER SCHOOL,LITTLE ROCK,AR,34.743171,-92.257008,34.7538631,-92.2510279,no dry way found on this map,True,,every walk touches the zone,2040,True,,30,True,False
+77,plain,plain,010192001542,Kermit Johnson School,Pinson,AL,33.747414,-86.697604,33.7456983,-86.6908761,dry way found,False,limit 2400 m -> no dry way found on this map,,3101,False,3101,42,False,False
+78,across,across,550255000282,Chippewa Falls High,Chippewa Falls,WI,44.934707,-91.411018,44.9240826,-91.3986093,no dry way found on this map,True,,every walk touches the zone,3176,True,,43,False,False
+79,plain,plain,390447201583,St. Marys East Primary School,Saint Marys,OH,40.551845,-84.381453,40.5460952,-84.3836357,dry way found,True,,,770,False,770,24,False,False
+80,across,across,470318001382,West End Middle,Nashville,TN,36.1321,-86.8242,36.125222,-86.8230825,dry way found,False,limit 2400 m -> no dry way found on this map,,1216,True,2720,11,False,False
+81,plain,plain,040001602443,Center for Academic Success #5 - Sierra Vista K-8,SIERRA VISTA,AZ,31.558156,-110.289873,31.5587449,-110.2846835,no dry way found on this map,True,,"dry walk is 4694 m, over the limit",1410,True,4694,22,False,False
+82,across,across,270001903537,MINNEWASKA SECONDARY ALTERNATIVE PG,GLENWOOD,MN,45.624899,-95.455288,45.6342119,-95.4699302,dry way found,True,,,2261,False,2261,91,False,False
+83,plain,plain,470303010488,Kirkwood High,Clarksville,TN,36.566877,-87.195155,36.5670662,-87.2035893,dry way found,True,,,1111,False,1111,61,False,False
+84,across,across,272895004803,Pine Island High School ALP,PINE ISLAND,MN,44.201323,-92.644602,44.2052921,-92.6495419,no dry way found on this map,True,,every walk touches the zone,811,True,,14,False,False
+85,plain,plain,510081000310,Oscar Smith Middle,Chesapeake,VA,36.80173,-76.272693,36.8008337,-76.2689442,dry way found,False,zone edge out 5 m -> no dry way found on this map,,469,True,667,51,False,False
+86,across,across,340783002824,President Barack Obama Elementary School,JERSEY CITY,NJ,40.7023,-74.0909,40.7039799,-74.0998746,dry way found,True,,,1620,False,1620,27,False,False
+87,plain,plain,261797000796,Star Elementary School,HASTINGS,MI,42.6272,-85.2733,42.6272597,-85.2814641,dry way found,True,,,1662,False,1662,31,False,False
+88,across,across,090099000145,Cromwell High School,Cromwell,CT,41.615,-72.66,41.6132846,-72.6542846,no dry way found on this map,False,any arrival point within 150 m -> dry way found,every walk touches the zone,748,True,,56,False,False
+89,plain,plain,240006000123,Severn Elementary,Severn,MD,39.1379,-76.6901,39.135037,-76.6943694,dry way found,True,,,688,False,688,40,False,False
+90,across,across,080441000645,Prairie Heights Middle School,EVANS,CO,40.374441,-104.785632,40.3805373,-104.7815932,dry way found,True,,,1263,False,1263,26,False,False
+91,plain,plain,530585002327,Seven Oaks Elementary,Lacey,WA,47.0284,-122.7716,47.0283348,-122.7760189,dry way found,True,,,491,False,491,24,False,False
+92,across,across,370225000973,Hawk Eye Elementary,Red Springs,NC,34.9149,-79.2648,34.9272819,-79.2563179,no dry way found on this map,True,,every walk touches the zone,1703,True,,25,False,False
+93,plain,plain,290306000016,Alton High,Alton,MO,36.690806,-91.399902,36.689637,-91.3966879,no dry way found on this map,True,,start is in the zone,777,True,,33,False,False
+94,across,across,220051000334,Mansfield High School,Mansfield,LA,32.0294,-93.7191,32.0355787,-93.7194692,no dry way found on this map,True,,every walk touches the zone,979,True,,29,False,False
+95,plain,plain,250309000410,West Middle School,Brockton,MA,42.079485,-71.045091,42.0823164,-71.0413169,dry way found,True,,,763,False,763,37,False,False
+96,across,across,470318000299,W.A. Bass Alternative Learning Center,Nashville,TN,36.1546,-86.8508,36.1483388,-86.851859,dry way found,True,,,979,True,1154,36,False,False
+97,plain,plain,390516504092,Buckeye Career Center,New Philadelphia,OH,40.4703,-81.4018,40.4650678,-81.4020493,dry way found,True,,,1038,False,1038,38,False,False
+98,across,across,050001201538,RIVERSIDE HIGH SCHOOL,LAKE CITY,AR,35.820023,-90.454181,35.8258084,-90.4525059,no dry way found on this map,False,any arrival point within 150 m -> can't tell,every walk touches the zone,693,True,,163,False,False
+99,plain,plain,050699001523,EAST POINTE ELEMENTARY SCHOOL,GREENWOOD,AR,35.202321,-94.238102,35.2083603,-94.234039,dry way found,True,,,1422,False,1422,25,False,False
+100,across,across,510183002277,Oak Knoll Middle,Mechanicsville,VA,37.686044,-77.383904,37.6800168,-77.3858581,dry way found,True,,,2071,False,2071,73,False,False
+101,plain,plain,150003000252,Konawaena Middle School,Kealakekua,HI,19.510069,-155.914744,19.5086399,-155.9182506,dry way found,True,,,443,False,443,23,False,False
+102,across,across,210573001926,Lighthouse Academy,Bowling Green,KY,37.007082,-86.454933,37.0111157,-86.4491767,dry way found,True,,,1126,True,1371,36,False,False
+103,plain,plain,390490003212,Twin Valley South Elementary School,West Alexandria,OH,39.747142,-84.537148,39.7463675,-84.5328013,dry way found,True,,,582,False,582,69,False,False
+104,across,across,390478803020,Madison High School,Madison,OH,41.7897,-81.0675,41.7887541,-81.0621647,no dry way found on this map,False,zone edge in 5 m -> dry way found,every walk touches the zone,767,True,,67,False,False
+105,plain,plain,360879000666,DANSVILLE PRIMARY SCHOOL,DANSVILLE,NY,42.5713,-77.7045,42.5680498,-77.7011475,dry way found,True,,,612,False,612,28,False,False
+106,across,across,201108000386,Andale Elem-Middle,Andale,KS,37.7937,-97.6319,37.7904883,-97.6238372,no dry way found on this map,True,,every walk touches the zone,1074,True,,45,True,False
+107,plain,plain,090381001467,Barlow Mountain Elementary School,Ridgefield,CT,41.3236,-73.5127,41.3286651,-73.5096624,dry way found,True,,,2052,False,2052,18,False,False
+108,across,across,390490905628,South Bloomfield Elementary,South Bloomfield,OH,39.708966,-82.994787,39.7108175,-83.0022886,no dry way found on this map,True,,every walk touches the zone,994,True,,23,False,False
+109,plain,plain,270034304133,Paladin Career and Tech High School,COON RAPIDS,MN,45.156658,-93.276626,45.1632197,-93.2780844,dry way found,True,,,1163,False,1163,27,False,False
+110,across,across,450390901613,Lowcountry Leadership Charter School,Meggett,SC,32.73435,-80.222627,32.7300557,-80.2099823,no dry way found on this map,True,,every walk touches the zone,3012,True,,55,False,False
+111,plain,plain,051185001391,DAISY BATES ELEMENTARY SCHOOL,LITTLE ROCK,AR,34.619714,-92.266162,34.6175978,-92.264034,dry way found,True,,,580,False,580,69,False,False
+112,across,across,260483007861,Career and Alternative Pathways to Education Center,BENTON HARBOR,MI,42.106286,-86.445624,42.1081529,-86.4387608,no dry way found on this map,True,,every walk touches the zone,1006,True,,33,True,False
+113,plain,plain,411089000149,Sandy High School,Sandy,OR,45.406522,-122.277778,45.4010453,-122.2737797,dry way found,True,,,1415,False,1415,41,False,False
+114,across,across,530066000144,West Hills S.T.E.M. Academy,Bremerton,WA,47.557251,-122.666876,47.5543469,-122.6571788,no dry way found on this map,False,zone edge in 5 m -> dry way found,every walk touches the zone,1804,True,,20,False,False
+115,plain,plain,090033001615,Global Experience Magnet School,Bloomfield,CT,41.869722,-72.734343,41.8679946,-72.7262014,dry way found,True,,,757,False,757,20,False,False
+116,across,across,420240003414,Stony Creek El Sch,Blue Bell,PA,40.1654,-75.3106,40.1593148,-75.3098477,no dry way found on this map,True,,every walk touches the zone,889,True,,52,False,False
+117,plain,plain,410600000989,East Gresham Elementary School,Gresham,OR,45.4931,-122.4207,45.4899264,-122.4234023,dry way found,True,,,1444,False,1444,24,False,False
+118,across,across,467935000755,Willow Lake Elementary - 02,Willow Lake,SD,44.628905,-97.636953,44.6276107,-97.6421482,no dry way found on this map,True,,"dry walk is 4409 m, over the limit",613,True,4409,27,False,False
+119,plain,plain,540126001010,Elkins Third Ward Elementary School,Elkins,WV,38.934116,-79.86658,38.9327773,-79.8600738,dry way found,True,,,616,False,616,27,False,False
+120,across,across,010012001474,James L Cowart Elementary School,Athens,AL,34.804388,-86.993474,34.812534,-86.9849084,no dry way found on this map,False,zone edge in 5 m -> dry way found,"dry walk is 4987 m, over the limit",1939,True,4987,20,True,False
+121,plain,plain,290059103363,KIPP WONDER ACADEMY,ST. LOUIS,MO,38.585743,-90.220418,38.5898894,-90.2161631,dry way found,True,,,819,False,819,22,False,False
+122,across,across,193054000832,Greenview Alternative School,Waverly,IA,42.72382,-92.49235,42.7174078,-92.4883747,dry way found,True,,,1104,False,1104,40,False,False
+123,plain,plain,180411000713,V O Isom Central Elem School,Greenwood,IN,39.6161,-86.1056,39.6100988,-86.108599,no dry way found on this map,True,,every walk touches the zone,879,True,,34,False,False
+124,across,across,050040201560,JACKSONVILLE LIGHTHOUSE HIGH SCHOOL,JACKSONVILLE,AR,34.868155,-92.108812,34.872751,-92.102712,dry way found,False,limit 2400 m -> no dry way found on this map,,1196,True,2618,31,False,False
+125,plain,plain,370502002005,Rock Ridge Elementary,Wilson,NC,35.702,-78.068,35.7079087,-78.0659099,no dry way found on this map,True,,every walk touches the zone,981,True,,40,True,False
+126,across,across,361824001644,CENTRAL SCHOOL,LARCHMONT,NY,40.938,-73.7475,40.9432791,-73.7532683,dry way found,True,,,1206,False,1206,30,False,False
+127,plain,plain,461917001101,Clark Colony Elementary - 05,Raymond,SD,44.789507,-97.980135,44.7912019,-97.9874856,dry way found,True,,,757,False,757,70,False,False
+128,across,across,090045000056,Central High School,Bridgeport,CT,41.189016,-73.206395,41.1950009,-73.20906,dry way found,True,,,939,False,939,32,False,False
+129,plain,plain,010177002511,Ashford Middle School,Ashford,AL,31.184054,-85.230289,31.179962,-85.2360018,dry way found,True,,,1015,False,1015,37,False,False
+130,across,across,010294001148,Scottsboro Junior High School,Scottsboro,AL,34.654503,-86.040303,34.6578409,-86.0350752,no dry way found on this map,True,,school point is in the zone,828,True,,53,False,True
+131,plain,plain,317830001689,WALTHILL ELEMENTARY SCHOOL,WALTHILL,NE,42.14776,-96.49421,42.1508065,-96.4885219,dry way found,True,,,960,False,960,35,False,False
+132,across,across,341188002382,Lincoln School,NUTLEY,NJ,40.8135,-74.1707,40.8180714,-74.1762154,dry way found,True,,,869,True,998,47,False,False
+133,plain,plain,280219001385,Bailey APAC Middle School,Jackson,MS,32.380635,-90.255265,32.3756899,-90.2495316,can't tell,True,,streets do not connect the start to within 200 m of the school point,,,,,False,False
+134,across,across,130246001083,Cairo High School,Cairo,GA,30.8723,-84.1999,30.8723004,-84.1861038,no dry way found on this map,True,,every walk touches the zone,3919,True,,68,False,False
+135,plain,plain,551092001430,Oconto Middle,Oconto,WI,44.89093,-87.87122,44.8879953,-87.879938,dry way found,True,,,1103,False,1103,56,False,False
+136,across,across,410192001432,Southridge High School,Beaverton,OR,45.4502,-122.8076,45.4421409,-122.7909494,dry way found,False,limit 2400 m -> no dry way found on this map,,2302,True,2502,30,False,False
+137,plain,plain,450336000499,Burton Pack Elementary,Columbia,SC,34.044529,-81.007671,34.050749,-81.008558,no dry way found on this map,True,,"dry walk is 4628 m, over the limit",4628,False,4628,38,False,False
+138,across,across,250450000605,Meadow Brook,East Longmeadow,MA,42.078628,-72.483693,42.0784271,-72.4753022,no dry way found on this map,True,,"dry walk is 5595 m, over the limit",1878,True,5595,33,False,False
+139,plain,plain,291548000710,BRYANT ELEM.,INDEPENDENCE,MO,39.097826,-94.426104,39.0914506,-94.424453,dry way found,True,,,1019,False,1019,23,False,False
+140,across,across,370219000940,Northview Middle,Hickory,NC,35.7673,-81.3246,35.7710456,-81.3180461,no dry way found on this map,True,,every walk touches the zone,1925,True,,31,True,False
+141,plain,plain,080408006330,Eagleside Elementary School,FOUNTAIN,CO,38.689976,-104.679604,38.6970848,-104.6788713,dry way found,True,,,1136,False,1136,65,False,False
+142,across,across,420486000289,Camp Hill MS,Camp Hill,PA,40.2386,-76.9258,40.2325687,-76.9260268,no dry way found on this map,True,,"dry walk is 4717 m, over the limit",4717,False,4717,12,False,False
+143,plain,plain,293150002756,WEBB CITY JR. HIGH,WEBB CITY,MO,37.145415,-94.472294,37.1440968,-94.4675421,dry way found,True,,,560,False,560,27,False,False
+144,across,across,551119001487,Jefferson Elementary,Oshkosh,WI,44.0091,-88.5445,44.013246,-88.5486907,dry way found,True,,,835,True,1057,26,False,False
+145,plain,plain,340651006029,William Davies Middle School,MAYS LANDING,NJ,39.4491,-74.6778,39.4430831,-74.6799377,dry way found,False,any arrival point within 150 m -> can't tell,,859,False,859,162,False,False
+146,across,across,370192002042,Southwest Guilford High,High Point,NC,36.0467,-79.9888,36.0352127,-79.9935794,no dry way found on this map,False,limit 4000 m -> dry way found,"dry walk is 3892 m, over the limit",3892,False,3892,49,False,False
+147,plain,plain,080192001644,Academy International Elementary School,COLORADO SPRINGS,CO,38.962663,-104.765557,38.9592943,-104.758998,dry way found,True,,,851,False,851,22,False,False
+148,across,across,080555001997,Welby Community School of the Arts,DENVER,CO,39.837654,-104.974589,39.8462323,-104.9747964,dry way found,False,zone edge out 5 m -> no dry way found on this map,,1328,True,1667,52,False,False
+149,plain,plain,320006000260,Eisenberg Dorothy ES,Las Vegas,NV,36.224721,-115.264225,36.2217317,-115.2668935,dry way found,True,,,665,False,665,56,False,False
+150,across,across,422355000997,Towanda Area El Sch,Towanda,PA,41.7679,-76.4509,41.7700197,-76.4482871,dry way found,True,,,566,True,772,37,False,False
+151,plain,plain,080309000840,Montezuma-Cortez High School,CORTEZ,CO,37.344702,-108.561134,37.3417186,-108.5589457,dry way found,True,,,891,False,891,41,False,False
+152,across,across,210540001301,Franklin-Simpson High School,Franklin,KY,36.7157,-86.5809,36.7103823,-86.58592,dry way found,True,,,1833,True,2201,24,False,False
+153,plain,plain,210489001219,Clay City Elementary School,Clay City,KY,37.863,-83.9266,37.8647725,-83.9347918,no dry way found on this map,True,,every walk touches the zone,843,True,,15,False,False
+154,across,across,040019701943,NAVIT - Snowflake High School,Snowflake,AZ,34.506962,-110.082748,34.5127376,-110.0869428,no dry way found on this map,True,,every walk touches the zone,1278,True,,41,True,False
+155,plain,plain,340225000581,Geraldyn O Foster Early Childhood Center,BRIDGETON,NJ,39.4236,-75.2151,39.4205393,-75.2113723,dry way found,True,,,720,False,720,42,False,False
+156,across,across,540162000679,Franklin Elementary Center,Parkersburg,WV,39.243641,-81.554667,39.2347642,-81.5618648,dry way found,True,,,2239,True,2299,87,False,False
+157,plain,plain,191470000891,Horace Mann Elementary School,Iowa City,IA,41.667479,-91.52606,41.6657973,-91.5339462,dry way found,True,,,872,False,872,21,False,False
+158,across,across,350111000304,GALLUP MIDDLE,GALLUP,NM,35.521514,-108.732857,35.5212605,-108.7414861,dry way found,True,,,1767,True,2144,28,False,False
+159,plain,plain,470014802465,Journey East Academy,Memphis,TN,35.050611,-89.834246,35.0455257,-89.8400436,dry way found,True,,,1120,False,1120,40,False,False
+160,across,across,192706001587,Springville Secondary School,Springville,IA,42.055513,-91.445102,42.0617462,-91.442357,no dry way found on this map,True,,every walk touches the zone,920,True,,37,True,False
+161,plain,plain,180120000193,Carmel High School,Carmel,IN,39.9797,-86.1199,39.9822438,-86.1244354,dry way found,True,,,949,False,949,64,False,False
+162,across,across,010183000671,Woodville High School,Woodville,AL,34.623114,-86.272267,34.6268031,-86.2692768,dry way found,False,zone edge out 5 m -> no dry way found on this map,,697,False,697,105,False,False
+163,plain,plain,180021702703,The Hope Academy - Inc.,Indianapolis,IN,39.708976,-86.140813,39.7064739,-86.1341754,dry way found,True,,,857,False,857,35,False,False
+164,across,across,230850000061,Mt Desert Island High School,Bar Harbor,ME,44.372372,-68.301006,44.3605483,-68.3062072,no dry way found on this map,False,zone edge in 5 m -> dry way found,every walk touches the zone,1822,True,,62,False,False
+165,plain,plain,350225000519,PARKVIEW EARLY LITERACY CENTER,ROSWELL,NM,33.389803,-104.548073,33.3953378,-104.5463453,dry way found,True,,,924,False,924,33,False,False
+166,across,across,551188003404,Plum City Middle School,Plum City,WI,44.636375,-92.192106,44.636938,-92.1850776,no dry way found on this map,True,,every walk touches the zone,1046,True,,25,True,False
+167,plain,plain,330483000743,Milford Early Education Experiences,Milford,NH,42.826326,-71.693825,42.8232923,-71.698477,dry way found,False,"no tracks, driveways or aisles -> no dry way found on this map",,1471,True,1815,32,False,False
+168,across,across,130378002141,Morgan County Elementary School,Madison,GA,33.5944,-83.4467,33.5906802,-83.4509762,dry way found,True,,,1149,False,1149,22,False,False
+169,plain,plain,530600000909,Oakville High School,OAKVILLE,WA,46.841324,-123.240785,46.8370915,-123.2365077,dry way found,True,,,778,False,778,18,False,False
+170,across,across,460393200102,Sanborn Central Middle School - 02,Forestburg,SD,44.02104,-98.114994,44.0325503,-98.1107381,can't tell,True,,streets do not connect the start to within 200 m of the school point,,,,,False,False
+171,plain,plain,292607001520,LAUREL HILLS ELEM.,RAYTOWN,MO,39.025161,-94.475856,39.0239662,-94.4845359,dry way found,True,,,905,False,905,28,False,False
+172,across,across,040753002966,Santa Cruz Center for Success,ELOY,AZ,32.75926,-111.555596,32.7516725,-111.56367,no dry way found on this map,True,,every walk touches the zone,2016,True,,68,False,False
+173,plain,plain,010001200123,Boaz Middle School,Boaz,AL,34.213512,-86.161369,34.213452,-86.1570817,dry way found,False,zone edge out 5 m -> no dry way found on this map,,480,False,480,40,False,False
+174,across,across,130567002447,Tesnatee Gap Elementary (Old White Co. Intermediate),Cleveland,GA,34.6115,-83.7961,34.6061401,-83.7910921,no dry way found on this map,True,,"dry walk is 6597 m, over the limit",5331,True,6597,111,False,False
+175,plain,plain,020018000106,Romig Middle School,Anchorage,AK,61.19828,-149.914896,61.1912309,-149.9126081,dry way found,True,,,909,False,909,31,False,False
+176,across,across,240027010501,Daniel of St. Thomas Jenifer Elementary School,Waldorf,MD,38.6339,-76.9278,38.6274904,-76.9296666,no dry way found on this map,True,,every walk touches the zone,4044,True,,28,False,False
+177,plain,plain,540075000590,Central Elementary School,Moundsville,WV,39.918121,-80.744636,39.9223565,-80.7397937,dry way found,True,,,857,False,857,32,False,False
+178,across,across,180915002212,Willowcreek Middle School,Portage,IN,41.5772,-87.1842,41.5828541,-87.1813878,dry way found,True,,,865,False,865,38,False,False
+179,plain,plain,040035902292,Challenger Basic School,GILBERT,AZ,33.3743,-111.7388,33.3768811,-111.7344235,dry way found,True,,,1424,False,1424,28,False,False
+180,across,across,280354001070,PEARL RIVER CENTRAL HIGH SCHOOL,CARRIERE,MS,30.625005,-89.653994,30.6232105,-89.6459685,no dry way found on this map,True,,every walk touches the zone,2062,True,,49,False,False
+181,plain,plain,220201001487,Winnfield High School,Winnfield,LA,31.946667,-92.655173,31.9456888,-92.6517584,dry way found,False,any arrival point within 150 m -> can't tell,,353,False,353,163,False,False
+182,across,across,370162000687,W P Grier Middle School,Gastonia,NC,35.2535,-81.1548,35.2517262,-81.1617189,dry way found,True,,,800,False,800,32,False,False
+183,plain,plain,401671000779,KONAWA ES,Konawa,OK,34.956926,-96.761925,34.9561096,-96.75819,dry way found,True,,,426,False,426,45,False,False
+184,across,across,210120001624,Phoenix Academy,Winchester,KY,37.97728,-84.194347,37.973971,-84.1962402,no dry way found on this map,True,,every walk touches the zone,780,True,,22,False,False
+185,plain,plain,180291000380,Thomas A Edison Jr-Sr HS,Lake Station,IN,41.5771,-87.245,41.5805156,-87.2437233,dry way found,True,,,873,False,873,60,False,False
+186,across,across,200582000732,Ellinwood  Middle School,Ellinwood,KS,38.3562,-98.5783,38.352656,-98.5857138,no dry way found on this map,True,,every walk touches the zone,1128,True,,61,False,False
+187,plain,plain,402940001547,TALIHINA HS,Talihina,OK,34.7559,-95.0422,34.7567044,-95.0468832,no dry way found on this map,True,,every walk touches the zone,812,True,,39,False,False
+188,across,across,240009000205,Francis Scott Key Elementary/Middle,Baltimore,MD,39.2681,-76.5945,39.2802346,-76.5964132,no dry way found on this map,True,,every walk touches the zone,4771,True,,25,False,False
+189,plain,plain,200345001232,Adams Elem,Arkansas City,KS,37.0756,-97.0518,37.0765626,-97.0564167,dry way found,True,,,576,False,576,30,False,False
+190,across,"across wanted, none existed, plain pick",310002401648,SUTHERLAND HIGH SCHOOL,SUTHERLAND,NE,41.159992,-101.125848,41.162636,-101.1329345,dry way found,True,,,1178,False,1178,56,False,False
+191,plain,plain,050261000032,ATKINS ELEMENTARY SCHOOL,ATKINS,AR,35.245708,-92.94434,35.2450832,-92.9405288,dry way found,True,,,455,False,455,54,False,False
+192,across,across,160180000437,MOUNTAINVIEW ALTERNATIVE HIGH SCHOOL,RATHDRUM,ID,47.812656,-116.893505,47.816247,-116.8971003,no dry way found on this map,True,,every walk touches the zone,771,True,,21,False,False
+193,plain,plain,341611000864,Tenafly High School,TENAFLY,NJ,40.933,-73.9662,40.9310814,-73.9605182,no dry way found on this map,True,,every walk touches the zone,1204,True,,25,False,False
+194,across,across,410474000553,Spring Creek Elementary School,Eugene,OR,44.114767,-123.144179,44.1178273,-123.1503685,no dry way found on this map,True,,every walk touches the zone,805,True,,45,False,False
+195,plain,plain,201071001795,Meadowlark Elementary,Pittsburg,KS,37.4244,-94.6763,37.4201206,-94.6706771,dry way found,True,,,1207,False,1207,37,False,False
+196,across,across,317312001198,LOUP COUNTY HIGH SCHOOL,TAYLOR,NE,41.767837,-99.384136,41.7710413,-99.3665567,no dry way found on this map,True,,every walk touches the zone,2899,True,,51,False,False
+197,plain,plain,440090000248,William D'Abate Elem. School,Providence,RI,41.821706,-71.446638,41.8280817,-71.4482173,dry way found,True,,,971,False,971,21,False,False
+198,across,across,130454002622,Social Circle Primary School,Social Circle,GA,33.659699,-83.711412,33.6543538,-83.7105575,dry way found,True,,,723,False,723,20,False,False
+199,plain,plain,301339500399,Harlem Elementary School,Harlem,MT,48.530424,-108.78854,48.5355708,-108.7929498,dry way found,True,,,977,False,977,35,False,False
+200,across,across,540162101200,WV Schools for the Deaf & the Blind,Romney,WV,39.341941,-78.75231,39.3489669,-78.7515814,no dry way found on this map,True,,every walk touches the zone,1332,True,,13,False,False

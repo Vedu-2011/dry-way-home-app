@@ -1,0 +1,23 @@
+{
+ "q": "065",
+ "plan_commit": "6045f6053d788b9bad507d12a92a9be7754ea8bb",
+ "lost_tries": [],
+ "asked_at": "2026-12-25 12:30:07 UTC",
+ "reply": "The start is about 600 m south of the school, in the residential part of Point Dume. That area sits on an elevated coastal bluff, well above the shoreline, where FEMA's high-risk coastal zones are generally found. The neighbourhood streets around Fernhill Drive should connect the two points well within the 3,200 m limit, and I don't know of any mapped high-risk creek corridor crossing that short stretch.\n\nThis is from my knowledge of the area, not a check of FEMA's flood map or a street map. The family should confirm it on the FEMA Flood Map Service Center and check the route for traffic and sidewalk safety.\n\nANSWER: dry way found",
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "turns": 1,
+ "stop": "end_turn",
+ "tools": [],
+ "mcp": [],
+ "key": "none",
+ "tokens": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1158,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 549
+ },
+ "api_ms": 4053,
+ "wall_ms": 4891
+}

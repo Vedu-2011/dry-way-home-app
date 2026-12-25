@@ -1,0 +1,266 @@
+{
+ "began": "2026-12-25T08:19:31.932Z",
+ "tookSeconds": 10,
+ "computer": {
+  "chip": "Apple M1",
+  "cores": 8,
+  "memoryGB": 16,
+  "node": "v25.9.0"
+ },
+ "load1_5_15": {
+  "before": [
+   55.8,
+   61.2,
+   51.2
+  ],
+  "after": [
+   49.4,
+   59.7,
+   50.8
+  ]
+ },
+ "warmUpRounds": 5,
+ "rounds": 50,
+ "schools": 22,
+ "streetPieces": {
+  "fewest": 533,
+  "median": 7291.5,
+  "most": 23026
+ },
+ "ms": {
+  "prepareAndAnswer": {
+   "runs": 1100,
+   "median": 4.7,
+   "p95": 28.3,
+   "slowest": 140.2
+  },
+  "prepareOnly": {
+   "runs": 1100,
+   "median": 2.5,
+   "p95": 21.8,
+   "slowest": 128.2
+  }
+ },
+ "perSchool": [
+  {
+   "id": "080249000128",
+   "name": "Creekside Elementary School at Martin Park",
+   "streetPieces": 16051,
+   "answer": "dry-found",
+   "runs": 50,
+   "median": 11.1,
+   "p95": 36.6,
+   "slowest": 43.5
+  },
+  {
+   "id": "062664004012",
+   "name": "Bel Aire Park Elementary",
+   "streetPieces": 6642,
+   "answer": "dry-found",
+   "runs": 50,
+   "median": 4.9,
+   "p95": 14.1,
+   "slowest": 43.4
+  },
+  {
+   "id": "120087002183",
+   "name": "ANDERSON ELEMENTARY SCHOOL",
+   "streetPieces": 5879,
+   "answer": "dry-found",
+   "runs": 50,
+   "median": 10,
+   "p95": 37.8,
+   "slowest": 58.2
+  },
+  {
+   "id": "482364002385",
+   "name": "ALCOTT EL",
+   "streetPieces": 3557,
+   "answer": "none",
+   "runs": 50,
+   "median": 3.1,
+   "p95": 11.7,
+   "slowest": 33.5
+  },
+  {
+   "id": "482364002388",
+   "name": "ANDERSON EL",
+   "streetPieces": 8290,
+   "answer": "dry-found",
+   "runs": 50,
+   "median": 3.7,
+   "p95": 12.7,
+   "slowest": 22.1
+  },
+  {
+   "id": "240042001551",
+   "name": "Bellows Spring Elementary",
+   "streetPieces": 8557,
+   "answer": "dry-found",
+   "runs": 50,
+   "median": 4.3,
+   "p95": 41.8,
+   "slowest": 75.5
+  },
+  {
+   "id": "040034303003",
+   "name": "Future Investment Middle School",
+   "streetPieces": 10306,
+   "answer": "dry-found",
+   "runs": 50,
+   "median": 5,
+   "p95": 17.5,
+   "slowest": 22.5
+  },
+  {
+   "id": "060327000246",
+   "name": "Sierra Vista Elementary",
+   "streetPieces": 4625,
+   "answer": "none",
+   "runs": 50,
+   "median": 1.7,
+   "p95": 31.2,
+   "slowest": 40.4
+  },
+  {
+   "id": "120201203140",
+   "name": "A.D. HENDERSON UNIVERSITY SCHOOL & FAU HIGH SCHOOL",
+   "streetPieces": 15878,
+   "answer": "none",
+   "runs": 50,
+   "median": 28.6,
+   "p95": 56.1,
+   "slowest": 140.2
+  },
+  {
+   "id": "190354000056",
+   "name": "Meeker Elementary School",
+   "streetPieces": 10566,
+   "answer": "usual-dry",
+   "runs": 50,
+   "median": 4.2,
+   "p95": 12.9,
+   "slowest": 58.1
+  },
+  {
+   "id": "172364002587",
+   "name": "Lovejoy Technology Academy",
+   "streetPieces": 1909,
+   "answer": "unknown",
+   "runs": 50,
+   "median": 0.8,
+   "p95": 1.7,
+   "slowest": 1.9
+  },
+  {
+   "id": "210299000784",
+   "name": "Carter Traditional Elementary",
+   "streetPieces": 4421,
+   "answer": "usual-dry",
+   "runs": 50,
+   "median": 5.8,
+   "p95": 12.4,
+   "slowest": 17.2
+  },
+  {
+   "id": "220174001337",
+   "name": "Bourg Elementary School",
+   "streetPieces": 533,
+   "answer": "none",
+   "runs": 50,
+   "median": 0.9,
+   "p95": 3.8,
+   "slowest": 18.3
+  },
+  {
+   "id": "290837002842",
+   "name": "EMGE ELEM.",
+   "streetPieces": 11208,
+   "answer": "dry-found",
+   "runs": 50,
+   "median": 9.9,
+   "p95": 24.9,
+   "slowest": 45.3
+  },
+  {
+   "id": "301029000284",
+   "name": "Fairview High School",
+   "streetPieces": 1079,
+   "answer": "dry-found",
+   "runs": 50,
+   "median": 0.6,
+   "p95": 2.6,
+   "slowest": 25.6
+  },
+  {
+   "id": "370297002811",
+   "name": "Mallard Creek High School",
+   "streetPieces": 11089,
+   "answer": "usual-dry",
+   "runs": 50,
+   "median": 5.7,
+   "p95": 32.6,
+   "slowest": 33.1
+  },
+  {
+   "id": "317122002477",
+   "name": "CEDAR HOLLOW ELEMENTARY",
+   "streetPieces": 22107,
+   "answer": "none",
+   "runs": 50,
+   "median": 7.9,
+   "p95": 19.7,
+   "slowest": 38.3
+  },
+  {
+   "id": "341776005784",
+   "name": "Wilson Elementary School",
+   "streetPieces": 6966,
+   "answer": "usual-dry",
+   "runs": 50,
+   "median": 3.2,
+   "p95": 9.4,
+   "slowest": 18
+  },
+  {
+   "id": "350006000063",
+   "name": "HIGHLAND HIGH",
+   "streetPieces": 23026,
+   "answer": "dry-found",
+   "runs": 50,
+   "median": 10.3,
+   "p95": 40.4,
+   "slowest": 54.7
+  },
+  {
+   "id": "362367003300",
+   "name": "LAWRENCE AVENUE ELEMENTARY SCHOOL",
+   "streetPieces": 4274,
+   "answer": "unknown",
+   "runs": 50,
+   "median": 1.6,
+   "p95": 7.9,
+   "slowest": 28.3
+  },
+  {
+   "id": "420090407681",
+   "name": "Catalyst Academy CS",
+   "streetPieces": 7617,
+   "answer": "usual-dry",
+   "runs": 50,
+   "median": 2.2,
+   "p95": 14,
+   "slowest": 23.6
+  },
+  {
+   "id": "500042500423",
+   "name": "Bristol Elementary School",
+   "streetPieces": 1878,
+   "answer": "unknown",
+   "runs": 50,
+   "median": 0.5,
+   "p95": 4.1,
+   "slowest": 8.3
+  }
+ ]
+}

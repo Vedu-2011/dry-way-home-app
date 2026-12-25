@@ -1,0 +1,46 @@
+
+53 settled (main score)
+  app, first try             41 of 53 (77.4%, 95% interval 64.5% to 86.5%)
+  app, after asking again    49 of 53 (92.5%, 95% interval 82.1% to 97.0%)
+  school-only rule           31 of 53 (58.5%, 95% interval 45.1% to 70.7%)
+  always 'dry way found'     28 of 53 (52.8%, 95% interval 39.7% to 65.6%)
+  chatbot                    31 of 53 (58.5%, 95% interval 45.1% to 70.7%)
+
+settled, plain
+  app, first try             22 of 26 (84.6%, 95% interval 66.5% to 93.8%)
+  app, after asking again    26 of 26 (100.0%, 95% interval 87.1% to 100.0%)
+  school-only rule           24 of 26 (92.3%, 95% interval 75.9% to 97.9%)
+  always 'dry way found'     22 of 26 (84.6%, 95% interval 66.5% to 93.8%)
+  chatbot                    21 of 26 (80.8%, 95% interval 62.1% to 91.5%)
+
+settled, across
+  app, first try             19 of 27 (70.4%, 95% interval 51.5% to 84.1%)
+  app, after asking again    23 of 27 (85.2%, 95% interval 67.5% to 94.1%)
+  school-only rule           7 of 27 (25.9%, 95% interval 13.2% to 44.7%)
+  always 'dry way found'     6 of 27 (22.2%, 95% interval 10.6% to 40.8%)
+  chatbot                    10 of 27 (37.0%, 95% interval 21.5% to 55.8%)
+
+all 60
+  app, first try             45 of 60 (75.0%, 95% interval 62.8% to 84.2%)
+  app, after asking again    54 of 60 (90.0%, 95% interval 79.9% to 95.3%)
+  school-only rule           35 of 60 (58.3%, 95% interval 45.7% to 69.9%)
+  always 'dry way found'     32 of 60 (53.3%, 95% interval 40.9% to 65.4%)
+  chatbot                    35 of 60 (58.3%, 95% interval 45.7% to 69.9%)
+
+says a dry way exists where the key says none, settled
+  app, first try             0 of 23 (0.0%, 95% interval 0.0% to 14.3%)
+  app, after asking again    0 of 23 (0.0%, 95% interval 0.0% to 14.3%)
+  school-only rule           20 of 23 (87.0%, 95% interval 67.9% to 95.5%)
+  always 'dry way found'     23 of 23 (100.0%, 95% interval 85.7% to 100.0%)
+  chatbot                    18 of 23 (78.3%, 95% interval 58.1% to 90.3%)
+
+key -> chatbot, settled
+   dry way found {'dry way found': 26, 'no dry way found on this map': 0, "can't tell": 2, 'bad reply': 0}
+   no dry way found on this map {'dry way found': 18, 'no dry way found on this map': 5, "can't tell": 0, 'bad reply': 0}
+   can't tell {'dry way found': 2, 'no dry way found on this map': 0, "can't tell": 0, 'bad reply': 0}
+chatbot says can't tell: settled 2 all 60 2 | bad replies: settled 0 all 60 0
+app, first try minus chatbot {'points': 18.9, 'low': 1.9, 'high': 35.8, 'says': 'ahead'} both right 24 only it 17 only chatbot 7
+app, after asking again minus chatbot {'points': 34.0, 'low': 18.9, 'high': 49.1, 'says': 'ahead'} both right 28 only it 21 only chatbot 3
+school-only rule minus chatbot {'points': 0.0, 'low': -11.3, 'high': 11.3, 'says': 'too close to call'} both right 27 only it 4 only chatbot 4
+always 'dry way found' minus chatbot {'points': -5.7, 'low': -15.1, 'high': 3.8, 'says': 'too close to call'} both right 26 only it 2 only chatbot 5
+chatbot time, ms: median 5366.0 slowest 17871 | lost tries 0

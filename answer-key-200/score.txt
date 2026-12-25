@@ -1,0 +1,157 @@
+200 walks, 173 settled, 27 unsettled, 0 of them with no start point or no maps
+
+settled (main score) | key: {'dry way found': 108, 'no dry way found on this map': 59, "can't tell": 6} | app server errors, first try: 21 still failing: 4
+  app, first try               131 of 173 (75.7%, 95% interval 68.8% to 81.5%)
+  app, failed asked once more  147 of 173 (85.0%, 95% interval 78.9% to 89.5%)
+  school only                  114 of 173 (65.9%, 95% interval 58.6% to 72.5%)
+  always yes                   108 of 173 (62.4%, 95% interval 55.0% to 69.3%)
+  chatbot                      114 of 173 (65.9%, 95% interval 58.6% to 72.5%)
+
+settled, plain | key: {'dry way found': 76, 'no dry way found on this map': 14, "can't tell": 2} | app server errors, first try: 12 still failing: 1
+  app, first try               75 of 92 (81.5%, 95% interval 72.4% to 88.1%)
+  app, failed asked once more  86 of 92 (93.5%, 95% interval 86.5% to 97.0%)
+  school only                  79 of 92 (85.9%, 95% interval 77.3% to 91.6%)
+  always yes                   76 of 92 (82.6%, 95% interval 73.6% to 89.0%)
+  chatbot                      75 of 92 (81.5%, 95% interval 72.4% to 88.1%)
+
+settled, across | key: {'dry way found': 32, 'no dry way found on this map': 45, "can't tell": 4} | app server errors, first try: 9 still failing: 3
+  app, first try               56 of 81 (69.1%, 95% interval 58.4% to 78.1%)
+  app, failed asked once more  61 of 81 (75.3%, 95% interval 64.9% to 83.4%)
+  school only                  35 of 81 (43.2%, 95% interval 33.0% to 54.1%)
+  always yes                   32 of 81 (39.5%, 95% interval 29.6% to 50.4%)
+  chatbot                      39 of 81 (48.1%, 95% interval 37.6% to 58.9%)
+
+every walk with a main-rule answer | key: {'dry way found': 122, 'no dry way found on this map': 72, "can't tell": 6} | app server errors, first try: 25 still failing: 6
+  app, first try               146 of 200 (73.0%, 95% interval 66.5% to 78.7%)
+  app, failed asked once more  164 of 200 (82.0%, 95% interval 76.1% to 86.7%)
+  school only                  128 of 200 (64.0%, 95% interval 57.1% to 70.3%)
+  always yes                   122 of 200 (61.0%, 95% interval 54.1% to 67.5%)
+  chatbot                      128 of 200 (64.0%, 95% interval 57.1% to 70.3%)
+
+says dry, key says none, settled
+  app, first try               5 of 59 (8.5%, 95% interval 3.7% to 18.4%) [2, 81, 118, 137, 142]
+  app, failed asked once more  5 of 59 (8.5%, 95% interval 3.7% to 18.4%) [2, 81, 118, 137, 142]
+  school only                  53 of 59 (89.8%, 95% interval 79.5% to 95.3%) 
+  always yes                   59 of 59 (100.0%, 95% interval 93.9% to 100.0%) 
+  chatbot                      47 of 59 (79.7%, 95% interval 67.7% to 88.0%) 
+
+key -> answer, settled
+  app, first try {'dry way found': {'dry way found': 93, 'error': 15}, 'no dry way found on this map': {'dry way found': 5, 'no dry way found on this map': 33, "can't tell": 16, 'error': 5}, "can't tell": {"can't tell": 5, 'error': 1}}
+  app, failed asked once more {'dry way found': {'dry way found': 105, 'error': 3}, 'no dry way found on this map': {'dry way found': 5, 'no dry way found on this map': 36, "can't tell": 17, 'error': 1}, "can't tell": {"can't tell": 6}}
+  school only {'dry way found': {'dry way found': 108}, 'no dry way found on this map': {'dry way found': 53, 'no dry way found on this map': 6}, "can't tell": {'dry way found': 6}}
+  always yes {'dry way found': {'dry way found': 108}, 'no dry way found on this map': {'dry way found': 59}, "can't tell": {'dry way found': 6}}
+  chatbot {'dry way found': {'dry way found': 103, 'no dry way found on this map': 1, "can't tell": 4}, 'no dry way found on this map': {'dry way found': 47, 'no dry way found on this map': 10, "can't tell": 2}, "can't tell": {'dry way found': 5, "can't tell": 1}}
+
+ahead or behind, settled, 95% range from resampling
+  app, first try minus school only {'points': 9.8, 'low': 2.3, 'high': 17.3, 'says': 'ahead'}
+  app, first try minus always yes {'points': 13.3, 'low': 5.2, 'high': 21.4, 'says': 'ahead'}
+  app, first try minus chatbot {'points': 9.8, 'low': 2.3, 'high': 17.3, 'says': 'ahead'}
+  app, failed asked once more minus school only {'points': 19.1, 'low': 12.7, 'high': 25.4, 'says': 'ahead'}
+  app, failed asked once more minus always yes {'points': 22.5, 'low': 15.6, 'high': 29.5, 'says': 'ahead'}
+  app, failed asked once more minus chatbot {'points': 19.1, 'low': 12.1, 'high': 26.0, 'says': 'ahead'}
+
+by state, settled: app first try, asked once more, of
+  AK 1 1 of 1 settled, 1 drawn
+  AL 2 2 of 2 settled, 6 drawn
+  AR 3 3 of 4 settled, 6 drawn
+  AZ 3 3 of 5 settled, 5 drawn
+  CA 3 4 of 5 settled, 6 drawn
+  CO 4 5 of 5 settled, 6 drawn
+  CT 3 3 of 3 settled, 4 drawn
+  DC 0 0 of 0 settled, 1 drawn
+  FL 5 6 of 6 settled, 6 drawn
+  GA 4 4 of 6 settled, 6 drawn
+  HI 0 1 of 1 settled, 1 drawn
+  IA 1 2 of 4 settled, 4 drawn
+  ID 1 1 of 2 settled, 2 drawn
+  IL 4 5 of 6 settled, 6 drawn
+  IN 5 5 of 6 settled, 6 drawn
+  KS 3 3 of 4 settled, 4 drawn
+  KY 6 6 of 6 settled, 6 drawn
+  LA 2 2 of 2 settled, 3 drawn
+  MA 3 4 of 4 settled, 6 drawn
+  MD 2 2 of 3 settled, 3 drawn
+  ME 1 1 of 1 settled, 2 drawn
+  MI 3 3 of 5 settled, 6 drawn
+  MN 6 6 of 6 settled, 6 drawn
+  MO 6 6 of 6 settled, 6 drawn
+  MS 1 2 of 3 settled, 3 drawn
+  MT 1 1 of 1 settled, 1 drawn
+  NC 1 1 of 4 settled, 5 drawn
+  NE 4 4 of 4 settled, 4 drawn
+  NH 0 0 of 0 settled, 1 drawn
+  NJ 4 4 of 5 settled, 6 drawn
+  NM 2 2 of 3 settled, 3 drawn
+  NV 1 1 of 1 settled, 1 drawn
+  NY 4 5 of 5 settled, 6 drawn
+  OH 5 5 of 5 settled, 6 drawn
+  OK 6 6 of 6 settled, 6 drawn
+  OR 3 4 of 5 settled, 6 drawn
+  PA 4 5 of 6 settled, 6 drawn
+  RI 1 1 of 1 settled, 1 drawn
+  SC 1 1 of 2 settled, 3 drawn
+  SD 1 2 of 3 settled, 3 drawn
+  TN 3 5 of 5 settled, 6 drawn
+  TX 5 5 of 5 settled, 6 drawn
+  VA 4 4 of 4 settled, 6 drawn
+  WA 1 2 of 2 settled, 3 drawn
+  WI 3 3 of 4 settled, 4 drawn
+  WV 5 6 of 6 settled, 6 drawn
+
+every app miss after asking once more, and every first-try error
+2 across settled IL R O W V A Jr and  Sr High School | key: no dry way found on this map 1239 5220 dry walk is 5220 m, over the limit  | app: dry way found {'kind': 'dry-found', 'usual_m': 1085, 'wet_m': 109, 'dry_m': 5215, 'streetsDate': '2026-12-25T11:12:32Z'}
+9 plain unsettled {'any arrival point within 150 m': 'dry way found'} MA Beverly High | key: no dry way found on this map 941 None every walk touches the zone  | app: dry way found {'kind': 'usual-dry', 'usual_m': 689, 'wet_m': 0, 'dry_m': 689, 'streetsDate': '2026-12-25T11:12:32Z'}
+12 across settled MI Jefferson Middle School | key: no dry way found on this map 1154 None every walk touches the zone bridge decides | app: can't tell {'firstTryError': 'streets: HTTP 504', 'kind': 'unknown', 'reason': 'bridge', 'usual_m': 1011, 'wet_m': 0, 'maybe_m': 1011, 'streetsDate': '2026-12-25T12:16:50Z'}
+14 across settled IA Hampton-Dumont Middle School | key: no dry way found on this map 1973 None every walk touches the zone bridge decides | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 1973, 'wet_m': 2, 'maybe_m': 2172, 'streetsDate': '2026-12-18T22:18:19Z'}
+20 across settled FL CHASCO MIDDLE SCHOOL | key: dry way found 2017 2017   | app: dry way found {'firstTryError': 'streets: HTTP 502', 'kind': 'usual-dry', 'usual_m': 2031, 'wet_m': 0, 'dry_m': 2031, 'streetsDate': '2026-12-25T12:16:50Z'}
+34 across unsettled {'zone edge in 5 m': 'dry way found'} MA Oliver Ames High | key: no dry way found on this map 1433 4586 dry walk is 4586 m, over the limit  | app: dry way found {'kind': 'dry-found', 'usual_m': 1179, 'wet_m': 28, 'dry_m': 4480, 'streetsDate': '2026-12-25T11:14:35Z'}
+37 plain settled IL Meredosia-Chambersburg Elem Sch | key: no dry way found on this map 882 None start is in the zone  | app: no dry way found on this map {'firstTryError': 'streets: HTTP 429', 'kind': 'none', 'reason': 'start-in-zone', 'usual_m': 882, 'wet_m': 554, 'streetsDate': '2026-12-25T12:16:50Z'}
+38 across settled OR Bonanza Elementary School | key: no dry way found on this map 857 None every walk touches the zone bridge decides | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 841, 'wet_m': 0, 'maybe_m': 841, 'streetsDate': '2026-12-25T11:14:35Z'}
+39 plain settled MA West Memorial | key: dry way found 1278 1278   | app: dry way found {'firstTryError': 'streets: HTTP 504', 'kind': 'usual-dry', 'usual_m': 1278, 'wet_m': 0, 'dry_m': 1278, 'streetsDate': '2026-12-25T12:16:50Z'}
+49 plain settled CA Gerald P. Carr Intermediate | key: dry way found 686 686   | app: None {'firstTryError': 'streets: HTTP 429', 'secondTryError': 'streets: fetch failed'}
+53 plain settled CA Dearborn Elementary Charter Academy | key: dry way found 827 827   | app: dry way found {'firstTryError': 'streets: fetch failed', 'kind': 'usual-dry', 'usual_m': 827, 'wet_m': 0, 'dry_m': 827, 'streetsDate': '2026-12-25T12:16:50Z'}
+54 across unsettled {'zone edge in 5 m': 'dry way found', 'limit 4000 m': 'dry way found'} NY FONDA-FULTONVILLE SENIOR HIGH SCHOOL | key: no dry way found on this map 1774 3769 dry walk is 3769 m, over the limit  | app: dry way found {'kind': 'dry-found', 'usual_m': 1757, 'wet_m': 7, 'dry_m': 3751, 'streetsDate': '2026-12-25T11:15:36Z'}
+64 across settled NY PS 232 LINDENWOOD | key: dry way found 736 752   | app: dry way found {'firstTryError': 'streets: HTTP 504', 'kind': 'dry-found', 'usual_m': 735, 'wet_m': 163, 'dry_m': 751, 'streetsDate': '2026-12-25T12:16:50Z'}
+68 across settled ID JEFFERSON ELEMENTARY SCHOOL | key: no dry way found on this map 1298 None every walk touches the zone bridge decides | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 1296, 'wet_m': 0, 'maybe_m': 1296, 'streetsDate': '2026-12-25T11:17:36Z'}
+70 across unsettled {'limit 4000 m': 'dry way found'} MI Sutton Early Learning Center | key: no dry way found on this map 3624 3624 dry walk is 3624 m, over the limit  | app: dry way found {'kind': 'usual-dry', 'usual_m': 3622, 'wet_m': 0, 'dry_m': 3622, 'streetsDate': '2026-12-25T11:17:36Z'}
+76 across settled AR ESTEM JUNIOR HIGH PUBLIC CHARTER SCHOOL | key: no dry way found on this map 2040 None every walk touches the zone bridge decides | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 2040, 'wet_m': 0, 'maybe_m': 2040, 'streetsDate': '2026-12-25T11:18:35Z'}
+80 across unsettled {'limit 2400 m': 'no dry way found on this map'} TN West End Middle | key: dry way found 1216 2720   | app: None {'firstTryError': 'streets: fetch failed', 'secondTryError': 'streets: fetch failed'}
+81 plain settled AZ Center for Academic Success #5 - Sierra Vista K-8 | key: no dry way found on this map 1410 4694 dry walk is 4694 m, over the limit  | app: dry way found {'kind': 'dry-found', 'usual_m': 1286, 'wet_m': 4, 'dry_m': 4573, 'streetsDate': '2026-12-25T11:18:35Z'}
+83 plain settled TN Kirkwood High | key: dry way found 1111 1111   | app: dry way found {'firstTryError': 'streets: fetch failed', 'kind': 'usual-dry', 'usual_m': 1110, 'wet_m': 0, 'dry_m': 1110, 'streetsDate': '2026-12-25T12:17:50Z'}
+88 across unsettled {'any arrival point within 150 m': 'dry way found'} CT Cromwell High School | key: no dry way found on this map 748 None every walk touches the zone  | app: dry way found {'kind': 'dry-found', 'usual_m': 726, 'wet_m': 85, 'dry_m': 689, 'streetsDate': '2026-12-25T12:07:49Z'}
+91 plain settled WA Seven Oaks Elementary | key: dry way found 491 491   | app: dry way found {'firstTryError': 'streets: fetch failed', 'kind': 'usual-dry', 'usual_m': 490, 'wet_m': 0, 'dry_m': 490, 'streetsDate': '2026-12-25T12:16:50Z'}
+96 across settled TN W.A. Bass Alternative Learning Center | key: dry way found 979 1154   | app: dry way found {'firstTryError': 'streets: HTTP 504', 'kind': 'dry-found', 'usual_m': 980, 'wet_m': 153, 'dry_m': 1159, 'streetsDate': '2026-12-25T12:17:50Z'}
+101 plain settled HI Konawaena Middle School | key: dry way found 443 443   | app: dry way found {'firstTryError': 'streets: fetch failed', 'kind': 'usual-dry', 'usual_m': 443, 'wet_m': 0, 'dry_m': 443, 'streetsDate': '2026-12-25T12:16:50Z'}
+106 across settled KS Andale Elem-Middle | key: no dry way found on this map 1074 None every walk touches the zone bridge decides | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 1073, 'wet_m': 121, 'maybe_m': 1158, 'streetsDate': '2026-12-25T12:09:51Z'}
+112 across settled MI Career and Alternative Pathways to Education Center | key: no dry way found on this map 1006 None every walk touches the zone bridge decides | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 996, 'wet_m': 0, 'maybe_m': 996, 'streetsDate': '2026-12-25T12:10:51Z'}
+114 across unsettled {'zone edge in 5 m': 'dry way found'} WA West Hills S.T.E.M. Academy | key: no dry way found on this map 1804 None every walk touches the zone  | app: no dry way found on this map {'firstTryError': 'streets: fetch failed', 'kind': 'none', 'usual_m': 1792, 'wet_m': 32, 'streetsDate': '2026-12-25T12:17:50Z'}
+116 across settled PA Stony Creek El Sch | key: no dry way found on this map 889 None every walk touches the zone  | app: no dry way found on this map {'firstTryError': 'streets: HTTP 502', 'kind': 'none', 'usual_m': 890, 'wet_m': 120, 'streetsDate': '2026-12-25T12:17:50Z'}
+117 plain settled OR East Gresham Elementary School | key: dry way found 1444 1444   | app: dry way found {'firstTryError': 'streets: HTTP 502', 'kind': 'usual-dry', 'usual_m': 915, 'wet_m': 0, 'dry_m': 915, 'streetsDate': '2026-12-25T12:17:50Z'}
+118 across settled SD Willow Lake Elementary - 02 | key: no dry way found on this map 613 4409 dry walk is 4409 m, over the limit  | app: dry way found {'kind': 'dry-found', 'usual_m': 612, 'wet_m': 310, 'dry_m': 4403, 'streetsDate': '2026-12-25T12:09:51Z'}
+120 across unsettled {'zone edge in 5 m': 'dry way found'} AL James L Cowart Elementary School | key: no dry way found on this map 1939 4987 dry walk is 4987 m, over the limit bridge decides | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 1855, 'wet_m': 112, 'maybe_m': 2029, 'streetsDate': '2026-12-25T12:10:51Z'}
+123 plain settled IN V O Isom Central Elem School | key: no dry way found on this map 879 None every walk touches the zone  | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 879, 'wet_m': 336, 'maybe_m': 3516, 'streetsDate': '2026-12-25T12:10:51Z'}
+124 across unsettled {'limit 2400 m': 'no dry way found on this map'} AR JACKSONVILLE LIGHTHOUSE HIGH SCHOOL | key: dry way found 1196 2618   | app: dry way found {'firstTryError': 'streets: fetch failed', 'kind': 'dry-found', 'usual_m': 1195, 'wet_m': 49, 'dry_m': 2619, 'streetsDate': '2026-12-25T12:17:50Z'}
+125 plain settled NC Rock Ridge Elementary | key: no dry way found on this map 981 None every walk touches the zone bridge decides | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 785, 'wet_m': 0, 'maybe_m': 785, 'streetsDate': '2026-12-25T12:10:51Z'}
+127 plain settled SD Clark Colony Elementary - 05 | key: dry way found 757 757   | app: dry way found {'firstTryError': 'streets: fetch failed', 'kind': 'usual-dry', 'usual_m': 755, 'wet_m': 0, 'dry_m': 755, 'streetsDate': '2026-12-25T12:17:50Z'}
+133 plain settled MS Bailey APAC Middle School | key: can't tell None None streets do not connect the start to within 200 m of the school point  | app: can't tell {'firstTryError': 'streets: fetch failed', 'kind': 'unknown', 'reason': 'not-connected', 'streetsDate': '2026-12-25T12:17:50Z'}
+134 across settled GA Cairo High School | key: no dry way found on this map 3919 None every walk touches the zone  | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 3924, 'wet_m': 0, 'maybe_m': 3924, 'streetsDate': '2026-12-25T12:11:50Z'}
+137 plain settled SC Burton Pack Elementary | key: no dry way found on this map 4628 4628 dry walk is 4628 m, over the limit  | app: dry way found {'kind': 'usual-dry', 'usual_m': 4627, 'wet_m': 0, 'dry_m': 4627, 'streetsDate': '2026-12-25T12:12:51Z'}
+140 across settled NC Northview Middle | key: no dry way found on this map 1925 None every walk touches the zone bridge decides | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 1929, 'wet_m': 0, 'maybe_m': 1929, 'streetsDate': '2026-12-25T12:12:51Z'}
+142 across settled PA Camp Hill MS | key: no dry way found on this map 4717 4717 dry walk is 4717 m, over the limit  | app: dry way found {'kind': 'usual-dry', 'usual_m': 4701, 'wet_m': 0, 'dry_m': 4701, 'streetsDate': '2026-12-25T12:12:51Z'}
+145 plain unsettled {'any arrival point within 150 m': "can't tell"} NJ William Davies Middle School | key: dry way found 859 859   | app: can't tell {'kind': 'unknown', 'reason': 'not-connected', 'streetsDate': '2026-12-25T12:12:51Z'}
+146 across unsettled {'limit 4000 m': 'dry way found'} NC Southwest Guilford High | key: no dry way found on this map 3892 3892 dry walk is 3892 m, over the limit  | app: can't tell {'kind': 'unknown', 'reason': 'not-connected', 'streetsDate': '2026-12-25T12:12:51Z'}
+147 plain settled CO Academy International Elementary School | key: dry way found 851 851   | app: dry way found {'firstTryError': 'streets: HTTP 429', 'kind': 'usual-dry', 'usual_m': 813, 'wet_m': 0, 'dry_m': 813, 'streetsDate': '2026-12-25T12:17:50Z'}
+154 across settled AZ NAVIT - Snowflake High School | key: no dry way found on this map 1278 None every walk touches the zone bridge decides | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 1279, 'wet_m': 0, 'maybe_m': 1279, 'streetsDate': '2026-12-25T12:12:51Z'}
+157 plain settled IA Horace Mann Elementary School | key: dry way found 872 872   | app: dry way found {'firstTryError': 'streets: fetch failed', 'kind': 'usual-dry', 'usual_m': 870, 'wet_m': 0, 'dry_m': 870, 'streetsDate': '2026-12-25T12:17:50Z'}
+158 across settled NM GALLUP MIDDLE | key: dry way found 1767 2144   | app: None {'firstTryError': 'streets: fetch failed', 'secondTryError': 'streets: fetch failed'}
+160 across settled IA Springville Secondary School | key: no dry way found on this map 920 None every walk touches the zone bridge decides | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 920, 'wet_m': 0, 'maybe_m': 920, 'streetsDate': '2026-12-25T12:12:51Z'}
+166 across settled WI Plum City Middle School | key: no dry way found on this map 1046 None every walk touches the zone bridge decides | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 1044, 'wet_m': 0, 'maybe_m': 1044, 'streetsDate': '2026-12-25T12:13:51Z'}
+174 across settled GA Tesnatee Gap Elementary (Old White Co. Intermediate) | key: no dry way found on this map 5331 6597 dry walk is 6597 m, over the limit  | app: can't tell {'kind': 'unknown', 'reason': 'not-connected', 'streetsDate': '2026-12-25T12:14:51Z'}
+180 across settled MS PEARL RIVER CENTRAL HIGH SCHOOL | key: no dry way found on this map 2062 None every walk touches the zone  | app: None {'firstTryError': 'streets: fetch failed', 'secondTryError': 'streets: fetch failed'}
+181 plain unsettled {'any arrival point within 150 m': "can't tell"} LA Winnfield High School | key: dry way found 353 353   | app: None {'firstTryError': 'streets: fetch failed', 'secondTryError': 'streets: fetch failed'}
+182 across settled NC W P Grier Middle School | key: dry way found 800 800   | app: None {'firstTryError': 'streets: fetch failed', 'secondTryError': 'streets: fetch failed'}
+188 across settled MD Francis Scott Key Elementary/Middle | key: no dry way found on this map 4771 None every walk touches the zone  | app: can't tell {'kind': 'unknown', 'reason': 'not-connected', 'streetsDate': '2026-12-25T12:15:51Z'}
+193 plain settled NJ Tenafly High School | key: no dry way found on this map 1204 None every walk touches the zone  | app: can't tell {'kind': 'unknown', 'reason': 'bridge', 'usual_m': 1204, 'wet_m': 102, 'maybe_m': 2241, 'streetsDate': '2026-12-25T12:15:51Z'}
+200 across settled WV WV Schools for the Deaf & the Blind | key: no dry way found on this map 1332 None every walk touches the zone  | app: no dry way found on this map {'firstTryError': 'streets: fetch failed', 'kind': 'none', 'usual_m': 1331, 'wet_m': 72, 'streetsDate': '2026-12-25T12:17:50Z'}
+
+chatbot: median ms 5131 slowest 16010 | calls that brought back nothing 0 | can't be read 0

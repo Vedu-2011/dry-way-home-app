@@ -1,0 +1,44 @@
+Written Dec 25 2026 when the key was frozen, before the app or the chatbot saw any of these walks.
+
+200 walks, 173 settled, 27 unsettled
+  dry way found | settled 108 | unsettled 14
+  no dry way found on this map | settled 59 | unsettled 13
+  can't tell | settled 6 | unsettled 0
+  plain | settled 92 of 100
+  across | settled 81 of 100
+  start pick: {'plain, plain': 100, 'across, across': 99, 'across, across wanted, none existed, plain pick': 1}
+
+4_check_key.py second (the skips are walks the second method can't judge, not the unsettled ones)
+{'agree': 173, 'DISAGREE': 0, 'skip': 27}
+2 skip dry walk is 5220 m, over the limit
+4 skip streets do not connect the start to within 200 m of the school point
+6 skip streets do not connect the start to within 200 m of the school point
+7 skip school point is in the zone
+11 skip start is in the zone
+15 skip the only zone-free walks cross land FEMA has not mapped
+21 skip school point is in the zone
+26 skip school point is in the zone
+34 skip dry walk is 4586 m, over the limit
+37 skip start is in the zone
+44 skip school point is in the zone
+51 skip school point is in the zone
+54 skip dry walk is 3769 m, over the limit
+70 skip dry walk is 3624 m, over the limit
+72 skip streets do not connect the start to within 200 m of the school point
+81 skip dry walk is 4694 m, over the limit
+93 skip start is in the zone
+118 skip dry walk is 4409 m, over the limit
+120 skip dry walk is 4987 m, over the limit
+130 skip school point is in the zone
+133 skip streets do not connect the start to within 200 m of the school point
+137 skip dry walk is 4628 m, over the limit
+138 skip dry walk is 5595 m, over the limit
+142 skip dry walk is 4717 m, over the limit
+146 skip dry walk is 3892 m, over the limit
+170 skip streets do not connect the start to within 200 m of the school point
+174 skip dry walk is 6597 m, over the limit
+
+4_check_key.py rebuild
+410 of 410 frozen files match KEY.sha256
+200 of 200 answers rebuilt the same, with the 7 rule changes
+Everything matches.

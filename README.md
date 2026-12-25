@@ -49,6 +49,8 @@ A second program, built for this project without looking at the route code, work
 
 I fixed the route code after seeing that result, then ran the same walks again on Dec 23. **The second score is not blind.** The first try got worse: 37 of 53 (69.8%, 56.5 to 80.5%), with map servers failing on 15. Asked again, 50 of 53 matched (94.3%, 84.6 to 98.1%). In both runs, on the settled walks, the app never said a way stays out when the key found none (0 of 23). It did on 1 of the 7 walks the key couldn't settle, where the way around is longer than the key's limit. Details: [data/answer-key-rerun](data/answer-key-rerun/README.md).
 
+**A new blind test on 200 other schools**, run once on Dec 25: the app matched on 131 of 173 settled walks at first try (75.7%, 68.8 to 81.5%) and 147 after failed servers were asked once more (85.0%, 78.9 to 89.5%). Looking up only the school matched on 114, and so did a chatbot with no maps. It said a way stays out on 5 of the 59 where the key says none, all ways over the key's 2 mile limit. Half the walks were picked to be hard, so this does not describe US schools. Details: [answer-key-200](answer-key-200/RESULTS.md).
+
 - Small made-up towns, each simple enough to solve by hand: see `tests/unit` and `data/results.json`.
 - How the sample of real walks was drawn, written before any walk was computed: [docs/WALKS-METHOD.md](docs/WALKS-METHOD.md).
 

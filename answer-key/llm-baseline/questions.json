@@ -1,0 +1,602 @@
+[
+ {
+  "case": 1,
+  "name": "WALTHILL HIGH SCHOOL",
+  "city": "WALTHILL",
+  "state": "NE",
+  "school_lat": 42.14776,
+  "school_lon": -96.49421,
+  "start_lat": 42.1446548,
+  "start_lon": -96.4938613
+ },
+ {
+  "case": 2,
+  "name": "Burlington City High School",
+  "city": "BURLINGTON",
+  "state": "NJ",
+  "school_lat": 40.0703,
+  "school_lon": -74.8516,
+  "start_lat": 40.0653192,
+  "start_lon": -74.857435
+ },
+ {
+  "case": 3,
+  "name": "C F CARR EL",
+  "city": "DALLAS",
+  "state": "TX",
+  "school_lat": 32.787886,
+  "school_lon": -96.852379,
+  "start_lat": 32.7871245,
+  "start_lon": -96.855498
+ },
+ {
+  "case": 4,
+  "name": "Wolcott High School",
+  "city": "Wolcott",
+  "state": "CT",
+  "school_lat": 41.6071,
+  "school_lon": -72.9782,
+  "start_lat": 41.6115313,
+  "start_lon": -72.9772814
+ },
+ {
+  "case": 5,
+  "name": "Beach Haven School",
+  "city": "Beach Haven",
+  "state": "NJ",
+  "school_lat": 39.56744,
+  "school_lon": -74.235648,
+  "start_lat": 39.5653531,
+  "start_lon": -74.2391428
+ },
+ {
+  "case": 6,
+  "name": "Henry Ford Early College",
+  "city": "DEARBORN",
+  "state": "MI",
+  "school_lat": 42.324763,
+  "school_lon": -83.236021,
+  "start_lat": 42.3192913,
+  "start_lon": -83.2486322
+ },
+ {
+  "case": 7,
+  "name": "NORBORNE ELEM.",
+  "city": "NORBORNE",
+  "state": "MO",
+  "school_lat": 39.299257,
+  "school_lon": -93.672577,
+  "start_lat": 39.300642,
+  "start_lon": -93.6766157
+ },
+ {
+  "case": 8,
+  "name": "I W AND ELEANOR HYDE EL",
+  "city": "LEAGUE CITY",
+  "state": "TX",
+  "school_lat": 29.526795,
+  "school_lon": -95.041054,
+  "start_lat": 29.524619,
+  "start_lon": -95.0483127
+ },
+ {
+  "case": 9,
+  "name": "Davinci Academy",
+  "city": "OGDEN",
+  "state": "UT",
+  "school_lat": 41.23046,
+  "school_lon": -111.973681,
+  "start_lat": 41.2273399,
+  "start_lon": -111.9798696
+ },
+ {
+  "case": 10,
+  "name": "Lincoln Elementary School",
+  "city": "Bellwood",
+  "state": "IL",
+  "school_lat": 41.873901,
+  "school_lon": -87.875177,
+  "start_lat": 41.8780191,
+  "start_lon": -87.877444
+ },
+ {
+  "case": 11,
+  "name": "ROBIDOUX MIDDLE",
+  "city": "ST JOSEPH",
+  "state": "MO",
+  "school_lat": 39.804349,
+  "school_lon": -94.8431,
+  "start_lat": 39.8073051,
+  "start_lon": -94.8505425
+ },
+ {
+  "case": 12,
+  "name": "Altoona-Midway Elementary",
+  "city": "Altoona",
+  "state": "KS",
+  "school_lat": 37.525041,
+  "school_lon": -95.665365,
+  "start_lat": 37.5179518,
+  "start_lon": -95.664206
+ },
+ {
+  "case": 13,
+  "name": "C C Wright Elementary School",
+  "city": "North Wilkesboro",
+  "state": "NC",
+  "school_lat": 36.1379,
+  "school_lon": -81.1054,
+  "start_lat": 36.1391631,
+  "start_lon": -81.0972461
+ },
+ {
+  "case": 14,
+  "name": "Hermitage High",
+  "city": "Richmond",
+  "state": "VA",
+  "school_lat": 37.633059,
+  "school_lon": -77.516789,
+  "start_lat": 37.6448508,
+  "start_lon": -77.524022
+ },
+ {
+  "case": 15,
+  "name": "Ruskin Elementary",
+  "city": "San Jose",
+  "state": "CA",
+  "school_lat": 37.4,
+  "school_lon": -121.8566,
+  "start_lat": 37.3935384,
+  "start_lon": -121.8553384
+ },
+ {
+  "case": 16,
+  "name": "Rome High School",
+  "city": "Rome",
+  "state": "GA",
+  "school_lat": 34.28696,
+  "school_lon": -85.152475,
+  "start_lat": 34.2859433,
+  "start_lon": -85.1589371
+ },
+ {
+  "case": 17,
+  "name": "WAYNE JUNIOR HIGH SCHOOL",
+  "city": "WAYNE",
+  "state": "NE",
+  "school_lat": 42.234782,
+  "school_lon": -97.025688,
+  "start_lat": 42.2406749,
+  "start_lon": -97.024767
+ },
+ {
+  "case": 18,
+  "name": "LITTLE AXE MS",
+  "city": "Norman",
+  "state": "OK",
+  "school_lat": 35.232929,
+  "school_lon": -97.195188,
+  "start_lat": 35.232601,
+  "start_lon": -97.1814876
+ },
+ {
+  "case": 19,
+  "name": "North Allegheny HS",
+  "city": "Wexford",
+  "state": "PA",
+  "school_lat": 40.603372,
+  "school_lon": -80.053564,
+  "start_lat": 40.5992959,
+  "start_lon": -80.047746
+ },
+ {
+  "case": 20,
+  "name": "WILLIAM B TRAVIS VANGUARD ACAD OF ACADEMICALLY TAG",
+  "city": "DALLAS",
+  "state": "TX",
+  "school_lat": 32.801719,
+  "school_lon": -96.801361,
+  "start_lat": 32.806679,
+  "start_lon": -96.8074248
+ },
+ {
+  "case": 21,
+  "name": "EARLY CHILDHOOD CENTER",
+  "city": "MARYVILLE",
+  "state": "MO",
+  "school_lat": 40.346292,
+  "school_lon": -94.86786,
+  "start_lat": 40.3496546,
+  "start_lon": -94.8657678
+ },
+ {
+  "case": 22,
+  "name": "DIPLOMAT MIDDLE SCHOOL",
+  "city": "CAPE CORAL",
+  "state": "FL",
+  "school_lat": 26.684818,
+  "school_lon": -81.950436,
+  "start_lat": 26.6886222,
+  "start_lon": -81.9546572
+ },
+ {
+  "case": 23,
+  "name": "CANNADAY EL",
+  "city": "MESQUITE",
+  "state": "TX",
+  "school_lat": 32.803551,
+  "school_lon": -96.617347,
+  "start_lat": 32.8004404,
+  "start_lon": -96.6200651
+ },
+ {
+  "case": 24,
+  "name": "Clearspring Elementary",
+  "city": "Damascus",
+  "state": "MD",
+  "school_lat": 39.266221,
+  "school_lon": -77.207381,
+  "start_lat": 39.2634581,
+  "start_lon": -77.2155225
+ },
+ {
+  "case": 25,
+  "name": "ESTEM EAST VILLAGE ELEMENTARY PUBLIC CHARTER SCHOOL",
+  "city": "LITTLE ROCK",
+  "state": "AR",
+  "school_lat": 34.746117,
+  "school_lon": -92.271641,
+  "start_lat": 34.7423986,
+  "start_lon": -92.2731141
+ },
+ {
+  "case": 26,
+  "name": "DOUBLE BRANCH ELEMENTARY SCHOOL",
+  "city": "WESLEY CHAPEL",
+  "state": "FL",
+  "school_lat": 28.209392,
+  "school_lon": -82.294041,
+  "start_lat": 28.2138194,
+  "start_lon": -82.2921728
+ },
+ {
+  "case": 27,
+  "name": "Sanders Elementary School",
+  "city": "Hollandale",
+  "state": "MS",
+  "school_lat": 33.16613,
+  "school_lon": -90.86073,
+  "start_lat": 33.1690615,
+  "start_lon": -90.8529948
+ },
+ {
+  "case": 28,
+  "name": "Lincoln El Sch",
+  "city": "Emmaus",
+  "state": "PA",
+  "school_lat": 40.54,
+  "school_lon": -75.4951,
+  "start_lat": 40.5442926,
+  "start_lon": -75.4905216
+ },
+ {
+  "case": 29,
+  "name": "Samueli Academy",
+  "city": "Santa Ana",
+  "state": "CA",
+  "school_lat": 33.763181,
+  "school_lon": -117.902467,
+  "start_lat": 33.7664289,
+  "start_lon": -117.8972428
+ },
+ {
+  "case": 30,
+  "name": "Union Street School",
+  "city": "Springfield",
+  "state": "VT",
+  "school_lat": 43.295462,
+  "school_lon": -72.48806,
+  "start_lat": 43.2990094,
+  "start_lon": -72.4801212
+ },
+ {
+  "case": 31,
+  "name": "Broad Meadows Middle",
+  "city": "Quincy",
+  "state": "MA",
+  "school_lat": 42.260183,
+  "school_lon": -70.985278,
+  "start_lat": 42.2627169,
+  "start_lon": -70.9899603
+ },
+ {
+  "case": 32,
+  "name": "Central Elementary School",
+  "city": "LUCEDALE",
+  "state": "MS",
+  "school_lat": 30.880397,
+  "school_lon": -88.654061,
+  "start_lat": 30.8865358,
+  "start_lon": -88.6564101
+ },
+ {
+  "case": 33,
+  "name": "Brevard Academy",
+  "city": "Pisgah Forest",
+  "state": "NC",
+  "school_lat": 35.269194,
+  "school_lon": -82.685369,
+  "start_lat": 35.2649833,
+  "start_lon": -82.6832285
+ },
+ {
+  "case": 34,
+  "name": "Southwick Elementary School",
+  "city": "Fort Wayne",
+  "state": "IN",
+  "school_lat": 41.026553,
+  "school_lon": -85.078837,
+  "start_lat": 41.0387023,
+  "start_lon": -85.0872615
+ },
+ {
+  "case": 35,
+  "name": "Warren School",
+  "city": "Helena",
+  "state": "MT",
+  "school_lat": 46.634995,
+  "school_lon": -111.953126,
+  "start_lat": 46.6317685,
+  "start_lon": -111.9512888
+ },
+ {
+  "case": 36,
+  "name": "Harbor Springs High School",
+  "city": "HARBOR SPGS",
+  "state": "MI",
+  "school_lat": 45.432206,
+  "school_lon": -84.986084,
+  "start_lat": 45.4383688,
+  "start_lon": -84.9827139
+ },
+ {
+  "case": 37,
+  "name": "SOMERSET ACADEMY KENDALL",
+  "city": "MIAMI",
+  "state": "FL",
+  "school_lat": 25.677981,
+  "school_lon": -80.368512,
+  "start_lat": 25.6799496,
+  "start_lon": -80.3626523
+ },
+ {
+  "case": 38,
+  "name": "Woodland West School",
+  "city": "Harvey",
+  "state": "LA",
+  "school_lat": 29.865177,
+  "school_lon": -90.052858,
+  "start_lat": 29.8592283,
+  "start_lon": -90.0552889
+ },
+ {
+  "case": 39,
+  "name": "Sheridan 7-8",
+  "city": "Sheridan",
+  "state": "MT",
+  "school_lat": 45.455436,
+  "school_lon": -112.192401,
+  "start_lat": 45.4555674,
+  "start_lon": -112.2002041
+ },
+ {
+  "case": 40,
+  "name": "Centennial Lane Elementary",
+  "city": "Ellicott City",
+  "state": "MD",
+  "school_lat": 39.2662,
+  "school_lon": -76.8616,
+  "start_lat": 39.273154,
+  "start_lon": -76.8602044
+ },
+ {
+  "case": 41,
+  "name": "Lebanon High School",
+  "city": "Lebanon",
+  "state": "OH",
+  "school_lat": 39.4639,
+  "school_lon": -84.1812,
+  "start_lat": 39.4676905,
+  "start_lon": -84.1830063
+ },
+ {
+  "case": 42,
+  "name": "West Preston School",
+  "city": "Arthurdale",
+  "state": "WV",
+  "school_lat": 39.496549,
+  "school_lon": -79.811525,
+  "start_lat": 39.502049,
+  "start_lon": -79.8165269
+ },
+ {
+  "case": 43,
+  "name": "Teofilo Mendoza",
+  "city": "San Diego",
+  "state": "CA",
+  "school_lat": 32.577413,
+  "school_lon": -117.089496,
+  "start_lat": 32.5720632,
+  "start_lon": -117.0867043
+ },
+ {
+  "case": 44,
+  "name": "KELLYVILLE UPPER ES",
+  "city": "Kellyville",
+  "state": "OK",
+  "school_lat": 35.94092,
+  "school_lon": -96.212105,
+  "start_lat": 35.9358606,
+  "start_lon": -96.2067197
+ },
+ {
+  "case": 45,
+  "name": "Oakwood Elementary",
+  "city": "Glen Burnie",
+  "state": "MD",
+  "school_lat": 39.1443,
+  "school_lon": -76.628,
+  "start_lat": 39.1469313,
+  "start_lon": -76.6215534
+ },
+ {
+  "case": 46,
+  "name": "ENDERLIN AREA ELEMENTARY SCHOOL",
+  "city": "Enderlin",
+  "state": "ND",
+  "school_lat": 46.621569,
+  "school_lon": -97.603,
+  "start_lat": 46.6175424,
+  "start_lon": -97.596234
+ },
+ {
+  "case": 47,
+  "name": "ATWATER ELEMENTARY",
+  "city": "NORTH PORT",
+  "state": "FL",
+  "school_lat": 27.06369,
+  "school_lon": -82.108163,
+  "start_lat": 27.0596539,
+  "start_lon": -82.1085972
+ },
+ {
+  "case": 48,
+  "name": "EXPLORE ACADEMY - RIO RANCHO",
+  "city": "RIO RANCHO",
+  "state": "NM",
+  "school_lat": 35.276328,
+  "school_lon": -106.612043,
+  "start_lat": 35.2701151,
+  "start_lon": -106.613934
+ },
+ {
+  "case": 49,
+  "name": "ALFRED L. RENNER ELEM.",
+  "city": "KANSAS CITY",
+  "state": "MO",
+  "school_lat": 39.244467,
+  "school_lon": -94.665836,
+  "start_lat": 39.2391467,
+  "start_lon": -94.6640202
+ },
+ {
+  "case": 50,
+  "name": "London Elementary School",
+  "city": "Walnut Cove",
+  "state": "NC",
+  "school_lat": 36.3001,
+  "school_lon": -80.1463,
+  "start_lat": 36.2966399,
+  "start_lon": -80.1535344
+ },
+ {
+  "case": 51,
+  "name": "Francis H Sheckler El Sch",
+  "city": "Catasauqua",
+  "state": "PA",
+  "school_lat": 40.656,
+  "school_lon": -75.4578,
+  "start_lat": 40.656082,
+  "start_lon": -75.4663901
+ },
+ {
+  "case": 52,
+  "name": "Savanna High",
+  "city": "Anaheim",
+  "state": "CA",
+  "school_lat": 33.8346,
+  "school_lon": -117.9704,
+  "start_lat": 33.8381381,
+  "start_lon": -117.9776851
+ },
+ {
+  "case": 53,
+  "name": "Tantasqua Regional Sr High",
+  "city": "Fiskdale",
+  "state": "MA",
+  "school_lat": 42.160419,
+  "school_lon": -72.131885,
+  "start_lat": 42.166034,
+  "start_lon": -72.126741
+ },
+ {
+  "case": 54,
+  "name": "Riverview Middle",
+  "city": "Barron",
+  "state": "WI",
+  "school_lat": 45.404551,
+  "school_lon": -91.860531,
+  "start_lat": 45.4098317,
+  "start_lon": -91.856585
+ },
+ {
+  "case": 55,
+  "name": "Lind-Ritzville High School",
+  "city": "Ritzville",
+  "state": "WA",
+  "school_lat": 47.126087,
+  "school_lon": -118.368355,
+  "start_lat": 47.1212294,
+  "start_lon": -118.371151
+ },
+ {
+  "case": 56,
+  "name": "DeltaSchoolcraft Area Center",
+  "city": "ESCANABA",
+  "state": "MI",
+  "school_lat": 45.742123,
+  "school_lon": -87.084052,
+  "start_lat": 45.7477278,
+  "start_lon": -87.090199
+ },
+ {
+  "case": 57,
+  "name": "Collins Elementary School",
+  "city": "HOUGHTON LAKE",
+  "state": "MI",
+  "school_lat": 44.297297,
+  "school_lon": -84.729361,
+  "start_lat": 44.3007511,
+  "start_lon": -84.7306114
+ },
+ {
+  "case": 58,
+  "name": "BRONX DEBATE ACADEMY",
+  "city": "BRONX",
+  "state": "NY",
+  "school_lat": 40.83872,
+  "school_lon": -73.921397,
+  "start_lat": 40.8502366,
+  "start_lon": -73.9312418
+ },
+ {
+  "case": 59,
+  "name": "Journey",
+  "city": "CIRCLE PINES",
+  "state": "MN",
+  "school_lat": 45.155394,
+  "school_lon": -93.146714,
+  "start_lat": 45.1538245,
+  "start_lon": -93.1564949
+ },
+ {
+  "case": 60,
+  "name": "Nederland Middle-Senior High School",
+  "city": "NEDERLAND",
+  "state": "CO",
+  "school_lat": 39.9528,
+  "school_lon": -105.5251,
+  "start_lat": 39.9524719,
+  "start_lon": -105.5340788
+ }
+]

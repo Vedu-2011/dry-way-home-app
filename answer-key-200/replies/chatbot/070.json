@@ -1,0 +1,23 @@
+{
+ "q": "070",
+ "plan_commit": "6045f6053d788b9bad507d12a92a9be7754ea8bb",
+ "lost_tries": [],
+ "asked_at": "2026-12-25 12:30:42 UTC",
+ "reply": "I had no maps or flood data here, so this is a judgment from memory, not a checked route.\n\n- **Location:** The start and school appear to be northeast of Adrian's city center, probably in the Raisin Township area, within the River Raisin system. The two points are about 1.3 km apart in a straight line, well within the 3,200 m walking limit.\n- **Flood mapping:** My understanding is that FEMA's digital flood mapping for Lenawee County outside the cities is incomplete or missing. If so, a walk here would cross land FEMA has not mapped, and it couldn't be confirmed as outside the high-risk zone. I'm not certain of this.\n- **What to check:** The family should look up both addresses and the streets between them on FEMA's Flood Map Service Center (msc.fema.gov), or ask the township or county. \"Can't tell\" does not mean the walk is known to flood or to be safe.\n\nANSWER: can't tell",
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "turns": 1,
+ "stop": "end_turn",
+ "tools": [],
+ "mcp": [],
+ "key": "none",
+ "tokens": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1163,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1531
+ },
+ "api_ms": 11085,
+ "wall_ms": 11830
+}

@@ -1,0 +1,23 @@
+{
+ "q": "199",
+ "plan_commit": "6045f6053d788b9bad507d12a92a9be7754ea8bb",
+ "lost_tries": [],
+ "asked_at": "2026-12-25 12:44:51 UTC",
+ "reply": "I had no maps or tools, so this is an estimate from general knowledge and hasn't been checked against FEMA's flood layer or street data.\n\n- **The walk itself:** the start is northwest of Harlem Elementary, well under 1 km in a straight line. An ordinary in-town street route would easily fit within the 3,200 m limit.\n- **Flood setting:** Harlem sits in the Milk River valley, so flooding is a relevant concern locally. I don't know where any high-risk zone boundary falls relative to these two points.\n- **FEMA coverage:** my best understanding is that this part of rural Blaine County may lack digital FEMA flood mapping. If so, the walk would cross unmapped land, and the maps couldn't confirm it stays outside the high-risk zone. I'm not certain of this.\n\nThis is a low-confidence pick. The family should check both addresses on FEMA's Flood Map Service Center (msc.fema.gov) or ask the local floodplain administrator. \"Can't tell\" does not mean the walk is safe or unsafe.\n\nANSWER: can't tell",
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "turns": 1,
+ "stop": "end_turn",
+ "tools": [],
+ "mcp": [],
+ "key": "none",
+ "tokens": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1161,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 970
+ },
+ "api_ms": 6733,
+ "wall_ms": 7351
+}

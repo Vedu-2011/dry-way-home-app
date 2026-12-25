@@ -1,0 +1,4448 @@
+{
+ "seed": 20261225,
+ "ncesReadAt": "2026-12-23T07:42:16+00:00",
+ "frame": 96710,
+ "dropped": {
+  "used before": 1314,
+  "fully virtual": 1223,
+  "closed, inactive or future": 872,
+  "no admin record": 1064,
+  "outside 50 states + DC": 995
+ },
+ "drawn": 486,
+ "states": 46,
+ "schools": [
+  {
+   "case": 1,
+   "group": "plain",
+   "id": "172346002575",
+   "name": "Butterfield Elem School",
+   "city": "Lombard",
+   "state": "IL",
+   "lat": 41.836569,
+   "lon": -88.041712
+  },
+  {
+   "case": 2,
+   "group": "across",
+   "id": "172994003102",
+   "name": "R O W V A Jr and  Sr High School",
+   "city": "Oneida",
+   "state": "IL",
+   "lat": 41.074869,
+   "lon": -90.220891
+  },
+  {
+   "case": 3,
+   "group": "plain",
+   "id": "483999011278",
+   "name": "HIGH POINT EAST",
+   "city": "HOUSTON",
+   "state": "TX",
+   "lat": 29.841007,
+   "lon": -95.185613
+  },
+  {
+   "case": 4,
+   "group": "across",
+   "id": "230550000270",
+   "name": "Ellsworth High School",
+   "city": "Ellsworth",
+   "state": "ME",
+   "lat": 44.556088,
+   "lon": -68.428207
+  },
+  {
+   "case": 5,
+   "group": "plain",
+   "id": "120153002580",
+   "name": "CENTENNIAL ELEMENTARY SCHOOL",
+   "city": "DADE CITY",
+   "state": "FL",
+   "lat": 28.303969,
+   "lon": -82.17941
+  },
+  {
+   "case": 6,
+   "group": "across",
+   "id": "350090000814",
+   "name": "CARLOS F. VIGIL MIDDLE",
+   "city": "ESPANOLA",
+   "state": "NM",
+   "lat": 36.007659,
+   "lon": -106.098776
+  },
+  {
+   "case": 7,
+   "group": "plain",
+   "id": "540015001583",
+   "name": "Brooke Primary School South",
+   "city": "Wellsburg",
+   "state": "WV",
+   "lat": 40.277821,
+   "lon": -80.61009
+  },
+  {
+   "case": 8,
+   "group": "across",
+   "id": "420867000051",
+   "name": "J T Lambert Intermediate Sch",
+   "city": "East Stroudsburg",
+   "state": "PA",
+   "lat": 41.021,
+   "lon": -75.1719
+  },
+  {
+   "case": 9,
+   "group": "plain",
+   "id": "250264000164",
+   "name": "Beverly High",
+   "city": "Beverly",
+   "state": "MA",
+   "lat": 42.564783,
+   "lon": -70.8812
+  },
+  {
+   "case": 10,
+   "group": "across",
+   "id": "401899000901",
+   "name": "MARIETTA MS",
+   "city": "Marietta",
+   "state": "OK",
+   "lat": 33.929221,
+   "lon": -97.124561
+  },
+  {
+   "case": 11,
+   "group": "plain",
+   "id": "483039007579",
+   "name": "BERRY MIDDLE",
+   "city": "MESQUITE",
+   "state": "TX",
+   "lat": 32.740553,
+   "lon": -96.566127
+  },
+  {
+   "case": 12,
+   "group": "across",
+   "id": "261980005637",
+   "name": "Jefferson Middle School",
+   "city": "MONROE",
+   "state": "MI",
+   "lat": 41.954,
+   "lon": -83.3124
+  },
+  {
+   "case": 13,
+   "group": "plain",
+   "id": "220003000019",
+   "name": "Rayne High School",
+   "city": "Rayne",
+   "state": "LA",
+   "lat": 30.247821,
+   "lon": -92.266294
+  },
+  {
+   "case": 14,
+   "group": "across",
+   "id": "191347000814",
+   "name": "Hampton-Dumont Middle School",
+   "city": "Hampton",
+   "state": "IA",
+   "lat": 42.751758,
+   "lon": -93.198502
+  },
+  {
+   "case": 15,
+   "group": "plain",
+   "id": "480015808363",
+   "name": "ARLINGTON CLASSICS ACADEMY - ARKANSAS CAMPUS",
+   "city": "ARLINGTON",
+   "state": "TX",
+   "lat": 32.706241,
+   "lon": -97.153413
+  },
+  {
+   "case": 16,
+   "group": "across",
+   "id": "262994007575",
+   "name": "Hugger Elementary School",
+   "city": "ROCHESTER",
+   "state": "MI",
+   "lat": 42.7271,
+   "lon": -83.1283
+  },
+  {
+   "case": 17,
+   "group": "plain",
+   "id": "171857002151",
+   "name": "Hawthorn Elem School North",
+   "city": "Vernon Hills",
+   "state": "IL",
+   "lat": 42.242166,
+   "lon": -87.973769
+  },
+  {
+   "case": 18,
+   "group": "across",
+   "id": "120135001310",
+   "name": "EMMA LOVE HARDEE ELEMENTARY",
+   "city": "FERNANDINA BEACH",
+   "state": "FL",
+   "lat": 30.637702,
+   "lon": -81.452019
+  },
+  {
+   "case": 19,
+   "group": "plain",
+   "id": "421947004711",
+   "name": "Plymouth El Sch",
+   "city": "Plymouth Meeting",
+   "state": "PA",
+   "lat": 40.1154,
+   "lon": -75.2952
+  },
+  {
+   "case": 20,
+   "group": "across",
+   "id": "120153003775",
+   "name": "CHASCO MIDDLE SCHOOL",
+   "city": "PORT RICHEY",
+   "state": "FL",
+   "lat": 28.2795,
+   "lon": -82.686
+  },
+  {
+   "case": 21,
+   "group": "plain",
+   "id": "291539000700",
+   "name": "HURLEY ELEM.",
+   "city": "HURLEY",
+   "state": "MO",
+   "lat": 36.932968,
+   "lon": -93.503575
+  },
+  {
+   "case": 22,
+   "group": "across",
+   "id": "080348000452",
+   "name": "Miller Middle School",
+   "city": "DURANGO",
+   "state": "CO",
+   "lat": 37.2945,
+   "lon": -107.8777
+  },
+  {
+   "case": 23,
+   "group": "plain",
+   "id": "060146814198",
+   "name": "America's Finest Charter",
+   "city": "San Diego",
+   "state": "CA",
+   "lat": 32.712839,
+   "lon": -117.098047
+  },
+  {
+   "case": 24,
+   "group": "across",
+   "id": "120039000472",
+   "name": "NATURAL BRIDGE ELEMENTARY SCHOOL",
+   "city": "NORTH MIAMI",
+   "state": "FL",
+   "lat": 25.905457,
+   "lon": -80.165454
+  },
+  {
+   "case": 25,
+   "group": "plain",
+   "id": "130246001936",
+   "name": "Eastside Elementary School",
+   "city": "Cairo",
+   "state": "GA",
+   "lat": 30.8865,
+   "lon": -84.1844
+  },
+  {
+   "case": 26,
+   "group": "across",
+   "id": "120039004073",
+   "name": "KEYS GATE CHARTER SCHOOL",
+   "city": "HOMESTEAD",
+   "state": "FL",
+   "lat": 25.451325,
+   "lon": -80.435232
+  },
+  {
+   "case": 27,
+   "group": "plain",
+   "id": "263426006975",
+   "name": "Boulan Park Middle School",
+   "city": "TROY",
+   "state": "MI",
+   "lat": 42.5705,
+   "lon": -83.1785
+  },
+  {
+   "case": 28,
+   "group": "across",
+   "id": "063432005566",
+   "name": "Wangenheim Middle",
+   "city": "San Diego",
+   "state": "CA",
+   "lat": 32.90695,
+   "lon": -117.125549
+  },
+  {
+   "case": 29,
+   "group": "plain",
+   "id": "400549002796",
+   "name": "BROKEN ARROW FRESHMAN ACADEMY",
+   "city": "Broken Arrow",
+   "state": "OK",
+   "lat": 36.01638,
+   "lon": -95.790326
+  },
+  {
+   "case": 30,
+   "group": "across",
+   "id": "540060000402",
+   "name": "Hayes Middle School",
+   "city": "Saint Albans",
+   "state": "WV",
+   "lat": 38.373258,
+   "lon": -81.842
+  },
+  {
+   "case": 31,
+   "group": "plain",
+   "id": "483294003661",
+   "name": "WINDCREST EL",
+   "city": "SAN ANTONIO",
+   "state": "TX",
+   "lat": 29.517999,
+   "lon": -98.382756
+  },
+  {
+   "case": 32,
+   "group": "across",
+   "id": "482889008394",
+   "name": "DECKER EL",
+   "city": "AUSTIN",
+   "state": "TX",
+   "lat": 30.311432,
+   "lon": -97.616666
+  },
+  {
+   "case": 33,
+   "group": "plain",
+   "id": "483294003660",
+   "name": "WILSHIRE EL",
+   "city": "SAN ANTONIO",
+   "state": "TX",
+   "lat": 29.487805,
+   "lon": -98.424285
+  },
+  {
+   "case": 34,
+   "group": "across",
+   "id": "250462000623",
+   "name": "Oliver Ames High",
+   "city": "North Easton",
+   "state": "MA",
+   "lat": 42.05522,
+   "lon": -71.111386
+  },
+  {
+   "case": 35,
+   "group": "plain",
+   "id": "401209000565",
+   "name": "FOYIL HS",
+   "city": "Foyil",
+   "state": "OK",
+   "lat": 36.433735,
+   "lon": -95.524926
+  },
+  {
+   "case": 36,
+   "group": "across",
+   "id": "110010000500",
+   "name": "Monument Academy PCS",
+   "city": "Washington",
+   "state": "DC",
+   "lat": 38.89656,
+   "lon": -76.977791
+  },
+  {
+   "case": 37,
+   "group": "plain",
+   "id": "172568004736",
+   "name": "Meredosia-Chambersburg Elem Sch",
+   "city": "Meredosia",
+   "state": "IL",
+   "lat": 39.831555,
+   "lon": -90.554653
+  },
+  {
+   "case": 38,
+   "group": "across",
+   "id": "410702001464",
+   "name": "Bonanza Elementary School",
+   "city": "Bonanza",
+   "state": "OR",
+   "lat": 42.2003,
+   "lon": -121.4063
+  },
+  {
+   "case": 39,
+   "group": "plain",
+   "id": "250936001505",
+   "name": "West Memorial",
+   "city": "Peabody",
+   "state": "MA",
+   "lat": 42.548365,
+   "lon": -71.013732
+  },
+  {
+   "case": 40,
+   "group": "across",
+   "id": "402484001307",
+   "name": "PORUM HS",
+   "city": "Porum",
+   "state": "OK",
+   "lat": 35.361579,
+   "lon": -95.268616
+  },
+  {
+   "case": 41,
+   "group": "plain",
+   "id": "040880001452",
+   "name": "Davis Bilingual Magnet School",
+   "city": "TUCSON",
+   "state": "AZ",
+   "lat": 32.2289,
+   "lon": -110.9792
+  },
+  {
+   "case": 42,
+   "group": "across",
+   "id": "270810000336",
+   "name": "Golden Lake Elementary",
+   "city": "CIRCLE PINES",
+   "state": "MN",
+   "lat": 45.132662,
+   "lon": -93.150155
+  },
+  {
+   "case": 43,
+   "group": "plain",
+   "id": "170002304730",
+   "name": "Treatment & Learning Center-H",
+   "city": "Humboldt",
+   "state": "IL",
+   "lat": 39.6065,
+   "lon": -88.3172
+  },
+  {
+   "case": 44,
+   "group": "across",
+   "id": "120039008908",
+   "name": "ASPIRE PREPARATORY ACADEMY",
+   "city": "MIAMI GARDENS",
+   "state": "FL",
+   "lat": 25.969501,
+   "lon": -80.25806
+  },
+  {
+   "case": 45,
+   "group": "plain",
+   "id": "410759001834",
+   "name": "Mountain View Academy",
+   "city": "Lowell",
+   "state": "OR",
+   "lat": 43.917429,
+   "lon": -122.783737
+  },
+  {
+   "case": 46,
+   "group": "across",
+   "id": "272508003444",
+   "name": "ORONO INTERMEDIATE ELEMENTARY",
+   "city": "LONG LAKE",
+   "state": "MN",
+   "lat": 44.990796,
+   "lon": -93.5956
+  },
+  {
+   "case": 47,
+   "group": "plain",
+   "id": "062922006804",
+   "name": "Elm Street Elementary",
+   "city": "Oxnard",
+   "state": "CA",
+   "lat": 34.182248,
+   "lon": -119.173281
+  },
+  {
+   "case": 48,
+   "group": "across",
+   "id": "317884001739",
+   "name": "WINSIDE ELEMENTARY SCHOOL",
+   "city": "WINSIDE",
+   "state": "NE",
+   "lat": 42.178218,
+   "lon": -97.179535
+  },
+  {
+   "case": 49,
+   "group": "plain",
+   "id": "063531005982",
+   "name": "Gerald P. Carr Intermediate",
+   "city": "Santa Ana",
+   "state": "CA",
+   "lat": 33.726654,
+   "lon": -117.896652
+  },
+  {
+   "case": 50,
+   "group": "across",
+   "id": "210147000297",
+   "name": "Daviess County High School",
+   "city": "Owensboro",
+   "state": "KY",
+   "lat": 37.729814,
+   "lon": -87.084692
+  },
+  {
+   "case": 51,
+   "group": "plain",
+   "id": "210254000539",
+   "name": "Evarts Elementary School",
+   "city": "Evarts",
+   "state": "KY",
+   "lat": 36.868773,
+   "lon": -83.193249
+  },
+  {
+   "case": 52,
+   "group": "across",
+   "id": "360294000066",
+   "name": "PARK AVENUE SCHOOL",
+   "city": "AMITYVILLE",
+   "state": "NY",
+   "lat": 40.676236,
+   "lon": -73.418902
+  },
+  {
+   "case": 53,
+   "group": "plain",
+   "id": "062271002951",
+   "name": "Dearborn Elementary Charter Academy",
+   "city": "Northridge",
+   "state": "CA",
+   "lat": 34.238773,
+   "lon": -118.507534
+  },
+  {
+   "case": 54,
+   "group": "across",
+   "id": "361119000887",
+   "name": "FONDA-FULTONVILLE SENIOR HIGH SCHOOL",
+   "city": "FONDA",
+   "state": "NY",
+   "lat": 42.9592,
+   "lon": -74.3668
+  },
+  {
+   "case": 55,
+   "group": "plain",
+   "id": "470324001397",
+   "name": "Robertsville Middle School",
+   "city": "Oak Ridge",
+   "state": "TN",
+   "lat": 36.012,
+   "lon": -84.2745
+  },
+  {
+   "case": 56,
+   "group": "across",
+   "id": "510342001526",
+   "name": "Russell County Voc.",
+   "city": "Lebanon",
+   "state": "VA",
+   "lat": 36.901289,
+   "lon": -82.056414
+  },
+  {
+   "case": 57,
+   "group": "plain",
+   "id": "510081000302",
+   "name": "Norfolk Highlands Primary",
+   "city": "Chesapeake",
+   "state": "VA",
+   "lat": 36.821537,
+   "lon": -76.234411
+  },
+  {
+   "case": 58,
+   "group": "across",
+   "id": "271422000737",
+   "name": "PRAIRIE VIEW ELEMENTARY",
+   "city": "EDEN PRAIRIE",
+   "state": "MN",
+   "lat": 44.875943,
+   "lon": -93.49704
+  },
+  {
+   "case": 59,
+   "group": "plain",
+   "id": "361263001029",
+   "name": "CRAIG HILL ELEMENTARY SCHOOL",
+   "city": "ROCHESTER",
+   "state": "NY",
+   "lat": 43.2067,
+   "lon": -77.7185
+  },
+  {
+   "case": 60,
+   "group": "across",
+   "id": "510126000518",
+   "name": "Johnson Middle",
+   "city": "Fairfax",
+   "state": "VA",
+   "lat": 38.859763,
+   "lon": -77.327421
+  },
+  {
+   "case": 61,
+   "group": "plain",
+   "id": "390019204716",
+   "name": "Great Western Academy",
+   "city": "Columbus",
+   "state": "OH",
+   "lat": 39.961181,
+   "lon": -83.089643
+  },
+  {
+   "case": 62,
+   "group": "across",
+   "id": "470276000976",
+   "name": "J E Woody Elementary",
+   "city": "Mt Pleasant",
+   "state": "TN",
+   "lat": 35.544051,
+   "lon": -87.205321
+  },
+  {
+   "case": 63,
+   "group": "plain",
+   "id": "250498002573",
+   "name": "Framingham High School",
+   "city": "Framingham",
+   "state": "MA",
+   "lat": 42.31844,
+   "lon": -71.403535
+  },
+  {
+   "case": 64,
+   "group": "across",
+   "id": "360012302743",
+   "name": "PS 232 LINDENWOOD",
+   "city": "HOWARD BEACH",
+   "state": "NY",
+   "lat": 40.6654,
+   "lon": -73.8508
+  },
+  {
+   "case": 65,
+   "group": "plain",
+   "id": "063570007138",
+   "name": "Malibu Elementary",
+   "city": "Malibu",
+   "state": "CA",
+   "lat": 34.0127,
+   "lon": -118.8022
+  },
+  {
+   "case": 66,
+   "group": "across",
+   "id": "450282000753",
+   "name": "Chapin Elementary",
+   "city": "Chapin",
+   "state": "SC",
+   "lat": 34.138299,
+   "lon": -81.344259
+  },
+  {
+   "case": 67,
+   "group": "plain",
+   "id": "170993005787",
+   "name": "Uplift Community High School",
+   "city": "Chicago",
+   "state": "IL",
+   "lat": 41.9659,
+   "lon": -87.6522
+  },
+  {
+   "case": 68,
+   "group": "across",
+   "id": "160264000475",
+   "name": "JEFFERSON ELEMENTARY SCHOOL",
+   "city": "POCATELLO",
+   "state": "ID",
+   "lat": 42.861717,
+   "lon": -112.470029
+  },
+  {
+   "case": 69,
+   "group": "plain",
+   "id": "510339002804",
+   "name": "River Bend Elementary",
+   "city": "Elkton",
+   "state": "VA",
+   "lat": 38.398336,
+   "lon": -78.655973
+  },
+  {
+   "case": 70,
+   "group": "across",
+   "id": "263372006916",
+   "name": "Sutton Early Learning Center",
+   "city": "ADRIAN",
+   "state": "MI",
+   "lat": 41.9492,
+   "lon": -83.9684
+  },
+  {
+   "case": 71,
+   "group": "plain",
+   "id": "130255004212",
+   "name": "Discovery High School",
+   "city": "Lawrenceville",
+   "state": "GA",
+   "lat": 33.955305,
+   "lon": -84.034354
+  },
+  {
+   "case": 72,
+   "group": "across",
+   "id": "341806006062",
+   "name": "Winslow Township Elementary School Five",
+   "city": "BERLIN",
+   "state": "NJ",
+   "lat": 39.7198,
+   "lon": -74.9177
+  },
+  {
+   "case": 73,
+   "group": "plain",
+   "id": "421764010038",
+   "name": "Northern Lebanon El Sch",
+   "city": "Fredericksburg",
+   "state": "PA",
+   "lat": 40.43725,
+   "lon": -76.444258
+  },
+  {
+   "case": 74,
+   "group": "across",
+   "id": "280396000383",
+   "name": "South Delta Middle School",
+   "city": "ANGUILLA",
+   "state": "MS",
+   "lat": 32.973203,
+   "lon": -90.826391
+  },
+  {
+   "case": 75,
+   "group": "plain",
+   "id": "180537000952",
+   "name": "Maple Crest STEM Elementary School",
+   "city": "Kokomo",
+   "state": "IN",
+   "lat": 40.455878,
+   "lon": -86.132342
+  },
+  {
+   "case": 76,
+   "group": "across",
+   "id": "050039801467",
+   "name": "ESTEM JUNIOR HIGH PUBLIC CHARTER SCHOOL",
+   "city": "LITTLE ROCK",
+   "state": "AR",
+   "lat": 34.743171,
+   "lon": -92.257008
+  },
+  {
+   "case": 77,
+   "group": "plain",
+   "id": "010192001542",
+   "name": "Kermit Johnson School",
+   "city": "Pinson",
+   "state": "AL",
+   "lat": 33.747414,
+   "lon": -86.697604
+  },
+  {
+   "case": 78,
+   "group": "across",
+   "id": "550255000282",
+   "name": "Chippewa Falls High",
+   "city": "Chippewa Falls",
+   "state": "WI",
+   "lat": 44.934707,
+   "lon": -91.411018
+  },
+  {
+   "case": 79,
+   "group": "plain",
+   "id": "390447201583",
+   "name": "St. Marys East Primary School",
+   "city": "Saint Marys",
+   "state": "OH",
+   "lat": 40.551845,
+   "lon": -84.381453
+  },
+  {
+   "case": 80,
+   "group": "across",
+   "id": "470318001382",
+   "name": "West End Middle",
+   "city": "Nashville",
+   "state": "TN",
+   "lat": 36.1321,
+   "lon": -86.8242
+  },
+  {
+   "case": 81,
+   "group": "plain",
+   "id": "040001602443",
+   "name": "Center for Academic Success #5 - Sierra Vista K-8",
+   "city": "SIERRA VISTA",
+   "state": "AZ",
+   "lat": 31.558156,
+   "lon": -110.289873
+  },
+  {
+   "case": 82,
+   "group": "across",
+   "id": "270001903537",
+   "name": "MINNEWASKA SECONDARY ALTERNATIVE PG",
+   "city": "GLENWOOD",
+   "state": "MN",
+   "lat": 45.624899,
+   "lon": -95.455288
+  },
+  {
+   "case": 83,
+   "group": "plain",
+   "id": "470303010488",
+   "name": "Kirkwood High",
+   "city": "Clarksville",
+   "state": "TN",
+   "lat": 36.566877,
+   "lon": -87.195155
+  },
+  {
+   "case": 84,
+   "group": "across",
+   "id": "272895004803",
+   "name": "Pine Island High School ALP",
+   "city": "PINE ISLAND",
+   "state": "MN",
+   "lat": 44.201323,
+   "lon": -92.644602
+  },
+  {
+   "case": 85,
+   "group": "plain",
+   "id": "510081000310",
+   "name": "Oscar Smith Middle",
+   "city": "Chesapeake",
+   "state": "VA",
+   "lat": 36.80173,
+   "lon": -76.272693
+  },
+  {
+   "case": 86,
+   "group": "across",
+   "id": "340783002824",
+   "name": "President Barack Obama Elementary School",
+   "city": "JERSEY CITY",
+   "state": "NJ",
+   "lat": 40.7023,
+   "lon": -74.0909
+  },
+  {
+   "case": 87,
+   "group": "plain",
+   "id": "261797000796",
+   "name": "Star Elementary School",
+   "city": "HASTINGS",
+   "state": "MI",
+   "lat": 42.6272,
+   "lon": -85.2733
+  },
+  {
+   "case": 88,
+   "group": "across",
+   "id": "090099000145",
+   "name": "Cromwell High School",
+   "city": "Cromwell",
+   "state": "CT",
+   "lat": 41.615,
+   "lon": -72.66
+  },
+  {
+   "case": 89,
+   "group": "plain",
+   "id": "240006000123",
+   "name": "Severn Elementary",
+   "city": "Severn",
+   "state": "MD",
+   "lat": 39.1379,
+   "lon": -76.6901
+  },
+  {
+   "case": 90,
+   "group": "across",
+   "id": "080441000645",
+   "name": "Prairie Heights Middle School",
+   "city": "EVANS",
+   "state": "CO",
+   "lat": 40.374441,
+   "lon": -104.785632
+  },
+  {
+   "case": 91,
+   "group": "plain",
+   "id": "530585002327",
+   "name": "Seven Oaks Elementary",
+   "city": "Lacey",
+   "state": "WA",
+   "lat": 47.0284,
+   "lon": -122.7716
+  },
+  {
+   "case": 92,
+   "group": "across",
+   "id": "370225000973",
+   "name": "Hawk Eye Elementary",
+   "city": "Red Springs",
+   "state": "NC",
+   "lat": 34.9149,
+   "lon": -79.2648
+  },
+  {
+   "case": 93,
+   "group": "plain",
+   "id": "290306000016",
+   "name": "Alton High",
+   "city": "Alton",
+   "state": "MO",
+   "lat": 36.690806,
+   "lon": -91.399902
+  },
+  {
+   "case": 94,
+   "group": "across",
+   "id": "220051000334",
+   "name": "Mansfield High School",
+   "city": "Mansfield",
+   "state": "LA",
+   "lat": 32.0294,
+   "lon": -93.7191
+  },
+  {
+   "case": 95,
+   "group": "plain",
+   "id": "250309000410",
+   "name": "West Middle School",
+   "city": "Brockton",
+   "state": "MA",
+   "lat": 42.079485,
+   "lon": -71.045091
+  },
+  {
+   "case": 96,
+   "group": "across",
+   "id": "470318000299",
+   "name": "W.A. Bass Alternative Learning Center",
+   "city": "Nashville",
+   "state": "TN",
+   "lat": 36.1546,
+   "lon": -86.8508
+  },
+  {
+   "case": 97,
+   "group": "plain",
+   "id": "390516504092",
+   "name": "Buckeye Career Center",
+   "city": "New Philadelphia",
+   "state": "OH",
+   "lat": 40.4703,
+   "lon": -81.4018
+  },
+  {
+   "case": 98,
+   "group": "across",
+   "id": "050001201538",
+   "name": "RIVERSIDE HIGH SCHOOL",
+   "city": "LAKE CITY",
+   "state": "AR",
+   "lat": 35.820023,
+   "lon": -90.454181
+  },
+  {
+   "case": 99,
+   "group": "plain",
+   "id": "050699001523",
+   "name": "EAST POINTE ELEMENTARY SCHOOL",
+   "city": "GREENWOOD",
+   "state": "AR",
+   "lat": 35.202321,
+   "lon": -94.238102
+  },
+  {
+   "case": 100,
+   "group": "across",
+   "id": "510183002277",
+   "name": "Oak Knoll Middle",
+   "city": "Mechanicsville",
+   "state": "VA",
+   "lat": 37.686044,
+   "lon": -77.383904
+  },
+  {
+   "case": 101,
+   "group": "plain",
+   "id": "150003000252",
+   "name": "Konawaena Middle School",
+   "city": "Kealakekua",
+   "state": "HI",
+   "lat": 19.510069,
+   "lon": -155.914744
+  },
+  {
+   "case": 102,
+   "group": "across",
+   "id": "210573001926",
+   "name": "Lighthouse Academy",
+   "city": "Bowling Green",
+   "state": "KY",
+   "lat": 37.007082,
+   "lon": -86.454933
+  },
+  {
+   "case": 103,
+   "group": "plain",
+   "id": "390490003212",
+   "name": "Twin Valley South Elementary School",
+   "city": "West Alexandria",
+   "state": "OH",
+   "lat": 39.747142,
+   "lon": -84.537148
+  },
+  {
+   "case": 104,
+   "group": "across",
+   "id": "390478803020",
+   "name": "Madison High School",
+   "city": "Madison",
+   "state": "OH",
+   "lat": 41.7897,
+   "lon": -81.0675
+  },
+  {
+   "case": 105,
+   "group": "plain",
+   "id": "360879000666",
+   "name": "DANSVILLE PRIMARY SCHOOL",
+   "city": "DANSVILLE",
+   "state": "NY",
+   "lat": 42.5713,
+   "lon": -77.7045
+  },
+  {
+   "case": 106,
+   "group": "across",
+   "id": "201108000386",
+   "name": "Andale Elem-Middle",
+   "city": "Andale",
+   "state": "KS",
+   "lat": 37.7937,
+   "lon": -97.6319
+  },
+  {
+   "case": 107,
+   "group": "plain",
+   "id": "090381001467",
+   "name": "Barlow Mountain Elementary School",
+   "city": "Ridgefield",
+   "state": "CT",
+   "lat": 41.3236,
+   "lon": -73.5127
+  },
+  {
+   "case": 108,
+   "group": "across",
+   "id": "390490905628",
+   "name": "South Bloomfield Elementary",
+   "city": "South Bloomfield",
+   "state": "OH",
+   "lat": 39.708966,
+   "lon": -82.994787
+  },
+  {
+   "case": 109,
+   "group": "plain",
+   "id": "270034304133",
+   "name": "Paladin Career and Tech High School",
+   "city": "COON RAPIDS",
+   "state": "MN",
+   "lat": 45.156658,
+   "lon": -93.276626
+  },
+  {
+   "case": 110,
+   "group": "across",
+   "id": "450390901613",
+   "name": "Lowcountry Leadership Charter School",
+   "city": "Meggett",
+   "state": "SC",
+   "lat": 32.73435,
+   "lon": -80.222627
+  },
+  {
+   "case": 111,
+   "group": "plain",
+   "id": "051185001391",
+   "name": "DAISY BATES ELEMENTARY SCHOOL",
+   "city": "LITTLE ROCK",
+   "state": "AR",
+   "lat": 34.619714,
+   "lon": -92.266162
+  },
+  {
+   "case": 112,
+   "group": "across",
+   "id": "260483007861",
+   "name": "Career and Alternative Pathways to Education Center",
+   "city": "BENTON HARBOR",
+   "state": "MI",
+   "lat": 42.106286,
+   "lon": -86.445624
+  },
+  {
+   "case": 113,
+   "group": "plain",
+   "id": "411089000149",
+   "name": "Sandy High School",
+   "city": "Sandy",
+   "state": "OR",
+   "lat": 45.406522,
+   "lon": -122.277778
+  },
+  {
+   "case": 114,
+   "group": "across",
+   "id": "530066000144",
+   "name": "West Hills S.T.E.M. Academy",
+   "city": "Bremerton",
+   "state": "WA",
+   "lat": 47.557251,
+   "lon": -122.666876
+  },
+  {
+   "case": 115,
+   "group": "plain",
+   "id": "090033001615",
+   "name": "Global Experience Magnet School",
+   "city": "Bloomfield",
+   "state": "CT",
+   "lat": 41.869722,
+   "lon": -72.734343
+  },
+  {
+   "case": 116,
+   "group": "across",
+   "id": "420240003414",
+   "name": "Stony Creek El Sch",
+   "city": "Blue Bell",
+   "state": "PA",
+   "lat": 40.1654,
+   "lon": -75.3106
+  },
+  {
+   "case": 117,
+   "group": "plain",
+   "id": "410600000989",
+   "name": "East Gresham Elementary School",
+   "city": "Gresham",
+   "state": "OR",
+   "lat": 45.4931,
+   "lon": -122.4207
+  },
+  {
+   "case": 118,
+   "group": "across",
+   "id": "467935000755",
+   "name": "Willow Lake Elementary - 02",
+   "city": "Willow Lake",
+   "state": "SD",
+   "lat": 44.628905,
+   "lon": -97.636953
+  },
+  {
+   "case": 119,
+   "group": "plain",
+   "id": "540126001010",
+   "name": "Elkins Third Ward Elementary School",
+   "city": "Elkins",
+   "state": "WV",
+   "lat": 38.934116,
+   "lon": -79.86658
+  },
+  {
+   "case": 120,
+   "group": "across",
+   "id": "010012001474",
+   "name": "James L Cowart Elementary School",
+   "city": "Athens",
+   "state": "AL",
+   "lat": 34.804388,
+   "lon": -86.993474
+  },
+  {
+   "case": 121,
+   "group": "plain",
+   "id": "290059103363",
+   "name": "KIPP WONDER ACADEMY",
+   "city": "ST. LOUIS",
+   "state": "MO",
+   "lat": 38.585743,
+   "lon": -90.220418
+  },
+  {
+   "case": 122,
+   "group": "across",
+   "id": "193054000832",
+   "name": "Greenview Alternative School",
+   "city": "Waverly",
+   "state": "IA",
+   "lat": 42.72382,
+   "lon": -92.49235
+  },
+  {
+   "case": 123,
+   "group": "plain",
+   "id": "180411000713",
+   "name": "V O Isom Central Elem School",
+   "city": "Greenwood",
+   "state": "IN",
+   "lat": 39.6161,
+   "lon": -86.1056
+  },
+  {
+   "case": 124,
+   "group": "across",
+   "id": "050040201560",
+   "name": "JACKSONVILLE LIGHTHOUSE HIGH SCHOOL",
+   "city": "JACKSONVILLE",
+   "state": "AR",
+   "lat": 34.868155,
+   "lon": -92.108812
+  },
+  {
+   "case": 125,
+   "group": "plain",
+   "id": "370502002005",
+   "name": "Rock Ridge Elementary",
+   "city": "Wilson",
+   "state": "NC",
+   "lat": 35.702,
+   "lon": -78.068
+  },
+  {
+   "case": 126,
+   "group": "across",
+   "id": "361824001644",
+   "name": "CENTRAL SCHOOL",
+   "city": "LARCHMONT",
+   "state": "NY",
+   "lat": 40.938,
+   "lon": -73.7475
+  },
+  {
+   "case": 127,
+   "group": "plain",
+   "id": "461917001101",
+   "name": "Clark Colony Elementary - 05",
+   "city": "Raymond",
+   "state": "SD",
+   "lat": 44.789507,
+   "lon": -97.980135
+  },
+  {
+   "case": 128,
+   "group": "across",
+   "id": "090045000056",
+   "name": "Central High School",
+   "city": "Bridgeport",
+   "state": "CT",
+   "lat": 41.189016,
+   "lon": -73.206395
+  },
+  {
+   "case": 129,
+   "group": "plain",
+   "id": "010177002511",
+   "name": "Ashford Middle School",
+   "city": "Ashford",
+   "state": "AL",
+   "lat": 31.184054,
+   "lon": -85.230289
+  },
+  {
+   "case": 130,
+   "group": "across",
+   "id": "010294001148",
+   "name": "Scottsboro Junior High School",
+   "city": "Scottsboro",
+   "state": "AL",
+   "lat": 34.654503,
+   "lon": -86.040303
+  },
+  {
+   "case": 131,
+   "group": "plain",
+   "id": "317830001689",
+   "name": "WALTHILL ELEMENTARY SCHOOL",
+   "city": "WALTHILL",
+   "state": "NE",
+   "lat": 42.14776,
+   "lon": -96.49421
+  },
+  {
+   "case": 132,
+   "group": "across",
+   "id": "341188002382",
+   "name": "Lincoln School",
+   "city": "NUTLEY",
+   "state": "NJ",
+   "lat": 40.8135,
+   "lon": -74.1707
+  },
+  {
+   "case": 133,
+   "group": "plain",
+   "id": "280219001385",
+   "name": "Bailey APAC Middle School",
+   "city": "Jackson",
+   "state": "MS",
+   "lat": 32.380635,
+   "lon": -90.255265
+  },
+  {
+   "case": 134,
+   "group": "across",
+   "id": "130246001083",
+   "name": "Cairo High School",
+   "city": "Cairo",
+   "state": "GA",
+   "lat": 30.8723,
+   "lon": -84.1999
+  },
+  {
+   "case": 135,
+   "group": "plain",
+   "id": "551092001430",
+   "name": "Oconto Middle",
+   "city": "Oconto",
+   "state": "WI",
+   "lat": 44.89093,
+   "lon": -87.87122
+  },
+  {
+   "case": 136,
+   "group": "across",
+   "id": "410192001432",
+   "name": "Southridge High School",
+   "city": "Beaverton",
+   "state": "OR",
+   "lat": 45.4502,
+   "lon": -122.8076
+  },
+  {
+   "case": 137,
+   "group": "plain",
+   "id": "450336000499",
+   "name": "Burton Pack Elementary",
+   "city": "Columbia",
+   "state": "SC",
+   "lat": 34.044529,
+   "lon": -81.007671
+  },
+  {
+   "case": 138,
+   "group": "across",
+   "id": "250450000605",
+   "name": "Meadow Brook",
+   "city": "East Longmeadow",
+   "state": "MA",
+   "lat": 42.078628,
+   "lon": -72.483693
+  },
+  {
+   "case": 139,
+   "group": "plain",
+   "id": "291548000710",
+   "name": "BRYANT ELEM.",
+   "city": "INDEPENDENCE",
+   "state": "MO",
+   "lat": 39.097826,
+   "lon": -94.426104
+  },
+  {
+   "case": 140,
+   "group": "across",
+   "id": "370219000940",
+   "name": "Northview Middle",
+   "city": "Hickory",
+   "state": "NC",
+   "lat": 35.7673,
+   "lon": -81.3246
+  },
+  {
+   "case": 141,
+   "group": "plain",
+   "id": "080408006330",
+   "name": "Eagleside Elementary School",
+   "city": "FOUNTAIN",
+   "state": "CO",
+   "lat": 38.689976,
+   "lon": -104.679604
+  },
+  {
+   "case": 142,
+   "group": "across",
+   "id": "420486000289",
+   "name": "Camp Hill MS",
+   "city": "Camp Hill",
+   "state": "PA",
+   "lat": 40.2386,
+   "lon": -76.9258
+  },
+  {
+   "case": 143,
+   "group": "plain",
+   "id": "293150002756",
+   "name": "WEBB CITY JR. HIGH",
+   "city": "WEBB CITY",
+   "state": "MO",
+   "lat": 37.145415,
+   "lon": -94.472294
+  },
+  {
+   "case": 144,
+   "group": "across",
+   "id": "551119001487",
+   "name": "Jefferson Elementary",
+   "city": "Oshkosh",
+   "state": "WI",
+   "lat": 44.0091,
+   "lon": -88.5445
+  },
+  {
+   "case": 145,
+   "group": "plain",
+   "id": "340651006029",
+   "name": "William Davies Middle School",
+   "city": "MAYS LANDING",
+   "state": "NJ",
+   "lat": 39.4491,
+   "lon": -74.6778
+  },
+  {
+   "case": 146,
+   "group": "across",
+   "id": "370192002042",
+   "name": "Southwest Guilford High",
+   "city": "High Point",
+   "state": "NC",
+   "lat": 36.0467,
+   "lon": -79.9888
+  },
+  {
+   "case": 147,
+   "group": "plain",
+   "id": "080192001644",
+   "name": "Academy International Elementary School",
+   "city": "COLORADO SPRINGS",
+   "state": "CO",
+   "lat": 38.962663,
+   "lon": -104.765557
+  },
+  {
+   "case": 148,
+   "group": "across",
+   "id": "080555001997",
+   "name": "Welby Community School of the Arts",
+   "city": "DENVER",
+   "state": "CO",
+   "lat": 39.837654,
+   "lon": -104.974589
+  },
+  {
+   "case": 149,
+   "group": "plain",
+   "id": "320006000260",
+   "name": "Eisenberg Dorothy ES",
+   "city": "Las Vegas",
+   "state": "NV",
+   "lat": 36.224721,
+   "lon": -115.264225
+  },
+  {
+   "case": 150,
+   "group": "across",
+   "id": "422355000997",
+   "name": "Towanda Area El Sch",
+   "city": "Towanda",
+   "state": "PA",
+   "lat": 41.7679,
+   "lon": -76.4509
+  },
+  {
+   "case": 151,
+   "group": "plain",
+   "id": "080309000840",
+   "name": "Montezuma-Cortez High School",
+   "city": "CORTEZ",
+   "state": "CO",
+   "lat": 37.344702,
+   "lon": -108.561134
+  },
+  {
+   "case": 152,
+   "group": "across",
+   "id": "210540001301",
+   "name": "Franklin-Simpson High School",
+   "city": "Franklin",
+   "state": "KY",
+   "lat": 36.7157,
+   "lon": -86.5809
+  },
+  {
+   "case": 153,
+   "group": "plain",
+   "id": "210489001219",
+   "name": "Clay City Elementary School",
+   "city": "Clay City",
+   "state": "KY",
+   "lat": 37.863,
+   "lon": -83.9266
+  },
+  {
+   "case": 154,
+   "group": "across",
+   "id": "040019701943",
+   "name": "NAVIT - Snowflake High School",
+   "city": "Snowflake",
+   "state": "AZ",
+   "lat": 34.506962,
+   "lon": -110.082748
+  },
+  {
+   "case": 155,
+   "group": "plain",
+   "id": "340225000581",
+   "name": "Geraldyn O Foster Early Childhood Center",
+   "city": "BRIDGETON",
+   "state": "NJ",
+   "lat": 39.4236,
+   "lon": -75.2151
+  },
+  {
+   "case": 156,
+   "group": "across",
+   "id": "540162000679",
+   "name": "Franklin Elementary Center",
+   "city": "Parkersburg",
+   "state": "WV",
+   "lat": 39.243641,
+   "lon": -81.554667
+  },
+  {
+   "case": 157,
+   "group": "plain",
+   "id": "191470000891",
+   "name": "Horace Mann Elementary School",
+   "city": "Iowa City",
+   "state": "IA",
+   "lat": 41.667479,
+   "lon": -91.52606
+  },
+  {
+   "case": 158,
+   "group": "across",
+   "id": "350111000304",
+   "name": "GALLUP MIDDLE",
+   "city": "GALLUP",
+   "state": "NM",
+   "lat": 35.521514,
+   "lon": -108.732857
+  },
+  {
+   "case": 159,
+   "group": "plain",
+   "id": "470014802465",
+   "name": "Journey East Academy",
+   "city": "Memphis",
+   "state": "TN",
+   "lat": 35.050611,
+   "lon": -89.834246
+  },
+  {
+   "case": 160,
+   "group": "across",
+   "id": "192706001587",
+   "name": "Springville Secondary School",
+   "city": "Springville",
+   "state": "IA",
+   "lat": 42.055513,
+   "lon": -91.445102
+  },
+  {
+   "case": 161,
+   "group": "plain",
+   "id": "180120000193",
+   "name": "Carmel High School",
+   "city": "Carmel",
+   "state": "IN",
+   "lat": 39.9797,
+   "lon": -86.1199
+  },
+  {
+   "case": 162,
+   "group": "across",
+   "id": "010183000671",
+   "name": "Woodville High School",
+   "city": "Woodville",
+   "state": "AL",
+   "lat": 34.623114,
+   "lon": -86.272267
+  },
+  {
+   "case": 163,
+   "group": "plain",
+   "id": "180021702703",
+   "name": "The Hope Academy - Inc.",
+   "city": "Indianapolis",
+   "state": "IN",
+   "lat": 39.708976,
+   "lon": -86.140813
+  },
+  {
+   "case": 164,
+   "group": "across",
+   "id": "230850000061",
+   "name": "Mt Desert Island High School",
+   "city": "Bar Harbor",
+   "state": "ME",
+   "lat": 44.372372,
+   "lon": -68.301006
+  },
+  {
+   "case": 165,
+   "group": "plain",
+   "id": "350225000519",
+   "name": "PARKVIEW EARLY LITERACY CENTER",
+   "city": "ROSWELL",
+   "state": "NM",
+   "lat": 33.389803,
+   "lon": -104.548073
+  },
+  {
+   "case": 166,
+   "group": "across",
+   "id": "551188003404",
+   "name": "Plum City Middle School",
+   "city": "Plum City",
+   "state": "WI",
+   "lat": 44.636375,
+   "lon": -92.192106
+  },
+  {
+   "case": 167,
+   "group": "plain",
+   "id": "330483000743",
+   "name": "Milford Early Education Experiences",
+   "city": "Milford",
+   "state": "NH",
+   "lat": 42.826326,
+   "lon": -71.693825
+  },
+  {
+   "case": 168,
+   "group": "across",
+   "id": "130378002141",
+   "name": "Morgan County Elementary School",
+   "city": "Madison",
+   "state": "GA",
+   "lat": 33.5944,
+   "lon": -83.4467
+  },
+  {
+   "case": 169,
+   "group": "plain",
+   "id": "530600000909",
+   "name": "Oakville High School",
+   "city": "OAKVILLE",
+   "state": "WA",
+   "lat": 46.841324,
+   "lon": -123.240785
+  },
+  {
+   "case": 170,
+   "group": "across",
+   "id": "460393200102",
+   "name": "Sanborn Central Middle School - 02",
+   "city": "Forestburg",
+   "state": "SD",
+   "lat": 44.02104,
+   "lon": -98.114994
+  },
+  {
+   "case": 171,
+   "group": "plain",
+   "id": "292607001520",
+   "name": "LAUREL HILLS ELEM.",
+   "city": "RAYTOWN",
+   "state": "MO",
+   "lat": 39.025161,
+   "lon": -94.475856
+  },
+  {
+   "case": 172,
+   "group": "across",
+   "id": "040753002966",
+   "name": "Santa Cruz Center for Success",
+   "city": "ELOY",
+   "state": "AZ",
+   "lat": 32.75926,
+   "lon": -111.555596
+  },
+  {
+   "case": 173,
+   "group": "plain",
+   "id": "010001200123",
+   "name": "Boaz Middle School",
+   "city": "Boaz",
+   "state": "AL",
+   "lat": 34.213512,
+   "lon": -86.161369
+  },
+  {
+   "case": 174,
+   "group": "across",
+   "id": "130567002447",
+   "name": "Tesnatee Gap Elementary (Old White Co. Intermediate)",
+   "city": "Cleveland",
+   "state": "GA",
+   "lat": 34.6115,
+   "lon": -83.7961
+  },
+  {
+   "case": 175,
+   "group": "plain",
+   "id": "020018000106",
+   "name": "Romig Middle School",
+   "city": "Anchorage",
+   "state": "AK",
+   "lat": 61.19828,
+   "lon": -149.914896
+  },
+  {
+   "case": 176,
+   "group": "across",
+   "id": "240027010501",
+   "name": "Daniel of St. Thomas Jenifer Elementary School",
+   "city": "Waldorf",
+   "state": "MD",
+   "lat": 38.6339,
+   "lon": -76.9278
+  },
+  {
+   "case": 177,
+   "group": "plain",
+   "id": "540075000590",
+   "name": "Central Elementary School",
+   "city": "Moundsville",
+   "state": "WV",
+   "lat": 39.918121,
+   "lon": -80.744636
+  },
+  {
+   "case": 178,
+   "group": "across",
+   "id": "180915002212",
+   "name": "Willowcreek Middle School",
+   "city": "Portage",
+   "state": "IN",
+   "lat": 41.5772,
+   "lon": -87.1842
+  },
+  {
+   "case": 179,
+   "group": "plain",
+   "id": "040035902292",
+   "name": "Challenger Basic School",
+   "city": "GILBERT",
+   "state": "AZ",
+   "lat": 33.3743,
+   "lon": -111.7388
+  },
+  {
+   "case": 180,
+   "group": "across",
+   "id": "280354001070",
+   "name": "PEARL RIVER CENTRAL HIGH SCHOOL",
+   "city": "CARRIERE",
+   "state": "MS",
+   "lat": 30.625005,
+   "lon": -89.653994
+  },
+  {
+   "case": 181,
+   "group": "plain",
+   "id": "220201001487",
+   "name": "Winnfield High School",
+   "city": "Winnfield",
+   "state": "LA",
+   "lat": 31.946667,
+   "lon": -92.655173
+  },
+  {
+   "case": 182,
+   "group": "across",
+   "id": "370162000687",
+   "name": "W P Grier Middle School",
+   "city": "Gastonia",
+   "state": "NC",
+   "lat": 35.2535,
+   "lon": -81.1548
+  },
+  {
+   "case": 183,
+   "group": "plain",
+   "id": "401671000779",
+   "name": "KONAWA ES",
+   "city": "Konawa",
+   "state": "OK",
+   "lat": 34.956926,
+   "lon": -96.761925
+  },
+  {
+   "case": 184,
+   "group": "across",
+   "id": "210120001624",
+   "name": "Phoenix Academy",
+   "city": "Winchester",
+   "state": "KY",
+   "lat": 37.97728,
+   "lon": -84.194347
+  },
+  {
+   "case": 185,
+   "group": "plain",
+   "id": "180291000380",
+   "name": "Thomas A Edison Jr-Sr HS",
+   "city": "Lake Station",
+   "state": "IN",
+   "lat": 41.5771,
+   "lon": -87.245
+  },
+  {
+   "case": 186,
+   "group": "across",
+   "id": "200582000732",
+   "name": "Ellinwood  Middle School",
+   "city": "Ellinwood",
+   "state": "KS",
+   "lat": 38.3562,
+   "lon": -98.5783
+  },
+  {
+   "case": 187,
+   "group": "plain",
+   "id": "402940001547",
+   "name": "TALIHINA HS",
+   "city": "Talihina",
+   "state": "OK",
+   "lat": 34.7559,
+   "lon": -95.0422
+  },
+  {
+   "case": 188,
+   "group": "across",
+   "id": "240009000205",
+   "name": "Francis Scott Key Elementary/Middle",
+   "city": "Baltimore",
+   "state": "MD",
+   "lat": 39.2681,
+   "lon": -76.5945
+  },
+  {
+   "case": 189,
+   "group": "plain",
+   "id": "200345001232",
+   "name": "Adams Elem",
+   "city": "Arkansas City",
+   "state": "KS",
+   "lat": 37.0756,
+   "lon": -97.0518
+  },
+  {
+   "case": 190,
+   "group": "across",
+   "id": "310002401648",
+   "name": "SUTHERLAND HIGH SCHOOL",
+   "city": "SUTHERLAND",
+   "state": "NE",
+   "lat": 41.159992,
+   "lon": -101.125848
+  },
+  {
+   "case": 191,
+   "group": "plain",
+   "id": "050261000032",
+   "name": "ATKINS ELEMENTARY SCHOOL",
+   "city": "ATKINS",
+   "state": "AR",
+   "lat": 35.245708,
+   "lon": -92.94434
+  },
+  {
+   "case": 192,
+   "group": "across",
+   "id": "160180000437",
+   "name": "MOUNTAINVIEW ALTERNATIVE HIGH SCHOOL",
+   "city": "RATHDRUM",
+   "state": "ID",
+   "lat": 47.812656,
+   "lon": -116.893505
+  },
+  {
+   "case": 193,
+   "group": "plain",
+   "id": "341611000864",
+   "name": "Tenafly High School",
+   "city": "TENAFLY",
+   "state": "NJ",
+   "lat": 40.933,
+   "lon": -73.9662
+  },
+  {
+   "case": 194,
+   "group": "across",
+   "id": "410474000553",
+   "name": "Spring Creek Elementary School",
+   "city": "Eugene",
+   "state": "OR",
+   "lat": 44.114767,
+   "lon": -123.144179
+  },
+  {
+   "case": 195,
+   "group": "plain",
+   "id": "201071001795",
+   "name": "Meadowlark Elementary",
+   "city": "Pittsburg",
+   "state": "KS",
+   "lat": 37.4244,
+   "lon": -94.6763
+  },
+  {
+   "case": 196,
+   "group": "across",
+   "id": "317312001198",
+   "name": "LOUP COUNTY HIGH SCHOOL",
+   "city": "TAYLOR",
+   "state": "NE",
+   "lat": 41.767837,
+   "lon": -99.384136
+  },
+  {
+   "case": 197,
+   "group": "plain",
+   "id": "440090000248",
+   "name": "William D'Abate Elem. School",
+   "city": "Providence",
+   "state": "RI",
+   "lat": 41.821706,
+   "lon": -71.446638
+  },
+  {
+   "case": 198,
+   "group": "across",
+   "id": "130454002622",
+   "name": "Social Circle Primary School",
+   "city": "Social Circle",
+   "state": "GA",
+   "lat": 33.659699,
+   "lon": -83.711412
+  },
+  {
+   "case": 199,
+   "group": "plain",
+   "id": "301339500399",
+   "name": "Harlem Elementary School",
+   "city": "Harlem",
+   "state": "MT",
+   "lat": 48.530424,
+   "lon": -108.78854
+  },
+  {
+   "case": 200,
+   "group": "across",
+   "id": "540162101200",
+   "name": "WV Schools for the Deaf & the Blind",
+   "city": "Romney",
+   "state": "WV",
+   "lat": 39.341941,
+   "lon": -78.75231
+  }
+ ],
+ "log": [
+  [
+   "410708000485",
+   "OR",
+   "no zone within 800 m"
+  ],
+  [
+   "291640003322",
+   "MO",
+   "no zone within 800 m"
+  ],
+  [
+   "350183000466",
+   "NM",
+   "no zone within 800 m"
+  ],
+  [
+   "172346002575",
+   "IL",
+   "kept"
+  ],
+  [
+   "172994003102",
+   "IL",
+   "kept"
+  ],
+  [
+   "483999011278",
+   "TX",
+   "kept"
+  ],
+  [
+   "230550000270",
+   "ME",
+   "kept"
+  ],
+  [
+   "320009000348",
+   "NV",
+   "no zone within 800 m"
+  ],
+  [
+   "120153002580",
+   "FL",
+   "kept"
+  ],
+  [
+   "500750000296",
+   "VT",
+   "no zone within 800 m"
+  ],
+  [
+   "350090000814",
+   "NM",
+   "kept"
+  ],
+  [
+   "540015001583",
+   "WV",
+   "kept"
+  ],
+  [
+   "420867000051",
+   "PA",
+   "kept"
+  ],
+  [
+   "560142000049",
+   "WY",
+   "no zone within 800 m"
+  ],
+  [
+   "170019506807",
+   "IL",
+   "no zone within 800 m"
+  ],
+  [
+   "060239313947",
+   "CA",
+   "no zone within 800 m"
+  ],
+  [
+   "250264000164",
+   "MA",
+   "kept"
+  ],
+  [
+   "401899000901",
+   "OK",
+   "kept"
+  ],
+  [
+   "483039007579",
+   "TX",
+   "kept"
+  ],
+  [
+   "261980005637",
+   "MI",
+   "kept"
+  ],
+  [
+   "250366002571",
+   "MA",
+   "no zone within 800 m"
+  ],
+  [
+   "220003000019",
+   "LA",
+   "kept"
+  ],
+  [
+   "191347000814",
+   "IA",
+   "kept"
+  ],
+  [
+   "480015808363",
+   "TX",
+   "kept"
+  ],
+  [
+   "390465702593",
+   "OH",
+   "no zone within 800 m"
+  ],
+  [
+   "262994007575",
+   "MI",
+   "kept"
+  ],
+  [
+   "171857002151",
+   "IL",
+   "kept"
+  ],
+  [
+   "174396606921",
+   "IL",
+   "no zone within 800 m"
+  ],
+  [
+   "120135001310",
+   "FL",
+   "kept"
+  ],
+  [
+   "362673004940",
+   "NY",
+   "no zone within 800 m"
+  ],
+  [
+   "421947004711",
+   "PA",
+   "kept"
+  ],
+  [
+   "120153003775",
+   "FL",
+   "kept"
+  ],
+  [
+   "201131000943",
+   "KS",
+   "no zone within 800 m"
+  ],
+  [
+   "063384005290",
+   "CA",
+   "no zone within 800 m"
+  ],
+  [
+   "291539000700",
+   "MO",
+   "kept"
+  ],
+  [
+   "080348000452",
+   "CO",
+   "kept"
+  ],
+  [
+   "060146814198",
+   "CA",
+   "kept"
+  ],
+  [
+   "120039000472",
+   "FL",
+   "kept"
+  ],
+  [
+   "063375005203",
+   "CA",
+   "no zone within 800 m"
+  ],
+  [
+   "130246001936",
+   "GA",
+   "kept"
+  ],
+  [
+   "470276000970",
+   "TN",
+   "no zone within 800 m"
+  ],
+  [
+   "120039004073",
+   "FL",
+   "kept"
+  ],
+  [
+   "263426006975",
+   "MI",
+   "kept"
+  ],
+  [
+   "063432005566",
+   "CA",
+   "kept"
+  ],
+  [
+   "400549002796",
+   "OK",
+   "kept"
+  ],
+  [
+   "540060000402",
+   "WV",
+   "kept"
+  ],
+  [
+   "530354003373",
+   "WA",
+   "no zone within 800 m"
+  ],
+  [
+   "483294003661",
+   "TX",
+   "kept"
+  ],
+  [
+   "482889008394",
+   "TX",
+   "kept"
+  ],
+  [
+   "317284002458",
+   "NE",
+   "no zone within 800 m"
+  ],
+  [
+   "271807002695",
+   "MN",
+   "no zone within 800 m"
+  ],
+  [
+   "483294003660",
+   "TX",
+   "kept"
+  ],
+  [
+   "250462000623",
+   "MA",
+   "kept"
+  ],
+  [
+   "401209000565",
+   "OK",
+   "kept"
+  ],
+  [
+   "061581012452",
+   "CA",
+   "no zone within 800 m"
+  ],
+  [
+   "390506104007",
+   "OH",
+   "no zone within 800 m"
+  ],
+  [
+   "110010000500",
+   "DC",
+   "kept"
+  ],
+  [
+   "240060001232",
+   "MD",
+   "no zone within 800 m"
+  ],
+  [
+   "172568004736",
+   "IL",
+   "kept"
+  ],
+  [
+   "410702001464",
+   "OR",
+   "kept"
+  ],
+  [
+   "250936001505",
+   "MA",
+   "kept"
+  ],
+  [
+   "402484001307",
+   "OK",
+   "kept"
+  ],
+  [
+   "040880001452",
+   "AZ",
+   "kept"
+  ],
+  [
+   "050039001674",
+   "AR",
+   "no zone within 800 m"
+  ],
+  [
+   "341101004420",
+   "NJ",
+   "no zone within 800 m"
+  ],
+  [
+   "174396306391",
+   "IL",
+   "no zone within 800 m"
+  ],
+  [
+   "270810000336",
+   "MN",
+   "kept"
+  ],
+  [
+   "170002304730",
+   "IL",
+   "kept"
+  ],
+  [
+   "120039008908",
+   "FL",
+   "kept"
+  ],
+  [
+   "410759001834",
+   "OR",
+   "kept"
+  ],
+  [
+   "272508003444",
+   "MN",
+   "kept"
+  ],
+  [
+   "171638004805",
+   "IL",
+   "no zone within 800 m"
+  ],
+  [
+   "120081004083",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "040429000341",
+   "AZ",
+   "no zone within 800 m"
+  ],
+  [
+   "062922006804",
+   "CA",
+   "kept"
+  ],
+  [
+   "270444000313",
+   "MN",
+   "no zone within 800 m"
+  ],
+  [
+   "317884001739",
+   "NE",
+   "kept"
+  ],
+  [
+   "063531005982",
+   "CA",
+   "kept"
+  ],
+  [
+   "090144000237",
+   "CT",
+   "no zone within 800 m"
+  ],
+  [
+   "482001013307",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "120087004086",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "481591001156",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "210147000297",
+   "KY",
+   "kept"
+  ],
+  [
+   "210254000539",
+   "KY",
+   "kept"
+  ],
+  [
+   "482739003082",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "061527013812",
+   "CA",
+   "no zone within 800 m"
+  ],
+  [
+   "480771000085",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "360294000066",
+   "NY",
+   "kept"
+  ],
+  [
+   "530771001161",
+   "WA",
+   "no zone within 800 m"
+  ],
+  [
+   "062271002951",
+   "CA",
+   "kept"
+  ],
+  [
+   "361119000887",
+   "NY",
+   "kept"
+  ],
+  [
+   "120087003178",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "421899005294",
+   "PA",
+   "no zone within 800 m"
+  ],
+  [
+   "470324001397",
+   "TN",
+   "kept"
+  ],
+  [
+   "510342001526",
+   "VA",
+   "kept"
+  ],
+  [
+   "530354003674",
+   "WA",
+   "no zone within 800 m"
+  ],
+  [
+   "510081000302",
+   "VA",
+   "kept"
+  ],
+  [
+   "271422000737",
+   "MN",
+   "kept"
+  ],
+  [
+   "481800001584",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "530648003470",
+   "WA",
+   "no zone within 800 m"
+  ],
+  [
+   "482499005514",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "361263001029",
+   "NY",
+   "kept"
+  ],
+  [
+   "510126000518",
+   "VA",
+   "kept"
+  ],
+  [
+   "130438001552",
+   "GA",
+   "no zone within 800 m"
+  ],
+  [
+   "390019204716",
+   "OH",
+   "kept"
+  ],
+  [
+   "060717000656",
+   "CA",
+   "no zone within 800 m"
+  ],
+  [
+   "470276000976",
+   "TN",
+   "kept"
+  ],
+  [
+   "250498002573",
+   "MA",
+   "kept"
+  ],
+  [
+   "360012302743",
+   "NY",
+   "kept"
+  ],
+  [
+   "270942000381",
+   "MN",
+   "no zone within 800 m"
+  ],
+  [
+   "063570007138",
+   "CA",
+   "kept"
+  ],
+  [
+   "063315005133",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "341098004406",
+   "NJ",
+   "no zone within 800 m"
+  ],
+  [
+   "450282000753",
+   "SC",
+   "kept"
+  ],
+  [
+   "170993005787",
+   "IL",
+   "kept"
+  ],
+  [
+   "160264000475",
+   "ID",
+   "kept"
+  ],
+  [
+   "069102907174",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "380003800132",
+   "ND",
+   "no zone within 800 m"
+  ],
+  [
+   "510339002804",
+   "VA",
+   "kept"
+  ],
+  [
+   "263372006916",
+   "MI",
+   "kept"
+  ],
+  [
+   "060002809501",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "270387002556",
+   "MN",
+   "no zone within 800 m"
+  ],
+  [
+   "062961004579",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "170993000658",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "130255004212",
+   "GA",
+   "kept"
+  ],
+  [
+   "170993000694",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "170940005404",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "173708003814",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "341806006062",
+   "NJ",
+   "kept"
+  ],
+  [
+   "421764010038",
+   "PA",
+   "kept"
+  ],
+  [
+   "280396000383",
+   "MS",
+   "kept"
+  ],
+  [
+   "180537000952",
+   "IN",
+   "kept"
+  ],
+  [
+   "050039801467",
+   "AR",
+   "kept"
+  ],
+  [
+   "010192001542",
+   "AL",
+   "kept"
+  ],
+  [
+   "550255000282",
+   "WI",
+   "kept"
+  ],
+  [
+   "390447201583",
+   "OH",
+   "kept"
+  ],
+  [
+   "530141000256",
+   "WA",
+   "no zone within 800 m"
+  ],
+  [
+   "450258001634",
+   "SC",
+   "no zone within 800 m"
+  ],
+  [
+   "063900004016",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "530480003569",
+   "WA",
+   "no zone within 800 m"
+  ],
+  [
+   "470318001382",
+   "TN",
+   "kept"
+  ],
+  [
+   "040001602443",
+   "AZ",
+   "kept"
+  ],
+  [
+   "270001903537",
+   "MN",
+   "kept"
+  ],
+  [
+   "360001201092",
+   "NY",
+   "no zone within 800 m"
+  ],
+  [
+   "470303010488",
+   "TN",
+   "kept"
+  ],
+  [
+   "272895004803",
+   "MN",
+   "kept"
+  ],
+  [
+   "530030003744",
+   "WA",
+   "no zone within 800 m"
+  ],
+  [
+   "482730006138",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "060001714643",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "510081000310",
+   "VA",
+   "kept"
+  ],
+  [
+   "251323002253",
+   "MA",
+   "no zone within 800 m"
+  ],
+  [
+   "400582000217",
+   "OK",
+   "no zone within 800 m"
+  ],
+  [
+   "172729002892",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "261644005341",
+   "MI",
+   "no zone within 800 m"
+  ],
+  [
+   "530744001114",
+   "WA",
+   "no zone within 800 m"
+  ],
+  [
+   "340783002824",
+   "NJ",
+   "kept"
+  ],
+  [
+   "263045001580",
+   "MI",
+   "no zone within 800 m"
+  ],
+  [
+   "261797000796",
+   "MI",
+   "kept"
+  ],
+  [
+   "090099000145",
+   "CT",
+   "kept"
+  ],
+  [
+   "062271003252",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "240006000123",
+   "MD",
+   "kept"
+  ],
+  [
+   "062334014058",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "080441000645",
+   "CO",
+   "kept"
+  ],
+  [
+   "190654000235",
+   "IA",
+   "no zone within 800 m"
+  ],
+  [
+   "530585002327",
+   "WA",
+   "kept"
+  ],
+  [
+   "411004001079",
+   "OR",
+   "no zone within 800 m"
+  ],
+  [
+   "370225000973",
+   "NC",
+   "kept"
+  ],
+  [
+   "062361003578",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "274227002202",
+   "MN",
+   "no zone within 800 m"
+  ],
+  [
+   "040423000656",
+   "AZ",
+   "no zone within 800 m"
+  ],
+  [
+   "481281000775",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "481908001779",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "210033002335",
+   "KY",
+   "no zone within 800 m"
+  ],
+  [
+   "290306000016",
+   "MO",
+   "kept"
+  ],
+  [
+   "220051000334",
+   "LA",
+   "kept"
+  ],
+  [
+   "250309000410",
+   "MA",
+   "kept"
+  ],
+  [
+   "120039000469",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "484496023207",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "470318000299",
+   "TN",
+   "kept"
+  ],
+  [
+   "271023005337",
+   "MN",
+   "no zone within 800 m"
+  ],
+  [
+   "390476303584",
+   "OH",
+   "no zone within 800 m"
+  ],
+  [
+   "390516504092",
+   "OH",
+   "kept"
+  ],
+  [
+   "050001201538",
+   "AR",
+   "kept"
+  ],
+  [
+   "050699001523",
+   "AR",
+   "kept"
+  ],
+  [
+   "510183002277",
+   "VA",
+   "kept"
+  ],
+  [
+   "231433000695",
+   "ME",
+   "no zone within 800 m"
+  ],
+  [
+   "361920001740",
+   "NY",
+   "no zone within 800 m"
+  ],
+  [
+   "370009000033",
+   "NC",
+   "no zone within 800 m"
+  ],
+  [
+   "120171003269",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "302316000677",
+   "MT",
+   "no zone within 800 m"
+  ],
+  [
+   "150003000252",
+   "HI",
+   "kept"
+  ],
+  [
+   "360585006650",
+   "NY",
+   "no zone within 800 m"
+  ],
+  [
+   "062628003926",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "160234001185",
+   "ID",
+   "no zone within 800 m"
+  ],
+  [
+   "062450003666",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "210573001926",
+   "KY",
+   "kept"
+  ],
+  [
+   "510087000353",
+   "VA",
+   "state already has 6"
+  ],
+  [
+   "390490003212",
+   "OH",
+   "kept"
+  ],
+  [
+   "510069002489",
+   "VA",
+   "state already has 6"
+  ],
+  [
+   "390478803020",
+   "OH",
+   "kept"
+  ],
+  [
+   "360879000666",
+   "NY",
+   "kept"
+  ],
+  [
+   "201108000386",
+   "KS",
+   "kept"
+  ],
+  [
+   "090381001467",
+   "CT",
+   "kept"
+  ],
+  [
+   "484392004985",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "510384001682",
+   "VA",
+   "state already has 6"
+  ],
+  [
+   "481671001433",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "173108005189",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "551626002103",
+   "WI",
+   "no zone within 800 m"
+  ],
+  [
+   "064116014400",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "362496006325",
+   "NY",
+   "no zone within 800 m"
+  ],
+  [
+   "390490905628",
+   "OH",
+   "kept"
+  ],
+  [
+   "270034304133",
+   "MN",
+   "kept"
+  ],
+  [
+   "490003000706",
+   "UT",
+   "no zone within 800 m"
+  ],
+  [
+   "450390901613",
+   "SC",
+   "kept"
+  ],
+  [
+   "051185001391",
+   "AR",
+   "kept"
+  ],
+  [
+   "360759004680",
+   "NY",
+   "no zone within 800 m"
+  ],
+  [
+   "279135302494",
+   "MN",
+   "state already has 6"
+  ],
+  [
+   "069103509045",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "480001010804",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "260483007861",
+   "MI",
+   "kept"
+  ],
+  [
+   "362601003585",
+   "NY",
+   "no zone within 800 m"
+  ],
+  [
+   "390440300991",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "120015000096",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "061005001090",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "411089000149",
+   "OR",
+   "kept"
+  ],
+  [
+   "120192002010",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "530066000144",
+   "WA",
+   "kept"
+  ],
+  [
+   "090033001615",
+   "CT",
+   "kept"
+  ],
+  [
+   "420240003414",
+   "PA",
+   "kept"
+  ],
+  [
+   "410600000989",
+   "OR",
+   "kept"
+  ],
+  [
+   "467935000755",
+   "SD",
+   "kept"
+  ],
+  [
+   "064143010225",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "510217402230",
+   "VA",
+   "state already has 6"
+  ],
+  [
+   "060190710522",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "483873004394",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "540126001010",
+   "WV",
+   "kept"
+  ],
+  [
+   "301290000350",
+   "MT",
+   "no zone within 800 m"
+  ],
+  [
+   "010012001474",
+   "AL",
+   "kept"
+  ],
+  [
+   "290059103363",
+   "MO",
+   "kept"
+  ],
+  [
+   "193054000832",
+   "IA",
+   "kept"
+  ],
+  [
+   "180411000713",
+   "IN",
+   "kept"
+  ],
+  [
+   "062271008510",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "050040201560",
+   "AR",
+   "kept"
+  ],
+  [
+   "260417004090",
+   "MI",
+   "state already has 6"
+  ],
+  [
+   "370502002005",
+   "NC",
+   "kept"
+  ],
+  [
+   "361824001644",
+   "NY",
+   "kept"
+  ],
+  [
+   "170139206563",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "064320007016",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "062271003218",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "461917001101",
+   "SD",
+   "kept"
+  ],
+  [
+   "360012302728",
+   "NY",
+   "state already has 6"
+  ],
+  [
+   "060248614377",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "090045000056",
+   "CT",
+   "kept"
+  ],
+  [
+   "120105004105",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "062271003238",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "010177002511",
+   "AL",
+   "kept"
+  ],
+  [
+   "010294001148",
+   "AL",
+   "kept"
+  ],
+  [
+   "063066009177",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "060285004440",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "481623001205",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "317830001689",
+   "NE",
+   "kept"
+  ],
+  [
+   "341188002382",
+   "NJ",
+   "kept"
+  ],
+  [
+   "171590001899",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "280219001385",
+   "MS",
+   "kept"
+  ],
+  [
+   "170015206728",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "130246001083",
+   "GA",
+   "kept"
+  ],
+  [
+   "551092001430",
+   "WI",
+   "kept"
+  ],
+  [
+   "120051002602",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "481386000872",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "120051003704",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "410192001432",
+   "OR",
+   "kept"
+  ],
+  [
+   "450336000499",
+   "SC",
+   "kept"
+  ],
+  [
+   "270018301738",
+   "MN",
+   "state already has 6"
+  ],
+  [
+   "250450000605",
+   "MA",
+   "kept"
+  ],
+  [
+   "470258002665",
+   "TN",
+   "no zone within 800 m"
+  ],
+  [
+   "480828005844",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "550960002853",
+   "WI",
+   "no zone within 800 m"
+  ],
+  [
+   "390469602714",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "291548000710",
+   "MO",
+   "kept"
+  ],
+  [
+   "370219000940",
+   "NC",
+   "kept"
+  ],
+  [
+   "080408006330",
+   "CO",
+   "kept"
+  ],
+  [
+   "270576000214",
+   "MN",
+   "state already has 6"
+  ],
+  [
+   "271503000766",
+   "MN",
+   "state already has 6"
+  ],
+  [
+   "420486000289",
+   "PA",
+   "kept"
+  ],
+  [
+   "293150002756",
+   "MO",
+   "kept"
+  ],
+  [
+   "040625000511",
+   "AZ",
+   "no zone within 800 m"
+  ],
+  [
+   "120039007487",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "010138000499",
+   "AL",
+   "no zone within 800 m"
+  ],
+  [
+   "481023000490",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "480813000160",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "120018002593",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "262496001591",
+   "MI",
+   "state already has 6"
+  ],
+  [
+   "390455402272",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "551119001487",
+   "WI",
+   "kept"
+  ],
+  [
+   "170002906337",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "170025506851",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "450183000336",
+   "SC",
+   "no zone within 800 m"
+  ],
+  [
+   "170993002042",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "261254004964",
+   "MI",
+   "state already has 6"
+  ],
+  [
+   "470399001646",
+   "TN",
+   "no zone within 800 m"
+  ],
+  [
+   "062637003946",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "340651006029",
+   "NJ",
+   "kept"
+  ],
+  [
+   "481828001655",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "390461105186",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "370192002042",
+   "NC",
+   "kept"
+  ],
+  [
+   "080480001746",
+   "CO",
+   "no zone within 800 m"
+  ],
+  [
+   "061455010209",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "390438400813",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "361251001016",
+   "NY",
+   "state already has 6"
+  ],
+  [
+   "510105001959",
+   "VA",
+   "state already has 6"
+  ],
+  [
+   "360000904668",
+   "NY",
+   "state already has 6"
+  ],
+  [
+   "362268003188",
+   "NY",
+   "state already has 6"
+  ],
+  [
+   "268088001588",
+   "MI",
+   "state already has 6"
+  ],
+  [
+   "483486006599",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "080192001644",
+   "CO",
+   "kept"
+  ],
+  [
+   "080555001997",
+   "CO",
+   "kept"
+  ],
+  [
+   "063441005654",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "390445201431",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "320006000260",
+   "NV",
+   "kept"
+  ],
+  [
+   "020070000589",
+   "AK",
+   "no zone within 800 m"
+  ],
+  [
+   "090144000239",
+   "CT",
+   "no zone within 800 m"
+  ],
+  [
+   "590015000151",
+   "NM",
+   "no zone within 800 m"
+  ],
+  [
+   "390469604348",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "292763001020",
+   "MO",
+   "no zone within 800 m"
+  ],
+  [
+   "422355000997",
+   "PA",
+   "kept"
+  ],
+  [
+   "510339002163",
+   "VA",
+   "state already has 6"
+  ],
+  [
+   "050714000433",
+   "AR",
+   "no zone within 800 m"
+  ],
+  [
+   "080309000840",
+   "CO",
+   "kept"
+  ],
+  [
+   "210540001301",
+   "KY",
+   "kept"
+  ],
+  [
+   "290531002835",
+   "MO",
+   "no zone within 800 m"
+  ],
+  [
+   "390481200966",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "210489001219",
+   "KY",
+   "kept"
+  ],
+  [
+   "261632000511",
+   "MI",
+   "state already has 6"
+  ],
+  [
+   "040019701943",
+   "AZ",
+   "kept"
+  ],
+  [
+   "360585006593",
+   "NY",
+   "state already has 6"
+  ],
+  [
+   "530771002716",
+   "WA",
+   "no zone within 800 m"
+  ],
+  [
+   "340225000581",
+   "NJ",
+   "kept"
+  ],
+  [
+   "540162000679",
+   "WV",
+   "kept"
+  ],
+  [
+   "483510012675",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "063417013699",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "191470000891",
+   "IA",
+   "kept"
+  ],
+  [
+   "260110304816",
+   "MI",
+   "state already has 6"
+  ],
+  [
+   "481623014139",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "350111000304",
+   "NM",
+   "kept"
+  ],
+  [
+   "470014802465",
+   "TN",
+   "kept"
+  ],
+  [
+   "510364002134",
+   "VA",
+   "state already has 6"
+  ],
+  [
+   "270735000981",
+   "MN",
+   "state already has 6"
+  ],
+  [
+   "390478003000",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "192706001587",
+   "IA",
+   "kept"
+  ],
+  [
+   "180120000193",
+   "IN",
+   "kept"
+  ],
+  [
+   "510366002465",
+   "VA",
+   "state already has 6"
+  ],
+  [
+   "262856006407",
+   "MI",
+   "state already has 6"
+  ],
+  [
+   "390451304307",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "390482603177",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "010183000671",
+   "AL",
+   "kept"
+  ],
+  [
+   "180021702703",
+   "IN",
+   "kept"
+  ],
+  [
+   "290417000041",
+   "MO",
+   "no zone within 800 m"
+  ],
+  [
+   "230850000061",
+   "ME",
+   "kept"
+  ],
+  [
+   "080264006155",
+   "CO",
+   "state already has 6"
+  ],
+  [
+   "270035805055",
+   "MN",
+   "state already has 6"
+  ],
+  [
+   "120003008516",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "350225000519",
+   "NM",
+   "kept"
+  ],
+  [
+   "273384012714",
+   "MN",
+   "state already has 6"
+  ],
+  [
+   "551188003404",
+   "WI",
+   "kept"
+  ],
+  [
+   "481512021408",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "050948000595",
+   "AR",
+   "no zone within 800 m"
+  ],
+  [
+   "330483000743",
+   "NH",
+   "kept"
+  ],
+  [
+   "421917000928",
+   "PA",
+   "state already has 6"
+  ],
+  [
+   "390437510917",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "130378002141",
+   "GA",
+   "kept"
+  ],
+  [
+   "530600000909",
+   "WA",
+   "kept"
+  ],
+  [
+   "173546003699",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "540162001142",
+   "WV",
+   "no zone within 800 m"
+  ],
+  [
+   "460393200102",
+   "SD",
+   "kept"
+  ],
+  [
+   "292607001520",
+   "MO",
+   "kept"
+  ],
+  [
+   "080690001176",
+   "CO",
+   "state already has 6"
+  ],
+  [
+   "482001008484",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "510384001696",
+   "VA",
+   "state already has 6"
+  ],
+  [
+   "510126002874",
+   "VA",
+   "state already has 6"
+  ],
+  [
+   "250498000721",
+   "MA",
+   "state already has 6"
+  ],
+  [
+   "483312003718",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "069115014715",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "482060001018",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "291645002862",
+   "MO",
+   "state already has 6"
+  ],
+  [
+   "160066000610",
+   "ID",
+   "no zone within 800 m"
+  ],
+  [
+   "120153007326",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "064023006652",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "040753002966",
+   "AZ",
+   "kept"
+  ],
+  [
+   "240006000083",
+   "MD",
+   "no zone within 800 m"
+  ],
+  [
+   "292783002304",
+   "MO",
+   "state already has 6"
+  ],
+  [
+   "450000401226",
+   "SC",
+   "no zone within 800 m"
+  ],
+  [
+   "484372013638",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "250053602714",
+   "MA",
+   "state already has 6"
+  ],
+  [
+   "173252003380",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "481623001276",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "422220002284",
+   "PA",
+   "state already has 6"
+  ],
+  [
+   "420333006896",
+   "PA",
+   "state already has 6"
+  ],
+  [
+   "010001200123",
+   "AL",
+   "kept"
+  ],
+  [
+   "421917006022",
+   "PA",
+   "state already has 6"
+  ],
+  [
+   "130567002447",
+   "GA",
+   "kept"
+  ],
+  [
+   "270046805434",
+   "MN",
+   "state already has 6"
+  ],
+  [
+   "020018000106",
+   "AK",
+   "kept"
+  ],
+  [
+   "240027010501",
+   "MD",
+   "kept"
+  ],
+  [
+   "280354000686",
+   "MS",
+   "no zone within 800 m"
+  ],
+  [
+   "540075000590",
+   "WV",
+   "kept"
+  ],
+  [
+   "250633000919",
+   "MA",
+   "state already has 6"
+  ],
+  [
+   "390465005506",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "460005201358",
+   "SD",
+   "no zone within 800 m"
+  ],
+  [
+   "180915002212",
+   "IN",
+   "kept"
+  ],
+  [
+   "040035902292",
+   "AZ",
+   "kept"
+  ],
+  [
+   "483486006159",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "171366001661",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "510117000417",
+   "VA",
+   "state already has 6"
+  ],
+  [
+   "280354001070",
+   "MS",
+   "kept"
+  ],
+  [
+   "220201001487",
+   "LA",
+   "kept"
+  ],
+  [
+   "390440901026",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "422497006865",
+   "PA",
+   "state already has 6"
+  ],
+  [
+   "370162000687",
+   "NC",
+   "kept"
+  ],
+  [
+   "261962008691",
+   "MI",
+   "state already has 6"
+  ],
+  [
+   "220048000325",
+   "LA",
+   "no zone within 800 m"
+  ],
+  [
+   "483045003427",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "170804006232",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "120108010675",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "060186612324",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "220144001142",
+   "LA",
+   "no zone within 800 m"
+  ],
+  [
+   "483216003568",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "362322003250",
+   "NY",
+   "state already has 6"
+  ],
+  [
+   "350150001063",
+   "NM",
+   "no zone within 800 m"
+  ],
+  [
+   "420615006236",
+   "PA",
+   "state already has 6"
+  ],
+  [
+   "401671000779",
+   "OK",
+   "kept"
+  ],
+  [
+   "061419010801",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "510384001983",
+   "VA",
+   "state already has 6"
+  ],
+  [
+   "120018007555",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "350108001125",
+   "NM",
+   "no zone within 800 m"
+  ],
+  [
+   "470222000755",
+   "TN",
+   "state already has 6"
+  ],
+  [
+   "210120001624",
+   "KY",
+   "kept"
+  ],
+  [
+   "180291000380",
+   "IN",
+   "kept"
+  ],
+  [
+   "551341001761",
+   "WI",
+   "no zone within 800 m"
+  ],
+  [
+   "200582000732",
+   "KS",
+   "kept"
+  ],
+  [
+   "262802006380",
+   "MI",
+   "state already has 6"
+  ],
+  [
+   "391000202888",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "402940001547",
+   "OK",
+   "kept"
+  ],
+  [
+   "484443006184",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "428011007052",
+   "PA",
+   "state already has 6"
+  ],
+  [
+   "240009000205",
+   "MD",
+   "kept"
+  ],
+  [
+   "200345001232",
+   "KS",
+   "kept"
+  ],
+  [
+   "551467001917",
+   "WI",
+   "no zone within 800 m"
+  ],
+  [
+   "410402000358",
+   "OR",
+   "no zone within 800 m"
+  ],
+  [
+   "470174002653",
+   "TN",
+   "state already has 6"
+  ],
+  [
+   "063444014702",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "300870000249",
+   "MT",
+   "no zone within 800 m"
+  ],
+  [
+   "390448401333",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "390506904030",
+   "OH",
+   "state already has 6"
+  ],
+  [
+   "310002401648",
+   "NE",
+   "kept"
+  ],
+  [
+   "130156000771",
+   "GA",
+   "no zone within 800 m"
+  ],
+  [
+   "530732001101",
+   "WA",
+   "no zone within 800 m"
+  ],
+  [
+   "480010513356",
+   "TX",
+   "state already has 6"
+  ],
+  [
+   "173996004013",
+   "IL",
+   "state already has 6"
+  ],
+  [
+   "363192000448",
+   "NY",
+   "state already has 6"
+  ],
+  [
+   "160225000397",
+   "ID",
+   "no zone within 800 m"
+  ],
+  [
+   "050261000032",
+   "AR",
+   "kept"
+  ],
+  [
+   "061077001191",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "160180000437",
+   "ID",
+   "kept"
+  ],
+  [
+   "341611000864",
+   "NJ",
+   "kept"
+  ],
+  [
+   "080690001175",
+   "CO",
+   "state already has 6"
+  ],
+  [
+   "260010009009",
+   "MI",
+   "state already has 6"
+  ],
+  [
+   "340000700578",
+   "NJ",
+   "state already has 6"
+  ],
+  [
+   "410474000553",
+   "OR",
+   "kept"
+  ],
+  [
+   "201071001795",
+   "KS",
+   "kept"
+  ],
+  [
+   "062637003935",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "362247003161",
+   "NY",
+   "state already has 6"
+  ],
+  [
+   "361263001032",
+   "NY",
+   "state already has 6"
+  ],
+  [
+   "360015105908",
+   "NY",
+   "state already has 6"
+  ],
+  [
+   "280225000431",
+   "MS",
+   "no zone within 800 m"
+  ],
+  [
+   "120018000202",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "274236005417",
+   "MN",
+   "state already has 6"
+  ],
+  [
+   "317312001198",
+   "NE",
+   "kept"
+  ],
+  [
+   "063699003955",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "440090000248",
+   "RI",
+   "kept"
+  ],
+  [
+   "010063000278",
+   "AL",
+   "state already has 6"
+  ],
+  [
+   "120105001090",
+   "FL",
+   "state already has 6"
+  ],
+  [
+   "080480001283",
+   "CO",
+   "state already has 6"
+  ],
+  [
+   "130454002622",
+   "GA",
+   "kept"
+  ],
+  [
+   "301339500399",
+   "MT",
+   "kept"
+  ],
+  [
+   "061518001911",
+   "CA",
+   "state already has 6"
+  ],
+  [
+   "540162101200",
+   "WV",
+   "kept"
+  ]
+ ]
+}

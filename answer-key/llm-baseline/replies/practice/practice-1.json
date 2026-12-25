@@ -1,0 +1,22 @@
+{
+ "q": "practice-1",
+ "lost_tries": [],
+ "asked_at": "2026-12-25 08:18:52 UTC",
+ "reply": "I think there is most likely a walk that avoids the high-risk zone. This comes from my knowledge of the area, not from checking FEMA's flood layer or a street map.\n\n- **Distance:** the start is about 560 m northwest of the school point in a straight line, so a street walk should be well within the 3,200 m limit.\n- **Flood risk:** the main flood source nearby is Cherry Creek. As I recall, its high-risk zone here stays fairly close to the creek channel, and the surrounding city streets are mapped and outside it.\n- **Main uncertainty:** I'm not sure exactly where the creek runs relative to these two points. If the walk has to cross it, a bridge over the high-risk zone could count as touching the zone on the map, which would change the answer.\n\nThe family should check the actual route on FEMA's Flood Map Service Center before relying on this.\n\nANSWER: dry way found",
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "turns": 1,
+ "stop": "end_turn",
+ "tools": [],
+ "mcp": [],
+ "key": "none",
+ "tokens": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1168,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1049
+ },
+ "api_ms": 7400,
+ "wall_ms": 8338
+}

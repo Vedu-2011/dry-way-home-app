@@ -1,0 +1,23 @@
+{
+ "q": "176",
+ "plan_commit": "6045f6053d788b9bad507d12a92a9be7754ea8bb",
+ "lost_tries": [],
+ "asked_at": "2026-12-25 12:42:30 UTC",
+ "reply": "I think there is a dry walk, but this comes from general knowledge of the area. I haven't checked it against FEMA's flood maps or a street map.\n\n- **Distance:** The start is about 700 m south of the school in a straight line, slightly to the west. That leaves plenty of room under the 3,200 m limit, even with an indirect route.\n- **Setting:** This part of Waldorf is a developed, mostly upland suburban area. FEMA's high-risk zones around Waldorf tend to follow stream corridors such as Mattawoman Creek, its tributaries and the Zekiah Swamp drainage.\n- **Route:** I don't know of a high-risk zone that would cut the start off from the school, so a route on neighborhood streets or paths is the most likely case. I can't confirm the specific streets or rule out a small mapped stream between the two points.\n\nBefore the child walks it, the family should look up both addresses and the route on the FEMA Flood Map Service Center (msc.fema.gov).\n\nANSWER: dry way found",
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "turns": 1,
+ "stop": "end_turn",
+ "tools": [],
+ "mcp": [],
+ "key": "none",
+ "tokens": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 1174,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 646
+ },
+ "api_ms": 4953,
+ "wall_ms": 5659
+}

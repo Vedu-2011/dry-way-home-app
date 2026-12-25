@@ -1,0 +1,542 @@
+[
+ {
+  "case": 1,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 2,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 3,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 4,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "can't tell",
+  "app_again": "can't tell"
+ },
+ {
+  "case": 5,
+  "settled": true,
+  "group": "plain",
+  "key": "no dry way found on this map",
+  "chatbot": "no dry way found on this map",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 6,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "no dry way found on this map",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 7,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 8,
+  "settled": false,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 9,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 10,
+  "settled": true,
+  "group": "across",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 11,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 12,
+  "settled": true,
+  "group": "across",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 13,
+  "settled": true,
+  "group": "plain",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 14,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": null,
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 15,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": null,
+  "app_again": "dry way found"
+ },
+ {
+  "case": 16,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 17,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 18,
+  "settled": true,
+  "group": "across",
+  "key": "can't tell",
+  "chatbot": "dry way found",
+  "app_first": "can't tell",
+  "app_again": "can't tell"
+ },
+ {
+  "case": 19,
+  "settled": false,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "can't tell",
+  "app_again": "can't tell"
+ },
+ {
+  "case": 20,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 21,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": null,
+  "app_again": "dry way found"
+ },
+ {
+  "case": 22,
+  "settled": true,
+  "group": "across",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 23,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 24,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 25,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": null,
+  "app_again": "dry way found"
+ },
+ {
+  "case": 26,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": null,
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 27,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 28,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": null,
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 29,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 30,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "no dry way found on this map",
+  "app_first": "can't tell",
+  "app_again": "can't tell"
+ },
+ {
+  "case": 31,
+  "settled": true,
+  "group": "plain",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 32,
+  "settled": false,
+  "group": "across",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 33,
+  "settled": false,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 34,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 35,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 36,
+  "settled": true,
+  "group": "across",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 37,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 38,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 39,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 40,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 41,
+  "settled": false,
+  "group": "plain",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 42,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 43,
+  "settled": false,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 44,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": null,
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 45,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 46,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 47,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 48,
+  "settled": true,
+  "group": "across",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 49,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 50,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 51,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 52,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "dry way found",
+  "app_first": "no dry way found on this map",
+  "app_again": "no dry way found on this map"
+ },
+ {
+  "case": 53,
+  "settled": true,
+  "group": "plain",
+  "key": "can't tell",
+  "chatbot": "dry way found",
+  "app_first": "can't tell",
+  "app_again": "can't tell"
+ },
+ {
+  "case": 54,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "no dry way found on this map",
+  "app_first": "can't tell",
+  "app_again": "can't tell"
+ },
+ {
+  "case": 55,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "can't tell",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 56,
+  "settled": true,
+  "group": "across",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 57,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "can't tell",
+  "app_first": "dry way found",
+  "app_again": "dry way found"
+ },
+ {
+  "case": 58,
+  "settled": true,
+  "group": "across",
+  "key": "no dry way found on this map",
+  "chatbot": "no dry way found on this map",
+  "app_first": "can't tell",
+  "app_again": "can't tell"
+ },
+ {
+  "case": 59,
+  "settled": true,
+  "group": "plain",
+  "key": "dry way found",
+  "chatbot": "dry way found",
+  "app_first": null,
+  "app_again": "dry way found"
+ },
+ {
+  "case": 60,
+  "settled": false,
+  "group": "across",
+  "key": "can't tell",
+  "chatbot": "dry way found",
+  "app_first": null,
+  "app_again": "can't tell"
+ }
+]
