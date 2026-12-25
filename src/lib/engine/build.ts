@@ -1,6 +1,6 @@
-import { DRY, HALF, type Area, type Cls, type Edge, type Place, type PlaceKind, type Poly, type Pt, type School, type Way, type WayKind } from "../types";
+import { DRY, HALF, MOST_PLACES, type Area, type Cls, type Edge, type Place, type PlaceKind, type Poly, type Pt, type School, type Way, type WayKind } from "../types";
 import { Flood } from "./classify";
-import { clipRing, dist, lerp, PolyIndex, projector, round1, simplify, simplifyRing } from "./geometry";
+import { clipRing, dist, lerp, PolyIndex, projector, round1, simplify, simplifyRing, spend, within } from "./geometry";
 
 export interface OsmElement {
   type: "way" | "node" | "relation";
@@ -20,6 +20,18 @@ export interface FemaFeature {
 /** A place known only as one point has to be this far from any zone, in meters. */
 const POINT_MARGIN = 25;
 const TOLERANCE = 0.75;
+/** Anyone can edit the street map. An outline with more points than this is not a real library or park, so it is left out. */
+const MOST_POINTS = 20_000;
+
+/**
+ * Most small steps one map may take. The busiest of 42 real schools, in Boca Raton, takes 27 million.
+ * Someone could fill the public street map with shapes that take billions, and nobody else's map would be made meanwhile.
+ */
+const MOST_STEPS = 100_000_000;
+/** Most points in the street data. The busiest of 42 real schools, in New York, has 42,000. */
+const MOST_STREETS = 150_000;
+/** Most pieces of street in the map. The most seen near a real school is 34,000, in Boston. */
+const MOST_PIECES = 60_000;
 
 const STREETS = new Set([
   "residential", "living_street", "unclassified", "tertiary", "tertiary_link", "secondary", "secondary_link",
@@ -74,14 +86,26 @@ export function placeKind(tags: Record<string, string>): PlaceKind | null {
   return tags.leisure === "park" ? "park" : null;
 }
 
-export function buildArea(input: {
+interface Input {
   school: School;
   osm: OsmElement[];
   fema: FemaFeature[];
   osmDate: string | null;
   builtAt: string;
   half?: number;
-}): Area {
+}
+export function buildArea(input: Input): Area {
+  let points = 0;
+  for (const { geometry, members } of input.osm) {
+    points += 1 + (geometry?.length ?? 0);
+    for (const m of members ?? []) points += 1 + (m.geometry?.length ?? 0);
+  }
+  if (points > MOST_STREETS) throw tooBig();
+  return within(MOST_STEPS, () => build(input));
+}
+const tooBig = () => new Error("this map is far bigger than a real one");
+
+function build(input: Input): Area {
   const { school, osm, fema } = input;
   const half = input.half ?? HALF;
   const { toXY } = projector(school.lat, school.lon);
@@ -126,6 +150,7 @@ export function buildArea(input: {
   /** Every bit of the outline is outside, and no zone sits inside it. */
   const allDry = (at: Pt, outlines: Pt[][]) => {
     if (flood.at(at) !== DRY) return false;
+    spend(2 * zoneCorners.length);
     if (!outlines.length) {
       const around = Array.from({ length: 16 }, (_, i): Pt => [at[0] + POINT_MARGIN * Math.cos((i * Math.PI) / 8), at[1] + POINT_MARGIN * Math.sin((i * Math.PI) / 8)]);
       return around.every((p, i) => flood.split(p, around[(i + 1) % 16]).every((x) => x.cls === DRY)) && !zoneCorners.some((z) => dist(z, at) < POINT_MARGIN);
@@ -134,6 +159,8 @@ export function buildArea(input: {
     const shape = new PolyIndex([outlines]);
     return !zoneCorners.some((z) => shape.contains(z));
   };
+  /** Nothing is known past the edge of the map, so a place that reaches over it can't count as outside the zone. */
+  const fits = (outlines: Pt[][]) => outlines.flat().length <= MOST_POINTS && outlines.every((l) => l.every((p) => Math.max(Math.abs(p[0]), Math.abs(p[1])) <= edge + 5));
   const inside = (p: Pt) => Math.abs(p[0]) <= half && Math.abs(p[1]) <= half;
   const addNode = (p: Pt) => nodes.push(round1(p)) - 1;
 
@@ -142,9 +169,9 @@ export function buildArea(input: {
     const kind = placeKind(tags);
     if (kind && tags.name) {
       const outlines = outlinesOf(el);
-      const at = el.lat !== undefined ? toXY(el.lat, el.lon!) : middle(outlines.flat());
-      const self = kind === "school" && (sameSchool(tags.name, school.name) || new PolyIndex([outlines]).contains([0, 0]));
-      if (at && inside(at) && !self && allDry(at, outlines)) places.push({ name: tags.name, kind, at: round1(at) });
+      const at = !fits(outlines) ? null : el.lat !== undefined ? toXY(el.lat, el.lon!) : middle(outlines.flat());
+      const self = () => kind === "school" && (sameSchool(tags.name, school.name) || new PolyIndex([outlines]).contains([0, 0]));
+      if (at && inside(at) && !self() && allDry(at, outlines)) places.push({ name: tags.name, kind, at: round1(at) });
     }
     if (el.type !== "way" || !el.geometry) continue;
     if (tags.waterway || tags.natural === "water") {
@@ -185,7 +212,7 @@ export function buildArea(input: {
       const parts = flood.split(a, b, bridge);
       parts.forEach((part, k) => {
         const to = k === parts.length - 1 ? ids[1] : addNode(lerp(a, b, part.t1));
-        edges.push([from, to, part.cls as Cls, way]);
+        if (edges.push([from, to, part.cls as Cls, way]) > MOST_PIECES) throw tooBig();
         from = to;
       });
     }
@@ -205,8 +232,14 @@ export function buildArea(input: {
     barriers,
     waterLines,
     waterAreas,
-    places: dedupe(places),
+    places: nearest(dedupe(places)),
   };
+}
+
+/** A made-up crowd of places would make the plan page look for a walk to each one, on the family's own phone. */
+function nearest(places: Place[]) {
+  if (places.length <= MOST_PLACES) return places;
+  return places.sort((a, b) => dist(a.at, [0, 0]) - dist(b.at, [0, 0])).slice(0, MOST_PLACES);
 }
 
 function middle(pts: Pt[]): Pt | null {
@@ -231,6 +264,9 @@ function runs(line: Pt[], inside: (p: Pt) => boolean): Pt[][] {
 
 function dedupe(places: Place[]) {
   const out: Place[] = [];
-  for (const p of places) if (!out.some((q) => q.name === p.name && dist(p.at, q.at) < 200)) out.push(p);
+  for (const p of places) {
+    spend(2 * out.length);
+    if (!out.some((q) => q.name === p.name && dist(p.at, q.at) < 200)) out.push(p);
+  }
   return out;
 }

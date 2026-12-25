@@ -5,6 +5,7 @@ import { BRIDGE, UNMAPPED, type Answer, type PlaceKind, type Reason } from "./ty
 /** All words on the site, English and Spanish side by side. */
 const en = {
   methodLink: "How this works",
+  privacyLink: "Privacy",
   myPlan: "My plan",
   otherLang: "Español",
   walkButton: "Show the way around",
@@ -127,6 +128,7 @@ const en = {
   searchUnfinished: "I couldn’t finish this search because the federal school list was slow. Your school may still be on it.",
   searchError: "The federal school list isn’t answering right now. Wait a minute and try again.",
   searchSlow: "Your connection or the federal school list isn’t answering. Try again in a minute.",
+  searchBusy: "Too many searches came from your internet connection at once. Wait a minute and try again.",
   searchLoose: "No school matched every word. These match some of them, so check the city. The federal list may use a different town.",
   searchClose: "No exact match. These names are close to what you typed.",
   searchReady: "These schools are saved on this site, so they open now:",
@@ -139,6 +141,7 @@ const en = {
     schools: "The federal school list isn’t answering right now. Wait a minute and try again.",
     "not-found": "I couldn’t find that school in the federal list. Search for it by name.",
     offline: "I can’t reach the internet. Plans you opened before still work without it.",
+    busy: "Too many maps were asked for from your internet connection. Wait ten minutes, then try again.",
     slow: "Your connection or a map server isn’t answering. I won’t guess without the map. Try again in a minute.",
     unknown: "Something went wrong getting this map. Try again in a minute.",
   },
@@ -181,6 +184,7 @@ const en = {
   spotsOne: "I found no other indoor place whose shortest walk from school stays out of the zone, so pick that one yourself.",
   spotsPick: "I found no indoor place here whose shortest walk from school stays out of the zone, so pick one yourself.",
   spotsNone: "I found no named public place outside the zone on this map. Write one in.",
+  spotsCut: "This map has too many places for me to check them all, so there may be one I missed.",
   suggested: (n: number): string => (n > 1 ? "I filled in two indoor places outside the zone. Change them to yours." : "I filled in one indoor place outside the zone. Change it to yours."),
   askFirst: "Ask the place first if families can wait there.",
   avoid: "Streets with a part in the zone",
@@ -229,6 +233,7 @@ type Copy = typeof en;
 
 const es: Copy = {
   methodLink: "Cómo funciona",
+  privacyLink: "Privacidad",
   myPlan: "Mi plan",
   otherLang: "English",
   walkButton: "Ver el otro camino",
@@ -351,6 +356,7 @@ const es: Copy = {
   searchUnfinished: "No pude terminar esta búsqueda porque la lista federal de escuelas tardó mucho. Es posible que su escuela sí esté en la lista.",
   searchError: "La lista federal de escuelas no responde. Espere un minuto e intente de nuevo.",
   searchSlow: "Su conexión o la lista federal de escuelas no responde. Intente de nuevo en un minuto.",
+  searchBusy: "Llegaron demasiadas búsquedas a la vez desde su conexión a internet. Espere un minuto e intente de nuevo.",
   searchLoose: "Ninguna escuela coincide con todas las palabras. Estas coinciden con algunas, así que revise la ciudad. La lista federal puede usar otra ciudad.",
   searchClose: "Ninguna coincide exactamente. Estos nombres se parecen a lo que escribió.",
   searchReady: "Estas escuelas están guardadas en este sitio y se abren ahora:",
@@ -363,6 +369,7 @@ const es: Copy = {
     schools: "La lista federal de escuelas no responde. Espere un minuto e intente de nuevo.",
     "not-found": "No encontré esa escuela en la lista federal. Búsquela por nombre.",
     offline: "No hay conexión a internet. Los planes que ya abrió sí funcionan sin ella.",
+    busy: "Se pidieron demasiados mapas desde su conexión a internet. Espere diez minutos e intente de nuevo.",
     slow: "Su conexión o un servidor de mapas no responde. No voy a adivinar sin el mapa. Intente de nuevo en un minuto.",
     unknown: "Algo falló al preparar este mapa. Intente de nuevo en un minuto.",
   },
@@ -405,6 +412,7 @@ const es: Copy = {
   spotsOne: "No encontré otro edificio cuyo camino más corto desde la escuela quede fuera de la zona, así que elija ese lugar usted.",
   spotsPick: "No encontré aquí un edificio cuyo camino más corto desde la escuela quede fuera de la zona, así que elija uno usted.",
   spotsNone: "No encontré un lugar público con nombre fuera de la zona en este mapa. Escriba uno.",
+  spotsCut: "Este mapa tiene demasiados lugares para revisarlos todos, así que puede haber alguno que no vi.",
   suggested: (n) => (n > 1 ? "Puse dos edificios fuera de la zona. Cámbielos por los lugares que prefiera." : "Puse un edificio fuera de la zona. Cámbielo por el lugar que prefiera."),
   askFirst: "Pregunte antes si las familias pueden esperar allí.",
   avoid: "Calles con un tramo en la zona",

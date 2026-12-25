@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { placeNote } from "@/lib/copy";
-import { planPlaces, planStreets, suggested } from "@/lib/engine/plan";
+import { planList, planPlaces, planStreets, suggested } from "@/lib/engine/plan";
 import { answer, exampleStart, meetingSpots, prepare } from "@/lib/engine/route";
 import { WET, type Area, type Pt } from "@/lib/types";
 import { rect, street, world } from "./world";
@@ -115,7 +115,8 @@ describe("every ready-made school", () => {
   it.each(files)("%s: no filled-in place whose shortest walk crosses, no used street left out", (f) => {
     const area = JSON.parse(readFileSync(`public/areas/${f}`, "utf8")) as Area;
     const net = prepare(area);
-    const all = planPlaces(net);
+    const { places: all, cut } = planList(net);
+    expect(cut).toBe(false);
     for (const p of suggested(all)) expect(answer(net, p.at).kind, p.name).toBe("usual-dry");
     // The other distance is the walk page's own, and "no walk" is said only when it finds none.
     for (const p of all) {

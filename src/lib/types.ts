@@ -1,5 +1,7 @@
 /** Half the width of the map square around a school, meters. */
 export const HALF = 1600;
+/** Only this many public places are kept on a map, the nearest ones. The most any of 42 real schools has nearby is 251. */
+export const MOST_PLACES = 400;
 
 /** Meters east and north of the school. */
 export type Pt = [number, number];

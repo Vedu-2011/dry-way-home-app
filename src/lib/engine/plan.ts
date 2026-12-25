@@ -1,4 +1,4 @@
-import { BRIDGE, WET, type Answer, type Route } from "../types";
+import { BRIDGE, MOST_PLACES, WET, type Answer, type Route } from "../types";
 import { answer, meetingSpots, streetsToAvoid, type Net, type Spot } from "./route";
 
 export interface PlanPlace extends Spot {
@@ -9,16 +9,21 @@ export interface PlanPlace extends Spot {
 }
 
 const LISTED = 12;
+/** Walks to look for before giving up on one to fill in. In a very big map each one takes longer, so there are fewer. */
+const LOOKS = 150;
+const LOOKS_BIG = 1_200_000; // looks times pieces of street
 /** As many streets as fit on one printed page, unless the walk itself needs more. */
 const SHOWN = 6;
 
 const indoorClear = (p: PlanPlace) => p.clear && p.kind !== "park";
 const openToAll = (p: PlanPlace) => +["library", "community_centre", "townhall"].includes(p.kind);
 
-/** The places a family can pick from, each with its shortest walk. The nearest 12, plus any found further on while the plan still needs one to fill in. */
-export function planPlaces(net: Net): PlanPlace[] {
+/** The places a family can pick from, each with its shortest walk. The nearest 12, plus any found further on while the plan still needs one to fill in. `cut` means there were too many to look at them all. */
+export function planList(net: Net): { places: PlanPlace[]; cut: boolean } {
   const seen = new Set<string>();
   const out: PlanPlace[] = [];
+  let cut = net.area.places.length >= MOST_PLACES;
+  let looks = Math.max(LISTED, Math.min(LOOKS, Math.floor(LOOKS_BIG / net.area.edges.length)));
   for (const s of meetingSpots(net)) {
     if (seen.has(s.name)) continue;
     seen.add(s.name);
@@ -26,14 +31,19 @@ export function planPlaces(net: Net): PlanPlace[] {
     // Past the first 12, only a place that could be filled in is worth a look.
     if (extra && out.filter(indoorClear).length >= 2) break;
     if (extra && s.kind === "park") continue;
+    if (looks-- <= 0) {
+      cut = true;
+      break;
+    }
     // Asked the same way as on the walk page, so both give the same distances.
     const { kind, usual, dry } = answer(net, s.at);
     const clear = kind === "usual-dry";
     const place = { ...s, usual, walk: (clear ? usual : dry)?.length ?? null, clear };
     if (!extra || place.clear) out.push(place);
   }
-  return out;
+  return { places: out, cut };
 }
+export const planPlaces = (net: Net) => planList(net).places;
 
 /** What a first plan may fill in: indoor places whose own shortest walk stays outside the zone. Open-to-all places first, then nearest. */
 export const suggested = (places: PlanPlace[]) => places.filter(indoorClear).sort((a, b) => openToAll(b) - openToAll(a) || a.usual!.length - b.usual!.length);

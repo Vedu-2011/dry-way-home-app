@@ -8,6 +8,18 @@ const fonts = (css: string, at: string) => [...css.matchAll(/url\(["']?([^"')]+\
 /** Goes up when a plan is erased, so a save that is still running stops instead of putting it back. */
 const erased = new Map<string, number>();
 const running = new Map<string, Promise<boolean>>();
+/** Tells this site's other tabs in the same browser, because one of them may be saving the same plan. */
+const tabs = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel("dwh-erased");
+const watchers = new Set<(id: string) => void>();
+if (tabs) tabs.onmessage = (e: MessageEvent<string>) => {
+  watchers.forEach((fn) => fn(e.data));
+  void forgetHere(e.data);
+};
+/** Runs `fn` when another tab erases a plan. */
+export function onErased(fn: (id: string) => void) {
+  watchers.add(fn);
+  return () => void watchers.delete(fn);
+}
 
 /** Save everything the plan needs to open with no internet. True only when all of it is on the device. */
 export function keepOffline(area: Area): Promise<boolean> {
@@ -63,7 +75,11 @@ async function keepAll(area: Area): Promise<boolean> {
   }
 }
 
-export async function forgetOffline(id: string) {
+export function forgetOffline(id: string) {
+  tabs?.postMessage(id);
+  return forgetHere(id);
+}
+async function forgetHere(id: string) {
   erased.set(id, (erased.get(id) ?? 0) + 1);
   if (!("caches" in window)) return;
   const cache = await caches.open(CACHE).catch(() => null);

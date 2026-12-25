@@ -38,13 +38,29 @@ async function patiently<T>(run: (retry: boolean) => Promise<T>): Promise<T> {
   }
 }
 
+/** The biggest real answer so far is under 5 MB. One that never ends must not fill the server's memory. */
+const MOST_BYTES = 40_000_000;
+async function readAll(res: Response): Promise<string> {
+  const words = new TextDecoder();
+  let [text, bytes] = ["", 0];
+  const body = res.body?.getReader();
+  for (let part = await body?.read(); part && !part.done; part = await body!.read()) {
+    if ((bytes += part.value.length) > MOST_BYTES) {
+      body!.cancel().catch(() => {});
+      throw new Error("too big");
+    }
+    text += words.decode(part.value, { stream: true });
+  }
+  return text + words.decode();
+}
+
 async function getJson(source: SourceError["source"], url: string, init: RequestInit & { ms: number }) {
   const { ms, ...rest } = init;
   try {
     const res = await fetch(url, { ...rest, headers: { "User-Agent": AGENT, ...rest.headers }, signal: AbortSignal.timeout(ms) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     // Overpass and ArcGIS both report some errors with a 200, so a body that is not JSON is an error too.
-    return JSON.parse(await res.text());
+    return JSON.parse(await readAll(res));
   } catch (e) {
     throw new SourceError(source, e instanceof Error ? e.message : "failed");
   }
@@ -149,11 +165,12 @@ async function schools(where: string, count: string, ms = 9000): Promise<School[
  * The federal list files some schools under a town their families never say, so "Kolter Elementary, Houston" is in Bellaire.
  * When every word together finds nothing, it looks for names one letter away and says `close`.
  * Then the last words are dropped one at a time, and `loose` says so.
+ * `more` is asked before each extra look at the list, and can say that this visitor has had enough of them.
  */
-export async function searchSchools(q: string): Promise<{ schools: School[]; loose: boolean; close?: boolean; partial?: boolean }> {
+export async function searchSchools(q: string, more: (looks: number) => boolean = () => true): Promise<{ schools: School[]; loose: boolean; close?: boolean; partial?: boolean }> {
   const all = shortState(typedWords(q));
   const state = all.length > 1 && CODES.has(all.at(-1)!) ? all.at(-1)! : null;
-  const words = state ? all.slice(0, -1) : all;
+  const words = (state ? all.slice(0, -1) : all).slice(0, 7);
   const until = Date.now() + 13_000;
   let partial = false; // a later look failed, so tomorrow's answer could be better
   for (let n = words.length; n > 0 && words.length - n < 4; n--) {
@@ -162,6 +179,7 @@ export async function searchSchools(q: string): Promise<{ schools: School[]; loo
     if (n < words.length && some.replace(/[^A-Z0-9]/g, "").length < 4) break;
     const where = schoolWhere(some);
     if (!where) break;
+    if (n < words.length && !more(1)) return { schools: [], loose: false, partial: true };
     // A state the family typed always counts, however many other words are dropped.
     let found: School[];
     try {
@@ -173,7 +191,7 @@ export async function searchSchools(q: string): Promise<{ schools: School[]; loo
     }
     if (found.length) return { schools: found, loose: n < words.length, ...(partial && { partial }) };
     if (n === words.length) {
-      const near = await closeSchools(searchWords(some) ?? [], state, until);
+      const near = await closeSchools(searchWords(some) ?? [], state, until, more);
       partial = near.partial;
       if (near.schools.length) return { schools: near.schools, loose: false, close: true, ...(partial && { partial }) };
     }
@@ -183,10 +201,10 @@ export async function searchSchools(q: string): Promise<{ schools: School[]; loo
 /** Time kept back for the search with fewer words, which comes after the look for typos. */
 const KEPT = 4500;
 /** This look is extra, so when it fails or is slow the plain search goes on without it, and `partial` says so. */
-async function closeSchools(words: string[], state: string | null, until: number): Promise<{ schools: School[]; partial: boolean }> {
+async function closeSchools(words: string[], state: string | null, until: number, more: (looks: number) => boolean): Promise<{ schools: School[]; partial: boolean }> {
   const wheres = closeWhere(words);
   const ms = Math.min(5000, until - Date.now() - KEPT);
-  if (!wheres.length || ms < 500) return { schools: [], partial: !!wheres.length };
+  if (!wheres.length || ms < 500 || !more(wheres.length)) return { schools: [], partial: !!wheres.length };
   let partial = false;
   const lists = await Promise.all(wheres.map((where) => schools(state ? `${where} AND STATE = '${state}'` : where, "2000", ms).catch(() => ((partial = true), []))));
   const list = [...new Map(lists.flat().map((s) => [s.id, s])).values()];
@@ -219,7 +237,13 @@ export function readySchools(q: string): { schools: School[]; matched: boolean }
 }
 /** Every school the federal list puts in one city. Only the scripts ask for this. */
 export const citySchools = (city: string, state: string) => schools(`UPPER(CITY) = '${city.toUpperCase()}' AND STATE = '${state}'`, "200");
-export const schoolById = async (id: string): Promise<School | null> => (/^\d{12}$/.test(id) ? ((await schools(`NCESSCH = '${id}'`, "1"))[0] ?? null) : null);
+export async function schoolById(id: string): Promise<School | null> {
+  if (!/^\d{12}$/.test(id)) return null;
+  const [found] = await schools(`NCESSCH = '${id}'`, "1");
+  if (!found) return null;
+  if (found.id !== id || !Number.isFinite(found.lat) || !Number.isFinite(found.lon)) throw new SourceError("schools", "not the school asked for");
+  return found;
+}
 
 function box(school: School, half: number) {
   const { toLatLon } = projector(school.lat, school.lon);
@@ -280,10 +304,13 @@ export function firstToAnswer<T>(asks: (() => Promise<T>)[], patience: number): 
   });
 }
 
+const MOST_PAGES = 20;
 export async function fetchFlood(school: School): Promise<FemaFeature[]> {
   const { s, w, n, e } = box(school, HALF + 80);
   const out: FemaFeature[] = [];
-  for (let offset = 0; ; offset = out.length) {
+  for (let offset = 0, pages = 0; ; offset = out.length) {
+    // A list that never ends is an error. Cutting it short could hide a flood zone.
+    if (++pages > MOST_PAGES) throw new SourceError("flood", "too many pages");
     const data = await patiently(async (retry) => {
       // Some coasts have shapes too heavy for FEMA's server to send whole. A second try allows edges to move by about a meter.
       const page = await getJson("flood", query(FEMA, {

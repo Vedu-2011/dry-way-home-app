@@ -161,7 +161,10 @@ export function Below({ near, inside, schools, crosses, none, steps, city }: Pro
       </section>
       <footer className="wrap small flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-8">
         <p>{h.try.data} <a className="link" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p>
-        <Link href="/method" className="link">{t.methodLink}</Link>
+        <p className="flex gap-x-6">
+          <Link href="/method" className="link">{t.methodLink}</Link>
+          <Link href="/privacy" className="link" prefetch={false}>{t.privacyLink}</Link>
+        </p>
       </footer>
     </>
   );

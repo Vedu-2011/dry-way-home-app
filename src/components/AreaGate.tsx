@@ -4,6 +4,7 @@ import { COPY } from "@/lib/copy";
 import { useLang } from "@/lib/store";
 import type { Area } from "@/lib/types";
 import { SchoolSearch, seen } from "./SchoolSearch";
+import { PlainTab } from "./useTab";
 
 type Problem = keyof (typeof COPY)["en"]["areaError"];
 const loaded = new Map<string, Area>();
@@ -14,6 +15,8 @@ const FILE_WAIT = 30_000;
 const WAIT = 60_000;
 
 async function load(id: string, onRetry: () => void, tries = 1, until = Date.now() + WAIT): Promise<Area> {
+  // The id comes from the address bar. Anything but a school number stays out of the web addresses below.
+  if (!/^\d{12}$/.test(id)) throw "not-found";
   const had = loaded.get(id);
   if (had) return had;
   const began = Date.now();
@@ -70,6 +73,7 @@ export function AreaGate({ id, children }: { id: string; children: (area: Area) 
   if (state.area) return children(state.area);
   return (
     <main className="mx-auto grid max-w-xl gap-6 px-5 pt-28 pb-16">
+      <PlainTab />
       {state.problem ? (
         <>
           <h1 className="font-display text-4xl leading-none font-black tracking-tight text-balance"><span role="alert">{t.areaError[state.problem]}</span></h1>

@@ -12,7 +12,7 @@ export const seen = new Map<string, string>();
 /** A line that goes silent never fails by itself. The server gives up on the federal list after 15 seconds. */
 const WAIT = 20_000;
 
-type State = { q: string; list: School[]; loose?: boolean; close?: boolean; error?: boolean; slow?: boolean; unfinished?: boolean; matched?: boolean } | null;
+type State = { q: string; list: School[]; loose?: boolean; close?: boolean; error?: boolean; busy?: boolean; slow?: boolean; unfinished?: boolean; matched?: boolean } | null;
 
 export function SchoolSearch({ autoFocus, label }: { autoFocus?: boolean; label?: string }) {
   const [lang] = useLang();
@@ -40,7 +40,7 @@ export function SchoolSearch({ autoFocus, label }: { autoFocus?: boolean; label?
         const res = await fetch(`/api/schools?q=${encodeURIComponent(q)}`, { signal: stop.signal });
         const data = await res.json();
         for (const s of (data.schools ?? []) as School[]) seen.set(s.id, `${schoolName(s.name)}, ${cityName(s)}`);
-        setFound({ q, list: data.schools ?? [], loose: data.loose, close: data.close, error: !res.ok, unfinished: data.unfinished, matched: data.matched });
+        setFound({ q, list: data.schools ?? [], loose: data.loose, close: data.close, error: !res.ok, busy: data.error === "busy", unfinished: data.unfinished, matched: data.matched });
       } catch {
         if (!stop.signal.aborted) setFound({ q, list: [], error: true });
       } finally {
@@ -71,7 +71,7 @@ export function SchoolSearch({ autoFocus, label }: { autoFocus?: boolean; label?
         {long && !fresh && <p className="py-2">{t.searching}</p>}
         {(fresh?.error || fresh?.unfinished) && (
           <p className="py-2">
-            {fresh.slow ? t.searchSlow : fresh.error ? t.searchError : t.searchUnfinished}{" "}
+            {fresh.slow ? t.searchSlow : fresh.busy ? t.searchBusy : fresh.error ? t.searchError : t.searchUnfinished}{" "}
             <button type="button" className="link" onClick={() => (setFound(null), setAgain(again + 1))}>{t.tryAgain}</button>
           </p>
         )}
@@ -84,7 +84,7 @@ export function SchoolSearch({ autoFocus, label }: { autoFocus?: boolean; label?
         <ul className="grid gap-1">
           {fresh.list.map((s) => (
             <li key={s.id}>
-              <Link href={`/school/${s.id}`} className="block rounded-lg bg-paper px-3 py-2.5 hover:bg-white focus-visible:bg-white">
+              <Link href={`/school/${s.id}`} prefetch={false} className="block rounded-lg bg-paper px-3 py-2.5 hover:bg-white focus-visible:bg-white">
                 <span className="block font-semibold">{schoolName(s.name)}</span>
                 <span className="block text-[15px]">{cityName(s)}</span>
               </Link>

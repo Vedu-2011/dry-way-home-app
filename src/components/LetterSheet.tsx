@@ -6,10 +6,12 @@ import { cornersNearby, prepare, streetsToAvoid } from "@/lib/engine/route";
 import { day, schoolName } from "@/lib/format";
 import { useLang } from "@/lib/store";
 import type { Area } from "@/lib/types";
+import { useTab } from "./useTab";
 
 export function LetterSheet({ area }: { area: Area }) {
   const [lang] = useLang();
   const t = COPY[lang];
+  useTab(`${t.letterTitle}: ${schoolName(area.school.name)}`);
   // The letter never mentions the family's start point.
   const first = useMemo(() => {
     const net = prepare(area);

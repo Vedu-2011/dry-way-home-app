@@ -2,13 +2,14 @@
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
 import { COPY, placeNote, verdict } from "@/lib/copy";
-import { planPlaces, planStreets, suggested, type PlanPlace } from "@/lib/engine/plan";
+import { planList, planStreets, suggested, type PlanPlace } from "@/lib/engine/plan";
 import { answer, exampleStart, gapsNearby, prepare } from "@/lib/engine/route";
 import { cityName, day, schoolName } from "@/lib/format";
-import { forgetOffline, keepOffline } from "@/lib/offline";
+import { forgetOffline, keepOffline, onErased } from "@/lib/offline";
 import { forgetPlan, rememberPlan, useLang, usePlan } from "@/lib/store";
 import type { Area } from "@/lib/types";
 import { frame, keep, WalkMap, ZoneKey } from "./WalkMap";
+import { useTab } from "./useTab";
 
 /** A chosen place is stored by name. A written-in place starts with this mark. */
 const OWN = "other:";
@@ -24,15 +25,17 @@ export function PlanSheet({ area }: { area: Area }) {
     let live = true;
     rememberPlan(area.school.id);
     keepOffline(area).then((ok) => live && setKept(ok));
+    const off = onErased((id) => id === area.school.id && setKept(false));
     return () => {
       live = false;
+      off();
     };
   }, [area]);
   const net = useMemo(() => prepare(area), [area]);
   const start = plan.start ?? exampleStart(net)?.at ?? null;
   const [sx, sy] = start ?? [NaN, NaN];
   const result = useMemo(() => (Number.isNaN(sx) ? null : answer(net, [sx, sy])), [net, sx, sy]);
-  const spots = useMemo(() => planPlaces(net), [net]);
+  const { places: spots, cut } = useMemo(() => planList(net), [net]);
   // A first plan, ready to print. A place is filled in only if its own shortest walk stays outside the zone.
   const indoor = useMemo(() => suggested(spots), [spots]);
   const meet = plan.meet ?? indoor.find((s) => s.name !== plan.second)?.name ?? "";
@@ -48,6 +51,7 @@ export function PlanSheet({ area }: { area: Area }) {
   }, [result, start, area]);
   const words = result && verdict(result, lang);
   const school = schoolName(area.school.name);
+  useTab(`${t.planTitle}: ${school}`);
 
   const share = async () => {
     const contacts = plan.contacts.filter((c) => c.who || c.phone).map((c) => `${c.who} ${c.phone}`.trim());
@@ -107,7 +111,7 @@ export function PlanSheet({ area }: { area: Area }) {
       <section className="grid gap-5 lg:col-start-2 print:grid-cols-2 print:gap-4">
         <Place label={t.meet} value={meet} spots={spots} onChange={(meet) => save({ meet })} />
         <Place label={t.second} value={second} spots={spots} onChange={(second) => save({ second })} />
-        <p className="text-[15px] print:col-span-2 print:text-[9.5pt]">{filled > 0 && `${t.suggested(filled)} `}{!spots.length ? t.spotsNone : lacking && !meet && !second ? t.spotsWet : `${lacking ? `${indoor.length ? t.spotsOne : t.spotsPick} ` : ""}${t.askFirst}`}</p>
+        <p className="text-[15px] print:col-span-2 print:text-[9.5pt]">{filled > 0 && `${t.suggested(filled)} `}{!spots.length ? t.spotsNone : lacking && !meet && !second ? t.spotsWet : `${lacking ? `${indoor.length ? t.spotsOne : t.spotsPick} ` : ""}${t.askFirst}`}{cut && (lacking || !spots.length) && ` ${t.spotsCut}`}</p>
       </section>
 
       <section className="grid content-start gap-5 sm:grid-cols-[3fr_2fr] lg:col-start-1 lg:row-span-6 lg:row-start-3 lg:grid-cols-1 print:grid-cols-2 print:gap-4">

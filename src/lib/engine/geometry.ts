@@ -3,6 +3,23 @@ import type { Poly, Pt, Ring } from "../types";
 const R = 6371008.8;
 const RAD = Math.PI / 180;
 
+/** Steps left for the map being built. Everything else, like the phone looking for a walk, has no limit. */
+let steps = Infinity;
+/** Count n small steps of about the same cost. */
+export function spend(n: number) {
+  if ((steps -= n) < 0) throw new Error("this map needs far more work than a real one");
+}
+/** Run something that has to stop by itself when it takes too many steps. It must not wait for anything. */
+export function within<T>(most: number, run: () => T): T {
+  const before = steps;
+  steps = most;
+  try {
+    return run();
+  } finally {
+    steps = before;
+  }
+}
+
 /** Flat projection centred on the school. */
 export function projector(lat0: number, lon0: number) {
   const kx = R * RAD * Math.cos(lat0 * RAD);
@@ -61,6 +78,7 @@ export function simplify(pts: Pt[], tol: number): Pt[] {
   const stack: [number, number][] = [[0, pts.length - 1]];
   while (stack.length) {
     const [i, j] = stack.pop()!;
+    spend(3 * (j - i));
     let worst = tol;
     let at = -1;
     for (let k = i + 1; k < j; k++) {
@@ -90,6 +108,8 @@ export function simplifyRing(ring: Ring, tol: number): Ring {
 }
 
 const CELL = 40;
+/** Rows are thin, so a look along one meets few edges. */
+const ROW = 8;
 
 /** Fast "is this point inside" and "where does this segment cross an edge" over many polygons. */
 export class PolyIndex {
@@ -105,14 +125,15 @@ export class PolyIndex {
           const a = ring[i];
           const b = ring[(i + 1) % ring.length];
           if (a[0] === b[0] && a[1] === b[1]) continue;
+          const y0 = Math.floor(Math.min(a[1], b[1]) / ROW);
+          const y1 = Math.floor(Math.max(a[1], b[1]) / ROW);
+          spend(10 + 2 * (y1 - y0));
           const id = this.segs.push({ a, b, poly: pi }) - 1;
           this.eachCell(a, b, (key) => {
             const cell = this.grid.get(key);
             if (cell) cell.push(id);
             else this.grid.set(key, [id]);
           });
-          const y0 = Math.floor(Math.min(a[1], b[1]) / CELL);
-          const y1 = Math.floor(Math.max(a[1], b[1]) / CELL);
           for (let y = y0; y <= y1; y++) {
             const row = this.rows.get(y);
             if (row) row.push(id);
@@ -127,22 +148,41 @@ export class PolyIndex {
   private eachCell(a: Pt, b: Pt, fn: (key: string) => void) {
     const x0 = Math.floor(Math.min(a[0], b[0]) / CELL);
     const x1 = Math.floor(Math.max(a[0], b[0]) / CELL);
-    const y0 = Math.floor(Math.min(a[1], b[1]) / CELL);
-    const y1 = Math.floor(Math.max(a[1], b[1]) / CELL);
-    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) fn(x + "," + y);
+    const low = Math.min(a[1], b[1]);
+    const high = Math.max(a[1], b[1]);
+    const y0 = Math.floor(low / CELL);
+    const y1 = Math.floor(high / CELL);
+    spend(10 * (x1 - x0 + y1 - y0 + 1)); // looking up a square costs more than the other steps
+    if (x0 === x1 || y0 === y1) {
+      for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) fn(x + "," + y);
+      return;
+    }
+    // Only the squares the line goes through. A long line at a slant would otherwise fill the whole box around it.
+    const slope = (b[1] - a[1]) / (b[0] - a[0]);
+    for (let x = x0; x <= x1; x++) {
+      const left = a[1] + (x * CELL - a[0]) * slope;
+      const right = left + CELL * slope;
+      const from = Math.max(low, Math.min(left, right) - 0.001);
+      const to = Math.min(high, Math.max(left, right) + 0.001);
+      for (let y = Math.floor(from / CELL); y <= Math.floor(to / CELL); y++) fn(x + "," + y);
+    }
   }
 
   contains(p: Pt): boolean {
-    const row = this.rows.get(Math.floor(p[1] / CELL));
+    const row = this.rows.get(Math.floor(p[1] / ROW));
     if (!row) return false;
+    spend(row.length);
     const odd = new Set<number>();
+    let hits = 0;
     for (const id of row) {
       const { a, b, poly } = this.segs[id];
       if (a[1] > p[1] !== b[1] > p[1] && p[0] < a[0] + ((p[1] - a[1]) / (b[1] - a[1])) * (b[0] - a[0])) {
+        hits++;
         if (odd.has(poly)) odd.delete(poly);
         else odd.add(poly);
       }
     }
+    spend(5 * hits);
     return odd.size > 0;
   }
 
@@ -164,7 +204,9 @@ export class PolyIndex {
     const rx = b[0] - a[0];
     const ry = b[1] - a[1];
     this.eachCell(a, b, (key) => {
-      for (const id of this.grid.get(key) ?? []) {
+      const ids = this.grid.get(key) ?? [];
+      spend(3 * ids.length);
+      for (const id of ids) {
         if (seen.has(id)) continue;
         seen.add(id);
         const { a: c, b: d } = this.segs[id];

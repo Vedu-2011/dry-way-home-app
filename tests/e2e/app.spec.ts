@@ -139,7 +139,7 @@ test("a rough location is not used as a start", async ({ page, context }) => {
   await expect(page.getByText("This is the start you picked.")).toBeVisible();
 });
 
-for (const path of ["/", `/plan/${SAMPLE}`, `/letter/${SAMPLE}`, "/method", "/city"])
+for (const path of ["/", `/plan/${SAMPLE}`, `/letter/${SAMPLE}`, "/method", "/city", "/privacy"])
   test(`${path} passes axe, fits the screen and never says safe`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
@@ -451,10 +451,25 @@ test("when only one place can be filled in, the plan asks the family to pick the
   await expect(page.getByText(COPY.en.spotsOne)).toBeVisible();
 });
 
+test("a plan with too many places near the school says it did not check them all", async ({ page }) => {
+  const words = page.getByText(COPY.en.spotsCut);
+  await page.route("**/areas/120201203140.json", async (r) => {
+    const area = await (await r.fetch()).json();
+    const { places } = area;
+    await r.fulfill({ json: { ...area, places: Array.from({ length: 400 }, (_, i) => ({ ...places[i % places.length], name: `Place ${i}` })) } });
+  });
+  await page.goto("/plan/120201203140");
+  await expect(page.getByText(COPY.en.spotsWet)).toBeVisible();
+  await expect(words).toBeVisible();
+  await page.getByRole("button", { name: "Español" }).click();
+  await expect(page.getByText(COPY.es.spotsCut)).toBeVisible();
+});
+
 test("the plan says a place was left empty only while both are empty", async ({ page }) => {
   await page.goto("/plan/120201203140"); // no indoor place whose shortest walk stays out here
   const empty = page.getByText("so I left these empty");
   await expect(empty).toBeVisible();
+  await expect(page.getByText(COPY.en.spotsCut)).toHaveCount(0);
   await page.getByLabel(COPY.en.second).selectOption({ index: 1 });
   await expect(empty).toHaveCount(0);
   // The picked place crosses the zone, so nothing may hint that it is the one that stays out.
