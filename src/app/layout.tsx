@@ -1,5 +1,4 @@
-import "@fontsource-variable/overpass";
-import "@fontsource-variable/hanken-grotesk";
+import "./fonts.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Shell } from "@/components/Shell";
